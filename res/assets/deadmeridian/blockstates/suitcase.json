@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/suitcase"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/suitcase",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/suitcase",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/suitcase",
+      "y": 270
+    }
+  }
+}

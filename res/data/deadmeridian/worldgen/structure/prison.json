@@ -1,0 +1,24 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:prison/start",
+  "size": 1,
+  "max_distance_from_center": 80,
+  "max_slope": 4,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "prison",
+    "category": "large",
+    "rarity": "rare",
+    "extent": 30,
+    "family_spacing": 1600,
+    "loot": "prison"
+  },
+  "population": {
+    "min": 10,
+    "max": 16
+  }
+}

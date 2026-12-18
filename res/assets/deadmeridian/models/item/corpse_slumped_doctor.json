@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_slumped_doctor",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.09,
+        -1.53,
+        0
+      ],
+      "scale": [
+        0.527,
+        0.527,
+        0.527
+      ]
+    }
+  }
+}

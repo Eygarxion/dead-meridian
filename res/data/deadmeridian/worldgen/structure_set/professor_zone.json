@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:professor_zone",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:unique",
+    "min_distance": 900,
+    "max_distance": 1800,
+    "salt": 55120397
+  }
+}

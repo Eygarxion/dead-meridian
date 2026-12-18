@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "deadmeridian:can_opener"
+    },
+    {
+      "item": "deadmeridian:canned_luncheon_meat"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:opened_luncheon_meat",
+    "count": 1
+  }
+}

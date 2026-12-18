@@ -1,0 +1,93 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/direction_sign",
+    "particle": "deadmeridian:block/decor/direction_sign"
+  },
+  "elements": [
+    {
+      "from": [
+        14.0,
+        2.5,
+        6.2
+      ],
+      "to": [
+        16,
+        6.9,
+        7.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.0625,
+            5.8125,
+            0.3125,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            3.4375,
+            5.8125,
+            3.6875,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            5.8125,
+            12.1875,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3125,
+            6.5,
+            5.5625,
+            6.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            7.1875,
+            6.5,
+            7.4375,
+            6.625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        2.5,
+        6.1
+      ],
+      "to": [
+        16,
+        6.9,
+        6.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.4375,
+            0.0625,
+            12.1875,
+            1.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

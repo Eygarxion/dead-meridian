@@ -1,0 +1,35 @@
+# Dead Meridian
+
+A zombie apocalypse mod for **Minecraft 1.21.1** on **NeoForge**.
+
+The Meridian virus started as a secret bioweapon program. The test subjects escaped, the walls fell, and now the world belongs to the dead. Survive, scavenge abandoned cities, hunt down the seven subjects of Project Meridian, and bring their DNA to the one man who might still build a cure.
+
+Download it on CurseForge by searching for **Dead Meridian**.
+
+## Features
+- Special zombies with their own models, sounds and behavior; they react to noise, light and blood, break doors and climb on each other
+- 7 bosses, each in its own location
+- Ruined cities, hospitals, prisons, military bases, research facilities, ships and oil rigs
+- Night raids, infection, bleeding and radiation
+- Survivors, bandits and soldiers with full English and Turkish voice acting
+- A story built around the 7 bosses and the Professor
+- Melee weapons, grenades, armor sets, a military workbench, vehicles
+- Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests and PlayerRevive
+
+## Requirements
+- Minecraft 1.21.1
+- NeoForge 21.1.x
+- Java 21
+
+No other mods are required.
+
+## Reporting bugs
+Open an issue on this repository, or leave a comment on the CurseForge page. Please include your `logs/latest.log` and the list of mods you use.
+
+## Building
+The mod is built without Gradle. `build.sh` compiles `src/` with `javac` against a classpath listed in `build/cp.txt` (Minecraft 1.21.1, NeoForge 21.1.x and the optional mods' jars), and packs `res/` into `build/deadmeridian-<version>.jar`. `tools/build/make_cp.sh` writes that classpath from a NeoForge installation.
+
+`tools/` holds the Python scripts used to generate structures, textures, models, sounds and data. They are not part of the mod jar.
+
+## License
+All Rights Reserved. See [LICENSE](LICENSE).

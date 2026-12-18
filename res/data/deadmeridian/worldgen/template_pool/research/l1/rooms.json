@@ -1,0 +1,113 @@
+{
+  "fallback": "deadmeridian:research/l1/door_ends",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/office",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/office_2",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/security",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/dorm",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/dorm_2",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/cafeteria",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/storage",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/decon",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/server",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/lounge",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/conference",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/clinic",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

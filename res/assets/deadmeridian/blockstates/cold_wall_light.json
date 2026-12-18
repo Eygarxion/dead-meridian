@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/cold_wall_light"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/cold_wall_light",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/cold_wall_light",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/cold_wall_light",
+      "y": 270
+    }
+  }
+}

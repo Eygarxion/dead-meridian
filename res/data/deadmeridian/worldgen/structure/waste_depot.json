@@ -1,0 +1,33 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:waste_depot/start",
+  "size": 2,
+  "max_distance_from_center": 80,
+  "max_slope": 5,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "waste_depot",
+    "category": "large",
+    "rarity": "rare",
+    "extent": 81,
+    "cost": 5.0,
+    "family_spacing": 1600,
+    "loot": "hazardous",
+    "radiation": 2,
+    "regions": [
+      "wilderness",
+      "rural",
+      "normal"
+    ],
+    "variants": 14
+  },
+  "population": {
+    "min": 14,
+    "max": 22,
+    "active_cap": 16
+  }
+}

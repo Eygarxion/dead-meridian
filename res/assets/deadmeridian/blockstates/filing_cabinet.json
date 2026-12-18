@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/filing_cabinet"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/filing_cabinet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/filing_cabinet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/filing_cabinet",
+      "y": 270
+    }
+  }
+}

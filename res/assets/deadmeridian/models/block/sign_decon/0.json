@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/sign_decon",
+    "particle": "deadmeridian:block/decor/sign_decon"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2.0,
+        14.5
+      ],
+      "to": [
+        16,
+        14.0,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9375,
+            0.0625,
+            7.9375,
+            3.0625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.9375,
+            3.1875,
+            7.9375,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.9375,
+            3.625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

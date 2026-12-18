@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/life_ring",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.01,
+        -1.77,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

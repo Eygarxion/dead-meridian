@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/claw_marks"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/claw_marks",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/claw_marks",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/claw_marks",
+      "y": 270
+    }
+  }
+}

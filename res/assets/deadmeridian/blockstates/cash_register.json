@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/cash_register"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/cash_register",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/cash_register",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/cash_register",
+      "y": 270
+    }
+  }
+}

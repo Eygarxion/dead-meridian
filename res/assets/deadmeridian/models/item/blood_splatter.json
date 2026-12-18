@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/blood_splatter_1",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.5,
+        -1.75,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

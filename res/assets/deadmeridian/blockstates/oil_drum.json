@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/oil_drum"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/oil_drum",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/oil_drum",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/oil_drum",
+      "y": 270
+    }
+  }
+}

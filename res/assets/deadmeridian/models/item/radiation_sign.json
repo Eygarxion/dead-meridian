@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/radiation_sign",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.31,
+        -2.2,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:car_crash",
+      "weight": 5
+    },
+    {
+      "structure": "deadmeridian:truck_crash",
+      "weight": 4
+    },
+    {
+      "structure": "deadmeridian:heli_crash",
+      "weight": 2
+    },
+    {
+      "structure": "deadmeridian:plane_crash",
+      "weight": 2
+    },
+    {
+      "structure": "deadmeridian:small_camp",
+      "weight": 4
+    },
+    {
+      "structure": "deadmeridian:aid_point",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:evac_point",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:road_works",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:cargo_spot",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:small_shelter",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:distributed",
+    "spacing": 11,
+    "separation": 3,
+    "salt": 61840277
+  }
+}

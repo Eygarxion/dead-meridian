@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "a_materials",
+  "ingredients": [
+    {
+      "item": "minecraft:gunpowder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:sulfuric_acid",
+    "count": 1
+  }
+}

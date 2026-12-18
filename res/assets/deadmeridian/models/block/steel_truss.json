@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "deadmeridian:block/steel_truss"
+  },
+  "render_type": "minecraft:cutout"
+}

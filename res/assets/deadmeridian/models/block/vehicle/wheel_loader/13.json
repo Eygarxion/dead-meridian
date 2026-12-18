@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/wheel_loader",
+    "particle": "deadmeridian:block/vehicle/wheel_loader"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4.0
+      ],
+      "to": [
+        16,
+        2.0,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.21875,
+            4.07812,
+            15.71875,
+            4.14062
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.10938,
+            0.01562,
+            0.60938,
+            0.39062
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/brood_membrane"
+      },
+      {
+        "model": "deadmeridian:block/brood_membrane",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/brood_membrane",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/brood_membrane",
+        "y": 270
+      }
+    ]
+  }
+}

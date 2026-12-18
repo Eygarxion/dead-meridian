@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/supply_drop",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        1.6,
+        1.44,
+        0
+      ],
+      "scale": [
+        0.502,
+        0.502,
+        0.502
+      ]
+    }
+  }
+}

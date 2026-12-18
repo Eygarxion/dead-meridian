@@ -1,0 +1,34 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:nuclear_facility",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:burn_pit",
+      "weight": 1
+    },
+    {
+      "structure": "deadmeridian:fairground",
+      "weight": 1
+    },
+    {
+      "structure": "deadmeridian:quarantine_outpost",
+      "weight": 1
+    },
+    {
+      "structure": "deadmeridian:hatchery",
+      "weight": 1
+    },
+    {
+      "structure": "deadmeridian:black_site",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:distributed",
+    "spacing": 48,
+    "separation": 16,
+    "salt": 61803397
+  }
+}

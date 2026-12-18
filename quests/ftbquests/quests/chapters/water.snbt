@@ -1,0 +1,451 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "water"
+	group: ""
+	icon: {
+		id: "deadmeridian_modpack:water_bottle"
+	}
+	id: "0116724105363411"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "167A4574A744CBD2"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian_modpack:empty_bottle"
+			}
+			tasks: [
+				{
+					id: "105EEB98E03CE5D9"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "74C63D8C7CADE657"
+			x: 2.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian_modpack:water_bottle"
+			}
+			tasks: [
+				{
+					id: "3AB3DBF2510734AB"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:water_bottle"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "3001AFAC314AEC06"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:hardtack"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"167A4574A744CBD2"
+			]
+		}
+		{
+			id: "16ED3C6200CF16C9"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian_modpack:empty_bottle"
+			}
+			tasks: [
+				{
+					id: "0CB83E4E904AC56C"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:empty_bottle"
+						count: 1
+					}
+					count: 4L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"74C63D8C7CADE657"
+			]
+		}
+		{
+			id: "7B42363077D03127"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian_modpack:activated_charcoal"
+			}
+			tasks: [
+				{
+					id: "1DF0190B305DA68B"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:activated_charcoal"
+						count: 1
+					}
+					count: 2L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"74C63D8C7CADE657"
+			]
+		}
+		{
+			id: "6C09C9A96D88C0AA"
+			x: 7.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian_modpack:water_filter"
+			}
+			tasks: [
+				{
+					id: "425A442FBF5A0C20"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:water_filter"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "7B4D422299F0F3C3"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:empty_bottle"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"16ED3C6200CF16C9"
+				"7B42363077D03127"
+			]
+		}
+		{
+			id: "591CECE682CE215F"
+			x: 10.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian_modpack:water_bottle"
+			}
+			tasks: [
+				{
+					id: "505328A161378B8B"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:water_bottle"
+						count: 1
+					}
+					count: 8L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "10D288B8D44BC5D8"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:sports_drink"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"6C09C9A96D88C0AA"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "7B699E772A6602BA"
+			x: 5.0d
+			y: 2.0d
+			icon: {
+				id: "deadmeridian_modpack:cola"
+			}
+			tasks: [
+				{
+					id: "51C98A5FCBD7C358"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:cola"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"74C63D8C7CADE657"
+			]
+		}
+		{
+			id: "2201362EEFECACB9"
+			x: 7.5d
+			y: 2.0d
+			icon: {
+				id: "deadmeridian_modpack:hot_tea"
+			}
+			tasks: [
+				{
+					id: "636BDEACD2FF3901"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:hot_tea"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "45A6BC79983FB578"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:tea_leaves"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"7B699E772A6602BA"
+			]
+		}
+		{
+			id: "3A0C66CE161F6C2A"
+			x: 7.5d
+			y: 3.5d
+			icon: {
+				id: "deadmeridian_modpack:ayran"
+			}
+			tasks: [
+				{
+					id: "680234611ACA55B0"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:ayran"
+						count: 1
+					}
+					count: 3L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"7B699E772A6602BA"
+			]
+		}
+		{
+			id: "551EB6513B1CB3C9"
+			x: 10.0d
+			y: 2.75d
+			icon: {
+				id: "deadmeridian_modpack:fruit_juice"
+			}
+			tasks: [
+				{
+					id: "2B28EFC8EEA0A2FF"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:fruit_soda"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "6B7D56B0F29391E1"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:fruit_juice"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "1DDE1A1FDB800EC1"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:iced_tea"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "6F3C58968169D969"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:sports_drink"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "75287B4730D9261C"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:hot_coffee"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "21873722663EA6A2"
+					type: "item"
+					item: {
+						id: "deadmeridian:energy_drink"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"2201362EEFECACB9"
+				"3A0C66CE161F6C2A"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "40BFDEFB3F2B937C"
+			x: 2.5d
+			y: -2.0d
+			icon: {
+				id: "cold_sweat:thermometer"
+			}
+			tasks: [
+				{
+					id: "276CDFCB2BFF8AE3"
+					type: "item"
+					item: {
+						id: "cold_sweat:thermometer"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"167A4574A744CBD2"
+			]
+		}
+		{
+			id: "28AED61EB87FCB43"
+			x: 2.5d
+			y: -4.0d
+			icon: {
+				id: "cold_sweat:sewing_table"
+			}
+			tasks: [
+				{
+					id: "59E908AB5FA3E61F"
+					type: "item"
+					item: {
+						id: "cold_sweat:sewing_table"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"40BFDEFB3F2B937C"
+			]
+		}
+		{
+			id: "76A29B366A524D79"
+			x: 5.0d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:night_chestplate"
+			}
+			tasks: [
+				{
+					id: "1F1A539B5458DB01"
+					type: "item"
+					item: {
+						id: "deadmeridian:night_chestplate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"28AED61EB87FCB43"
+			]
+		}
+		{
+			id: "1063958C611E66F0"
+			x: 7.5d
+			y: -4.0d
+			icon: {
+				id: "cold_sweat:hearth"
+			}
+			tasks: [
+				{
+					id: "62E0917228312987"
+					type: "item"
+					item: {
+						id: "cold_sweat:hearth"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "6F1A8BBFF8DA2B90"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:hot_tea"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"76A29B366A524D79"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+	]
+}

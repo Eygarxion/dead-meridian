@@ -1,0 +1,93 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/ambulance",
+    "particle": "deadmeridian:block/vehicle/ambulance"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0,
+        0
+      ],
+      "to": [
+        2.5,
+        10.0,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12.21875,
+            0.03125,
+            13.21875,
+            0.65625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1.53125,
+            4.84375,
+            2.53125,
+            5.46875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10.65625,
+            1.53125,
+            10.75,
+            2.53125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        8.5,
+        0
+      ],
+      "to": [
+        16,
+        10.0,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1.53125,
+            14.15625,
+            2.53125,
+            14.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.28125,
+            1.53125,
+            4.21875,
+            2.53125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.21875,
+            0.96875,
+            6.15625,
+            1.96875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

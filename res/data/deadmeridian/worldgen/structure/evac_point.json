@@ -1,0 +1,29 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:micro/evac_point",
+  "size": 1,
+  "max_distance_from_center": 32,
+  "max_slope": 4,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "evac_point",
+    "category": "micro",
+    "rarity": "common",
+    "extent": 11,
+    "family_spacing": 550,
+    "variants": 4,
+    "terrain": "rolling",
+    "exempt": [
+      "budget"
+    ]
+  },
+  "population": {
+    "min": 1,
+    "max": 4,
+    "specials": 0.0
+  }
+}

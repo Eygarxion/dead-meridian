@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/prison_bus",
+    "particle": "deadmeridian:block/vehicle/prison_bus"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8.0
+      ],
+      "to": [
+        3.0,
+        5.0,
+        10.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            15.35938,
+            8.17188,
+            15.45312,
+            8.32812
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            15.48438,
+            8.17188,
+            15.57812,
+            8.32812
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            9.45312,
+            8.48438,
+            9.51562,
+            8.64062
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            11.60938,
+            10.39062,
+            11.70312,
+            10.45312
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        13.0,
+        0,
+        8.0
+      ],
+      "to": [
+        16,
+        5.0,
+        10.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.01562,
+            8.48438,
+            0.10938,
+            8.64062
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            0.82812,
+            8.48438,
+            0.92188,
+            8.64062
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9.73438,
+            8.48438,
+            9.79688,
+            8.64062
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.20312,
+            10.39062,
+            12.29688,
+            10.45312
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

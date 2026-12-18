@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/poster_insurance",
+    "particle": "deadmeridian:block/decor/poster_insurance"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        0,
+        15.0
+      ],
+      "to": [
+        16,
+        15.5,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.96875,
+            0.0625,
+            14.875,
+            2.96875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15.25,
+            0.0625,
+            15.375,
+            2.96875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.0625,
+            9.0,
+            2.96875,
+            9.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

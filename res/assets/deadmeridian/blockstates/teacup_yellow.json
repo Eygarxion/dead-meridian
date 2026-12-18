@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/teacup_yellow"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/teacup_yellow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/teacup_yellow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/teacup_yellow",
+      "y": 270
+    }
+  }
+}

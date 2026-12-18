@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/banner_biohazard",
+    "particle": "deadmeridian:block/decor/banner_biohazard"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0,
+        14.8
+      ],
+      "to": [
+        16,
+        16,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9375,
+            5.6875,
+            5.8125,
+            7.6875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            5.6875,
+            6.1875,
+            7.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

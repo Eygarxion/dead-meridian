@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.helcar.kiyamet.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ZombieMixin",
+    "ChunkGeneratorMixin",
+    "ConfiguredFeatureMixin",
+    "StructureStateAccessor",
+    "PlayerModelPartMixin",
+    "ItemStackWearMixin",
+    "AnvilMenuMixin",
+    "BlockStateDropsMixin",
+    "ChunkSerializerMixin",
+    "ChunkAccessMixin",
+    "LevelChunkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "LightTextureMixin",
+    "GameRendererMixin",
+    "TitleScreenMixin",
+    "HumanoidArmorLayerMixin",
+    "PlayerRendererMixin",
+    "EssentialMenuMixin",
+    "PlayerModelGogglesMixin",
+    "PlayerModelRideMixin"
+  ]
+}

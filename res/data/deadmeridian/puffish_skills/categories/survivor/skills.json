@@ -1,0 +1,338 @@
+{
+  "butcher_knuckles": {
+    "x": 0,
+    "y": -46,
+    "definition": "butcher_knuckles",
+    "root": true
+  },
+  "butcher_quick_hands": {
+    "x": -22,
+    "y": -87,
+    "definition": "butcher_quick_hands"
+  },
+  "butcher_zombie_hunter": {
+    "x": 22,
+    "y": -87,
+    "definition": "butcher_zombie_hunter"
+  },
+  "butcher_flurry": {
+    "x": -36,
+    "y": -133,
+    "definition": "butcher_flurry"
+  },
+  "butcher_heavy_blow": {
+    "x": 0,
+    "y": -138,
+    "definition": "butcher_heavy_blow"
+  },
+  "butcher_skull_cracker": {
+    "x": 36,
+    "y": -133,
+    "definition": "butcher_skull_cracker"
+  },
+  "butcher_honed_steel": {
+    "x": -41,
+    "y": -179,
+    "definition": "butcher_honed_steel"
+  },
+  "butcher_cleaver": {
+    "x": 41,
+    "y": -179,
+    "definition": "butcher_cleaver"
+  },
+  "butcher_rage": {
+    "x": 0,
+    "y": -228,
+    "definition": "butcher_rage"
+  },
+  "butcher_bloodlust": {
+    "x": 0,
+    "y": -282,
+    "definition": "butcher_bloodlust"
+  },
+  "link_street_fighter": {
+    "x": 69,
+    "y": -120,
+    "definition": "link_street_fighter"
+  },
+  "tough_thick_skin": {
+    "x": 40,
+    "y": -23,
+    "definition": "tough_thick_skin",
+    "root": true
+  },
+  "tough_firm_stance": {
+    "x": 65,
+    "y": -63,
+    "definition": "tough_firm_stance"
+  },
+  "tough_sturdy": {
+    "x": 87,
+    "y": -25,
+    "definition": "tough_sturdy"
+  },
+  "tough_armor_upkeep": {
+    "x": 98,
+    "y": -98,
+    "definition": "tough_armor_upkeep"
+  },
+  "tough_calloused": {
+    "x": 120,
+    "y": -69,
+    "definition": "tough_calloused"
+  },
+  "tough_recovery": {
+    "x": 133,
+    "y": -36,
+    "definition": "tough_recovery"
+  },
+  "tough_iron_body": {
+    "x": 135,
+    "y": -125,
+    "definition": "tough_iron_body"
+  },
+  "tough_clotting": {
+    "x": 176,
+    "y": -54,
+    "definition": "tough_clotting"
+  },
+  "tough_veteran": {
+    "x": 197,
+    "y": -114,
+    "definition": "tough_veteran"
+  },
+  "tough_unkillable": {
+    "x": 244,
+    "y": -141,
+    "definition": "tough_unkillable"
+  },
+  "link_hardy": {
+    "x": 138,
+    "y": 0,
+    "definition": "link_hardy"
+  },
+  "survival_frugal": {
+    "x": 40,
+    "y": 23,
+    "definition": "survival_frugal",
+    "root": true
+  },
+  "survival_first_aid": {
+    "x": 87,
+    "y": 25,
+    "definition": "survival_first_aid"
+  },
+  "survival_marathoner": {
+    "x": 65,
+    "y": 63,
+    "definition": "survival_marathoner"
+  },
+  "survival_field_medic": {
+    "x": 133,
+    "y": 36,
+    "definition": "survival_field_medic"
+  },
+  "survival_natural_immunity": {
+    "x": 120,
+    "y": 69,
+    "definition": "survival_natural_immunity"
+  },
+  "survival_iron_stomach": {
+    "x": 98,
+    "y": 98,
+    "definition": "survival_iron_stomach"
+  },
+  "survival_antibodies": {
+    "x": 176,
+    "y": 54,
+    "definition": "survival_antibodies"
+  },
+  "survival_lead_lungs": {
+    "x": 135,
+    "y": 125,
+    "definition": "survival_lead_lungs"
+  },
+  "survival_famine_hardened": {
+    "x": 197,
+    "y": 114,
+    "definition": "survival_famine_hardened"
+  },
+  "survival_immune": {
+    "x": 244,
+    "y": 141,
+    "definition": "survival_immune"
+  },
+  "link_forager": {
+    "x": 69,
+    "y": 120,
+    "definition": "link_forager"
+  },
+  "tech_scavenger": {
+    "x": 0,
+    "y": 46,
+    "definition": "tech_scavenger",
+    "root": true
+  },
+  "tech_keen_eye": {
+    "x": 22,
+    "y": 87,
+    "definition": "tech_keen_eye"
+  },
+  "tech_handy": {
+    "x": -22,
+    "y": 87,
+    "definition": "tech_handy"
+  },
+  "tech_scrapper": {
+    "x": 36,
+    "y": 133,
+    "definition": "tech_scrapper"
+  },
+  "tech_thrifty_driver": {
+    "x": 0,
+    "y": 138,
+    "definition": "tech_thrifty_driver"
+  },
+  "tech_careful": {
+    "x": -36,
+    "y": 133,
+    "definition": "tech_careful"
+  },
+  "tech_collector": {
+    "x": 41,
+    "y": 179,
+    "definition": "tech_collector"
+  },
+  "tech_craftsman": {
+    "x": -41,
+    "y": 179,
+    "definition": "tech_craftsman"
+  },
+  "tech_solid_work": {
+    "x": 0,
+    "y": 228,
+    "definition": "tech_solid_work"
+  },
+  "tech_engineer": {
+    "x": 0,
+    "y": 282,
+    "definition": "tech_engineer"
+  },
+  "link_gun_care": {
+    "x": -69,
+    "y": 120,
+    "definition": "link_gun_care"
+  },
+  "gunner_target_practice": {
+    "x": -40,
+    "y": 23,
+    "definition": "gunner_target_practice",
+    "root": true
+  },
+  "gunner_steady_hand": {
+    "x": -65,
+    "y": 63,
+    "definition": "gunner_steady_hand"
+  },
+  "gunner_quick_aim": {
+    "x": -87,
+    "y": 25,
+    "definition": "gunner_quick_aim"
+  },
+  "gunner_tight_grip": {
+    "x": -98,
+    "y": 98,
+    "definition": "gunner_tight_grip"
+  },
+  "gunner_piercing_rounds": {
+    "x": -120,
+    "y": 69,
+    "definition": "gunner_piercing_rounds"
+  },
+  "gunner_headhunter": {
+    "x": -133,
+    "y": 36,
+    "definition": "gunner_headhunter"
+  },
+  "gunner_recoil_control": {
+    "x": -135,
+    "y": 125,
+    "definition": "gunner_recoil_control"
+  },
+  "gunner_sharpshooter": {
+    "x": -176,
+    "y": 54,
+    "definition": "gunner_sharpshooter"
+  },
+  "gunner_marksman": {
+    "x": -197,
+    "y": 114,
+    "definition": "gunner_marksman"
+  },
+  "gunner_cold_blooded": {
+    "x": -244,
+    "y": 141,
+    "definition": "gunner_cold_blooded"
+  },
+  "link_hunter": {
+    "x": -138,
+    "y": 0,
+    "definition": "link_hunter"
+  },
+  "shadow_light_step": {
+    "x": -40,
+    "y": -23,
+    "definition": "shadow_light_step",
+    "root": true
+  },
+  "shadow_agile": {
+    "x": -87,
+    "y": -25,
+    "definition": "shadow_agile"
+  },
+  "shadow_sneaky": {
+    "x": -65,
+    "y": -63,
+    "definition": "shadow_sneaky"
+  },
+  "shadow_silent_walker": {
+    "x": -133,
+    "y": -36,
+    "definition": "shadow_silent_walker"
+  },
+  "shadow_soft_landing": {
+    "x": -120,
+    "y": -69,
+    "definition": "shadow_soft_landing"
+  },
+  "shadow_runner": {
+    "x": -98,
+    "y": -98,
+    "definition": "shadow_runner"
+  },
+  "shadow_catlike": {
+    "x": -176,
+    "y": -54,
+    "definition": "shadow_catlike"
+  },
+  "shadow_shadow_step": {
+    "x": -135,
+    "y": -125,
+    "definition": "shadow_shadow_step"
+  },
+  "shadow_traceless": {
+    "x": -197,
+    "y": -114,
+    "definition": "shadow_traceless"
+  },
+  "shadow_ghost": {
+    "x": -244,
+    "y": -141,
+    "definition": "shadow_ghost"
+  },
+  "link_ambush": {
+    "x": -69,
+    "y": -120,
+    "definition": "link_ambush"
+  }
+}

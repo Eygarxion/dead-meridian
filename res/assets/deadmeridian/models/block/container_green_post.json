@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "deadmeridian:block/container_green_post",
+    "end": "deadmeridian:block/container_green_top"
+  }
+}

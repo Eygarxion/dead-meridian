@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "c_melee",
+  "ingredients": [
+    {
+      "item": "deadmeridian:baseball_bat",
+      "count": 1
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:spiked_bat",
+    "count": 1
+  }
+}

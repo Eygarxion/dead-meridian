@@ -1,0 +1,79 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_tuna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_sardines",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_beans",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_corn",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_peaches",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_stew",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_tomato_soup",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_luncheon_meat",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:canned_peas",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:bandage",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 24
+        }
+      ]
+    }
+  ]
+}

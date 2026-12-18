@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/hose_reel",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.88,
+        0.62,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

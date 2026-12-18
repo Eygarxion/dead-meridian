@@ -1,0 +1,120 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/military_truck",
+    "particle": "deadmeridian:block/vehicle/military_truck"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1.0,
+        15.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.92188,
+            6.82812,
+            3.42188,
+            6.85938
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            1.79688,
+            1.76562,
+            2.29688,
+            2.23438
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        -11.0,
+        1.0,
+        13.5
+      ],
+      "to": [
+        27.0,
+        7.0,
+        15.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            5.35938,
+            6.1875,
+            6.54688,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.57812,
+            6.1875,
+            7.76562,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            13.85938,
+            6.1875,
+            13.90625,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            13.9375,
+            6.1875,
+            13.98438,
+            6.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9.32812,
+            6.95312,
+            10.51562,
+            7.0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10.54688,
+            6.95312,
+            11.73438,
+            7.0
+          ],
+          "texture": "#0"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          1,
+          15
+        ]
+      }
+    }
+  ]
+}

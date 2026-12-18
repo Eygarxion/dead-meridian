@@ -1,0 +1,30 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "b_armor_juggernaut",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 2
+    },
+    {
+      "item": "deadmeridian:ballistic_plate",
+      "count": 2
+    },
+    {
+      "item": "deadmeridian:kevlar_fabric",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:juggernaut_boots",
+    "count": 1
+  }
+}

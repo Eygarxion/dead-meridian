@@ -1,0 +1,86 @@
+{
+  "fallback": "deadmeridian:research/l3/corridor_ends",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corridor_plain",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corridor_blocked",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corridor_medical",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corridor_bloody",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corner",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corner_2",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/junction",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/cross",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l3/corridor_end",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

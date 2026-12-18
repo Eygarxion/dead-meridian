@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/0"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/0",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/0",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/0",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/1"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/1",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/1",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/arcade_cabinet_yellow/1",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "values": [
+    "deadmeridian:desert_boots",
+    "deadmeridian:desert_chestplate",
+    "deadmeridian:desert_helmet",
+    "deadmeridian:desert_leggings",
+    "deadmeridian:firefighter_boots",
+    "deadmeridian:firefighter_chestplate",
+    "deadmeridian:firefighter_helmet",
+    "deadmeridian:firefighter_leggings",
+    "deadmeridian:forest_boots",
+    "deadmeridian:forest_chestplate",
+    "deadmeridian:forest_helmet",
+    "deadmeridian:forest_leggings",
+    "deadmeridian:night_boots",
+    "deadmeridian:night_chestplate",
+    "deadmeridian:night_helmet",
+    "deadmeridian:night_leggings",
+    "deadmeridian:police_boots",
+    "deadmeridian:police_chestplate",
+    "deadmeridian:police_helmet",
+    "deadmeridian:police_leggings",
+    "deadmeridian:motion_sensor",
+    "deadmeridian:military_radio",
+    "deadmeridian:bite_guard",
+    {
+      "id": "tacz:attachment",
+      "required": false
+    }
+  ]
+}

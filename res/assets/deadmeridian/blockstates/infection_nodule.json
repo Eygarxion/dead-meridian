@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/infection_nodule"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/infection_nodule",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/infection_nodule",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/infection_nodule",
+      "y": 270
+    }
+  }
+}

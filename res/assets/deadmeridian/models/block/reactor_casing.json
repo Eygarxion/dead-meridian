@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "deadmeridian:block/reactor_casing",
+    "end": "deadmeridian:block/reactor_casing_top"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/ambulance",
+    "particle": "deadmeridian:block/vehicle/ambulance"
+  },
+  "elements": [
+    {
+      "from": [
+        13.5,
+        0,
+        0
+      ],
+      "to": [
+        15.0,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.46875,
+            5.46875,
+            5.46875,
+            6.46875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.53125,
+            5.46875,
+            9.53125,
+            6.46875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

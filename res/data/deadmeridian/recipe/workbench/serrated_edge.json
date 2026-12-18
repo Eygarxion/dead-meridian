@@ -1,0 +1,18 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_weapon_upgrade",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 3
+    },
+    {
+      "item": "minecraft:flint",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:serrated_edge",
+    "count": 1
+  }
+}

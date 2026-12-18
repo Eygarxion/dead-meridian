@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_irradiated",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -2.56,
+        2.89,
+        0
+      ],
+      "scale": [
+        0.466,
+        0.466,
+        0.466
+      ]
+    }
+  }
+}

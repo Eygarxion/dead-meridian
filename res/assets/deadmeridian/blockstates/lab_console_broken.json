@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/lab_console_broken"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/lab_console_broken",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/lab_console_broken",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/lab_console_broken",
+      "y": 270
+    }
+  }
+}

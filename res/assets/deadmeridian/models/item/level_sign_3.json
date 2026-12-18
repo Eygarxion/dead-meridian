@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/level_sign_3",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.36,
+        -1.95,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

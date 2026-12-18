@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/overgrown_greenhouse_glass"
+      },
+      {
+        "model": "deadmeridian:block/overgrown_greenhouse_glass",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/overgrown_greenhouse_glass_1"
+      },
+      {
+        "model": "deadmeridian:block/overgrown_greenhouse_glass_1",
+        "y": 180
+      }
+    ]
+  }
+}

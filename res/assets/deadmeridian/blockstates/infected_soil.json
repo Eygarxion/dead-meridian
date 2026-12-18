@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/infected_soil"
+      },
+      {
+        "model": "deadmeridian:block/infected_soil",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/infected_soil",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/infected_soil",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/garbage_truck",
+    "particle": "deadmeridian:block/vehicle/garbage_truck"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12.73438,
+            0.42188,
+            13.23438,
+            0.92188
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

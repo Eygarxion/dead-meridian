@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/duffel_bag"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/duffel_bag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/duffel_bag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/duffel_bag",
+      "y": 270
+    }
+  }
+}

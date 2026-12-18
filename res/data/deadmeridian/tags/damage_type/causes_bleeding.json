@@ -1,0 +1,28 @@
+{
+  "values": [
+    "minecraft:mob_attack",
+    "minecraft:mob_attack_no_aggro",
+    "minecraft:player_attack",
+    "minecraft:arrow",
+    "minecraft:trident",
+    "minecraft:mob_projectile",
+    "minecraft:thrown",
+    "minecraft:explosion",
+    "minecraft:player_explosion",
+    "minecraft:fireworks",
+    "minecraft:sting",
+    "minecraft:thorns",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:falling_anvil",
+    "minecraft:falling_stalactite",
+    "minecraft:stalagmite",
+    "deadmeridian:barbed_wire",
+    "deadmeridian:bear_trap",
+    "deadmeridian:spiked_barrel",
+    {
+      "id": "#tacz:bullets",
+      "required": false
+    }
+  ]
+}

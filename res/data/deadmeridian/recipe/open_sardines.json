@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "deadmeridian:can_opener"
+    },
+    {
+      "item": "deadmeridian:canned_sardines"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:opened_sardines",
+    "count": 1
+  }
+}

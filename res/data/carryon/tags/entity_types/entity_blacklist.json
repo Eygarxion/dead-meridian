@@ -1,0 +1,121 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "deadmeridian:swollen",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:prowler",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:screamer",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:abomination",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:bulwark",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:runner",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:blind",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:crawler",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:spitter",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:acid_spit",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:snare",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:snare_glob",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:drifter",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:meltdown",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:runaway",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:brood_mother",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:subject_zero",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:rad_sludge",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:turned",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:bandit",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:soldier",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:survivor",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:professor",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:seat",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:hurled_block",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:molotov",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:pipe_bomb",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:grenade",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:smoke_grenade",
+   "required": false
+  }
+ ]
+}

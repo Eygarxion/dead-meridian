@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/czech_hedgehog"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/czech_hedgehog",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/czech_hedgehog",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/czech_hedgehog",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/trash_bin"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/trash_bin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/trash_bin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/trash_bin",
+      "y": 270
+    }
+  }
+}

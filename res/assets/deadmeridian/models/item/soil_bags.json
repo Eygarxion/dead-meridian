@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/soil_bags",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.22,
+        2.16,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

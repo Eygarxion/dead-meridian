@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/cotton_candy_machine",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.41,
+        -1.88,
+        0
+      ],
+      "scale": [
+        0.553,
+        0.553,
+        0.553
+      ]
+    }
+  }
+}

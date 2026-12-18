@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/lab_bench",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.1,
+        -1.25,
+        0
+      ],
+      "scale": [
+        0.556,
+        0.556,
+        0.556
+      ]
+    }
+  }
+}

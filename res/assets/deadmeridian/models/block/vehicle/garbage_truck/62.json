@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/garbage_truck",
+    "particle": "deadmeridian:block/vehicle/garbage_truck"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.0
+      ],
+      "to": [
+        11.0,
+        8.0,
+        12.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.1875,
+            3.42188,
+            2.53125,
+            3.67188
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            2.5625,
+            3.42188,
+            2.90625,
+            3.67188
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.78125,
+            3.42188,
+            4.15625,
+            3.67188
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.60938,
+            5.39062,
+            6.95312,
+            5.76562
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

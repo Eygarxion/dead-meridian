@@ -1,0 +1,26 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_weapon_effect",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 2
+    },
+    {
+      "item": "minecraft:flint",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:thermite",
+    "count": 1
+  }
+}

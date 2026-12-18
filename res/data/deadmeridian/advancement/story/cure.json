@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "deadmeridian:meridian_serum"
+    },
+    "title": {
+      "translate": "advancements.deadmeridian.story.cure.title"
+    },
+    "description": {
+      "translate": "advancements.deadmeridian.story.cure.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "deadmeridian:story/met_professor"
+}

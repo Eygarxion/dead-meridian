@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/specimen_tank_broken",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.93,
+        -2.77,
+        0
+      ],
+      "scale": [
+        0.405,
+        0.405,
+        0.405
+      ]
+    }
+  }
+}

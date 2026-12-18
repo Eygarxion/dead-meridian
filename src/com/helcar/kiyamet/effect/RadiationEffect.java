@@ -1,0 +1,18 @@
+package com.helcar.kiyamet.effect;
+
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.neoforged.neoforge.common.EffectCure;
+import java.util.Set;
+
+
+public class RadiationEffect extends MobEffect {
+    public RadiationEffect() {
+        super(MobEffectCategory.HARMFUL, 0x8BD43A);
+    }
+
+    @Override
+    public void fillEffectCures(Set<EffectCure> cures, MobEffectInstance instance) {
+    }
+}

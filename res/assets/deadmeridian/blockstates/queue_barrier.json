@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/queue_barrier"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/queue_barrier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/queue_barrier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/queue_barrier",
+      "y": 270
+    }
+  }
+}

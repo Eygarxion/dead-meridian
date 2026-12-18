@@ -1,0 +1,192 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "deadmeridian:block/broken_glass_1"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 270
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "deadmeridian:block/broken_glass_1"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 270
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "deadmeridian:block/broken_glass_1"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 270
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "deadmeridian:block/broken_glass_1"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3"
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/broken_glass_3",
+    "y": 270
+   }
+  ]
+ }
+}

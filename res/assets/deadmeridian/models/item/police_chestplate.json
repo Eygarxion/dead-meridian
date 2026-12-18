@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "deadmeridian:item/armor/police_chestplate"
+  }
+}

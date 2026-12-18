@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/sign_cafe/0"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/sign_cafe/0",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/sign_cafe/0",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/sign_cafe/0",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/sign_cafe/1"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/sign_cafe/1",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/sign_cafe/1",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/sign_cafe/1",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "deadmeridian:block/sign_cafe/2"
+    },
+    "facing=east,part=2": {
+      "model": "deadmeridian:block/sign_cafe/2",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "deadmeridian:block/sign_cafe/2",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "deadmeridian:block/sign_cafe/2",
+      "y": 270
+    }
+  }
+}

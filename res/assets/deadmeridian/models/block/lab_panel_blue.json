@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "deadmeridian:block/lab_panel_blue",
+    "end": "deadmeridian:block/lab_panel"
+  }
+}

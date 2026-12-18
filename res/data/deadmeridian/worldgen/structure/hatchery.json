@@ -1,0 +1,29 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:hatchery/start",
+  "size": 3,
+  "max_distance_from_center": 112,
+  "max_slope": 8,
+  "floor_offset": -7,
+  "distribution": {
+    "family": "hatchery",
+    "category": "boss",
+    "rarity": "rare",
+    "extent": 113,
+    "terrain": "rolling",
+    "loot": "boss_cache",
+    "story": true,
+    "surface_extent": 100
+  },
+  "population": {
+    "min": 30,
+    "max": 44,
+    "active_cap": 20,
+    "specials": 1.3,
+    "respawn_days": 5.0
+  }
+}

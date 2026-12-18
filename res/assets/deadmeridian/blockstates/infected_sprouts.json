@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/infected_sprouts"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/infected_sprouts",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/infected_sprouts",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/infected_sprouts",
+      "y": 270
+    }
+  }
+}

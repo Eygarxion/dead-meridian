@@ -1,0 +1,14 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "c_melee",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:crowbar",
+    "count": 1
+  }
+}

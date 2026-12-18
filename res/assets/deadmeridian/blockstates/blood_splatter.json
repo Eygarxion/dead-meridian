@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "deadmeridian:block/blood_splatter_1"
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_2"
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_3"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "deadmeridian:block/blood_splatter_1",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_2",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_3",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "deadmeridian:block/blood_splatter_1",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_2",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_3",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "deadmeridian:block/blood_splatter_1",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_2",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_splatter_3",
+        "y": 270
+      }
+    ]
+  }
+}

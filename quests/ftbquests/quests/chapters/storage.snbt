@@ -1,0 +1,399 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "storage"
+	group: ""
+	icon: {
+		id: "sophisticatedbackpacks:backpack"
+	}
+	id: "016EF14EE7206FBD"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			id: "1BDD57DC28A845F3"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "sophisticatedbackpacks:backpack"
+			}
+			tasks: [
+				{
+					id: "579FB1BA5B6A503C"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:backpack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "1658020E6A33F7F7"
+			x: 2.5d
+			y: 0.0d
+			icon: {
+				id: "sophisticatedbackpacks:copper_backpack"
+			}
+			tasks: [
+				{
+					id: "56F9B535BFABEF2F"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:copper_backpack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1BDD57DC28A845F3"
+			]
+		}
+		{
+			id: "2330EEFACDAE3D14"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "sophisticatedbackpacks:iron_backpack"
+			}
+			tasks: [
+				{
+					id: "4EC6FEF28AE1A253"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:iron_backpack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1658020E6A33F7F7"
+			]
+		}
+		{
+			id: "01FC3FA8CEFC8AF7"
+			x: 2.5d
+			y: -2.0d
+			icon: {
+				id: "sophisticatedbackpacks:pickup_upgrade"
+			}
+			tasks: [
+				{
+					id: "3F7C3713B7A987D5"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:pickup_upgrade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1BDD57DC28A845F3"
+			]
+		}
+		{
+			id: "29BA27F4C47D9AE8"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "sophisticatedbackpacks:feeding_upgrade"
+			}
+			tasks: [
+				{
+					id: "062CB30DF5CC6ED8"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:feeding_upgrade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"01FC3FA8CEFC8AF7"
+			]
+		}
+		{
+			id: "55D34F1DB6703CF3"
+			x: 2.5d
+			y: 2.0d
+			icon: {
+				id: "sophisticatedstorage:barrel"
+			}
+			tasks: [
+				{
+					id: "7C42248A8127872D"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:barrel"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1BDD57DC28A845F3"
+			]
+		}
+		{
+			id: "00FBADE66510AB15"
+			x: 5.0d
+			y: 2.0d
+			icon: {
+				id: "sophisticatedstorage:controller"
+			}
+			tasks: [
+				{
+					id: "7D222B5C007DA772"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:controller"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"55D34F1DB6703CF3"
+			]
+		}
+		{
+			id: "71166C4D7E5F56A0"
+			x: 7.5d
+			y: 0.0d
+			icon: {
+				id: "sophisticatedbackpacks:gold_backpack"
+			}
+			tasks: [
+				{
+					id: "1F3E6D68052B342C"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:gold_backpack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2330EEFACDAE3D14"
+			]
+		}
+		{
+			id: "46C46BF497ADDCBE"
+			x: 10.0d
+			y: 0.0d
+			icon: {
+				id: "sophisticatedbackpacks:diamond_backpack"
+			}
+			tasks: [
+				{
+					id: "0539CAFD44742B0E"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:diamond_backpack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"71166C4D7E5F56A0"
+			]
+		}
+		{
+			id: "20606950715BE8C2"
+			x: 12.5d
+			y: 0.0d
+			icon: {
+				id: "sophisticatedbackpacks:netherite_backpack"
+			}
+			tasks: [
+				{
+					id: "38B6405A08114F99"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:netherite_backpack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"46C46BF497ADDCBE"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "18EBF44CDDC0BBA9"
+			x: 7.5d
+			y: -2.0d
+			icon: {
+				id: "sophisticatedbackpacks:magnet_upgrade"
+			}
+			tasks: [
+				{
+					id: "575D057A47DA00AE"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:magnet_upgrade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"29BA27F4C47D9AE8"
+			]
+		}
+		{
+			id: "797F6CBFEF335503"
+			x: 10.0d
+			y: -2.0d
+			icon: {
+				id: "sophisticatedbackpacks:stack_upgrade_tier_1"
+			}
+			tasks: [
+				{
+					id: "3036EE93254DF96C"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:stack_upgrade_tier_1"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"18EBF44CDDC0BBA9"
+			]
+		}
+		{
+			id: "53D03C0A748CB803"
+			x: 5.0d
+			y: -4.0d
+			icon: {
+				id: "sophisticatedbackpacks:crafting_upgrade"
+			}
+			tasks: [
+				{
+					id: "1A99FA5B169DA20D"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:crafting_upgrade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"01FC3FA8CEFC8AF7"
+			]
+		}
+		{
+			id: "74ABF2420E20DA5B"
+			x: 12.5d
+			y: -2.0d
+			icon: {
+				id: "sophisticatedbackpacks:xp_pump_upgrade"
+			}
+			tasks: [
+				{
+					id: "3C0A43DFF7AFAA39"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:xp_pump_upgrade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"797F6CBFEF335503"
+			]
+		}
+		{
+			id: "02063F74852C295F"
+			x: 7.5d
+			y: 2.0d
+			icon: {
+				id: "sophisticatedstorage:iron_barrel"
+			}
+			tasks: [
+				{
+					id: "77F06D0B1B2BD38D"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:iron_barrel"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"00FBADE66510AB15"
+			]
+		}
+		{
+			id: "1B4F0647260C594B"
+			x: 10.0d
+			y: 2.0d
+			icon: {
+				id: "sophisticatedstorage:storage_link"
+			}
+			tasks: [
+				{
+					id: "733202025AFD8F01"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:storage_link"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"02063F74852C295F"
+			]
+		}
+	]
+}

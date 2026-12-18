@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_armor_effect",
+  "ingredients": [
+    {
+      "item": "deadmeridian:sulfuric_acid",
+      "count": 1
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:chem_pouch",
+    "count": 1
+  }
+}

@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "0": "deadmeridian:block/wooden_table_apron",
+  "particle": "deadmeridian:block/wooden_table_apron"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    12.5,
+    1.2
+   ],
+   "to": [
+    16.0,
+    14.0,
+    2.2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.25,
+      0.25,
+      8.25,
+      1.0
+     ],
+     "texture": "#0"
+    },
+    "north": {
+     "uv": [
+      0.25,
+      1.5,
+      8.25,
+      2.25
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      8.75,
+      1.5,
+      9.25,
+      2.25
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      9.75,
+      1.5,
+      10.25,
+      2.25
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.25,
+      2.75,
+      8.25,
+      3.25
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0.25,
+      3.75,
+      8.25,
+      4.25
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

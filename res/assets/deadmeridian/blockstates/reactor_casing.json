@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "deadmeridian:block/reactor_casing"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "deadmeridian:dna_drifter"
+    },
+    "title": {
+      "translate": "advancements.deadmeridian.story.dna_drifter.title"
+    },
+    "description": {
+      "translate": "advancements.deadmeridian.story.dna_drifter.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "deadmeridian:story/met_professor"
+}

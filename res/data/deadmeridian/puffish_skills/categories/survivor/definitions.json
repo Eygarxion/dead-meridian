@@ -1,0 +1,2658 @@
+{
+  "butcher_knuckles": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_knuckles"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_knuckles.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_knuckles.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "butcher_quick_hands": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_quick_hands"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_quick_hands.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_quick_hands.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "butcher_zombie_hunter": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_zombie_hunter"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_zombie_hunter.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_zombie_hunter.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:zombie_slayer",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "butcher_flurry": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_flurry"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_flurry.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_flurry.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.07,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "butcher_heavy_blow": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_heavy_blow"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_heavy_blow.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_heavy_blow.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.07,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "butcher_skull_cracker": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_skull_cracker"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_skull_cracker.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_skull_cracker.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:zombie_slayer",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "butcher_honed_steel": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_honed_steel"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_honed_steel.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_honed_steel.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:weapon_care",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "butcher_cleaver": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_cleaver"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_cleaver.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_cleaver.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "butcher_rage": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_rage"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_rage.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_rage.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "butcher_bloodlust": {
+    "title": {
+      "translate": "skill.deadmeridian.butcher_bloodlust",
+      "extra": [
+        {
+          "text": " "
+        },
+        {
+          "translate": "skill.deadmeridian.advanced",
+          "color": "gold"
+        }
+      ]
+    },
+    "description": {
+      "translate": "skill.deadmeridian.butcher_bloodlust.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/butcher_bloodlust.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:bloodlust",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "link_street_fighter": {
+    "title": {
+      "translate": "skill.deadmeridian.link_street_fighter"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.link_street_fighter.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.butcher_tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/link_street_fighter.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_thick_skin": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_thick_skin"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_thick_skin.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_thick_skin.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:zombie_damage",
+          "value": -0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_firm_stance": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_firm_stance"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_firm_stance.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_firm_stance.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_sturdy": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_sturdy"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_sturdy.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_sturdy.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_armor_upkeep": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_armor_upkeep"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_armor_upkeep.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_armor_upkeep.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:armor_care",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_calloused": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_calloused"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_calloused.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_calloused.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:zombie_damage",
+          "value": -0.07,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_recovery": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_recovery"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_recovery.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_recovery.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:regeneration",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_iron_body": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_iron_body"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_iron_body.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_iron_body.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_clotting": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_clotting"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_clotting.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_clotting.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:bleed_threshold",
+          "value": -0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_veteran": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_veteran"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_veteran.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_veteran.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:zombie_damage",
+          "value": -0.08,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough_unkillable": {
+    "title": {
+      "translate": "skill.deadmeridian.tough_unkillable",
+      "extra": [
+        {
+          "text": " "
+        },
+        {
+          "translate": "skill.deadmeridian.advanced",
+          "color": "gold"
+        }
+      ]
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tough_unkillable.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tough_unkillable.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:last_stand",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:regeneration",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "link_hardy": {
+    "title": {
+      "translate": "skill.deadmeridian.link_hardy"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.link_hardy.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tough_survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/link_hardy.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:regeneration",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:medical_speed",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "survival_frugal": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_frugal"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_frugal.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_frugal.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:hunger_rate",
+          "value": -0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "survival_first_aid": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_first_aid"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_first_aid.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_first_aid.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:medical_speed",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "survival_marathoner": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_marathoner"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_marathoner.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_marathoner.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:sprint_hunger",
+          "value": -0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "survival_field_medic": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_field_medic"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_field_medic.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_field_medic.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:medical_potency",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "survival_natural_immunity": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_natural_immunity"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_natural_immunity.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_natural_immunity.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:infection_chance",
+          "value": -0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "survival_iron_stomach": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_iron_stomach"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_iron_stomach.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_iron_stomach.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:hunger_rate",
+          "value": -0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "survival_antibodies": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_antibodies"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_antibodies.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_antibodies.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:infection_chance",
+          "value": -0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "survival_lead_lungs": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_lead_lungs"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_lead_lungs.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_lead_lungs.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:radiation_intake",
+          "value": -0.2,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "survival_famine_hardened": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_famine_hardened"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_famine_hardened.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_famine_hardened.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:hunger_rate",
+          "value": -0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:sprint_hunger",
+          "value": -0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "survival_immune": {
+    "title": {
+      "translate": "skill.deadmeridian.survival_immune",
+      "extra": [
+        {
+          "text": " "
+        },
+        {
+          "translate": "skill.deadmeridian.advanced",
+          "color": "gold"
+        }
+      ]
+    },
+    "description": {
+      "translate": "skill.deadmeridian.survival_immune.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/survival_immune.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:infection_chance",
+          "value": -0.6,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:radiation_intake",
+          "value": -0.4,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:medical_potency",
+          "value": 0.3,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "link_forager": {
+    "title": {
+      "translate": "skill.deadmeridian.link_forager"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.link_forager.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.survival_tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/link_forager.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:hunger_rate",
+          "value": -0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:loot_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_scavenger": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_scavenger"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_scavenger.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_scavenger.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:loot_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_keen_eye": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_keen_eye"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_keen_eye.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_keen_eye.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:loot_chance",
+          "value": 0.07,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_handy": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_handy"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_handy.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_handy.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:craft_speed",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_scrapper": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_scrapper"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_scrapper.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_scrapper.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:loot_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_thrifty_driver": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_thrifty_driver"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_thrifty_driver.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_thrifty_driver.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:fuel_economy",
+          "value": -0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "tech_careful": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_careful"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_careful.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_careful.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:durability_saving",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_collector": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_collector"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_collector.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_collector.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:loot_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_craftsman": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_craftsman"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_craftsman.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_craftsman.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:craft_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tech_solid_work": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_solid_work"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_solid_work.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_solid_work.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:durability_saving",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:fuel_economy",
+          "value": -0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "tech_engineer": {
+    "title": {
+      "translate": "skill.deadmeridian.tech_engineer",
+      "extra": [
+        {
+          "text": " "
+        },
+        {
+          "translate": "skill.deadmeridian.advanced",
+          "color": "gold"
+        }
+      ]
+    },
+    "description": {
+      "translate": "skill.deadmeridian.tech_engineer.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/tech_engineer.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:fuel_economy",
+          "value": -0.4,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:durability_saving",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:craft_speed",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "link_gun_care": {
+    "title": {
+      "translate": "skill.deadmeridian.link_gun_care"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.link_gun_care.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.tech_gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/link_gun_care.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:weapon_care",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:recoil",
+          "value": -0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "gunner_target_practice": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_target_practice"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_target_practice.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_target_practice.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:gun_damage",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "gunner_steady_hand": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_steady_hand"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_steady_hand.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_steady_hand.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:recoil",
+          "value": -0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "gunner_quick_aim": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_quick_aim"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_quick_aim.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_quick_aim.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:aim_time",
+          "value": -0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "gunner_tight_grip": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_tight_grip"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_tight_grip.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_tight_grip.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:spread",
+          "value": -0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "gunner_piercing_rounds": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_piercing_rounds"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_piercing_rounds.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_piercing_rounds.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:gun_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "gunner_headhunter": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_headhunter"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_headhunter.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_headhunter.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:headshot",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "gunner_recoil_control": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_recoil_control"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_recoil_control.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_recoil_control.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:recoil",
+          "value": -0.12,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "gunner_sharpshooter": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_sharpshooter"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_sharpshooter.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_sharpshooter.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:headshot",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "gunner_marksman": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_marksman"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_marksman.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_marksman.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:gun_damage",
+          "value": 0.07,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:spread",
+          "value": -0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "gunner_cold_blooded": {
+    "title": {
+      "translate": "skill.deadmeridian.gunner_cold_blooded",
+      "extra": [
+        {
+          "text": " "
+        },
+        {
+          "translate": "skill.deadmeridian.advanced",
+          "color": "gold"
+        }
+      ]
+    },
+    "description": {
+      "translate": "skill.deadmeridian.gunner_cold_blooded.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/gunner_cold_blooded.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:steady_aim",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:aim_time",
+          "value": -0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "link_hunter": {
+    "title": {
+      "translate": "skill.deadmeridian.link_hunter"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.link_hunter.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.gunner_shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/link_hunter.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:gun_mobility",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:step_noise",
+          "value": -0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "shadow_light_step": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_light_step"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_light_step.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_light_step.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:step_noise",
+          "value": -0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "shadow_agile": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_agile"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_agile.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_agile.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:move_bonus",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "shadow_sneaky": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_sneaky"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_sneaky.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_sneaky.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.sneaking_speed",
+          "value": 0.3,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "shadow_silent_walker": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_silent_walker"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_silent_walker.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_silent_walker.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:step_noise",
+          "value": -0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "shadow_soft_landing": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_soft_landing"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_soft_landing.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_soft_landing.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.fall_damage_multiplier",
+          "value": -0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "shadow_runner": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_runner"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_runner.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_runner.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:move_bonus",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "shadow_catlike": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_catlike"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_catlike.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_catlike.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.fall_damage_multiplier",
+          "value": -0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "shadow_shadow_step": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_shadow_step"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_shadow_step.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_shadow_step.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.sneaking_speed",
+          "value": 0.4,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "shadow_traceless": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_traceless"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_traceless.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_traceless.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:step_noise",
+          "value": -0.2,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:move_bonus",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "shadow_ghost": {
+    "title": {
+      "translate": "skill.deadmeridian.shadow_ghost",
+      "extra": [
+        {
+          "text": " "
+        },
+        {
+          "translate": "skill.deadmeridian.advanced",
+          "color": "gold"
+        }
+      ]
+    },
+    "description": {
+      "translate": "skill.deadmeridian.shadow_ghost.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/shadow_ghost.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:ghost",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.sneaking_speed",
+          "value": 0.3,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "link_ambush": {
+    "title": {
+      "translate": "skill.deadmeridian.link_ambush"
+    },
+    "description": {
+      "translate": "skill.deadmeridian.link_ambush.desc",
+      "color": "gray"
+    },
+    "extra_description": {
+      "translate": "skill.deadmeridian.branch.shadow_butcher",
+      "color": "dark_gray"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "deadmeridian:textures/gui/skills/link_ambush.png"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:melee_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "deadmeridian:move_bonus",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}

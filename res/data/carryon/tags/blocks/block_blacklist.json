@@ -1,0 +1,1781 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "deadmeridian:aa_gun",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ac_unit",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:active_brood_egg",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ambulance",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ammo_crate",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:arcade_cabinet_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:arcade_cabinet_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:arcade_cabinet_yellow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:armchair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ash_block",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:backpack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:balloon_cluster",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:banner_biohazard",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:banner_quarantine",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:barbed_wire",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:basketball_hoop",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bear_trap",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:biohazard_sign",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blanket_pile",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blast_door",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blighted_grass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_pool",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_splatter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_dead_move",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_do_not_open",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_dont_sleep",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_infected",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_it_melts",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_it_thinks",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_no_way_out",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_run",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_stay_away",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_still_alive",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:board_concrete",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:board_concrete_stained",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:body_bag",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:botany_board",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:broken_control_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:broken_glass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:brood_egg",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:brood_egg_cluster",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:brood_egg_husks",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:brood_egg_small",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:brood_mass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:brood_membrane",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bulb_string",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bulb_string_dead",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bulging_infected_log",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bumper_car_purple",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bumper_car_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bumper_car_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bumper_car_yellow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bunk_bed",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bunting",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bus_stop",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:camp_cot_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:camp_cot_olive",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:camp_tent_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:camp_tent_olive",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:camp_tent_orange",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:can_pyramid",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:carousel_horse_black",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:carousel_horse_brown",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:carousel_horse_white",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:cash_register",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ceiling_growth",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ceiling_lamp",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:chalkboard",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:chemical_flasks",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:city_bus",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:city_bus_wrecked",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:claw_machine",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:claw_marks",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:coaster_car_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:coaster_car_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:coaster_track",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:coaster_track_corner",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:coaster_track_slope",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:cold_wall_light",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:computer_monitor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:concrete_barrier",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:concrete_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:concrete_panel_cracked",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:concrete_panel_hazard",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:concrete_panel_mossy",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:concrete_panel_stained",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:container_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:container_door",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:container_gray",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:container_green",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:container_orange",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:container_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:control_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:conveyor_belt",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_axe",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_bitten",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_doctor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_guard",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_hazmat",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_irradiated",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_legless",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_patient",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_rebar",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_rubble",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_scientist",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_sitting",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_skeleton",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_slumped_doctor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_soldier",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_soldier_sitting",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_torso",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corrugated_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:costume_rack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:cotton_candy_machine",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:crane_hook",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:czech_hedgehog",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:data_terminal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_chicken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_chicken_torn",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_cow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_cow_torn",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_fox",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_leaves",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_pig_torn",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_sheep",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_sheep_torn",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:debris",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:direction_sign",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:duffel_bag",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dumpster",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:emergency_lamp",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:exam_table",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ferris_gondola_purple",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ferris_gondola_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ferris_gondola_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ferris_gondola_wrecked",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ferris_gondola_yellow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:field_bed",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:field_bed_bloody",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:field_kitchen",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:filing_cabinet",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:fire_hydrant",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:flickering_lamp",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:folding_chair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:folding_table",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:food_containers",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:food_counter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:fridge",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:fuel_rod_rack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:garbage_truck",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:garden_tool_rack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:generator",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:gift_boxes",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:glowing_brood_mass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:glowing_nodule",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:greenhouse_frame",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:greenhouse_glass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:grow_bed",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hanging_brood_sac",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hanging_tendrils",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hatchback_overgrown",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hatchback_stripped",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hatched_brood_egg",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hazard_barrel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hazard_block",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hazard_sign",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hmg_turret",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hose_reel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ibc_tank",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ice_cream_cart",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:industrial_fan",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:industrial_pipe",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_bush",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_concrete",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_grass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_leaves",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_log",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_planter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_potting_bench",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_roots",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_soil",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_sprouts",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infected_stone",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:infection_nodule",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:info_screen",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:info_screen_broken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:irrigation_pipe",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:iv_stand",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:jerry_can",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:keycard_reader",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:kiddie_train_engine",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:kiddie_train_wagon",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:kitchen_counter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:kitchen_sink",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_bench",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_console",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_console_broken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_floor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_floor_accent",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_floor_dark",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lab_panel_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:large_brood_egg",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:large_planter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:lcd_tv",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:level_sign_1",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:level_sign_2",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:level_sign_3",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:light_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:light_panel_dead",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:locker",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:loudspeaker_pole",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mailbox",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mannequin",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:map_table",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mascot_statue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mask_wall",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:medical_cart",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:medical_crate",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:metal_bench",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:metal_chair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:metal_grate",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:metal_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:metal_table",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:microscope",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:military_cot",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:military_jeep",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:military_truck",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:military_workbench",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mirror_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mirror_panel_broken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:missile",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:newspaper_box",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:notice_board",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:observation_glass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:observation_glass_cracked",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:office_chair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:offroad_flipped",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:offroad_tan",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:oil_drum",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:organic_pillar",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:overgrown_greenhouse_glass",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:painted_planks_cream",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:painted_planks_purple",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:painted_planks_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:painted_planks_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:painted_planks_yellow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:park_map_board",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:patient_monitor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:pipe_joint",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:plant_labels",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:plant_pots",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:plush_bear",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:plush_rabbit",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:police_car",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:popcorn_cart",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:portable_floodlight",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:portable_sink",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:portable_toilet",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_circus",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_cola",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_curfew",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_evacuate",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_funfair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_helcar",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_insurance",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:poster_zone_map",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:potting_bench",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:prefab_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:privacy_screen",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:privacy_screen_stained",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:prize_shelf",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:queue_barrier",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:radiation_sign",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:radio_rack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:radio_station",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:reactor_casing",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:relief_boxes",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:relief_pallet",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:research_computer",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:research_table",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ride_beam_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ride_beam_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ride_beam_white",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ride_console",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:ring_toss",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:road_sign_downtown",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:root_knot",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:rusted_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sample_cabinet",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sandbag",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:satellite_dish",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:scare_figure_clown",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:scare_figure_ghoul",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:scattered_id_cards",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:scattered_papers",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:scattered_tickets",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:school_bus",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:school_bus_burnt",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:scrap_bale",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:searchlight",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:security_camera",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sedan_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sedan_burnt",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sedan_crashed",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:seed_trays",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:server_rack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:service_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:shell_casings",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:shopping_cart",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:show_trunk",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_arcade",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_bank",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_botanical",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_bumper",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_cafe",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_carousel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_checkpoint",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_circus",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_coaster",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_decon",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_diner",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_distribution",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_ferris",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_field_hospital",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_gifts",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_greenhouse",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_hardware",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_haunted",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_hotel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_housing",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_ice_cream",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_laundry",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_liquor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_market",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_mirrors",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_pharmacy",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_plant_lab",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_police",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_prizes",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_quarantine",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_registration",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_seed_vault",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_snacks",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_staff",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_tickets",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_triage",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sofa",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:soil_bags",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sooty_concrete",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:specimen_case",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:specimen_jars",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:specimen_tank",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:specimen_tank_broken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:spiked_barrel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:spore_stalk",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stage_light",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stasis_pod",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stasis_pod_broken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stasis_pod_empty",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:statue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:steel_toilet",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:steel_truss",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stool",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stop_sign",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:store_shelf",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stove",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:street_lamp",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:stretcher",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:striped_canvas_purple",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:striped_canvas_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:striped_canvas_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:subject_platform",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:suitcase",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:supply_crate_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:supply_crate_green",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:suv_black",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:suv_black_burnt",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:swing_seat",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tally_marks",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:taxi",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:teacup_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:teacup_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:teacup_yellow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tech_panel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tech_panel_dark",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tech_panel_lit",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tech_panel_vent",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tent_canvas_blue",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tent_canvas_olive",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tent_canvas_tan",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:tent_canvas_white",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:toilet",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:torn_canvas_red",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:torn_canvas_teal",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:torn_tent_canvas_olive",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:torn_tent_canvas_white",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:toy_box",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:traffic_cone",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:traffic_light",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:trash_bin",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:truck_cab",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:turnstile",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:velvet_curtain",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:vending_machine",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:vent_duct",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wall_brood_eggs",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wall_growth",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wall_light",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wardrobe",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:waste_drum",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:water_jugs",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:watering_cans",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:weapon_rack",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wheel_loader",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wheelbarrow",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wheelchair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:withered_leaves",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wooden_barricade",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wooden_bench",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wooden_chair",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wooden_table",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:bathtub",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_evacuated",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:blood_writing_help",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:broken_lcd_tv",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:corpse_inmate",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_fox_torn",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:dead_pig",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:emergency_transmitter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:fuel_pump",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:fuel_pump_broken",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:helicopter_wreck",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:plane_wing",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:plane_wreck",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:price_board",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:prison_bus",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:school_desk",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:sign_fuel",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:supply_drop",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:life_ring",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:mooring_bollard",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:rope_coil",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wellhead",
+      "required": false
+    }
+  ]
+}

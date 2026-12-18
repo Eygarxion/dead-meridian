@@ -1,0 +1,134 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "deadmeridian:block/metal_table_top"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_apron"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_apron",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_apron",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_apron",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "west": "false",
+            "east": "true"
+          },
+          {
+            "north": "false",
+            "west": "false",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_leg"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "east": "false",
+            "south": "true"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_leg",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "false",
+            "east": "false",
+            "north": "true"
+          },
+          {
+            "south": "false",
+            "east": "false",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_leg",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "false",
+            "west": "false",
+            "north": "true"
+          },
+          {
+            "south": "false",
+            "west": "false",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_leg",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "deadmeridian:block/metal_table_pedestal"
+      }
+    }
+  ]
+}

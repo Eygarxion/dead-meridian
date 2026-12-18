@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "a_materials",
+  "ingredients": [
+    {
+      "item": "minecraft:coal",
+      "count": 3
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 1
+    },
+    {
+      "item": "deadmeridian:sulfuric_acid",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:aramid_polymer",
+    "count": 2
+  }
+}

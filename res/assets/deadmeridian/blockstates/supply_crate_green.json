@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/supply_crate_green"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/supply_crate_green",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/supply_crate_green",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/supply_crate_green",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "deadmeridian:metal_panel"
+  },
+  "result": {
+    "id": "deadmeridian:tech_panel_vent",
+    "count": 1
+  }
+}

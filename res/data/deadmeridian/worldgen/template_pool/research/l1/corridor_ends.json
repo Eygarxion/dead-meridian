@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:research/l1/corridor_end",
+        "processors": "deadmeridian:research_barrels",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

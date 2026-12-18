@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/corpse_axe"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/corpse_axe",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/corpse_axe",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/corpse_axe",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/corpse_axe_part"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/corpse_axe_part",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/corpse_axe_part",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/corpse_axe_part",
+      "y": 270
+    }
+  }
+}

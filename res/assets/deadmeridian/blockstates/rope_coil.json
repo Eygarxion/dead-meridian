@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/rope_coil"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/rope_coil",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/rope_coil",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/rope_coil",
+      "y": 270
+    }
+  }
+}

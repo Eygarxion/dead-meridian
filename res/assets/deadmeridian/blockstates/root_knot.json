@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/root_knot"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/root_knot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/root_knot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/root_knot",
+      "y": 270
+    }
+  }
+}

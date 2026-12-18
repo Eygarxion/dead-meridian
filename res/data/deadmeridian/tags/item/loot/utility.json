@@ -1,0 +1,22 @@
+{
+  "values": [
+    "deadmeridian:camera_linker",
+    "deadmeridian:can_opener",
+    "deadmeridian:night_vision_goggles",
+    "minecraft:book",
+    "minecraft:bowl",
+    "minecraft:bucket",
+    "minecraft:candle",
+    "minecraft:clock",
+    "minecraft:compass",
+    "minecraft:flint_and_steel",
+    "minecraft:map",
+    "minecraft:name_tag",
+    "minecraft:rotten_flesh",
+    "minecraft:shears",
+    "minecraft:spyglass",
+    "minecraft:torch",
+    "minecraft:white_wool",
+    "minecraft:writable_book"
+  ]
+}

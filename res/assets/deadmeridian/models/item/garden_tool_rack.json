@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/garden_tool_rack",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        2.87,
+        -1.33,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

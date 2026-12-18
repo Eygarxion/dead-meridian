@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/coaster_track"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/coaster_track",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/coaster_track",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/coaster_track",
+      "y": 270
+    }
+  }
+}

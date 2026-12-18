@@ -1,0 +1,50 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:house",
+      "weight": 10
+    },
+    {
+      "structure": "deadmeridian:gas_station",
+      "weight": 6
+    },
+    {
+      "structure": "deadmeridian:radio_tower",
+      "weight": 4
+    },
+    {
+      "structure": "deadmeridian:school",
+      "weight": 5
+    },
+    {
+      "structure": "deadmeridian:scrapyard",
+      "weight": 4
+    },
+    {
+      "structure": "deadmeridian:hospital",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:prison",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:waste_depot",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:military_base",
+      "weight": 2
+    },
+    {
+      "structure": "deadmeridian:research_facility",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:distributed",
+    "spacing": 10,
+    "separation": 2,
+    "salt": 30571942
+  }
+}

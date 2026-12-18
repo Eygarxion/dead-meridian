@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/brood_mass"
+      },
+      {
+        "model": "deadmeridian:block/brood_mass",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/brood_mass",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/brood_mass",
+        "y": 270
+      }
+    ]
+  }
+}

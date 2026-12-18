@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:prison",
+        "processors": "deadmeridian:storage_barrels",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "deadmeridian:prison_small",
+        "processors": "deadmeridian:storage_barrels",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

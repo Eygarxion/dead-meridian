@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/security_camera"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/security_camera",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/security_camera",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/security_camera",
+      "y": 270
+    }
+  }
+}

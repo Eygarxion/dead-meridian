@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/specimen_case"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/specimen_case",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/specimen_case",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/specimen_case",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=head": {
+      "model": "deadmeridian:block/military_cot_head"
+    },
+    "facing=east,part=head": {
+      "model": "deadmeridian:block/military_cot_head",
+      "y": 90
+    },
+    "facing=south,part=head": {
+      "model": "deadmeridian:block/military_cot_head",
+      "y": 180
+    },
+    "facing=west,part=head": {
+      "model": "deadmeridian:block/military_cot_head",
+      "y": 270
+    },
+    "facing=north,part=foot": {
+      "model": "deadmeridian:block/military_cot_foot"
+    },
+    "facing=east,part=foot": {
+      "model": "deadmeridian:block/military_cot_foot",
+      "y": 90
+    },
+    "facing=south,part=foot": {
+      "model": "deadmeridian:block/military_cot_foot",
+      "y": 180
+    },
+    "facing=west,part=foot": {
+      "model": "deadmeridian:block/military_cot_foot",
+      "y": 270
+    }
+  }
+}

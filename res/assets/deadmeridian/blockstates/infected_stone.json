@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/infected_stone"
+      },
+      {
+        "model": "deadmeridian:block/infected_stone",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/infected_stone",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/infected_stone",
+        "y": 270
+      }
+    ]
+  }
+}

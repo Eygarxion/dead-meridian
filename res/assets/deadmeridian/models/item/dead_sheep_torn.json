@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/dead_sheep_torn",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.54,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.385,
+        0.385,
+        0.385
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/wellhead"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/wellhead",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/wellhead",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/wellhead",
+      "y": 270
+    }
+  }
+}

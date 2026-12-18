@@ -1,0 +1,31 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:school/start",
+  "size": 1,
+  "max_distance_from_center": 80,
+  "max_slope": 4,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "school",
+    "category": "medium",
+    "rarity": "uncommon",
+    "extent": 32,
+    "cost": 3.0,
+    "family_spacing": 900,
+    "loot": "education",
+    "regions": [
+      "rural",
+      "normal",
+      "dense"
+    ]
+  },
+  "population": {
+    "min": 8,
+    "max": 12,
+    "vertical_bias": 1.8
+  }
+}

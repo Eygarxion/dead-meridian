@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/bus_stop",
+    "particle": "deadmeridian:block/decor/bus_stop"
+  },
+  "elements": [
+    {
+      "from": [
+        14.0,
+        0,
+        1.0
+      ],
+      "to": [
+        15.5,
+        16,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.90625,
+            0.40625,
+            7.0,
+            1.40625
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            7.0625,
+            0.40625,
+            7.15625,
+            1.40625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            7.21875,
+            0.40625,
+            7.3125,
+            1.40625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            7.375,
+            0.40625,
+            7.46875,
+            1.40625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        14.3,
+        0,
+        3.0
+      ],
+      "to": [
+        14.8,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.28125,
+            0.40625,
+            5.34375,
+            1.90625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            1.30483,
+            0.40625,
+            2.53125,
+            1.90625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.59375,
+            0.40625,
+            3.82017,
+            1.90625
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_uzi",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_hk_mp5a5",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_ump45",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_db_short",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_m870",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_db_long",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_sks_tactical",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_m16a1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_ak47",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/gun_m4a1",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/ammo_9mm",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/ammo_45acp",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/ammo_12g__2",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/ammo_556x45",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/ammo_762x39",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_t1",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_sro_dot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_rmr_dot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_fastfire_rifle",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_fastfire_pistol",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_okp7",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_sight_exp3",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_scope_retro_2x",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_scope_elcan_4x",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_grip_vertical_ranger",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_grip_vertical_military",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_grip_td",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_laser_compact",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_laser_lopro",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_muzzle_compensator_trident",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_muzzle_brake_pioneer",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_muzzle_silencer_ptilopsis",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_extended_mag_1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_light_extended_mag_1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_shotgun_extended_mag_1",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_stock_moe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_oem_stock_light",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "deadmeridian:tacz/attachment_stock_tactical_ar",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:hmg_belt",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:aa_shell",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:ballistic_plate",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:kevlar_fabric",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:grenade",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:smoke_grenade",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:first_aid_kit",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:forest_helmet",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:forest_chestplate",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:forest_leggings",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:forest_boots",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:desert_helmet",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:desert_chestplate",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:desert_leggings",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:desert_boots",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:night_helmet",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:night_chestplate",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:night_leggings",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:night_boots",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.35,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:machete",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.5,
+                "max": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.154
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deadmeridian:military_radio"
+        }
+      ]
+    }
+  ]
+}

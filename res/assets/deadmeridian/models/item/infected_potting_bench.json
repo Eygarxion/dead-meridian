@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/infected_potting_bench",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.11,
+        -1.0,
+        0
+      ],
+      "scale": [
+        0.594,
+        0.594,
+        0.594
+      ]
+    }
+  }
+}

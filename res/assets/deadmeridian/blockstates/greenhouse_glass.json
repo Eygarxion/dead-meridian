@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/greenhouse_glass",
+        "weight": 5
+      },
+      {
+        "model": "deadmeridian:block/greenhouse_glass_dirty",
+        "weight": 4
+      },
+      {
+        "model": "deadmeridian:block/greenhouse_glass_cracked",
+        "weight": 2
+      }
+    ]
+  }
+}

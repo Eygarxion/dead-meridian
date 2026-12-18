@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/level_sign_2"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/level_sign_2",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/level_sign_2",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/level_sign_2",
+      "y": 270
+    }
+  }
+}

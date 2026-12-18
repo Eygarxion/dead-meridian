@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/street_lamp",
+    "particle": "deadmeridian:block/decor/street_lamp"
+  },
+  "elements": [
+    {
+      "from": [
+        6.8,
+        0,
+        6.8
+      ],
+      "to": [
+        9.2,
+        16,
+        9.2
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.0625,
+            3.5625,
+            0.375,
+            5.5625
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            0.5,
+            3.5625,
+            0.8125,
+            5.5625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.9375,
+            3.5625,
+            1.25,
+            5.5625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1.375,
+            3.5625,
+            1.6875,
+            5.5625
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

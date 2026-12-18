@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,used=false": {
+      "model": "deadmeridian:block/emergency_transmitter"
+    },
+    "facing=east,used=false": {
+      "model": "deadmeridian:block/emergency_transmitter",
+      "y": 90
+    },
+    "facing=south,used=false": {
+      "model": "deadmeridian:block/emergency_transmitter",
+      "y": 180
+    },
+    "facing=west,used=false": {
+      "model": "deadmeridian:block/emergency_transmitter",
+      "y": 270
+    },
+    "facing=north,used=true": {
+      "model": "deadmeridian:block/emergency_transmitter_on"
+    },
+    "facing=east,used=true": {
+      "model": "deadmeridian:block/emergency_transmitter_on",
+      "y": 90
+    },
+    "facing=south,used=true": {
+      "model": "deadmeridian:block/emergency_transmitter_on",
+      "y": 180
+    },
+    "facing=west,used=true": {
+      "model": "deadmeridian:block/emergency_transmitter_on",
+      "y": 270
+    }
+  }
+}

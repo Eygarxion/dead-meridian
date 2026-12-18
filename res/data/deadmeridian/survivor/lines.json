@@ -1,0 +1,524 @@
+{
+  "categories": {
+    "mumble": [
+      "mumble0",
+      "mumble1",
+      "mumble2",
+      "mumble3",
+      "mumble4",
+      "mumble5",
+      "mumble6",
+      "mumble7"
+    ],
+    "greet_stranger": [
+      "greet_stranger0",
+      "greet_stranger1"
+    ],
+    "greet_friend": [
+      "greet_friend0",
+      "greet_friend1"
+    ],
+    "greet_close": [
+      "greet_close0",
+      "greet_close1"
+    ],
+    "chat_stranger": [
+      "chat_stranger0",
+      "chat_stranger1",
+      "chat_stranger2"
+    ],
+    "chat_friend": [
+      "chat_friend0",
+      "chat_friend1",
+      "chat_friend2",
+      "chat_friend3",
+      "chat_story0"
+    ],
+    "chat_close": [
+      "chat_close0",
+      "chat_close1",
+      "chat_close2",
+      "chat_story1"
+    ],
+    "chat_busy": [
+      "chat_busy0"
+    ],
+    "flirt_reject": [
+      "flirt_reject0",
+      "flirt_reject1"
+    ],
+    "flirt_shy": [
+      "flirt_shy0",
+      "flirt_shy1"
+    ],
+    "flirt_yes": [
+      "flirt_yes0",
+      "flirt_yes1",
+      "flirt_yes2"
+    ],
+    "gift_bad": [
+      "gift_bad0",
+      "gift_bad1"
+    ],
+    "gift_meh": [
+      "gift_meh0",
+      "gift_meh1"
+    ],
+    "gift_good": [
+      "gift_good0",
+      "gift_good1"
+    ],
+    "gift_great": [
+      "gift_great0",
+      "gift_great1"
+    ],
+    "gift_weapon": [
+      "gift_weapon0",
+      "gift_weapon1"
+    ],
+    "gift_tired": [
+      "gift_tired0"
+    ],
+    "follow_yes": [
+      "follow_yes0",
+      "follow_yes1"
+    ],
+    "follow_no": [
+      "follow_no0"
+    ],
+    "stay": [
+      "stay0"
+    ],
+    "wander": [
+      "wander0"
+    ],
+    "inventory_no": [
+      "inventory_no0"
+    ],
+    "zombie": [
+      "zombie0",
+      "zombie1"
+    ],
+    "bandits": [
+      "bandits0"
+    ],
+    "pain": [
+      "pain0",
+      "pain1",
+      "pain2"
+    ],
+    "death": [
+      "death0"
+    ],
+    "bandage": [
+      "bandage0"
+    ],
+    "heal": [
+      "heal0"
+    ],
+    "captive_help": [
+      "captive_help0",
+      "captive_help1",
+      "captive_help2"
+    ],
+    "captive_plead": [
+      "captive_plead0",
+      "captive_plead1",
+      "captive_plead2",
+      "captive_plead3"
+    ],
+    "captive_resist": [
+      "captive_resist0",
+      "captive_resist1",
+      "captive_resist2"
+    ],
+    "captive_rob": [
+      "captive_rob0"
+    ],
+    "captive_wounded": [
+      "captive_wounded0",
+      "captive_wounded1"
+    ],
+    "captive_beg": [
+      "captive_beg0",
+      "captive_beg1"
+    ],
+    "captive_wait": [
+      "captive_wait0"
+    ],
+    "untie": [
+      "untie0",
+      "untie1"
+    ],
+    "thanks": [
+      "thanks0",
+      "thanks1"
+    ],
+    "present": [
+      "present0"
+    ],
+    "hurt_by_player": [
+      "hurt_by_player0"
+    ],
+    "trap": [
+      "trap0"
+    ],
+    "propose_yes": [
+      "propose_yes0"
+    ],
+    "propose_no": [
+      "propose_no0"
+    ],
+    "baby": [
+      "baby0"
+    ]
+  },
+  "male_categories": {
+    "mumble": [
+      "mumble0",
+      "mumble1",
+      "mumble2",
+      "mumble3",
+      "mumble4"
+    ],
+    "greet_stranger": [
+      "greet_stranger0",
+      "greet_stranger1"
+    ],
+    "greet_friend": [
+      "greet_friend0",
+      "greet_friend1"
+    ],
+    "greet_close": [
+      "greet_close0",
+      "greet_close1"
+    ],
+    "chat_stranger": [
+      "chat_stranger0",
+      "chat_stranger1"
+    ],
+    "chat_friend": [
+      "chat_friend0",
+      "chat_friend1",
+      "chat_friend2",
+      "chat_story0"
+    ],
+    "chat_close": [
+      "chat_close0",
+      "chat_close1",
+      "chat_story1"
+    ],
+    "chat_busy": [
+      "chat_busy0"
+    ],
+    "flirt_reject": [
+      "flirt_reject0",
+      "flirt_reject1"
+    ],
+    "flirt_shy": [
+      "flirt_shy0",
+      "flirt_shy1"
+    ],
+    "flirt_yes": [
+      "flirt_yes0",
+      "flirt_yes1"
+    ],
+    "gift_bad": [
+      "gift_bad0"
+    ],
+    "gift_meh": [
+      "gift_meh0"
+    ],
+    "gift_good": [
+      "gift_good0",
+      "gift_good1"
+    ],
+    "gift_great": [
+      "gift_great0"
+    ],
+    "gift_weapon": [
+      "gift_weapon0"
+    ],
+    "gift_tired": [
+      "gift_tired0"
+    ],
+    "follow_yes": [
+      "follow_yes0",
+      "follow_yes1"
+    ],
+    "follow_no": [
+      "follow_no0"
+    ],
+    "stay": [
+      "stay0"
+    ],
+    "wander": [
+      "wander0"
+    ],
+    "inventory_no": [
+      "inventory_no0"
+    ],
+    "zombie": [
+      "zombie0",
+      "zombie1"
+    ],
+    "bandits": [
+      "bandits0"
+    ],
+    "pain": [
+      "pain0",
+      "pain1",
+      "pain2"
+    ],
+    "death": [
+      "death0"
+    ],
+    "bandage": [
+      "bandage0"
+    ],
+    "heal": [
+      "heal0"
+    ],
+    "present": [
+      "present0"
+    ],
+    "hurt_by_player": [
+      "hurt_by_player0"
+    ],
+    "propose_yes": [
+      "propose_yes0"
+    ],
+    "propose_no": [
+      "propose_no0"
+    ],
+    "baby": [
+      "baby0"
+    ]
+  },
+  "duration": {
+    "hurt_by_player0": 68,
+    "wander0": 72,
+    "untie0": 67,
+    "captive_beg0": 85,
+    "chat_close1": 108,
+    "flirt_yes2": 79,
+    "chat_friend0": 109,
+    "gift_good1": 62,
+    "present0": 83,
+    "mumble3": 82,
+    "mumble2": 77,
+    "greet_stranger1": 54,
+    "captive_wounded1": 54,
+    "propose_yes0": 121,
+    "mumble4": 62,
+    "bandage0": 69,
+    "heal0": 63,
+    "flirt_reject1": 90,
+    "greet_stranger0": 89,
+    "mumble1": 82,
+    "inventory_no0": 75,
+    "captive_plead3": 76,
+    "chat_close0": 91,
+    "gift_bad1": 87,
+    "captive_wounded0": 81,
+    "mumble5": 75,
+    "gift_bad0": 89,
+    "captive_plead0": 62,
+    "captive_plead2": 83,
+    "greet_close1": 65,
+    "chat_friend1": 94,
+    "thanks1": 107,
+    "untie1": 71,
+    "chat_stranger1": 78,
+    "stay0": 75,
+    "propose_no0": 83,
+    "captive_help1": 57,
+    "gift_good0": 73,
+    "zombie1": 46,
+    "captive_beg1": 75,
+    "bandits0": 47,
+    "chat_busy0": 81,
+    "mumble6": 64,
+    "gift_meh0": 66,
+    "flirt_shy1": 81,
+    "follow_yes1": 63,
+    "mumble7": 94,
+    "gift_weapon0": 87,
+    "captive_help2": 45,
+    "captive_resist0": 65,
+    "flirt_yes1": 78,
+    "gift_weapon1": 73,
+    "zombie0": 70,
+    "pain2": 45,
+    "captive_wait0": 67,
+    "thanks0": 122,
+    "pain0": 46,
+    "captive_plead1": 61,
+    "flirt_reject0": 105,
+    "chat_stranger0": 72,
+    "baby0": 112,
+    "pain1": 52,
+    "chat_close2": 103,
+    "chat_stranger2": 78,
+    "follow_yes0": 71,
+    "captive_help0": 64,
+    "flirt_yes0": 64,
+    "chat_friend3": 103,
+    "captive_rob0": 89,
+    "greet_friend0": 74,
+    "captive_resist1": 38,
+    "trap0": 110,
+    "greet_friend1": 70,
+    "gift_great0": 99,
+    "chat_friend2": 88,
+    "flirt_shy0": 85,
+    "gift_tired0": 79,
+    "death0": 66,
+    "follow_no0": 78,
+    "captive_resist2": 89,
+    "mumble0": 92,
+    "gift_meh1": 77,
+    "gift_great1": 92,
+    "greet_close0": 66,
+    "child_play0": 35,
+    "child_play1": 57,
+    "child_play2": 71,
+    "child_greet0": 67,
+    "child_greet1": 61,
+    "child_greet2": 53,
+    "child_chat0": 52,
+    "child_chat1": 77,
+    "child_chat2": 90,
+    "child_chat3": 66,
+    "child_chat4": 66,
+    "child_gift0": 64,
+    "child_gift1": 66,
+    "child_busy0": 57,
+    "child_busy1": 42,
+    "child_greet3": 55,
+    "child_greet4": 59,
+    "child_chat5": 90,
+    "child_chat6": 73,
+    "child_chat7": 57,
+    "child_chat8": 74,
+    "child_chat9": 51,
+    "child_gift2": 67,
+    "child_gift3": 69,
+    "child_busy2": 64,
+    "child_play3": 36,
+    "child_play4": 63,
+    "child_hug0": 58,
+    "child_hug1": 57,
+    "child_hug2": 58,
+    "child_follow0": 53,
+    "child_follow1": 41,
+    "child_stay0": 68,
+    "child_stay1": 50,
+    "child_wander0": 47,
+    "child_sleep0": 36,
+    "child_sleep1": 45,
+    "child_sleep2": 52,
+    "child_keepsake0": 57,
+    "child_keepsake1": 60,
+    "child_keepsake2": 57,
+    "child_keepsake_full0": 64,
+    "child_greet_old0": 101,
+    "child_greet_old1": 71,
+    "child_greet_old2": 76,
+    "child_chat_old0": 64,
+    "child_chat_old1": 72,
+    "child_chat_old2": 79,
+    "child_chat_old3": 81,
+    "child_chat_old4": 49,
+    "child_chat_old5": 70,
+    "child_play_old0": 55,
+    "child_play_old1": 52,
+    "chat_story0": 130,
+    "chat_story1": 136
+  },
+  "child_categories": {
+    "child_greet": [
+      "child_greet0",
+      "child_greet1",
+      "child_greet2",
+      "child_greet3",
+      "child_greet4"
+    ],
+    "child_chat": [
+      "child_chat0",
+      "child_chat1",
+      "child_chat2",
+      "child_chat3",
+      "child_chat4",
+      "child_chat5",
+      "child_chat6",
+      "child_chat7",
+      "child_chat8",
+      "child_chat9"
+    ],
+    "child_gift": [
+      "child_gift0",
+      "child_gift1",
+      "child_gift2",
+      "child_gift3"
+    ],
+    "child_busy": [
+      "child_busy0",
+      "child_busy1",
+      "child_busy2"
+    ],
+    "child_play": [
+      "child_play0",
+      "child_play1",
+      "child_play2",
+      "child_play3",
+      "child_play4"
+    ],
+    "child_hug": [
+      "child_hug0",
+      "child_hug1",
+      "child_hug2"
+    ],
+    "child_follow": [
+      "child_follow0",
+      "child_follow1"
+    ],
+    "child_stay": [
+      "child_stay0",
+      "child_stay1"
+    ],
+    "child_wander": [
+      "child_wander0"
+    ],
+    "child_sleep": [
+      "child_sleep0",
+      "child_sleep1",
+      "child_sleep2"
+    ],
+    "child_keepsake": [
+      "child_keepsake0",
+      "child_keepsake1",
+      "child_keepsake2"
+    ],
+    "child_keepsake_full": [
+      "child_keepsake_full0"
+    ],
+    "child_greet_old": [
+      "child_greet_old0",
+      "child_greet_old1",
+      "child_greet_old2"
+    ],
+    "child_chat_old": [
+      "child_chat_old0",
+      "child_chat_old1",
+      "child_chat_old2",
+      "child_chat_old3",
+      "child_chat_old4",
+      "child_chat_old5"
+    ],
+    "child_play_old": [
+      "child_play_old0",
+      "child_play_old1"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "deadmeridian:brood_mass",
+    "deadmeridian:brood_membrane",
+    "deadmeridian:glowing_brood_mass",
+    "deadmeridian:infected_leaves",
+    "deadmeridian:withered_leaves"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "deadmeridian:afloat",
+  "biomes": "#deadmeridian:has_structure/open_sea",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:sea/cargo_ship",
+  "draft": 6,
+  "clearance": 112,
+  "min_depth": 14,
+  "distribution": {
+    "family": "cargo_ship",
+    "category": "large",
+    "rarity": "rare",
+    "extent": 55,
+    "family_spacing": 1500,
+    "terrain": "any",
+    "exempt": [
+      "budget",
+      "guarantee"
+    ]
+  }
+}

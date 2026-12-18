@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/emergency_lamp"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/emergency_lamp",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/emergency_lamp",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/emergency_lamp",
+      "y": 270
+    }
+  }
+}

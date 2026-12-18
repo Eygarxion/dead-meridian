@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/broken_control_panel",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.8,
+        -1.86,
+        0
+      ],
+      "scale": [
+        0.564,
+        0.564,
+        0.564
+      ]
+    }
+  }
+}

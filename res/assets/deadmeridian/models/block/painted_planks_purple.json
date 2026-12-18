@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "deadmeridian:block/painted_planks_purple"
+  }
+}

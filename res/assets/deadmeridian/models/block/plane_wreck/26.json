@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/plane_wreck",
+    "particle": "deadmeridian:block/plane_wreck"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        11.0,
+        0
+      ],
+      "to": [
+        11.0,
+        16,
+        6.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.65625,
+            8.03125,
+            11.03125,
+            8.34375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.15625,
+            8.03125,
+            4.53125,
+            8.34375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.59375,
+            8.03125,
+            5.96875,
+            8.34375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.15625,
+            6.03125,
+            1.53125,
+            6.40625
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:gas_station/start",
+  "size": 1,
+  "max_distance_from_center": 64,
+  "max_slope": 4,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "gas_station",
+    "category": "medium",
+    "rarity": "uncommon",
+    "extent": 23,
+    "loot": "fuel_retail"
+  },
+  "population": {
+    "min": 4,
+    "max": 6
+  }
+}

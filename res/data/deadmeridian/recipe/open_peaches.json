@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "deadmeridian:can_opener"
+    },
+    {
+      "item": "deadmeridian:canned_peaches"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:opened_peaches",
+    "count": 1
+  }
+}

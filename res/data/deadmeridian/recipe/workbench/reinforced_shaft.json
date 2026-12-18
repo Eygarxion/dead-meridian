@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_weapon_upgrade",
+  "ingredients": [
+    {
+      "item": "deadmeridian:aramid_polymer",
+      "count": 1
+    },
+    {
+      "item": "deadmeridian:kevlar_fiber",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:reinforced_shaft",
+    "count": 1
+  }
+}

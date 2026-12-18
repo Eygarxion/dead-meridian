@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/root_knot",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.11,
+        1.16,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

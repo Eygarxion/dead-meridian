@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/relief_pallet"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/relief_pallet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/relief_pallet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/relief_pallet",
+      "y": 270
+    }
+  }
+}

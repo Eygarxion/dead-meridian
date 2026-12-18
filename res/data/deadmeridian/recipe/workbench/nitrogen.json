@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_weapon_effect",
+  "ingredients": [
+    {
+      "item": "minecraft:packed_ice",
+      "count": 3
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:nitrogen",
+    "count": 1
+  }
+}

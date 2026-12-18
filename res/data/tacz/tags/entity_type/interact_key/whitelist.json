@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "deadmeridian:survivor",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:professor",
+   "required": false
+  },
+  {
+   "id": "deadmeridian:soldier",
+   "required": false
+  }
+ ]
+}

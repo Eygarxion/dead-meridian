@@ -1,0 +1,84 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/city_bus",
+    "particle": "deadmeridian:block/vehicle/city_bus"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12.0,
+        0
+      ],
+      "to": [
+        16,
+        14.0,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.42188,
+            2.98438,
+            0.92188,
+            3.48438
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.76562,
+            1.51563,
+            2.26562,
+            2.01562
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14.0,
+        14.0
+      ],
+      "to": [
+        16,
+        15.0,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.23438,
+            9.79688,
+            14.73438,
+            9.82812
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9.51562,
+            6.71875,
+            10.01562,
+            6.78125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10.17188,
+            7.03125,
+            10.67188,
+            7.09375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

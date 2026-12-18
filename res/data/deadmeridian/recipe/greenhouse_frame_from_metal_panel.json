@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "deadmeridian:metal_panel"
+  },
+  "result": {
+    "id": "deadmeridian:greenhouse_frame",
+    "count": 1
+  }
+}

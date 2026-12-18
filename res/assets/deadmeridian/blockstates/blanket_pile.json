@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/blanket_pile"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/blanket_pile",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/blanket_pile",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/blanket_pile",
+      "y": 270
+    }
+  }
+}

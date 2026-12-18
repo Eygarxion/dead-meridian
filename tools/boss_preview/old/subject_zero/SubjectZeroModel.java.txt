@@ -1,0 +1,150 @@
+package com.helcar.kiyamet.client.model;
+
+import com.helcar.kiyamet.Kiyamet;
+import com.helcar.kiyamet.entity.SubjectZero;
+import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.util.Mth;
+
+public class SubjectZeroModel extends HierarchicalModel<SubjectZero> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(Kiyamet.id("subject_zero"), "main");
+
+    private final ModelPart root;
+    private final ModelPart body;
+    private final ModelPart gown;
+    private final ModelPart head;
+    private final ModelPart brain;
+    private final ModelPart tube;
+    private final ModelPart rightArm;
+    private final ModelPart rightForearm;
+    private final ModelPart leftArm;
+    private final ModelPart leftForearm;
+    private final ModelPart rightLeg;
+    private final ModelPart rightShin;
+    private final ModelPart leftLeg;
+    private final ModelPart leftShin;
+
+    public SubjectZeroModel(ModelPart model) {
+        root = model.getChild("root");
+        body = root.getChild("body");
+        gown = body.getChild("gown");
+        head = body.getChild("head");
+        brain = head.getChild("brain");
+        rightArm = body.getChild("right_arm");
+        rightForearm = rightArm.getChild("right_forearm");
+        leftArm = body.getChild("left_arm");
+        leftForearm = leftArm.getChild("left_forearm");
+        tube = leftForearm.getChild("tube");
+        rightLeg = root.getChild("right_leg");
+        rightShin = rightLeg.getChild("right_shin");
+        leftLeg = root.getChild("left_leg");
+        leftShin = leftLeg.getChild("left_shin");
+    }
+
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot().addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+        PartDefinition rightLeg = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+                .texOffs(60, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(-2.0F, -14.0F, 0.0F));
+        rightLeg.addOrReplaceChild("right_shin", CubeListBuilder.create()
+                .texOffs(76, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(0.0F, 7.0F, 0.0F));
+        PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+                .texOffs(60, 0).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(2.0F, -14.0F, 0.0F));
+        leftLeg.addOrReplaceChild("left_shin", CubeListBuilder.create()
+                .texOffs(76, 0).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(0.0F, 7.0F, 0.0F));
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.0F, -13.0F, -2.0F, 8.0F, 13.0F, 4.0F), PartPose.offset(0.0F, -14.0F, 0.0F));
+        body.addOrReplaceChild("gown", CubeListBuilder.create()
+                .texOffs(40, 17).addBox(-4.5F, 0.0F, -2.5F, 9.0F, 6.0F, 0.0F)
+                .texOffs(22, 17).addBox(-4.5F, 0.0F, 2.5F, 9.0F, 7.0F, 0.0F), PartPose.offset(0.0F, -1.0F, 0.0F));
+        PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(24, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F), PartPose.offset(0.0F, -13.0F, 0.0F));
+        head.addOrReplaceChild("brain", CubeListBuilder.create()
+                .texOffs(0, 17).addBox(-3.0F, -2.0F, -3.0F, 6.0F, 2.0F, 5.0F), PartPose.offset(0.0F, -8.0F, 0.5F));
+        PartDefinition rightArm = body.addOrReplaceChild("right_arm", CubeListBuilder.create()
+                .texOffs(92, 0).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(-5.0F, -11.0F, 0.0F));
+        rightArm.addOrReplaceChild("right_forearm", CubeListBuilder.create()
+                .texOffs(108, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(-1.0F, 5.0F, 0.0F));
+        PartDefinition leftArm = body.addOrReplaceChild("left_arm", CubeListBuilder.create()
+                .texOffs(92, 0).mirror().addBox(-1.0F, -2.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(5.0F, -11.0F, 0.0F));
+        PartDefinition leftForearm = leftArm.addOrReplaceChild("left_forearm", CubeListBuilder.create()
+                .texOffs(108, 0).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F), PartPose.offset(1.0F, 5.0F, 0.0F));
+        leftForearm.addOrReplaceChild("tube", CubeListBuilder.create()
+                .texOffs(56, 0).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 12.0F, 1.0F), PartPose.offsetAndRotation(0.5F, 2.0F, -2.2F, 0.15F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    @Override
+    public ModelPart root() {
+        return root;
+    }
+
+    @Override
+    public void setupAnim(SubjectZero entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        root.getAllParts().forEach(ModelPart::resetPose);
+        Anim.Gait gait = Anim.Gait.of(entity, limbSwing, limbSwingAmount, ageInTicks, 0.5F);
+        float amount = gait.speed();
+        float swing = Mth.sin(gait.step());
+        float seed = Anim.seed(entity);
+        float partial = ageInTicks - entity.tickCount;
+
+        gait.legs(rightLeg, leftLeg);
+        rightShin.xRot = Math.max(0.0F, -swing) * 0.9F * amount;
+        leftShin.xRot = Math.max(0.0F, swing) * 0.9F * amount;
+        body.y += gait.bob();
+        body.xRot = 0.08F + amount * 0.1F;
+        head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
+        head.xRot = headPitch * Mth.DEG_TO_RAD + Mth.sin(ageInTicks * 0.05F + seed) * 0.05F;
+        head.zRot = 0.25F + Mth.sin(ageInTicks * 0.03F + seed) * 0.1F;
+        rightArm.xRot = -swing * 0.3F * amount + Mth.sin(ageInTicks * 0.06F + seed) * 0.05F;
+        leftArm.xRot = swing * 0.3F * amount + Mth.sin(ageInTicks * 0.06F + seed + 1.0F) * 0.05F;
+        rightArm.zRot = 0.1F;
+        leftArm.zRot = -0.1F;
+        tube.xRot = 0.15F - leftForearm.xRot - leftArm.xRot + Mth.sin(ageInTicks * 0.1F + seed) * 0.08F;
+        gown.xRot = -amount * 0.15F + Mth.sin(ageInTicks * 0.08F + seed) * 0.03F;
+
+        byte action = entity.getAction();
+        float t = entity.actionProgress(partial);
+        if (action == SubjectZero.ACTION_PULSE) {
+            float charge = t < 0.5F ? Anim.smooth(t * 2.0F) : 1.0F - Anim.smooth((t - 0.5F) * 2.0F) * 0.6F;
+            float tremble = Mth.sin(ageInTicks * 3.0F) * 0.04F * charge;
+            head.xRot = -0.5F * charge;
+            head.zRot = tremble;
+            rightArm.zRot = 1.2F * charge;
+            leftArm.zRot = -1.2F * charge;
+            rightForearm.xRot = -1.0F * charge;
+            leftForearm.xRot = -1.0F * charge;
+            body.xRot = -0.15F * charge;
+            brain.yScale = 1.0F + 0.4F * charge;
+        } else if (action == SubjectZero.ACTION_BLINK) {
+            float b = Mth.sin(t * Mth.PI);
+            body.xRot = 0.5F * b;
+            head.xRot = 0.4F * b;
+            rightArm.xRot = 0.6F * b;
+            leftArm.xRot = 0.6F * b;
+            root.xScale = 1.0F - 0.5F * b;
+            root.zScale = 1.0F - 0.5F * b;
+        } else if (action == SubjectZero.ACTION_LAUGH) {
+            float l = Mth.sin(Math.min(1.0F, t * 2.0F) * Mth.PI * 0.5F);
+            float shake = Mth.sin(ageInTicks * 1.6F) * l;
+            body.xRot = -0.2F * l + shake * 0.05F;
+            head.xRot = -0.7F * l + shake * 0.1F;
+            rightArm.xRot = -2.6F * l;
+            leftArm.xRot = -2.6F * l;
+            rightArm.zRot = 0.5F * l;
+            leftArm.zRot = -0.5F * l;
+        }
+        if (attackTime > 0.0F) {
+            float strike = Mth.sin(attackTime * Mth.PI);
+            rightArm.xRot = -2.0F + strike * 2.4F;
+            rightForearm.xRot = -0.3F;
+            body.yRot = 0.3F * strike;
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "deadmeridian:sandbag",
+    "deadmeridian:infected_soil",
+    "deadmeridian:infected_grass",
+    "deadmeridian:blighted_grass"
+  ]
+}

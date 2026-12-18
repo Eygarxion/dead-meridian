@@ -1,0 +1,30 @@
+{
+  "values": [
+    "deadmeridian:nuclear_facility",
+    "deadmeridian:burn_pit",
+    "deadmeridian:fairground",
+    "deadmeridian:quarantine_outpost",
+    "deadmeridian:hatchery",
+    "deadmeridian:black_site",
+    "deadmeridian:house",
+    "deadmeridian:gas_station",
+    "deadmeridian:hospital",
+    "deadmeridian:prison",
+    "deadmeridian:school",
+    "deadmeridian:military_base",
+    "deadmeridian:radio_tower",
+    "deadmeridian:scrapyard",
+    "deadmeridian:waste_depot",
+    "deadmeridian:research_facility",
+    "deadmeridian:car_crash",
+    "deadmeridian:truck_crash",
+    "deadmeridian:heli_crash",
+    "deadmeridian:plane_crash",
+    "deadmeridian:small_camp",
+    "deadmeridian:aid_point",
+    "deadmeridian:evac_point",
+    "deadmeridian:road_works",
+    "deadmeridian:cargo_spot",
+    "deadmeridian:small_shelter"
+  ]
+}

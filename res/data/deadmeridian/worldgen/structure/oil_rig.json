@@ -1,0 +1,24 @@
+{
+  "type": "deadmeridian:afloat",
+  "biomes": "#deadmeridian:has_structure/open_sea",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:sea/oil_rig",
+  "draft": 4,
+  "clearance": 48,
+  "min_depth": 12,
+  "pillar": "minecraft:light_gray_concrete",
+  "distribution": {
+    "family": "oil_rig",
+    "category": "large",
+    "rarity": "rare",
+    "extent": 22,
+    "family_spacing": 1200,
+    "terrain": "any",
+    "exempt": [
+      "budget",
+      "guarantee"
+    ]
+  }
+}

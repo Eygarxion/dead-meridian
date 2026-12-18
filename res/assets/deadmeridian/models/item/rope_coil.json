@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/rope_coil",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.55,
+        3.06,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

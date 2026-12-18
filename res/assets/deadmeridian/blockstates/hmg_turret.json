@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/hmg_turret"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/hmg_turret",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/hmg_turret",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/hmg_turret",
+      "y": 270
+    }
+  }
+}

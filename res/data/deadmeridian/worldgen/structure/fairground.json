@@ -1,0 +1,29 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:fairground/start",
+  "size": 3,
+  "max_distance_from_center": 128,
+  "max_slope": 5,
+  "floor_offset": -2,
+  "distribution": {
+    "family": "fairground",
+    "category": "boss",
+    "rarity": "rare",
+    "extent": 129,
+    "terrain": "normal",
+    "loot": "boss_cache",
+    "story": true,
+    "surface_extent": 120
+  },
+  "population": {
+    "min": 34,
+    "max": 48,
+    "active_cap": 22,
+    "specials": 1.3,
+    "respawn_days": 5.0
+  }
+}

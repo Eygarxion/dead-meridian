@@ -1,0 +1,7 @@
+{
+  "values": [
+    "deadmeridian:geiger_counter",
+    "deadmeridian:motion_sensor",
+    "deadmeridian:military_radio"
+  ]
+}

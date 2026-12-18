@@ -1,0 +1,29 @@
+{
+  "attributes": {
+    "range_bonus": 0,
+    "two_handed": false,
+    "category": "hammer_small",
+    "attacks": [
+      {
+        "hitbox": "VERTICAL_PLANE",
+        "damage_multiplier": 1.15,
+        "angle": 60,
+        "upswing": 0.5,
+        "animation": "bettercombat:one_handed_slam",
+        "swing_sound": {
+          "id": "bettercombat:mace_slam"
+        }
+      },
+      {
+        "hitbox": "HORIZONTAL_PLANE",
+        "damage_multiplier": 0.9,
+        "angle": 100,
+        "upswing": 0.5,
+        "animation": "bettercombat:one_handed_slash_horizontal_right",
+        "swing_sound": {
+          "id": "bettercombat:mace_slash"
+        }
+      }
+    ]
+  }
+}

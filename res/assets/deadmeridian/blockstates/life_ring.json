@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/life_ring"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/life_ring",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/life_ring",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/life_ring",
+      "y": 270
+    }
+  }
+}

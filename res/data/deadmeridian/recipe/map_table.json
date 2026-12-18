@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MMM",
+    "PPP",
+    "S S"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:map"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "deadmeridian:map_table",
+    "count": 1
+  }
+}

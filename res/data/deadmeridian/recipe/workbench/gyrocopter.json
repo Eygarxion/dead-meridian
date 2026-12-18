@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "deadmeridian_modpack"
+      }
+    }
+  ],
+  "type": "deadmeridian:workbench",
+  "group": "e_aircraft",
+  "ingredients": [
+    {
+      "item": "deadmeridian:scrap_rotor",
+      "count": 1
+    },
+    {
+      "item": "minecraft:iron_block",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 10
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 4
+    },
+    {
+      "item": "minecraft:piston",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 8
+    },
+    {
+      "item": "minecraft:bucket",
+      "count": 1
+    },
+    {
+      "item": "deadmeridian:gasoline_can",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:gyrocopter",
+    "count": 1
+  }
+}

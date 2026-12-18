@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "deadmeridian:can_opener"
+    },
+    {
+      "item": "deadmeridian:canned_tuna"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:opened_tuna",
+    "count": 1
+  }
+}

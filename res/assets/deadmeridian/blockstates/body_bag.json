@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/body_bag"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/body_bag",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/body_bag",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/body_bag",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/body_bag_part"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/body_bag_part",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/body_bag_part",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/body_bag_part",
+      "y": 270
+    }
+  }
+}

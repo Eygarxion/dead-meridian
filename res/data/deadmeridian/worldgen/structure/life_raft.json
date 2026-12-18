@@ -1,0 +1,23 @@
+{
+  "type": "deadmeridian:afloat",
+  "biomes": "#deadmeridian:has_structure/sea",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:sea/life_raft",
+  "draft": 1,
+  "clearance": 24,
+  "min_depth": 5,
+  "distribution": {
+    "family": "life_raft",
+    "category": "micro",
+    "rarity": "common",
+    "extent": 7,
+    "family_spacing": 160,
+    "terrain": "any",
+    "exempt": [
+      "budget",
+      "guarantee"
+    ]
+  }
+}

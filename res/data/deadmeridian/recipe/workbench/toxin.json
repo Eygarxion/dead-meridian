@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_weapon_effect",
+  "ingredients": [
+    {
+      "item": "deadmeridian:sulfuric_acid",
+      "count": 1
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "count": 4
+    },
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:toxin",
+    "count": 1
+  }
+}

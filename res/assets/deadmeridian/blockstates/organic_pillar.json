@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/organic_pillar"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/organic_pillar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/organic_pillar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/organic_pillar",
+      "y": 270
+    }
+  }
+}

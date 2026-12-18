@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/aa_gun"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/aa_gun",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/aa_gun",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/aa_gun",
+      "y": 270
+    }
+  }
+}

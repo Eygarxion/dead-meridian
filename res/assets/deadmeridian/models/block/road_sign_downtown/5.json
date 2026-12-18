@@ -1,0 +1,120 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/road_sign_downtown",
+    "particle": "deadmeridian:block/decor/road_sign_downtown"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        15.5,
+        14.0,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0625,
+            0.0625,
+            3.9375,
+            3.5625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11.9375,
+            0.0625,
+            12.1875,
+            3.5625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7.9375,
+            7.1875,
+            11.8125,
+            7.4375
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        4.0,
+        15.6
+      ],
+      "to": [
+        6.0,
+        12.0,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.4375,
+            0.0625,
+            13.6875,
+            1.0625
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            13.8125,
+            0.0625,
+            14.0625,
+            1.0625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14.5625,
+            0.0625,
+            14.625,
+            1.0625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14.75,
+            0.0625,
+            14.8125,
+            1.0625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.6875,
+            7.5625,
+            12.9375,
+            7.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            13.0625,
+            7.5625,
+            13.3125,
+            7.625
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

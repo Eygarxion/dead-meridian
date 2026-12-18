@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "deadmeridian:block/infected_log_top",
+    "side": "deadmeridian:block/infected_log"
+  }
+}

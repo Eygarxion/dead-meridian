@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/emergency_transmitter",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.02,
+        -2.88,
+        0
+      ],
+      "scale": [
+        0.43,
+        0.43,
+        0.43
+      ]
+    }
+  }
+}

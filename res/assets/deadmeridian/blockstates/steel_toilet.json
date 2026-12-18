@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/steel_toilet"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/steel_toilet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/steel_toilet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/steel_toilet",
+      "y": 270
+    }
+  }
+}

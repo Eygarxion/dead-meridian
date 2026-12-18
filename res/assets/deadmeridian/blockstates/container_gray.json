@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "post=false,rail=none": {
+      "model": "deadmeridian:block/container_gray"
+    },
+    "post=true,rail=none": {
+      "model": "deadmeridian:block/container_gray_post"
+    },
+    "post=false,rail=top": {
+      "model": "deadmeridian:block/container_gray_top"
+    },
+    "post=true,rail=top": {
+      "model": "deadmeridian:block/container_gray_top_post"
+    },
+    "post=false,rail=bottom": {
+      "model": "deadmeridian:block/container_gray_bottom"
+    },
+    "post=true,rail=bottom": {
+      "model": "deadmeridian:block/container_gray_bottom_post"
+    },
+    "post=false,rail=both": {
+      "model": "deadmeridian:block/container_gray_both"
+    },
+    "post=true,rail=both": {
+      "model": "deadmeridian:block/container_gray_both_post"
+    }
+  }
+}

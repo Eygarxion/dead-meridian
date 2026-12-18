@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/jerry_can"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/jerry_can",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/jerry_can",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/jerry_can",
+      "y": 270
+    }
+  }
+}

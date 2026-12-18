@@ -1,0 +1,26 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "e_defense",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_block",
+      "count": 2
+    },
+    {
+      "item": "deadmeridian:ballistic_plate",
+      "count": 2
+    },
+    {
+      "item": "deadmeridian:sandbag",
+      "count": 2
+    },
+    {
+      "item": "minecraft:piston",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:hmg_turret",
+    "count": 1
+  }
+}

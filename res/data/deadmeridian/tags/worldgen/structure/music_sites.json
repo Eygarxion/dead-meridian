@@ -1,0 +1,26 @@
+{
+  "values": [
+    "deadmeridian:nuclear_facility",
+    "deadmeridian:burn_pit",
+    "deadmeridian:black_site",
+    "deadmeridian:hatchery",
+    "deadmeridian:fairground",
+    "deadmeridian:quarantine_outpost",
+    {
+      "id": "deadmeridian:research_facility",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:military_base",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:hospital",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:prison",
+      "required": false
+    }
+  ]
+}

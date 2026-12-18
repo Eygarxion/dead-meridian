@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "c_melee",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 3
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    },
+    {
+      "item": "minecraft:black_dye",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:police_baton",
+    "count": 1
+  }
+}

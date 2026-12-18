@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/armchair"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/armchair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/armchair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/armchair",
+      "y": 270
+    }
+  }
+}

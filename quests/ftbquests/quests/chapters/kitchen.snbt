@@ -1,0 +1,582 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "kitchen"
+	group: ""
+	icon: {
+		id: "farmersdelight:cooking_pot"
+	}
+	id: "5D16B7079A9B7EF6"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			id: "400031D0CBC7E839"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:wheat"
+			}
+			tasks: [
+				{
+					id: "14B625EF74F64AF9"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "7FC39372EAFAA9F2"
+			x: 2.5d
+			y: 0.0d
+			icon: {
+				id: "farmersdelight:flint_knife"
+			}
+			tasks: [
+				{
+					id: "26D13417B8D5D79E"
+					type: "item"
+					item: {
+						id: "farmersdelight:flint_knife"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"400031D0CBC7E839"
+			]
+		}
+		{
+			id: "68F8368520875B03"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "farmersdelight:cutting_board"
+			}
+			tasks: [
+				{
+					id: "233D400FB98A6EAB"
+					type: "item"
+					item: {
+						id: "farmersdelight:cutting_board"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"7FC39372EAFAA9F2"
+			]
+		}
+		{
+			id: "4A9CE2B8198D35B2"
+			x: 7.5d
+			y: 0.0d
+			icon: {
+				id: "farmersdelight:cooking_pot"
+			}
+			tasks: [
+				{
+					id: "155196E194CE17C7"
+					type: "item"
+					item: {
+						id: "farmersdelight:cooking_pot"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"68F8368520875B03"
+			]
+		}
+		{
+			id: "19982CD71C4395C4"
+			x: 10.0d
+			y: 0.0d
+			icon: {
+				id: "farmersdelight:vegetable_soup"
+			}
+			tasks: [
+				{
+					id: "61C74C03641875D9"
+					type: "item"
+					item: {
+						id: "farmersdelight:vegetable_soup"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "7D933A3B491781EC"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"4A9CE2B8198D35B2"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "09909DF4B5B511CA"
+			x: 2.5d
+			y: -2.0d
+			icon: {
+				id: "farmersdelight:tomato"
+			}
+			tasks: [
+				{
+					id: "75E3BACC915D3300"
+					type: "item"
+					item: {
+						id: "farmersdelight:tomato"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"400031D0CBC7E839"
+			]
+		}
+		{
+			id: "6FA5709859F0D4F3"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "farmersdelight:cabbage"
+			}
+			tasks: [
+				{
+					id: "7E5DC8E70D7DBF27"
+					type: "item"
+					item: {
+						id: "farmersdelight:cabbage"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"09909DF4B5B511CA"
+			]
+		}
+		{
+			id: "1452EA5A1AC31A93"
+			x: 7.5d
+			y: -2.0d
+			icon: {
+				id: "farmersdelight:onion"
+			}
+			tasks: [
+				{
+					id: "2708EE28EA501D58"
+					type: "item"
+					item: {
+						id: "farmersdelight:onion"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"6FA5709859F0D4F3"
+			]
+		}
+		{
+			id: "783ECC0C51A48401"
+			x: 10.0d
+			y: -2.0d
+			icon: {
+				id: "corn_delight:corn"
+			}
+			tasks: [
+				{
+					id: "1868EB9A93F60403"
+					type: "item"
+					item: {
+						id: "corn_delight:corn"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1452EA5A1AC31A93"
+			]
+		}
+		{
+			id: "24041038C57658C7"
+			x: 2.5d
+			y: 2.0d
+			icon: {
+				id: "farmersdelight:rich_soil"
+			}
+			tasks: [
+				{
+					id: "243E5EA1648C34EC"
+					type: "item"
+					item: {
+						id: "farmersdelight:rich_soil"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"400031D0CBC7E839"
+			]
+		}
+		{
+			id: "2AAEFB5B859072C0"
+			x: 5.0d
+			y: 2.0d
+			icon: {
+				id: "brewinandchewin:keg"
+			}
+			tasks: [
+				{
+					id: "02D21BF0F6FAB6BE"
+					type: "item"
+					item: {
+						id: "brewinandchewin:keg"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"24041038C57658C7"
+			]
+		}
+		{
+			id: "5F2E265C6E2B4E96"
+			x: 7.5d
+			y: 2.0d
+			icon: {
+				id: "brewinandchewin:jerky"
+			}
+			tasks: [
+				{
+					id: "6B07799714AA4904"
+					type: "item"
+					item: {
+						id: "brewinandchewin:jerky"
+						count: 1
+					}
+					count: 4L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2AAEFB5B859072C0"
+			]
+		}
+		{
+			id: "1F29227CD4F65EEC"
+			x: 10.0d
+			y: 2.0d
+			icon: {
+				id: "brewinandchewin:flaxen_cheese_wheel"
+			}
+			tasks: [
+				{
+					id: "432FA234B3C5556F"
+					type: "item"
+					item: {
+						id: "brewinandchewin:flaxen_cheese_wheel"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"5F2E265C6E2B4E96"
+			]
+		}
+		{
+			id: "67228D48E750283B"
+			x: 2.5d
+			y: 4.0d
+			icon: {
+				id: "deadmeridian_modpack:salt"
+			}
+			tasks: [
+				{
+					id: "289BD02C931F1B39"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:salt"
+						count: 1
+					}
+					count: 4L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"400031D0CBC7E839"
+			]
+		}
+		{
+			id: "178F931BC8C5015F"
+			x: 5.0d
+			y: 4.0d
+			icon: {
+				id: "deadmeridian_modpack:hardtack"
+			}
+			tasks: [
+				{
+					id: "6150290A58EDC07F"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:hardtack"
+						count: 1
+					}
+					count: 4L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"67228D48E750283B"
+			]
+		}
+		{
+			id: "754D330BF14F9F73"
+			x: 7.5d
+			y: 4.0d
+			icon: {
+				id: "deadmeridian_modpack:noodle_cup"
+			}
+			tasks: [
+				{
+					id: "0EDD4DF3AA40C10E"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:noodle_cup"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "2C225D57DACE5C1F"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:instant_noodles"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"67228D48E750283B"
+				"4A9CE2B8198D35B2"
+			]
+		}
+		{
+			id: "000E217AF059B709"
+			x: 5.0d
+			y: 6.0d
+			icon: {
+				id: "deadmeridian_modpack:trail_mix"
+			}
+			tasks: [
+				{
+					id: "0CD26D9C4CE83AC1"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:trail_mix"
+						count: 1
+					}
+					count: 2L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"67228D48E750283B"
+			]
+		}
+		{
+			id: "4C664356E3D38257"
+			x: 10.0d
+			y: 5.0d
+			icon: {
+				id: "deadmeridian_modpack:ration_pack"
+			}
+			tasks: [
+				{
+					id: "13F381913BE6ED6F"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:ration_pack"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "18296E3B45C5B393"
+					type: "item"
+					item: {
+						id: "deadmeridian:chocolate_bar"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"178F931BC8C5015F"
+				"000E217AF059B709"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "65B7FA725A0DC372"
+			x: 10.0d
+			y: -4.0d
+			icon: {
+				id: "farmersdelight:stove"
+			}
+			tasks: [
+				{
+					id: "31ED5E2F744A463A"
+					type: "item"
+					item: {
+						id: "farmersdelight:stove"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"4A9CE2B8198D35B2"
+			]
+		}
+		{
+			id: "67087E957F3FAE7D"
+			x: 7.5d
+			y: -4.0d
+			icon: {
+				id: "farmersdelight:skillet"
+			}
+			tasks: [
+				{
+					id: "3C7C8A8A9DC651BF"
+					type: "item"
+					item: {
+						id: "farmersdelight:skillet"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"68F8368520875B03"
+			]
+		}
+		{
+			id: "1D50803BBBA802C7"
+			x: 12.5d
+			y: -2.0d
+			icon: {
+				id: "farmersdelight:tomato_sauce"
+			}
+			tasks: [
+				{
+					id: "372C44E11A531EE7"
+					type: "item"
+					item: {
+						id: "farmersdelight:tomato_sauce"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"4A9CE2B8198D35B2"
+				"09909DF4B5B511CA"
+			]
+		}
+		{
+			id: "61FE039A702F7258"
+			x: 12.5d
+			y: 0.0d
+			icon: {
+				id: "farmersdelight:beef_stew"
+			}
+			tasks: [
+				{
+					id: "07AA999A4BCA12E6"
+					type: "item"
+					item: {
+						id: "farmersdelight:beef_stew"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "23D0B21D03E828CE"
+					type: "item"
+					item: {
+						id: "deadmeridian_modpack:salt"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"19982CD71C4395C4"
+			]
+		}
+	]
+}

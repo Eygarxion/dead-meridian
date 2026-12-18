@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/wall_growth",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        2.74,
+        -1.37,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

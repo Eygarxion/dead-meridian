@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_armor_upgrade",
+  "ingredients": [
+    {
+      "item": "deadmeridian:ballistic_plate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:iron_block",
+      "count": 1
+    },
+    {
+      "item": "deadmeridian:aramid_polymer",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:hardened_shell",
+    "count": 1
+  }
+}

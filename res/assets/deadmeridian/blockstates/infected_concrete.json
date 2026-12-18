@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/infected_concrete"
+      },
+      {
+        "model": "deadmeridian:block/infected_concrete",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/infected_concrete",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/infected_concrete",
+        "y": 270
+      }
+    ]
+  }
+}

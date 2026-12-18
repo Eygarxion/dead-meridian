@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "deadmeridian:block/board_concrete_stained"
+  }
+}

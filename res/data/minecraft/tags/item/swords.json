@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "deadmeridian:police_baton",
+    "deadmeridian:hunting_knife",
+    "deadmeridian:cleaver",
+    "deadmeridian:machete",
+    "deadmeridian:katana",
+    "deadmeridian:hammer",
+    "deadmeridian:crowbar",
+    "deadmeridian:metal_pipe",
+    "deadmeridian:pipe_wrench",
+    "deadmeridian:baseball_bat",
+    "deadmeridian:spiked_bat",
+    "deadmeridian:sledgehammer"
+  ]
+}

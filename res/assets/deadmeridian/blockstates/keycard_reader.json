@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,powered=true": {
+      "model": "deadmeridian:block/keycard_reader_on"
+    },
+    "facing=east,powered=true": {
+      "model": "deadmeridian:block/keycard_reader_on",
+      "y": 90
+    },
+    "facing=south,powered=true": {
+      "model": "deadmeridian:block/keycard_reader_on",
+      "y": 180
+    },
+    "facing=west,powered=true": {
+      "model": "deadmeridian:block/keycard_reader_on",
+      "y": 270
+    },
+    "facing=north,powered=false": {
+      "model": "deadmeridian:block/keycard_reader"
+    },
+    "facing=east,powered=false": {
+      "model": "deadmeridian:block/keycard_reader",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "deadmeridian:block/keycard_reader",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "deadmeridian:block/keycard_reader",
+      "y": 270
+    }
+  }
+}

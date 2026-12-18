@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/wall_light",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        2.92,
+        -2.81,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

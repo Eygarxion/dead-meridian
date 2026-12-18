@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/kitchen_sink",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.1,
+        -1.04,
+        0
+      ],
+      "scale": [
+        0.573,
+        0.573,
+        0.573
+      ]
+    }
+  }
+}

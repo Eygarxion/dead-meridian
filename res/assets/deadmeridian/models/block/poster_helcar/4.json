@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/poster_helcar",
+    "particle": "deadmeridian:block/decor/poster_helcar"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.5,
+        15.0
+      ],
+      "to": [
+        15.5,
+        16,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0625,
+            5.96875,
+            2.96875,
+            8.875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            15.0,
+            5.96875,
+            15.125,
+            8.875
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            11.96875,
+            9.25,
+            14.875,
+            9.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

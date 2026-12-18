@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/dead_cow",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.54,
+        1.75,
+        0
+      ],
+      "scale": [
+        0.385,
+        0.385,
+        0.385
+      ]
+    }
+  }
+}

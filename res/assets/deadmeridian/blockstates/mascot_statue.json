@@ -1,0 +1,544 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/mascot_statue/0"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/mascot_statue/0",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/mascot_statue/0",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/mascot_statue/0",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/mascot_statue/1"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/mascot_statue/1",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/mascot_statue/1",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/mascot_statue/1",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "deadmeridian:block/mascot_statue/2"
+    },
+    "facing=east,part=2": {
+      "model": "deadmeridian:block/mascot_statue/2",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "deadmeridian:block/mascot_statue/2",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "deadmeridian:block/mascot_statue/2",
+      "y": 270
+    },
+    "facing=north,part=3": {
+      "model": "deadmeridian:block/mascot_statue/3"
+    },
+    "facing=east,part=3": {
+      "model": "deadmeridian:block/mascot_statue/3",
+      "y": 90
+    },
+    "facing=south,part=3": {
+      "model": "deadmeridian:block/mascot_statue/3",
+      "y": 180
+    },
+    "facing=west,part=3": {
+      "model": "deadmeridian:block/mascot_statue/3",
+      "y": 270
+    },
+    "facing=north,part=4": {
+      "model": "deadmeridian:block/mascot_statue/4"
+    },
+    "facing=east,part=4": {
+      "model": "deadmeridian:block/mascot_statue/4",
+      "y": 90
+    },
+    "facing=south,part=4": {
+      "model": "deadmeridian:block/mascot_statue/4",
+      "y": 180
+    },
+    "facing=west,part=4": {
+      "model": "deadmeridian:block/mascot_statue/4",
+      "y": 270
+    },
+    "facing=north,part=5": {
+      "model": "deadmeridian:block/mascot_statue/5"
+    },
+    "facing=east,part=5": {
+      "model": "deadmeridian:block/mascot_statue/5",
+      "y": 90
+    },
+    "facing=south,part=5": {
+      "model": "deadmeridian:block/mascot_statue/5",
+      "y": 180
+    },
+    "facing=west,part=5": {
+      "model": "deadmeridian:block/mascot_statue/5",
+      "y": 270
+    },
+    "facing=north,part=6": {
+      "model": "deadmeridian:block/mascot_statue/6"
+    },
+    "facing=east,part=6": {
+      "model": "deadmeridian:block/mascot_statue/6",
+      "y": 90
+    },
+    "facing=south,part=6": {
+      "model": "deadmeridian:block/mascot_statue/6",
+      "y": 180
+    },
+    "facing=west,part=6": {
+      "model": "deadmeridian:block/mascot_statue/6",
+      "y": 270
+    },
+    "facing=north,part=7": {
+      "model": "deadmeridian:block/mascot_statue/7"
+    },
+    "facing=east,part=7": {
+      "model": "deadmeridian:block/mascot_statue/7",
+      "y": 90
+    },
+    "facing=south,part=7": {
+      "model": "deadmeridian:block/mascot_statue/7",
+      "y": 180
+    },
+    "facing=west,part=7": {
+      "model": "deadmeridian:block/mascot_statue/7",
+      "y": 270
+    },
+    "facing=north,part=8": {
+      "model": "deadmeridian:block/mascot_statue/8"
+    },
+    "facing=east,part=8": {
+      "model": "deadmeridian:block/mascot_statue/8",
+      "y": 90
+    },
+    "facing=south,part=8": {
+      "model": "deadmeridian:block/mascot_statue/8",
+      "y": 180
+    },
+    "facing=west,part=8": {
+      "model": "deadmeridian:block/mascot_statue/8",
+      "y": 270
+    },
+    "facing=north,part=9": {
+      "model": "deadmeridian:block/mascot_statue/9"
+    },
+    "facing=east,part=9": {
+      "model": "deadmeridian:block/mascot_statue/9",
+      "y": 90
+    },
+    "facing=south,part=9": {
+      "model": "deadmeridian:block/mascot_statue/9",
+      "y": 180
+    },
+    "facing=west,part=9": {
+      "model": "deadmeridian:block/mascot_statue/9",
+      "y": 270
+    },
+    "facing=north,part=10": {
+      "model": "deadmeridian:block/mascot_statue/10"
+    },
+    "facing=east,part=10": {
+      "model": "deadmeridian:block/mascot_statue/10",
+      "y": 90
+    },
+    "facing=south,part=10": {
+      "model": "deadmeridian:block/mascot_statue/10",
+      "y": 180
+    },
+    "facing=west,part=10": {
+      "model": "deadmeridian:block/mascot_statue/10",
+      "y": 270
+    },
+    "facing=north,part=11": {
+      "model": "deadmeridian:block/mascot_statue/11"
+    },
+    "facing=east,part=11": {
+      "model": "deadmeridian:block/mascot_statue/11",
+      "y": 90
+    },
+    "facing=south,part=11": {
+      "model": "deadmeridian:block/mascot_statue/11",
+      "y": 180
+    },
+    "facing=west,part=11": {
+      "model": "deadmeridian:block/mascot_statue/11",
+      "y": 270
+    },
+    "facing=north,part=12": {
+      "model": "deadmeridian:block/mascot_statue/12"
+    },
+    "facing=east,part=12": {
+      "model": "deadmeridian:block/mascot_statue/12",
+      "y": 90
+    },
+    "facing=south,part=12": {
+      "model": "deadmeridian:block/mascot_statue/12",
+      "y": 180
+    },
+    "facing=west,part=12": {
+      "model": "deadmeridian:block/mascot_statue/12",
+      "y": 270
+    },
+    "facing=north,part=13": {
+      "model": "deadmeridian:block/mascot_statue/13"
+    },
+    "facing=east,part=13": {
+      "model": "deadmeridian:block/mascot_statue/13",
+      "y": 90
+    },
+    "facing=south,part=13": {
+      "model": "deadmeridian:block/mascot_statue/13",
+      "y": 180
+    },
+    "facing=west,part=13": {
+      "model": "deadmeridian:block/mascot_statue/13",
+      "y": 270
+    },
+    "facing=north,part=14": {
+      "model": "deadmeridian:block/mascot_statue/14"
+    },
+    "facing=east,part=14": {
+      "model": "deadmeridian:block/mascot_statue/14",
+      "y": 90
+    },
+    "facing=south,part=14": {
+      "model": "deadmeridian:block/mascot_statue/14",
+      "y": 180
+    },
+    "facing=west,part=14": {
+      "model": "deadmeridian:block/mascot_statue/14",
+      "y": 270
+    },
+    "facing=north,part=15": {
+      "model": "deadmeridian:block/mascot_statue/15"
+    },
+    "facing=east,part=15": {
+      "model": "deadmeridian:block/mascot_statue/15",
+      "y": 90
+    },
+    "facing=south,part=15": {
+      "model": "deadmeridian:block/mascot_statue/15",
+      "y": 180
+    },
+    "facing=west,part=15": {
+      "model": "deadmeridian:block/mascot_statue/15",
+      "y": 270
+    },
+    "facing=north,part=16": {
+      "model": "deadmeridian:block/mascot_statue/16"
+    },
+    "facing=east,part=16": {
+      "model": "deadmeridian:block/mascot_statue/16",
+      "y": 90
+    },
+    "facing=south,part=16": {
+      "model": "deadmeridian:block/mascot_statue/16",
+      "y": 180
+    },
+    "facing=west,part=16": {
+      "model": "deadmeridian:block/mascot_statue/16",
+      "y": 270
+    },
+    "facing=north,part=17": {
+      "model": "deadmeridian:block/mascot_statue/17"
+    },
+    "facing=east,part=17": {
+      "model": "deadmeridian:block/mascot_statue/17",
+      "y": 90
+    },
+    "facing=south,part=17": {
+      "model": "deadmeridian:block/mascot_statue/17",
+      "y": 180
+    },
+    "facing=west,part=17": {
+      "model": "deadmeridian:block/mascot_statue/17",
+      "y": 270
+    },
+    "facing=north,part=18": {
+      "model": "deadmeridian:block/mascot_statue/18"
+    },
+    "facing=east,part=18": {
+      "model": "deadmeridian:block/mascot_statue/18",
+      "y": 90
+    },
+    "facing=south,part=18": {
+      "model": "deadmeridian:block/mascot_statue/18",
+      "y": 180
+    },
+    "facing=west,part=18": {
+      "model": "deadmeridian:block/mascot_statue/18",
+      "y": 270
+    },
+    "facing=north,part=19": {
+      "model": "deadmeridian:block/mascot_statue/19"
+    },
+    "facing=east,part=19": {
+      "model": "deadmeridian:block/mascot_statue/19",
+      "y": 90
+    },
+    "facing=south,part=19": {
+      "model": "deadmeridian:block/mascot_statue/19",
+      "y": 180
+    },
+    "facing=west,part=19": {
+      "model": "deadmeridian:block/mascot_statue/19",
+      "y": 270
+    },
+    "facing=north,part=20": {
+      "model": "deadmeridian:block/mascot_statue/20"
+    },
+    "facing=east,part=20": {
+      "model": "deadmeridian:block/mascot_statue/20",
+      "y": 90
+    },
+    "facing=south,part=20": {
+      "model": "deadmeridian:block/mascot_statue/20",
+      "y": 180
+    },
+    "facing=west,part=20": {
+      "model": "deadmeridian:block/mascot_statue/20",
+      "y": 270
+    },
+    "facing=north,part=21": {
+      "model": "deadmeridian:block/mascot_statue/21"
+    },
+    "facing=east,part=21": {
+      "model": "deadmeridian:block/mascot_statue/21",
+      "y": 90
+    },
+    "facing=south,part=21": {
+      "model": "deadmeridian:block/mascot_statue/21",
+      "y": 180
+    },
+    "facing=west,part=21": {
+      "model": "deadmeridian:block/mascot_statue/21",
+      "y": 270
+    },
+    "facing=north,part=22": {
+      "model": "deadmeridian:block/mascot_statue/22"
+    },
+    "facing=east,part=22": {
+      "model": "deadmeridian:block/mascot_statue/22",
+      "y": 90
+    },
+    "facing=south,part=22": {
+      "model": "deadmeridian:block/mascot_statue/22",
+      "y": 180
+    },
+    "facing=west,part=22": {
+      "model": "deadmeridian:block/mascot_statue/22",
+      "y": 270
+    },
+    "facing=north,part=23": {
+      "model": "deadmeridian:block/mascot_statue/23"
+    },
+    "facing=east,part=23": {
+      "model": "deadmeridian:block/mascot_statue/23",
+      "y": 90
+    },
+    "facing=south,part=23": {
+      "model": "deadmeridian:block/mascot_statue/23",
+      "y": 180
+    },
+    "facing=west,part=23": {
+      "model": "deadmeridian:block/mascot_statue/23",
+      "y": 270
+    },
+    "facing=north,part=24": {
+      "model": "deadmeridian:block/mascot_statue/24"
+    },
+    "facing=east,part=24": {
+      "model": "deadmeridian:block/mascot_statue/24",
+      "y": 90
+    },
+    "facing=south,part=24": {
+      "model": "deadmeridian:block/mascot_statue/24",
+      "y": 180
+    },
+    "facing=west,part=24": {
+      "model": "deadmeridian:block/mascot_statue/24",
+      "y": 270
+    },
+    "facing=north,part=25": {
+      "model": "deadmeridian:block/mascot_statue/25"
+    },
+    "facing=east,part=25": {
+      "model": "deadmeridian:block/mascot_statue/25",
+      "y": 90
+    },
+    "facing=south,part=25": {
+      "model": "deadmeridian:block/mascot_statue/25",
+      "y": 180
+    },
+    "facing=west,part=25": {
+      "model": "deadmeridian:block/mascot_statue/25",
+      "y": 270
+    },
+    "facing=north,part=26": {
+      "model": "deadmeridian:block/mascot_statue/26"
+    },
+    "facing=east,part=26": {
+      "model": "deadmeridian:block/mascot_statue/26",
+      "y": 90
+    },
+    "facing=south,part=26": {
+      "model": "deadmeridian:block/mascot_statue/26",
+      "y": 180
+    },
+    "facing=west,part=26": {
+      "model": "deadmeridian:block/mascot_statue/26",
+      "y": 270
+    },
+    "facing=north,part=27": {
+      "model": "deadmeridian:block/mascot_statue/27"
+    },
+    "facing=east,part=27": {
+      "model": "deadmeridian:block/mascot_statue/27",
+      "y": 90
+    },
+    "facing=south,part=27": {
+      "model": "deadmeridian:block/mascot_statue/27",
+      "y": 180
+    },
+    "facing=west,part=27": {
+      "model": "deadmeridian:block/mascot_statue/27",
+      "y": 270
+    },
+    "facing=north,part=28": {
+      "model": "deadmeridian:block/mascot_statue/28"
+    },
+    "facing=east,part=28": {
+      "model": "deadmeridian:block/mascot_statue/28",
+      "y": 90
+    },
+    "facing=south,part=28": {
+      "model": "deadmeridian:block/mascot_statue/28",
+      "y": 180
+    },
+    "facing=west,part=28": {
+      "model": "deadmeridian:block/mascot_statue/28",
+      "y": 270
+    },
+    "facing=north,part=29": {
+      "model": "deadmeridian:block/mascot_statue/29"
+    },
+    "facing=east,part=29": {
+      "model": "deadmeridian:block/mascot_statue/29",
+      "y": 90
+    },
+    "facing=south,part=29": {
+      "model": "deadmeridian:block/mascot_statue/29",
+      "y": 180
+    },
+    "facing=west,part=29": {
+      "model": "deadmeridian:block/mascot_statue/29",
+      "y": 270
+    },
+    "facing=north,part=30": {
+      "model": "deadmeridian:block/mascot_statue/30"
+    },
+    "facing=east,part=30": {
+      "model": "deadmeridian:block/mascot_statue/30",
+      "y": 90
+    },
+    "facing=south,part=30": {
+      "model": "deadmeridian:block/mascot_statue/30",
+      "y": 180
+    },
+    "facing=west,part=30": {
+      "model": "deadmeridian:block/mascot_statue/30",
+      "y": 270
+    },
+    "facing=north,part=31": {
+      "model": "deadmeridian:block/mascot_statue/31"
+    },
+    "facing=east,part=31": {
+      "model": "deadmeridian:block/mascot_statue/31",
+      "y": 90
+    },
+    "facing=south,part=31": {
+      "model": "deadmeridian:block/mascot_statue/31",
+      "y": 180
+    },
+    "facing=west,part=31": {
+      "model": "deadmeridian:block/mascot_statue/31",
+      "y": 270
+    },
+    "facing=north,part=32": {
+      "model": "deadmeridian:block/mascot_statue/32"
+    },
+    "facing=east,part=32": {
+      "model": "deadmeridian:block/mascot_statue/32",
+      "y": 90
+    },
+    "facing=south,part=32": {
+      "model": "deadmeridian:block/mascot_statue/32",
+      "y": 180
+    },
+    "facing=west,part=32": {
+      "model": "deadmeridian:block/mascot_statue/32",
+      "y": 270
+    },
+    "facing=north,part=33": {
+      "model": "deadmeridian:block/mascot_statue/33"
+    },
+    "facing=east,part=33": {
+      "model": "deadmeridian:block/mascot_statue/33",
+      "y": 90
+    },
+    "facing=south,part=33": {
+      "model": "deadmeridian:block/mascot_statue/33",
+      "y": 180
+    },
+    "facing=west,part=33": {
+      "model": "deadmeridian:block/mascot_statue/33",
+      "y": 270
+    },
+    "facing=north,part=34": {
+      "model": "deadmeridian:block/mascot_statue/34"
+    },
+    "facing=east,part=34": {
+      "model": "deadmeridian:block/mascot_statue/34",
+      "y": 90
+    },
+    "facing=south,part=34": {
+      "model": "deadmeridian:block/mascot_statue/34",
+      "y": 180
+    },
+    "facing=west,part=34": {
+      "model": "deadmeridian:block/mascot_statue/34",
+      "y": 270
+    },
+    "facing=north,part=35": {
+      "model": "deadmeridian:block/mascot_statue/35"
+    },
+    "facing=east,part=35": {
+      "model": "deadmeridian:block/mascot_statue/35",
+      "y": 90
+    },
+    "facing=south,part=35": {
+      "model": "deadmeridian:block/mascot_statue/35",
+      "y": 180
+    },
+    "facing=west,part=35": {
+      "model": "deadmeridian:block/mascot_statue/35",
+      "y": 270
+    }
+  }
+}

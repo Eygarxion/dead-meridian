@@ -1,0 +1,129 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/garbage_truck",
+    "particle": "deadmeridian:block/vehicle/garbage_truck"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.0
+      ],
+      "to": [
+        16,
+        8.0,
+        12.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.6875,
+            3.42188,
+            2.1875,
+            3.67188
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            2.90625,
+            3.42188,
+            3.40625,
+            3.67188
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.10938,
+            5.39062,
+            6.60938,
+            5.76562
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        -11.0,
+        6.0,
+        0.0
+      ],
+      "to": [
+        27.0,
+        14.0,
+        8.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3.79688,
+            6.17188,
+            4.98438,
+            6.42188
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            5.01562,
+            6.17188,
+            6.20312,
+            6.42188
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11.73438,
+            6.17188,
+            11.98438,
+            6.42188
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12.01562,
+            6.17188,
+            12.26562,
+            6.42188
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.23438,
+            6.17188,
+            7.42188,
+            6.42188
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            7.45312,
+            6.17188,
+            8.64062,
+            6.42188
+          ],
+          "texture": "#0"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          0
+        ]
+      }
+    }
+  ]
+}

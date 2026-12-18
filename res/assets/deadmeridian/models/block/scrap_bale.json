@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "deadmeridian:block/scrap_bale",
+    "end": "deadmeridian:block/scrap_bale_top"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/sedan_crashed",
+    "particle": "deadmeridian:block/vehicle/sedan_crashed"
+  },
+  "elements": [
+    {
+      "from": [
+        3.0,
+        -3.0,
+        14.5
+      ],
+      "to": [
+        4.5,
+        8.3,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            14.96875,
+            0.03125,
+            15.0625,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            15.125,
+            0.03125,
+            15.21875,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            15.28125,
+            0.03125,
+            15.375,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15.4375,
+            0.03125,
+            15.53125,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14.53125,
+            7.3125,
+            14.625,
+            7.40625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14.6875,
+            7.3125,
+            14.78125,
+            7.40625
+          ],
+          "texture": "#0"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          16,
+          -3,
+          15
+        ]
+      }
+    }
+  ]
+}

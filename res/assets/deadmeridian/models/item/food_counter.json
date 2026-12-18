@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/food_counter",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.22,
+        -0.91,
+        0
+      ],
+      "scale": [
+        0.618,
+        0.618,
+        0.618
+      ]
+    }
+  }
+}

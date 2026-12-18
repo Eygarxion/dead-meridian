@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/industrial_fan"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/industrial_fan",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/industrial_fan",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/industrial_fan",
+      "y": 270
+    }
+  }
+}

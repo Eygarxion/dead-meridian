@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/plush_bear"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/plush_bear",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/plush_bear",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/plush_bear",
+      "y": 270
+    }
+  }
+}

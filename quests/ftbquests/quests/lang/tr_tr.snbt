@@ -1,0 +1,868 @@
+{
+	"quest.01C8AE48B889FFFE.title": "Meridyen Salgını"
+	"quest.01C8AE48B889FFFE.quest_subtitle": "Her şey nasıl başladı"
+	"quest.01C8AE48B889FFFE.quest_desc": [
+		"&6Meridyen&r, devlet destekli gizli bir biyolojik silah programıydı."
+		""
+		"Virüs ölümcül hastalığı olan gönüllüler üzerinde denendi. Ama her hastalıkla farklı birleşti: mide kanseri olan denek asit tükürmeye başladı, diğerleri bambaşka canavarlara dönüştü. Geliştirilen tedavi mutasyona uğrayanlarda işe yaramadı."
+		""
+		"Obez bir denek şişip patladı ve laboratuvarın duvarını yıktı. Denekler kaçtı. Hükümet bölgeyi beton duvarlarla çevirip içeride kalanları gözden çıkardı."
+		""
+		"Ta ki duvarlara tırmanabilen bir denek, &cFirari&r, karantinayı aşana kadar. Bir hafta içinde kıta, bir ay içinde bütün dünya düştü."
+		""
+		"Hikâyeyi okuduysan işaretle ve hayatta kalmaya başla."
+	]
+	"quest.7ABF5B978DA42F17.title": "Leş Kokusu"
+	"quest.7ABF5B978DA42F17.quest_desc": [
+		"Bir şişkinin patlamasıyla üstüne bulaşan leş kokusu etkisi bitene kadar hayatta kal. Bu süre boyunca bütün zombiler seni koklayıp gelir."
+	]
+	"quest.5735DFFCA8C42D56.title": "Yukarıdan Gelen Ölüm"
+	"quest.5735DFFCA8C42D56.quest_desc": [
+		"Yüksekten üstüne atlayan Firari'nin saldırısından sağ kurtul."
+	]
+	"quest.25C26C911C2DBC73.title": "Sus Bakalım"
+	"quest.25C26C911C2DBC73.quest_desc": [
+		"Bir çığlıkçıyı çığlık atmadan, sürüyü üstüne çağırmadan öldür."
+	]
+	"quest.116F264D6E08CC65.title": "Kaçamazsın"
+	"quest.116F264D6E08CC65.quest_desc": [
+		"3 koşucu zombi öldür."
+	]
+	"quest.72FC5D487738BF87.title": "Sessiz Av"
+	"quest.72FC5D487738BF87.quest_desc": [
+		"Bir kör zombiyi sana saldıramadan alt et."
+	]
+	"quest.3669A79B474145E7.title": "Yere Çivile"
+	"quest.3669A79B474145E7.quest_desc": [
+		"Bir sürünen zombiyi balyozla öldür."
+	]
+	"quest.6F1A62ED8FD9714F.title": "Uzak Dur"
+	"quest.6F1A62ED8FD9714F.quest_desc": [
+		"Bir tükürgeni en az 24 blok uzaktan öldür."
+	]
+	"quest.57DEDF194FA56A7A.title": "Tek Vuruş"
+	"quest.57DEDF194FA56A7A.quest_desc": [
+		"Bir kapanı tek vuruşta öldür."
+	]
+	"quest.0165AFBAD10AA445.title": "ÇOK GİZLİ Dosyayı Bul"
+	"quest.0165AFBAD10AA445.quest_desc": [
+		"Her &eAraştırma Tesisi&r ve her &eNükleer Tesis&r yüzeyinde kilitli bir &cgizli arşiv odası&r var. İçindeki sandıkta mühürlü bir dosya bulacaksın."
+	]
+	"quest.42B8E218B81BFC05.title": "Gizli Dosyayı Oku"
+	"quest.42B8E218B81BFC05.quest_desc": [
+		"Dosyayı sağ tıklayarak aç ve oku. Son sayfada profesörün bulunduğu araştırma merkezinin koordinatları var; &9[Haritada işaretle]&r yazısına tıklarsan ekranında bir işaret belirir."
+	]
+	"quest.534424A928B638D0.title": "Erimiş"
+	"quest.534424A928B638D0.quest_subtitle": "Nükleer Tesis, en alt kattaki reaktör salonu"
+	"quest.534424A928B638D0.quest_desc": [
+		"&6Nerede:&r Nükleer Tesis, en alt kattaki reaktör salonu"
+		""
+		"Radyasyonla eriyen eski reaktör teknisyeni. Radyoaktif çamur fırlatır, yakınında durmak bile tehlikeli."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.488AA8AD6DAA0A91.title": "Kalkanlı Dev"
+	"quest.488AA8AD6DAA0A91.quest_subtitle": "Şehirler, ana caddeler ve meydanlar"
+	"quest.488AA8AD6DAA0A91.quest_desc": [
+		"&6Nerede:&r Şehirler, ana caddeler ve meydanlar"
+		""
+		"Kemikleri zırha dönmüş bir çevik kuvvet polisi. Kalkanıyla hücum eder, önden vurmak işe yaramaz."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.6C45813FDD633DDB.title": "Ucube"
+	"quest.6C45813FDD633DDB.quest_subtitle": "Yakma Çukuru"
+	"quest.6C45813FDD633DDB.quest_desc": [
+		"&6Nerede:&r Yakma Çukuru"
+		""
+		"Yakılamayan cesetlerin birbirine kaynamasıyla oluşmuş dev. Yeri söküp fırlatır, şok dalgası yaratır."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.5C6D30D085AED13C.title": "Avare"
+	"quest.5C6D30D085AED13C.quest_subtitle": "Terk Edilmiş Panayır"
+	"quest.5C6D30D085AED13C.quest_desc": [
+		"&6Nerede:&r Terk Edilmiş Panayır"
+		""
+		"Hiç uyumayan avcı. Duvarlara tutunur, yakaladığını pençeleriyle art arda biçer; çığlığı aklını bulandırır."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.4604E5EE7F47CB4F.title": "Firari"
+	"quest.4604E5EE7F47CB4F.quest_subtitle": "Karantina Duvarı Karakolu"
+	"quest.4604E5EE7F47CB4F.quest_desc": [
+		"&6Nerede:&r Karantina Duvarı Karakolu"
+		""
+		"Duvarı aşıp virüsü dünyaya yayan ilk denek. Her yere tırmanır, yüksekten üstüne atlayıp seni yere çiviler. Canı azalınca koşucuları çağırır."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.70915E3767795BC7.title": "Kuluçka Ana"
+	"quest.70915E3767795BC7.quest_subtitle": "Kuluçkahane: hastalıklı toprak ve kuluçka keseleriyle kaplı enfekte bölge"
+	"quest.70915E3767795BC7.quest_desc": [
+		"&6Nerede:&r Kuluçkahane: hastalıklı toprak ve kuluçka keseleriyle kaplı enfekte bölge"
+		""
+		"Sırtındaki keselerden sürünen zombiler doğuran dev. Asit tükürür; canı azaldıkça keseleri patlar."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.10887FD258B3EDD1.title": "Denek Sıfır"
+	"quest.10887FD258B3EDD1.quest_subtitle": "Kara Saha, yerin altındaki gizli tesis"
+	"quest.10887FD258B3EDD1.quest_desc": [
+		"&6Nerede:&r Kara Saha, yerin altındaki gizli tesis"
+		""
+		"Virüsü ilk taşıyan insan. Düşünebiliyor. Işınlanır, zihinsel dalgasıyla seni kör eder ve çevredeki bütün zombileri üstüne salar."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.2DE26C968302A062.title": "Meridyen Serumu"
+	"quest.2DE26C968302A062.quest_desc": [
+		"Yedi DNA örneğini de profesöre teslim et ve hikâyenin tamamını dinle. Tedavi hazır olduğunda ilk doz senin."
+	]
+	"chapter.70934691DD0A1269.title": "Meridyen"
+	"chapter.70934691DD0A1269.chapter_subtitle": [
+		"Salgının hikâyesi"
+	]
+	"file.0000000000000001.title": "Dead Meridian"
+	"quest.35F78C12EFF7B235.title": "Hoş Geldin"
+	"quest.35F78C12EFF7B235.quest_desc": [
+		"Dünya bitti. Elindeki başlangıç ekipmanıyla tek başınasın."
+		""
+		"&6Bilmen gerekenler:&r"
+		"- Zombiler sesi duyar: silah sesi, koşma, sesli sohbet. Eğilerek yürürsen sessiz olursun."
+		"- Kanarsan zombiler kan izini takip eder. Bandajla kanamayı durdur."
+		"- Isırılırsan enfekte olursun. Antidot bulamazsan zombiye dönüşürsün ve eşyaların onda kalır."
+		"- Güvenli bölgelerde askerler seni korur, oraya zombi giremez."
+		"- Susuzluk ve vücut sıcaklığın var. Kirli su hasta eder, kışın donarsın. Ayrıntılar Su ve İklim bölümünde."
+		"- Nether ve End yok. Her şey bu dünyada geçiyor."
+		""
+		"Okuduysan işaretle."
+	]
+	"quest.340F894F206867A1.title": "İlk Kan"
+	"quest.340F894F206867A1.quest_desc": [
+		"10 zombi öldür. Kalabalıklara dalma; tek tek, sessizce."
+	]
+	"quest.7BB9C869B74CA3DB.title": "Ateşli Silah"
+	"quest.7BB9C869B74CA3DB.quest_desc": [
+		"Bir ateşli silah bul. Polis arabaları, karakollar ve askeri üsler en iyi yerler. Ama unutma: her atış etraftaki bütün zombileri çağırır."
+	]
+	"quest.0BD9E89C095140B8.title": "Sürü Avcısı"
+	"quest.0BD9E89C095140B8.quest_desc": [
+		"100 zombi öldür. Her öldürme yetenek ağacında tecrübe kazandırır."
+	]
+	"quest.0E3FB0F16DB349E1.title": "Konserve Açacağı"
+	"quest.0E3FB0F16DB349E1.quest_desc": [
+		"Konserveleri açmak için bir konserve açacağı bul. Mutfak tezgâhlarına ve market raflarına bak."
+	]
+	"quest.4B3A45F78F239D9A.title": "Radyasyon Ölçer"
+	"quest.4B3A45F78F239D9A.quest_desc": [
+		"Nükleer tesislerin ve atık depolarının çevresi radyasyonlu. Bir radyasyon ölçer bul ve o bölgelere iyot hapı olmadan girme."
+	]
+	"quest.62EACA528F7A0846.title": "Yara Bandı"
+	"quest.62EACA528F7A0846.quest_desc": [
+		"3 bandaj biriktir. Kanama başladığında hemen sar."
+	]
+	"quest.68F222FC16CD83D1.title": "Antidot"
+	"quest.68F222FC16CD83D1.quest_desc": [
+		"Bir antidot bul. Isırıldığında hayatını kurtaracak tek şey bu. Hastaneler ve araştırma tesisleri en olası yerler."
+	]
+	"quest.22BD910BF07C29E7.title": "Benzinlik"
+	"quest.22BD910BF07C29E7.quest_desc": [
+		"Terk edilmiş bir benzin istasyonu bul. Yiyecek ve yakıt için iyi bir başlangıç."
+	]
+	"quest.2DAF839691E73707.title": "Hastane"
+	"quest.2DAF839691E73707.quest_desc": [
+		"Bir hastane bul. İçerisi tıbbi malzeme dolu ama zombiler de orada."
+	]
+	"quest.01B1E16DAFB7FB8D.title": "Askeri Üs"
+	"quest.01B1E16DAFB7FB8D.quest_desc": [
+		"Bir askeri üs bul. Silah ve zırh için en iyi yer, en tehlikelisi de."
+	]
+	"quest.698D9776B070FB3E.title": "Şehir"
+	"quest.698D9776B070FB3E.quest_desc": [
+		"Bir şehre ulaş. Büyük ganimet, büyük sürüler ve haydutlar seni bekliyor."
+	]
+	"quest.41F6CE3917AE66C6.title": "Kurtarıcı"
+	"quest.41F6CE3917AE66C6.quest_desc": [
+		"Yardım çığlığı duyduğunda git ve bir hayatta kalanı kurtar. Sarı işaret seni yönlendirir, iki dakikan var."
+	]
+	"quest.337E6249D3532636.title": "Güvenli Bölge"
+	"quest.337E6249D3532636.quest_desc": [
+		"Askerlerin koruduğu bir güvenli bölge bul. İçinde silahını indir, yoksa askerler sana düşman olur."
+	]
+	"chapter.234D8D2BB4CE7440.title": "İlk Günler"
+	"chapter.234D8D2BB4CE7440.chapter_subtitle": [
+		"Hayatta kalmanın temelleri"
+	]
+	"quest.167A4574A744CBD2.title": "Musluklar Kurudu"
+	"quest.167A4574A744CBD2.quest_desc": [
+		"Seni öldürecek tek şey zombiler değil."
+		""
+		"- Nehirden ya da gölden içilen su kirli olabilir ve seni hasta eder. Kaynat ya da filtrele."
+		"- Kışın ve dağlarda üşürsün, çölde kavrulursun. Giydiğin kıyafet bunu değiştirir."
+		"- Sıcak içecekler ısıtır, soğuk içecekler serinletir."
+	]
+	"quest.74C63D8C7CADE657.title": "İlk Yudum"
+	"quest.74C63D8C7CADE657.quest_desc": [
+		"Bir şişe temiz su bul. Buzdolapları, marketler ve otomatlar iyi bir başlangıç."
+	]
+	"quest.16ED3C6200CF16C9.title": "Çöp Değil"
+	"quest.16ED3C6200CF16C9.quest_desc": [
+		"4 boş pet şişe biriktir. Su doldurmak için lazım olacak, atma."
+	]
+	"quest.7B42363077D03127.title": "Aktif Kömür"
+	"quest.7B42363077D03127.quest_desc": [
+		"Odun kömürünü tuzla birleştirip 2 aktif kömür yap."
+	]
+	"quest.6C09C9A96D88C0AA.title": "Su Filtresi"
+	"quest.6C09C9A96D88C0AA.quest_desc": [
+		"Bir su filtresi yap. Filtre, bir kova su ve 4 boş şişeyle 4 temiz su çıkar. Filtre zamanla yıpranır."
+	]
+	"quest.591CECE682CE215F.title": "Su Stoku"
+	"quest.591CECE682CE215F.quest_desc": [
+		"8 temiz su biriktir. Su kimdeyse sığınak ondadır."
+	]
+	"quest.7B699E772A6602BA.title": "Eski Dünyanın Tadı"
+	"quest.7B699E772A6602BA.quest_desc": [
+		"Bir kutu kola bul. Susuzluğu pek kesmez ama moral verir."
+	]
+	"quest.2201362EEFECACB9.title": "Bir Bardak Çay"
+	"quest.2201362EEFECACB9.quest_desc": [
+		"Eğrelti otunu kurutup çay yaprağı yap, tencerede temiz suyla demle. Dünya batsa da çay içilir."
+	]
+	"quest.3A0C66CE161F6C2A.title": "Yaz Serinliği"
+	"quest.3A0C66CE161F6C2A.quest_desc": [
+		"Süt, temiz su ve tuzla 3 ayran yap. Sıcakta serinletir."
+	]
+	"quest.551EB6513B1CB3C9.title": "Son Büfe"
+	"quest.551EB6513B1CB3C9.quest_desc": [
+		"Gazoz, meyve suyu, soğuk çay, sporcu içeceği ve sıcak kahve: hepsini bul ya da yap."
+	]
+	"quest.40BFDEFB3F2B937C.title": "Termometre"
+	"quest.40BFDEFB3F2B937C.quest_desc": [
+		"Bir termometre yap ve havayı takip et."
+	]
+	"quest.28AED61EB87FCB43.title": "Dikiş Masası"
+	"quest.28AED61EB87FCB43.quest_desc": [
+		"Bir dikiş masası yap. Zırhının içine kumaş dikip yalıtımını artırabilirsin."
+	]
+	"quest.76A29B366A524D79.title": "Kış Hazırlığı"
+	"quest.76A29B366A524D79.quest_desc": [
+		"Bir Gece Operasyon Yeleği bul. Soğuğa karşı en iyi kıyafet odur; itfaiyeci ve çöl takımları ise sıcağa dayanır."
+	]
+	"quest.1063958C611E66F0.title": "Sıcak Yuva"
+	"quest.1063958C611E66F0.quest_desc": [
+		"Üssünü ısıtmak için bir ocak kur. Dışarısı buz tutsa da içeride uyursun."
+	]
+	"chapter.0116724105363411.title": "Su ve İklim"
+	"chapter.0116724105363411.chapter_subtitle": [
+		"Susuzluk, sıcak ve soğuk"
+	]
+	"quest.73A39AA6B4804C86.title": "Sessiz Ölüm"
+	"quest.73A39AA6B4804C86.quest_desc": [
+		"Bir levye bul. Silah sesi sürüyü çağırır, levye çağırmaz."
+	]
+	"quest.29E63F89E7F22C41.title": "Çivili Dost"
+	"quest.29E63F89E7F22C41.quest_desc": [
+		"Bir dikenli beyzbol sopası edin."
+	]
+	"quest.383FF18DA307FE0A.title": "Son Samuray"
+	"quest.383FF18DA307FE0A.quest_desc": [
+		"Bir katana bul. Çok nadirdir; gökdelenlerin en üst katlarındaki sandık ve dolaplara bak."
+	]
+	"quest.01A659C21782E98E.title": "Askeri Tezgah"
+	"quest.01A659C21782E98E.quest_desc": [
+		"Bir askeri tezgah edin. Silah ve zırh eklentileri burada yapılır."
+	]
+	"quest.700914560C5CDAE3.title": "Keskin Fikir"
+	"quest.700914560C5CDAE3.quest_desc": [
+		"İlk silah eklentini yap: Tırtıklı Ağız."
+	]
+	"quest.327050F33DBAAE6A.title": "Dört Element"
+	"quest.327050F33DBAAE6A.quest_desc": [
+		"Ateş, buz, zehir ve elektrik: dört özel eklentiyi de yap."
+	]
+	"quest.0F4CC7193A149BA5.title": "Takviye"
+	"quest.0F4CC7193A149BA5.quest_desc": [
+		"Zırhın için bir Takviyeli Astar yap."
+	]
+	"quest.59DF85909DFE4A00.title": "Ek Plaka"
+	"quest.59DF85909DFE4A00.quest_desc": [
+		"Zırhına ek plaka tak."
+	]
+	"quest.5DDD4BF979667246.title": "Kanun Benim"
+	"quest.5DDD4BF979667246.quest_desc": [
+		"Polis takımını tamamla. Karakollara ve polis arabalarına bak."
+	]
+	"quest.41F1278A059302FA.title": "Ateşe Yürüyen"
+	"quest.41F1278A059302FA.quest_desc": [
+		"İtfaiyeci takımını tamamla. Sıcağa en dayanıklı kıyafet budur."
+	]
+	"quest.50E7D52DECE2CB0C.title": "Görünmez Düşman"
+	"quest.50E7D52DECE2CB0C.quest_desc": [
+		"Anti-radyasyon takımını tamamla. Nükleer bölgelere onsuz girme."
+	]
+	"quest.637B31C8F0A52E5D.title": "Kurşun Geçirmez"
+	"quest.637B31C8F0A52E5D.quest_desc": [
+		"2 balistik plaka edin. Haydutlar da ateş ediyor."
+	]
+	"quest.5CCF90F469F796DA.title": "Juggernaut"
+	"quest.5CCF90F469F796DA.quest_desc": [
+		"Juggernaut takımını tamamla. Ağır ve soğuğa dayanıklı, ama sıcakta seni hiç korumaz."
+	]
+	"quest.3313C35897B19200.title": "Camı Kır, Al"
+	"quest.3313C35897B19200.quest_desc": [
+		"Bir itfaiyeci baltası edin. Hem silah hem odun baltası."
+	]
+	"quest.194B8F3E37476C6C.title": "Ağır Abi"
+	"quest.194B8F3E37476C6C.quest_desc": [
+		"Bir balyoz edin. Yavaş ama vurduğunu kaldırmaz."
+	]
+	"quest.197186F0A1F00936.title": "Yol Açan"
+	"quest.197186F0A1F00936.quest_desc": [
+		"Bir pala edin. Hızlı, uzun ve güvenilir."
+	]
+	"quest.7118851214E649A6.title": "Küçük Sürprizler"
+	"quest.7118851214E649A6.quest_desc": [
+		"Molotof, boru bombası, el bombası ve sis bombası: hepsinden bir tane edin."
+	]
+	"quest.42B8CFA3406E81DD.title": "Silah Tezgâhı"
+	"quest.42B8CFA3406E81DD.quest_desc": [
+		"Silah, mermi ve eklenti yapmak için bir silah tezgâhı kur."
+	]
+	"quest.750D1E957642FCC6.title": "Karanlıkta Göz"
+	"quest.750D1E957642FCC6.quest_desc": [
+		"Gece görüş gözlüğü bul. Gece avlanan sen ol."
+	]
+	"quest.32D2672B60579AC6.title": "Asker Gibi"
+	"quest.32D2672B60579AC6.quest_desc": [
+		"Orman kamuflajı takımını tamamla."
+	]
+	"chapter.0AAF950C914FECBE.title": "Silah ve Zırh"
+	"chapter.0AAF950C914FECBE.chapter_subtitle": [
+		"Ölüme karşı donan"
+	]
+	"quest.101B71EE393686AE.title": "Duvarın Ötesi"
+	"quest.101B71EE393686AE.quest_desc": [
+		"Salgından geriye boş evler, susmuş kuleler ve mühürlü tesisler kaldı. Her biri Meridyen'in bir parçasını saklıyor."
+		""
+		"Çıkmadan önce su, yemek ve bandaj al."
+	]
+	"quest.6731FD738494F23D.title": "Evde Kimse Var mı?"
+	"quest.6731FD738494F23D.quest_desc": [
+		"Terk edilmiş bir eve gir."
+	]
+	"quest.4358A651F726A65C.title": "Son Zil"
+	"quest.4358A651F726A65C.quest_desc": [
+		"Bir okul bul."
+	]
+	"quest.2825738E83F327BB.title": "Yayın Kesildi"
+	"quest.2825738E83F327BB.quest_desc": [
+		"Bir radyo kulesine ulaş. Son yayın buradan yapıldı."
+	]
+	"quest.3E0505EE8AE01F97.title": "Müebbet"
+	"quest.3E0505EE8AE01F97.quest_desc": [
+		"Hapishaneyi bul. Kapılar kilitliydi; içeridekiler hiç çıkamadı."
+	]
+	"quest.49678B39200F6B46.title": "Hurdalık"
+	"quest.49678B39200F6B46.quest_desc": [
+		"Bir hurdalık bul. Parça ve metal için birebir."
+	]
+	"quest.0E30957825E790BB.title": "Sızıntı"
+	"quest.0E30957825E790BB.quest_desc": [
+		"Atık deposunu bul. İyot hapını almadan yaklaşma."
+	]
+	"quest.64EE586C1DAEE903.title": "Meridyen'in İzinde"
+	"quest.64EE586C1DAEE903.quest_desc": [
+		"Bir araştırma tesisi bul. Virüs buralarda üretildi."
+	]
+	"quest.50B97813BB25264D.title": "Son Umut"
+	"quest.50B97813BB25264D.quest_desc": [
+		"Gizli dosyadaki koordinatları izle ve Prof. Dr. Halil Aydemir ile tanış."
+	]
+	"quest.39723594CC1A27C3.title": "Nefes Nefese"
+	"quest.39723594CC1A27C3.quest_desc": [
+		"10 koşucu öldür."
+	]
+	"quest.6B0C8D7FD960F17F.title": "Asit Yağmuru"
+	"quest.6B0C8D7FD960F17F.quest_desc": [
+		"5 tükürgen öldür."
+	]
+	"quest.552B3BD6EE32461B.title": "Patlamadan Önce"
+	"quest.552B3BD6EE32461B.quest_desc": [
+		"5 şişkin öldür. Laboratuvar duvarını yıkan bunlardan biriydi; yakınında durma."
+	]
+	"quest.51E1D8A94BDC5652.title": "Çığlığı Kes"
+	"quest.51E1D8A94BDC5652.quest_desc": [
+		"5 çığlıkçı öldür."
+	]
+	"quest.06B80DC0B2C4476E.title": "Temizlik"
+	"quest.06B80DC0B2C4476E.quest_desc": [
+		"500 zombi öldür."
+	]
+	"quest.069C291CE2D3BBBC.title": "İnsan İnsanın Kurdu"
+	"quest.069C291CE2D3BBBC.quest_desc": [
+		"5 haydut alt et. Salgın herkesi iyi birine dönüştürmedi."
+	]
+	"quest.2572B4E41BF858CF.title": "Para Hâlâ Geçiyor"
+	"quest.2572B4E41BF858CF.quest_desc": [
+		"10 kâğıt para biriktir. Güvenli bölgelerde takas yapabilirsin."
+	]
+	"quest.253C1B9163D0EA3E.title": "Eski Dost"
+	"quest.253C1B9163D0EA3E.quest_desc": [
+		"Dönüşmüş birini öldür. Belki bir arkadaşındı, belki de sendin. Üstündeki eşyaları geri al."
+	]
+	"quest.5306F2434C737CA9.title": "Son Gösteri"
+	"quest.5306F2434C737CA9.quest_desc": [
+		"Terk edilmiş panayırı bul. Işıklar sönük ama gösteri bitmedi."
+	]
+	"quest.761C595261901C0D.title": "Küller"
+	"quest.761C595261901C0D.quest_desc": [
+		"Yakma Çukuru'nu bul. Yakılamayanlar hâlâ kıpırdıyor."
+	]
+	"quest.60C073FAE94DF893.title": "Duvarın Dibinde"
+	"quest.60C073FAE94DF893.quest_desc": [
+		"Karantina Duvarı Karakolu'nu bul."
+	]
+	"quest.3D261BCD24745B1E.title": "Yuva"
+	"quest.3D261BCD24745B1E.quest_desc": [
+		"Kuluçkahane'yi bul. Yumurtalara basma."
+	]
+	"quest.5CF12A09D290EF6B.title": "Erime"
+	"quest.5CF12A09D290EF6B.quest_desc": [
+		"Nükleer Tesis'i bul. Radyasyona hazırlıklı git."
+	]
+	"quest.58B8E90BFB60E4A5.title": "Haritada Yok"
+	"quest.58B8E90BFB60E4A5.quest_desc": [
+		"Yerin altındaki Kara Saha'yı bul."
+	]
+	"quest.37A1997BAF600BC4.title": "Ayağının Altında"
+	"quest.37A1997BAF600BC4.quest_desc": [
+		"10 sürünen öldür. Yere bak."
+	]
+	"quest.0549FF2626D7E0B7.title": "Sesini Çıkarma"
+	"quest.0549FF2626D7E0B7.quest_desc": [
+		"5 kör öldür. Seni görmezler ama her adımını duyarlar."
+	]
+	"quest.5EFB951AC12F7D74.title": "Dil Sürçmesi"
+	"quest.5EFB951AC12F7D74.quest_desc": [
+		"3 kapan öldür. Seni diliyle çekmeden yap."
+	]
+	"quest.48AC3278C03A2CA8.title": "Çatıdaki Gölge"
+	"quest.48AC3278C03A2CA8.quest_desc": [
+		"3 kaçak öldür. Yukarı bakmayı unutma."
+	]
+	"quest.135E983E9445D2F2.title": "Binlik"
+	"quest.135E983E9445D2F2.quest_desc": [
+		"1000 zombi öldür."
+	]
+	"quest.5E9E0561482F0F39.title": "İkinci Şans"
+	"quest.5E9E0561482F0F39.quest_desc": [
+		"Boss'lu bir baskını atlat ve lideri öldür. Düşürdüğü eşya yetenek puanlarını geri verir."
+	]
+	"quest.1118FE82EF124795.title": "Hayat Devam Ediyor"
+	"quest.1118FE82EF124795.quest_desc": [
+		"Bir nişan yüzüğü yap. Dünya bitti ama insanlar bitmedi."
+	]
+	"quest.677C1B01044EC1AD.title": "Benzin İstemez"
+	"quest.677C1B01044EC1AD.quest_desc": [
+		"Deri, ip ve demirle bir eyer yap. At, hem sessiz hem hızlıdır."
+	]
+	"chapter.2D6194D76611A87B.title": "Ölü Dünya"
+	"chapter.2D6194D76611A87B.chapter_subtitle": [
+		"Keşif, av ve insanlar"
+	]
+	"quest.400031D0CBC7E839.title": "Kendi Yemeğin"
+	"quest.400031D0CBC7E839.quest_desc": [
+		"Konserveler sonsuza kadar yetmez. Ekip biçmeyi, yemek pişirmeyi ve yiyecek saklamayı öğren."
+		""
+		"&6Mevsimler:&r Her bitki her mevsimde büyümez. Kışın tarlan dondurucu soğuktan zarar görür, sera kur ya da kışa erzak biriktir."
+	]
+	"quest.7FC39372EAFAA9F2.title": "Bıçak"
+	"quest.7FC39372EAFAA9F2.quest_desc": [
+		"Çakmaktaşından bir bıçak yap. Hayvanlardan ekstra et, otlardan saman alırsın."
+	]
+	"quest.68F8368520875B03.title": "Kesme Tahtası"
+	"quest.68F8368520875B03.quest_desc": [
+		"Kesme tahtası yap. Malzemeleri doğramak için gerekli."
+	]
+	"quest.4A9CE2B8198D35B2.title": "Tencere"
+	"quest.4A9CE2B8198D35B2.quest_desc": [
+		"Bir tencere yap ve ateşin ya da ocağın üstüne koy."
+	]
+	"quest.19982CD71C4395C4.title": "Sıcak Çorba"
+	"quest.19982CD71C4395C4.quest_desc": [
+		"Bir sebze çorbası pişir. Uzun süre tok tutar."
+	]
+	"quest.09909DF4B5B511CA.title": "Domates"
+	"quest.09909DF4B5B511CA.quest_desc": [
+		"Yabani domates bul ya da yetiştir."
+	]
+	"quest.6FA5709859F0D4F3.title": "Lahana"
+	"quest.6FA5709859F0D4F3.quest_desc": [
+		"Lahana yetiştir."
+	]
+	"quest.1452EA5A1AC31A93.title": "Soğan"
+	"quest.1452EA5A1AC31A93.quest_desc": [
+		"Soğan yetiştir."
+	]
+	"quest.783ECC0C51A48401.title": "Mısır"
+	"quest.783ECC0C51A48401.quest_desc": [
+		"Mısır yetiştir. Ekmek, tortilla ve patlamış mısır yapabilirsin."
+	]
+	"quest.24041038C57658C7.title": "Verimli Toprak"
+	"quest.24041038C57658C7.quest_desc": [
+		"Kompost yap ve verimli toprak elde et. Bitkiler üstünde daha hızlı büyür."
+	]
+	"quest.2AAEFB5B859072C0.title": "Fıçı"
+	"quest.2AAEFB5B859072C0.quest_desc": [
+		"Bir fıçı yap. Mayalayarak yiyecekleri ve içecekleri uzun süre saklarsın."
+	]
+	"quest.5F2E265C6E2B4E96.title": "Kurutulmuş Et"
+	"quest.5F2E265C6E2B4E96.quest_desc": [
+		"4 kurutulmuş et yap. Yolculukta bozulmayan en iyi erzak."
+	]
+	"quest.1F29227CD4F65EEC.title": "Peynir"
+	"quest.1F29227CD4F65EEC.quest_desc": [
+		"Bir peynir kalıbı olgunlaştır."
+	]
+	"quest.67228D48E750283B.title": "Tuz"
+	"quest.67228D48E750283B.quest_desc": [
+		"4 tuz elde et. Kurutulmuş yosunu fırınla ya da kumu bir kova suyla karıştır."
+	]
+	"quest.178F931BC8C5015F.title": "Peksimet"
+	"quest.178F931BC8C5015F.quest_desc": [
+		"4 peksimet yap: buğday ve tuz yeter. Yola çıkarken cebinde bulunsun."
+	]
+	"quest.754D330BF14F9F73.title": "Öğrenci İşi"
+	"quest.754D330BF14F9F73.quest_desc": [
+		"Hazır makarnayı temiz suyla tencerede pişir. Karnını doyurur, içini de ısıtır."
+	]
+	"quest.000E217AF059B709.title": "Yolluk"
+	"quest.000E217AF059B709.quest_desc": [
+		"Elma ya da böğürtlen kurut, kabak çekirdeği ve kakaoyla karıştır."
+	]
+	"quest.4C664356E3D38257.title": "Askeri Kumanya"
+	"quest.4C664356E3D38257.quest_desc": [
+		"Bir askeri kumanya bul ya da kendin hazırla. Uzun seferlerin en iyi yemeği."
+	]
+	"quest.65B7FA725A0DC372.title": "Ocak"
+	"quest.65B7FA725A0DC372.quest_desc": [
+		"Bir ocak kur. Tencereni üstüne koy, ateşi söndürme derdin kalmasın."
+	]
+	"quest.67087E957F3FAE7D.title": "Tava"
+	"quest.67087E957F3FAE7D.quest_desc": [
+		"Bir tava edin. Pişirir, gerekirse kafaya da vurur."
+	]
+	"quest.1D50803BBBA802C7.title": "Salça Günü"
+	"quest.1D50803BBBA802C7.quest_desc": [
+		"Domates sosu pişir."
+	]
+	"quest.61FE039A702F7258.title": "Ev Yemeği"
+	"quest.61FE039A702F7258.quest_desc": [
+		"Sığır yahnisi pişir."
+	]
+	"chapter.5D16B7079A9B7EF6.title": "Mutfak"
+	"chapter.5D16B7079A9B7EF6.chapter_subtitle": [
+		"Konserveler bitince"
+	]
+	"quest.5F9A94A664BE92FC.title": "Işıkları Geri Getir"
+	"quest.5F9A94A664BE92FC.quest_desc": [
+		"Elektrik yok, fabrikalar sustu. Mekanik güçle başla: su çarkları, yel değirmenleri, dişliler."
+		"Sonunda petrol çıkarıp dizel motorlarla gerçek bir üs kuracaksın."
+		""
+		"&7Nether olmadığı için ateş kazanı (blaze burner) magma bloğuyla yapılıyor; kuvars için değirmen taşında diorit öğüt.&r"
+	]
+	"quest.61DCA1E73FCB0338.title": "Andezit Alaşımı"
+	"quest.61DCA1E73FCB0338.quest_desc": [
+		"8 andezit alaşımı yap. Create'in temel malzemesi."
+	]
+	"quest.7D63FB6F914E1314.title": "Dişliler"
+	"quest.7D63FB6F914E1314.quest_desc": [
+		"4 dişli yap."
+	]
+	"quest.0408F1D8E23D9EF1.title": "Su Çarkı"
+	"quest.0408F1D8E23D9EF1.quest_desc": [
+		"Bir su çarkı kur. İlk güç kaynağın."
+	]
+	"quest.191BF4DB5964DD6B.title": "Yel Değirmeni"
+	"quest.191BF4DB5964DD6B.quest_desc": [
+		"Bir yel değirmeni yatağı yap; yelkenlerle daha fazla güç üretirsin."
+	]
+	"quest.21A2C66628B5C73E.title": "Pres"
+	"quest.21A2C66628B5C73E.quest_desc": [
+		"Mekanik pres yap. Demir levha üretmek için gerekli."
+	]
+	"quest.4B79D7C0DA7262C4.title": "Sertleştirilmiş Demir"
+	"quest.4B79D7C0DA7262C4.quest_desc": [
+		"Demir ve üstü aletler artık elde yapılmıyor. Presin altına bir havza koy; içine 3 demir levha ve 1 kömür at. 4 sertleştirilmiş levha yap."
+	]
+	"quest.55E70A0F426EDED2.title": "Demir Çubuk"
+	"quest.55E70A0F426EDED2.quest_desc": [
+		"Sertleştirilmiş levhayı mekanik testereyle keserek 4 demir çubuk çıkar."
+	]
+	"quest.20874F6155949ACC.title": "İlk Demir Kazma"
+	"quest.20874F6155949ACC.quest_desc": [
+		"3 sertleştirilmiş levha ve 2 demir çubukla bir demir kazma yap. Kızıltaş, altın, çinko ve elmas için şart."
+	]
+	"quest.1816DE99287D2F57.title": "Kuvars"
+	"quest.1816DE99287D2F57.quest_desc": [
+		"Nether yok, kuvarsı başka yerden bulacaksın: değirmen taşında diorit öğüt ya da kırık telefonları geri dönüştür."
+	]
+	"quest.0F73A2B6B2973893.title": "Elektron Tüpü"
+	"quest.0F73A2B6B2973893.quest_desc": [
+		"Kuvars ve kızıltaştan gül kuvarsı yap, zımparayla cilala ve 2 elektron tüpü üret."
+	]
+	"quest.238B4813D06D0DEA.title": "Mekanik Üretici"
+	"quest.238B4813D06D0DEA.quest_desc": [
+		"3 mekanik üretici yap. Elmas aletler ve kırma çarkları yalnız bunlarla yapılır."
+	]
+	"quest.58D5D40477E8CE39.title": "Kırma Çarkları"
+	"quest.58D5D40477E8CE39.quest_desc": [
+		"Mekanik üreticilerle 2 kırma çarkı yap. Cevherleri katlar, dioritten çok daha fazla kuvars çıkarır."
+	]
+	"quest.7484082028C91450.title": "Karıştırıcı"
+	"quest.7484082028C91450.quest_desc": [
+		"Mekanik karıştırıcı ve havza kur."
+	]
+	"quest.60F82058518E3D90.title": "Ateş Kazanı"
+	"quest.60F82058518E3D90.quest_desc": [
+		"Boş kazanı magma bloğu, kömür bloğu ve çakmakla birleştir. Karıştırıcıyı ısıtır."
+	]
+	"quest.5578F710B524FC72.title": "Pirinç"
+	"quest.5578F710B524FC72.quest_desc": [
+		"Isıtılmış karıştırıcıda bakır ve çinkodan 8 pirinç külçesi üret."
+	]
+	"quest.1CA8AE26C75802FF.title": "Hassas Mekanizma"
+	"quest.1CA8AE26C75802FF.quest_desc": [
+		"Bir hassas mekanizma üret. İleri makinelerin kalbi."
+	]
+	"quest.57865D328CEC4622.title": "Petrol Arayıcı"
+	"quest.57865D328CEC4622.quest_desc": [
+		"Petrol arayıcı yap ve yerin altında ham petrol olan bir bölge bul."
+	]
+	"quest.150395841900E9F6.title": "Petrol Kuyusu"
+	"quest.150395841900E9F6.quest_desc": [
+		"Bir petrol kuyusu kur ve ham petrol çıkar."
+	]
+	"quest.01750DBA91F67F8E.title": "Rafineri"
+	"quest.01750DBA91F67F8E.quest_desc": [
+		"Damıtma kulesi kur ve ham petrolü dizele çevir."
+	]
+	"quest.50DA6BD6E2E2B4BB.title": "Dizel Motor"
+	"quest.50DA6BD6E2E2B4BB.quest_desc": [
+		"Bir dizel motor çalıştır. Artık üssün kendi gücüne sahip."
+	]
+	"quest.129E3275652DCAF2.title": "Mekanik El"
+	"quest.129E3275652DCAF2.quest_desc": [
+		"Bir deployer yap. Senin yerine çalışan bir el."
+	]
+	"quest.3A68F4BCF9DDB2D7.title": "Matkap"
+	"quest.3A68F4BCF9DDB2D7.quest_desc": [
+		"Mekanik matkap yap. Yapılardaki bazı blokları kırsa da eşya düşürmez; gerçek maden kaz."
+	]
+	"quest.58D07D6A2FE42104.title": "Sağlam Levha"
+	"quest.58D07D6A2FE42104.quest_desc": [
+		"Bir sağlam levha üret. Ağır silahlar ve netherite bunu ister."
+	]
+	"quest.02D55492BC2DF06A.title": "Raylar"
+	"quest.02D55492BC2DF06A.quest_desc": [
+		"16 ray yap."
+	]
+	"quest.024A9E436A5C7C2E.title": "Son Tren"
+	"quest.024A9E436A5C7C2E.quest_desc": [
+		"Bir tren istasyonu kur. Üsler arası en güvenli yol."
+	]
+	"quest.4556784932920E54.title": "Otomatik Mutfak"
+	"quest.4556784932920E54.quest_desc": [
+		"Bir dilimleyici kur ve mutfağı makineye bırak."
+	]
+	"chapter.3D4BB1C224E6037F.title": "Yeniden İnşa"
+	"chapter.3D4BB1C224E6037F.chapter_subtitle": [
+		"Medeniyeti yeniden ayağa kaldır"
+	]
+	"quest.1BDD57DC28A845F3.title": "Sırt Çantası"
+	"quest.1BDD57DC28A845F3.quest_desc": [
+		"Bir sırt çantası yap. Yağmaya çıkarken hayat kurtarır."
+	]
+	"quest.1658020E6A33F7F7.title": "Bakır Çanta"
+	"quest.1658020E6A33F7F7.quest_desc": [
+		"Çantanı bakırla geliştir."
+	]
+	"quest.2330EEFACDAE3D14.title": "Demir Çanta"
+	"quest.2330EEFACDAE3D14.quest_desc": [
+		"Çantanı demirle geliştir."
+	]
+	"quest.01FC3FA8CEFC8AF7.title": "Toplama Eklentisi"
+	"quest.01FC3FA8CEFC8AF7.quest_desc": [
+		"Yerdeki eşyaları doğrudan çantaya alan eklentiyi yap."
+	]
+	"quest.29BA27F4C47D9AE8.title": "Beslenme Eklentisi"
+	"quest.29BA27F4C47D9AE8.quest_desc": [
+		"Acıkınca çantadan otomatik yemek yediren eklentiyi yap."
+	]
+	"quest.55D34F1DB6703CF3.title": "Gelişmiş Varil"
+	"quest.55D34F1DB6703CF3.quest_desc": [
+		"Üssün için geliştirilebilir bir varil yap."
+	]
+	"quest.00FBADE66510AB15.title": "Depo Kontrolcüsü"
+	"quest.00FBADE66510AB15.quest_desc": [
+		"Bütün depolarını tek yerden yönetmek için bir kontrolcü kur."
+	]
+	"quest.71166C4D7E5F56A0.title": "Altın Çanta"
+	"quest.71166C4D7E5F56A0.quest_desc": [
+		"Çantanı altınla geliştir."
+	]
+	"quest.46C46BF497ADDCBE.title": "Elmas Çanta"
+	"quest.46C46BF497ADDCBE.quest_desc": [
+		"Çantanı elmasla geliştir."
+	]
+	"quest.20606950715BE8C2.title": "Son Çanta"
+	"quest.20606950715BE8C2.quest_desc": [
+		"Elmas çantanı demirci masasında sertleştirilmiş levha ve netherite külçesiyle yükselt."
+	]
+	"quest.18EBF44CDDC0BBA9.title": "Mıknatıs"
+	"quest.18EBF44CDDC0BBA9.quest_desc": [
+		"Eşyaları sana çeken mıknatıs eklentisini yap. Ender incisi zombilerden düşer."
+	]
+	"quest.797F6CBFEF335503.title": "Daha Çok Yer"
+	"quest.797F6CBFEF335503.quest_desc": [
+		"İlk yığın yükseltmesini yap."
+	]
+	"quest.53D03C0A748CB803.title": "Cep Atölyesi"
+	"quest.53D03C0A748CB803.quest_desc": [
+		"Çantana üretim eklentisi tak."
+	]
+	"quest.74ABF2420E20DA5B.title": "Tecrübe Deposu"
+	"quest.74ABF2420E20DA5B.quest_desc": [
+		"Tecrübe pompası yap ve seviyeni çantada sakla."
+	]
+	"quest.02063F74852C295F.title": "Demir Varil"
+	"quest.02063F74852C295F.quest_desc": [
+		"Varilini demire yükselt."
+	]
+	"quest.1B4F0647260C594B.title": "Bağlı Depo"
+	"quest.1B4F0647260C594B.quest_desc": [
+		"Uzaktaki depoları bağlamak için bir depo bağlantısı yap."
+	]
+	"chapter.016EF14EE7206FBD.title": "Depolama"
+	"chapter.016EF14EE7206FBD.chapter_subtitle": [
+		"Taşıyabildiğin kadar"
+	]
+	"quest.1238C97C9B58606E.title": "Bir Çatı Altı"
+	"quest.1238C97C9B58606E.quest_desc": [
+		"Baskınlar artık günün her saatinde gelebilir ve uyuyarak atlatılmaz. Kendine savunulabilir bir yer seç."
+		""
+		"Okuduysan işaretle."
+	]
+	"quest.00A50086900A6398.title": "Uyku Tulumu"
+	"quest.00A50086900A6398.quest_desc": [
+		"Gri bir uyku tulumu yap. Yolda nerede olursan ol uyursun."
+	]
+	"quest.120A2B372A03D2A8.title": "Koğuş"
+	"quest.120A2B372A03D2A8.quest_desc": [
+		"Bir ranza yap. Ekip büyüyor."
+	]
+	"quest.2A189F7F3520815A.title": "Işık Olsun"
+	"quest.2A189F7F3520815A.quest_desc": [
+		"Bir jeneratör edin."
+	]
+	"quest.2A2A31E894B22492.title": "Işıldak"
+	"quest.2A2A31E894B22492.quest_desc": [
+		"Bir ışıldak kur."
+	]
+	"quest.24C38C8710867C99.title": "Gözüm Üstünde"
+	"quest.24C38C8710867C99.quest_desc": [
+		"Bir güvenlik kamerası edin."
+	]
+	"quest.444180D20689063D.title": "Kimse Var mı?"
+	"quest.444180D20689063D.quest_desc": [
+		"Bir telsiz istasyonu kur."
+	]
+	"quest.24B6CA697A4CE5C5.title": "Pencereler"
+	"quest.24B6CA697A4CE5C5.quest_desc": [
+		"4 tahta barikat yap."
+	]
+	"quest.448F9D0D6416CED5.title": "Dikenli Tel"
+	"quest.448F9D0D6416CED5.quest_desc": [
+		"8 dikenli tel yap. Zombileri yavaşlatır."
+	]
+	"quest.27DA33F1AFEF3B9D.title": "Siper"
+	"quest.27DA33F1AFEF3B9D.quest_desc": [
+		"8 kum torbası yap."
+	]
+	"quest.0FF936EAD9ACABC9.title": "Dikkatli Bas"
+	"quest.0FF936EAD9ACABC9.quest_desc": [
+		"Bir ayı kapanı kur."
+	]
+	"quest.02BBAC6A562F1B89.title": "Dikenli Karşılama"
+	"quest.02BBAC6A562F1B89.quest_desc": [
+		"2 dikenli varil yap."
+	]
+	"quest.458FFD18F2A84E4E.title": "Kirpi"
+	"quest.458FFD18F2A84E4E.quest_desc": [
+		"Bir çelik engel (kirpi) yap."
+	]
+	"quest.21673F66EBC13213.title": "Ağır Makineli"
+	"quest.21673F66EBC13213.quest_desc": [
+		"Üssüne bir makineli taret kur."
+	]
+	"quest.02811ED3F00C1AE6.title": "Son Kale"
+	"quest.02811ED3F00C1AE6.quest_desc": [
+		"Bir uçaksavar kur. Artık sen onlara baskın yap."
+	]
+	"chapter.43C55FFFE5CCFC48.title": "Üs ve Savunma"
+	"chapter.43C55FFFE5CCFC48.chapter_subtitle": [
+		"Duvarların arkasında"
+	]
+	"quest.3F5BACEBAD3D99E4.title": "Sarı Tabela"
+	"quest.3F5BACEBAD3D99E4.quest_desc": [
+		"Radyasyonlu bölgeler: nükleer tesis, Kara Saha, atık deposu ve hurdalık."
+		""
+		"Oralardaki sandık ve dolaplarda nadiren &6netherite hurdası&r çıkar. Juggernaut takımı için şart."
+	]
+	"quest.7593F941488A6817.title": "Tık Tık Tık"
+	"quest.7593F941488A6817.quest_desc": [
+		"Bir radyasyon ölçer edin."
+	]
+	"quest.22628E784D4EFE62.title": "İyot"
+	"quest.22628E784D4EFE62.quest_desc": [
+		"3 iyot hapı biriktir."
+	]
+	"quest.3186112B5820813D.title": "İkinci Deri"
+	"quest.3186112B5820813D.quest_desc": [
+		"Anti-radyasyon takımını tamamla. Çevredeki radyasyon sana işlemez."
+	]
+	"quest.60A592A6A18BED39.title": "Parlayan Hurda"
+	"quest.60A592A6A18BED39.quest_desc": [
+		"Radyasyonlu bir bölgede ilk netherite hurdanı bul."
+	]
+	"quest.03136DBAA11BFD2E.title": "Kıyamet Metali"
+	"quest.03136DBAA11BFD2E.quest_desc": [
+		"4 hurda ve 4 altın külçeyle bir netherite külçesi yap."
+	]
+	"quest.39CF8377BF418B5A.title": "Sekiz Külçe"
+	"quest.39CF8377BF418B5A.quest_desc": [
+		"8 netherite külçesi biriktir: tam bir Juggernaut takımına yeter."
+	]
+	"quest.58B0A73AA032F0B5.title": "Eski Dünyanın İnadı"
+	"quest.58B0A73AA032F0B5.quest_desc": [
+		"Mekanik üreticilerle bir netherite kazma yap."
+	]
+	"quest.701547823B09DD90.title": "Sızan Variller"
+	"quest.701547823B09DD90.quest_desc": [
+		"Bir atık deposuna gir."
+	]
+	"quest.4E202C3D72EA7204.title": "Reaktör"
+	"quest.4E202C3D72EA7204.quest_desc": [
+		"Nükleer tesise gir."
+	]
+	"quest.3D4AEA0F06CD818F.title": "En Derin"
+	"quest.3D4AEA0F06CD818F.quest_desc": [
+		"Kara Saha'ya in."
+	]
+	"chapter.0D8F24E4348013C2.title": "Radyasyon"
+	"chapter.0D8F24E4348013C2.chapter_subtitle": [
+		"Kimsenin dönmediği yerler"
+	]
+}

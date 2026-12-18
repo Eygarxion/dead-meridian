@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/park_map_board",
+    "particle": "deadmeridian:block/decor/park_map_board"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8.0,
+        7.6
+      ],
+      "to": [
+        16,
+        16,
+        8.8
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.9375,
+            7.3125,
+            3.9375,
+            8.3125
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            7.8125,
+            7.3125,
+            9.8125,
+            8.3125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            7.8125,
+            10.375,
+            9.8125,
+            10.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        9.0,
+        7.5
+      ],
+      "to": [
+        16,
+        16,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5625,
+            3.5625,
+            7.5625,
+            5.3125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

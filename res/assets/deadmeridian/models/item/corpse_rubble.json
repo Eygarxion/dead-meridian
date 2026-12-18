@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_rubble",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -2.04,
+        1.47,
+        0
+      ],
+      "scale": [
+        0.412,
+        0.412,
+        0.412
+      ]
+    }
+  }
+}

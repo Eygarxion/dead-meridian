@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/dead_cow"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/dead_cow",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/dead_cow",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/dead_cow",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/dead_cow_part"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/dead_cow_part",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/dead_cow_part",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/dead_cow_part",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "deadmeridian:block/dead_cow_part"
+    },
+    "facing=east,part=2": {
+      "model": "deadmeridian:block/dead_cow_part",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "deadmeridian:block/dead_cow_part",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "deadmeridian:block/dead_cow_part",
+      "y": 270
+    }
+  }
+}

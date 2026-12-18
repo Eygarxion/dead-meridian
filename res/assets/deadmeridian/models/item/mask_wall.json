@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/mask_wall",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.14,
+        -1.7,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

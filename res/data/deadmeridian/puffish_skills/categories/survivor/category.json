@@ -1,0 +1,19 @@
+{
+  "title": {
+    "translate": "skill.deadmeridian.category"
+  },
+  "description": {
+    "translate": "skill.deadmeridian.category.desc"
+  },
+  "icon": {
+    "type": "texture",
+    "data": {
+      "texture": "deadmeridian:textures/gui/skills/category.png"
+    }
+  },
+  "background": "deadmeridian:textures/gui/skills_background.png",
+  "unlocked_by_default": true,
+  "exclusive_root": false,
+  "spent_points_limit": 30,
+  "erase_on_death": false
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/brood_egg_husks"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/brood_egg_husks",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/brood_egg_husks",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/brood_egg_husks",
+      "y": 270
+    }
+  }
+}

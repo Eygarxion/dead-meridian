@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "c_melee",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 5
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:machete",
+    "count": 1
+  }
+}

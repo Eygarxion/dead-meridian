@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/hanging_brood_sac"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/hanging_brood_sac",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/hanging_brood_sac",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/hanging_brood_sac",
+      "y": 270
+    }
+  }
+}

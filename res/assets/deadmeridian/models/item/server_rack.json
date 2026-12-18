@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/server_rack",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.14,
+        -2.91,
+        0
+      ],
+      "scale": [
+        0.43,
+        0.43,
+        0.43
+      ]
+    }
+  }
+}

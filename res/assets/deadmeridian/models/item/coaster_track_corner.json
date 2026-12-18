@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/coaster_track_corner",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.581,
+        0.581,
+        0.581
+      ]
+    }
+  }
+}

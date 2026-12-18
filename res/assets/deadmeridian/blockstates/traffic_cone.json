@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/traffic_cone"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/traffic_cone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/traffic_cone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/traffic_cone",
+      "y": 270
+    }
+  }
+}

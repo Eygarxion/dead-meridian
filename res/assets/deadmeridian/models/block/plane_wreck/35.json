@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/plane_wreck",
+    "particle": "deadmeridian:block/plane_wreck"
+  },
+  "elements": []
+}

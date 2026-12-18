@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "deadmeridian:metal_panel"
+  },
+  "result": {
+    "id": "deadmeridian:ride_beam_white",
+    "count": 1
+  }
+}

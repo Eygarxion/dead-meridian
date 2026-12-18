@@ -1,0 +1,70 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/loudspeaker_pole",
+    "particle": "deadmeridian:block/decor/loudspeaker_pole"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0.0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.125,
+            7.625,
+            0.875,
+            11.625
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            1.125,
+            7.625,
+            1.875,
+            11.625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            7.625,
+            2.875,
+            11.625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.125,
+            7.625,
+            3.875,
+            11.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            7.75,
+            13.625,
+            8.5,
+            14.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

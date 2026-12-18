@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/missile",
+    "particle": "deadmeridian:block/decor/missile"
+  },
+  "elements": [
+    {
+      "from": [
+        14.0,
+        0,
+        14.0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.23438,
+            0.32812,
+            1.29688,
+            0.82812
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1.98438,
+            0.32812,
+            2.04688,
+            0.82812
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

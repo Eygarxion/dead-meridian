@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "deadmeridian:concrete_panel"
+    },
+    {
+      "item": "deadmeridian:concrete_panel"
+    },
+    {
+      "item": "minecraft:yellow_dye"
+    },
+    {
+      "item": "minecraft:black_dye"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:concrete_panel_hazard",
+    "count": 2
+  }
+}

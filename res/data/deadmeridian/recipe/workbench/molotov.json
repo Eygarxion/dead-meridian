@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "d_explosives",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 2
+    },
+    {
+      "item": "minecraft:string",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:molotov",
+    "count": 2
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/lab_console_broken",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.46,
+        -2.04,
+        0
+      ],
+      "scale": [
+        0.523,
+        0.523,
+        0.523
+      ]
+    }
+  }
+}

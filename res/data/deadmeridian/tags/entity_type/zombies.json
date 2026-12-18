@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "deadmeridian:swollen",
+    "deadmeridian:prowler",
+    "deadmeridian:screamer",
+    "deadmeridian:abomination",
+    "deadmeridian:runner",
+    "deadmeridian:blind",
+    "deadmeridian:crawler",
+    "deadmeridian:turned",
+    "deadmeridian:bulwark",
+    "deadmeridian:spitter",
+    "deadmeridian:snare",
+    "deadmeridian:drifter",
+    "deadmeridian:meltdown",
+    "deadmeridian:runaway",
+    "deadmeridian:brood_mother",
+    "deadmeridian:subject_zero"
+  ]
+}

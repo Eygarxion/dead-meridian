@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/bunting",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.34,
+        -3.43,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/infected_roots"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/infected_roots",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/infected_roots",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/infected_roots",
+      "y": 270
+    }
+  }
+}

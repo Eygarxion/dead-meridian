@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "deadmeridian:coaster_track"
+    },
+    {
+      "item": "deadmeridian:coaster_track"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:coaster_track_slope",
+    "count": 1
+  }
+}

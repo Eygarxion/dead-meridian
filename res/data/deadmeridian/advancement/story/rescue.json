@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:story/root",
+  "display": {
+    "icon": {
+      "id": "deadmeridian:engagement_ring"
+    },
+    "title": {
+      "translate": "advancements.deadmeridian.story.rescue.title"
+    },
+    "description": {
+      "translate": "advancements.deadmeridian.story.rescue.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

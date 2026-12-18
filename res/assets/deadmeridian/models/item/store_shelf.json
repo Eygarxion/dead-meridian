@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/store_shelf",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.49,
+        -3.21,
+        0
+      ],
+      "scale": [
+        0.457,
+        0.457,
+        0.457
+      ]
+    }
+  }
+}

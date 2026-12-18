@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/water_jugs"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/water_jugs",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/water_jugs",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/water_jugs",
+      "y": 270
+    }
+  }
+}

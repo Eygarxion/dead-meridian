@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/stool"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/stool",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/stool",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/stool",
+      "y": 270
+    }
+  }
+}

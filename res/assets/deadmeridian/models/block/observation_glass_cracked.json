@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "deadmeridian:block/observation_glass_cracked"
+  },
+  "render_type": "minecraft:translucent"
+}

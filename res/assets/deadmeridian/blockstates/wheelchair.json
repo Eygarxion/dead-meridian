@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/wheelchair"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/wheelchair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/wheelchair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/wheelchair",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/aa_gun_full",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -2.34,
+        -0.62,
+        0
+      ],
+      "scale": [
+        0.413,
+        0.413,
+        0.413
+      ]
+    }
+  }
+}

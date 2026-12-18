@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/broken_lcd_tv"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/broken_lcd_tv",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/broken_lcd_tv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/broken_lcd_tv",
+      "y": 270
+    }
+  }
+}

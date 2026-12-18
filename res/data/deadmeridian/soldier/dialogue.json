@@ -1,0 +1,253 @@
+{
+ "combat": {
+  "contact": [
+   [
+    [
+     0,
+     "contact0_0"
+    ],
+    [
+     1,
+     "contact0_1"
+    ]
+   ],
+   [
+    [
+     0,
+     "contact1_0"
+    ],
+    [
+     1,
+     "contact1_1"
+    ]
+   ]
+  ],
+  "spot": [
+   [
+    [
+     0,
+     "spot0_0"
+    ],
+    [
+     1,
+     "spot0_1"
+    ]
+   ]
+  ],
+  "ally_down": [
+   [
+    [
+     0,
+     "ally_down0_0"
+    ]
+   ],
+   [
+    [
+     0,
+     "ally_down1_0"
+    ]
+   ]
+  ],
+  "reload": [
+   [
+    [
+     0,
+     "reload0_0"
+    ]
+   ],
+   [
+    [
+     0,
+     "reload1_0"
+    ]
+   ]
+  ],
+  "lost": [
+   [
+    [
+     0,
+     "lost0_0"
+    ],
+    [
+     1,
+     "lost0_1"
+    ]
+   ]
+  ],
+  "zombies": [
+   [
+    [
+     0,
+     "zombies0_0"
+    ],
+    [
+     1,
+     "zombies0_1"
+    ]
+   ]
+  ],
+  "retreat": [
+   [
+    [
+     0,
+     "retreat0_0"
+    ]
+   ]
+  ],
+  "victory": [
+   [
+    [
+     0,
+     "victory0_0"
+    ],
+    [
+     1,
+     "victory0_1"
+    ]
+   ]
+  ]
+ },
+ "talk": [
+  [
+   [
+    0,
+    "talk0_0"
+   ],
+   [
+    1,
+    "talk0_1"
+   ]
+  ],
+  [
+   [
+    0,
+    "talk1_0"
+   ],
+   [
+    1,
+    "talk1_1"
+   ],
+   [
+    0,
+    "talk1_2"
+   ]
+  ],
+  [
+   [
+    0,
+    "talk2_0"
+   ],
+   [
+    1,
+    "talk2_1"
+   ]
+  ],
+  [
+   [
+    0,
+    "talk3_0"
+   ],
+   [
+    1,
+    "talk3_1"
+   ]
+  ],
+  [
+   [
+    0,
+    "talk4_0"
+   ],
+   [
+    1,
+    "talk4_1"
+   ],
+   [
+    2,
+    "talk4_2"
+   ]
+  ],
+  [
+   [
+    0,
+    "talk5_0"
+   ],
+   [
+    1,
+    "talk5_1"
+   ]
+  ],
+  [
+   [
+    0,
+    "talk6_0"
+   ],
+   [
+    1,
+    "talk6_1"
+   ]
+  ]
+ ],
+ "mumble": [
+  "mumble0",
+  "mumble1",
+  "mumble2",
+  "mumble3",
+  "mumble4"
+ ],
+ "duration": {
+  "chat2": 79,
+  "victory0_1": 19,
+  "talk3_1": 28,
+  "mumble3": 65,
+  "mumble2": 48,
+  "talk4_2": 65,
+  "mumble4": 54,
+  "greet1": 63,
+  "talk4_0": 51,
+  "mumble1": 26,
+  "chat3": 79,
+  "contact0_0": 39,
+  "talk1_0": 24,
+  "chat0": 80,
+  "spot0_0": 46,
+  "lost0_0": 25,
+  "talk0_1": 54,
+  "retreat0_0": 57,
+  "talk2_0": 32,
+  "hostile1": 48,
+  "contact1_0": 46,
+  "talk1_1": 44,
+  "victory0_0": 26,
+  "talk3_0": 68,
+  "reload1_0": 19,
+  "pain2": 28,
+  "talk4_1": 30,
+  "talk2_1": 60,
+  "contact0_1": 28,
+  "reload0_0": 28,
+  "spot0_1": 30,
+  "greet0": 59,
+  "hostile0": 54,
+  "pain0": 39,
+  "contact1_1": 43,
+  "pain1": 43,
+  "talk1_2": 41,
+  "talk0_0": 33,
+  "zombies0_1": 27,
+  "lost0_1": 28,
+  "zombies0_0": 37,
+  "ally_down1_0": 56,
+  "mumble0": 28,
+  "ally_down0_0": 39,
+  "chat1": 63,
+  "talk5_0": 114,
+  "talk5_1": 92,
+  "talk6_0": 75,
+  "talk6_1": 87
+ },
+ "player": {
+  "greet": 2,
+  "chat": 4,
+  "hostile": 2
+ }
+}

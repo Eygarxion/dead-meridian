@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "deadmeridian:can_opener"
+    },
+    {
+      "item": "deadmeridian:canned_tomato_soup"
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:opened_tomato_soup",
+    "count": 1
+  }
+}

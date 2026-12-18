@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "deadmeridian:item/vehicle/sedan_burnt"
+  }
+}

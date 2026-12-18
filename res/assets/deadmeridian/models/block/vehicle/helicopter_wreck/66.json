@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/helicopter_wreck",
+    "particle": "deadmeridian:block/vehicle/helicopter_wreck"
+  },
+  "elements": [
+    {
+      "from": [
+        14.0,
+        7.0,
+        0
+      ],
+      "to": [
+        16,
+        8.5,
+        4.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.71875,
+            12.25,
+            10.84375,
+            12.34375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            13.90625,
+            12.25,
+            14.15625,
+            12.34375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            1.84375,
+            10.59375,
+            1.96875,
+            10.84375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.15625,
+            10.46875,
+            3.28125,
+            10.71875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

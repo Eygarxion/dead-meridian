@@ -1,0 +1,14 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "a_materials",
+  "ingredients": [
+    {
+      "item": "deadmeridian:kevlar_fiber",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:kevlar_fabric",
+    "count": 1
+  }
+}

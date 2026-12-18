@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:story/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.deadmeridian.story.challenge_spitter.title"
+    },
+    "description": {
+      "translate": "advancements.deadmeridian.story.challenge_spitter.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

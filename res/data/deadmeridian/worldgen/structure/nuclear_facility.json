@@ -1,0 +1,35 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:nuclear/start",
+  "size": 6,
+  "max_distance_from_center": 100,
+  "max_slope": 3,
+  "floor_offset": 1,
+  "surface_margin": 4,
+  "distribution": {
+    "family": "nuclear_facility",
+    "category": "boss",
+    "rarity": "rare",
+    "extent": 101,
+    "family_spacing": 3000,
+    "terrain": "flat",
+    "loot": "boss_cache",
+    "radiation": 3,
+    "story": true,
+    "boss": "meltdown",
+    "variants": 100,
+    "surface_extent": 33
+  },
+  "population": {
+    "min": 24,
+    "max": 36,
+    "active_cap": 22,
+    "specials": 1.5,
+    "vertical_bias": 1.0,
+    "respawn_days": 5.0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/pipe_joint"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/pipe_joint",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/pipe_joint",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/pipe_joint",
+      "y": 270
+    }
+  }
+}

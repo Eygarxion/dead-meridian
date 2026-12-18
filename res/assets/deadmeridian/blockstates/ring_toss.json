@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/ring_toss"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/ring_toss",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/ring_toss",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/ring_toss",
+      "y": 270
+    }
+  }
+}

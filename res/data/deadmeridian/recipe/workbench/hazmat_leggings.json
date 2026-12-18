@@ -1,0 +1,26 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "b_armor_hazmat",
+  "ingredients": [
+    {
+      "item": "deadmeridian:kevlar_fabric",
+      "count": 2
+    },
+    {
+      "item": "deadmeridian:aramid_polymer",
+      "count": 3
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 3
+    },
+    {
+      "item": "minecraft:yellow_dye",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:hazmat_leggings",
+    "count": 1
+  }
+}

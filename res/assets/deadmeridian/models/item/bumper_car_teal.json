@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/bumper_car_teal",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        -2.85,
+        0
+      ],
+      "scale": [
+        0.411,
+        0.411,
+        0.411
+      ]
+    }
+  }
+}

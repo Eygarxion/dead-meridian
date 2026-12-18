@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/grow_bed"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/grow_bed",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/grow_bed",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/grow_bed",
+      "y": 270
+    }
+  }
+}

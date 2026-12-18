@@ -1,0 +1,192 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "deadmeridian:block/shell_casings_1"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 270
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "deadmeridian:block/shell_casings_1"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 270
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "deadmeridian:block/shell_casings_1"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 270
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "deadmeridian:block/shell_casings_1"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3"
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/shell_casings_3",
+    "y": 270
+   }
+  ]
+ }
+}

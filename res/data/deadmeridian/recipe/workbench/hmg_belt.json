@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "f_ammo",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:hmg_belt",
+    "count": 1
+  }
+}

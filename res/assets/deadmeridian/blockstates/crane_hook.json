@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/crane_hook"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/crane_hook",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/crane_hook",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/crane_hook",
+      "y": 270
+    }
+  }
+}

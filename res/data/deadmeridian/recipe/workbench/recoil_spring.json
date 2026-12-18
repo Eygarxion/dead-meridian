@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_armor_effect",
+  "ingredients": [
+    {
+      "item": "minecraft:piston",
+      "count": 1
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "item": "deadmeridian:kevlar_fabric",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:recoil_spring",
+    "count": 1
+  }
+}

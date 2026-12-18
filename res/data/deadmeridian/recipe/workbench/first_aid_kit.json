@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "g_medical",
+  "ingredients": [
+    {
+      "item": "deadmeridian:bandage",
+      "count": 3
+    },
+    {
+      "item": "deadmeridian:painkillers",
+      "count": 1
+    },
+    {
+      "item": "deadmeridian:torn_cloth",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:first_aid_kit",
+    "count": 1
+  }
+}

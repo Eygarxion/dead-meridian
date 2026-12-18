@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "deadmeridian:block/industrial_pipe"
+    },
+    "axis=z": {
+      "model": "deadmeridian:block/industrial_pipe",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "deadmeridian:block/industrial_pipe",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

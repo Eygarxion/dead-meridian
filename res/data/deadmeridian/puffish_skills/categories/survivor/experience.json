@@ -1,0 +1,94 @@
+{
+  "level_limit": 30,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "60 + 6 * level ^ 2"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:kill_entity",
+      "data": {
+        "variables": {
+          "is_zombie": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "get_type"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "#deadmeridian:zombies"
+                }
+              }
+            ]
+          },
+          "is_bandit": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "get_type"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "deadmeridian:bandit"
+                }
+              }
+            ]
+          },
+          "is_soldier": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "get_type"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "deadmeridian:soldier"
+                }
+              }
+            ]
+          },
+          "max_health": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "get_max_health"
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "is_zombie",
+            "expression": "max(1, floor(max_health / 25))"
+          },
+          {
+            "condition": "is_bandit",
+            "expression": "3"
+          },
+          {
+            "condition": "is_soldier",
+            "expression": "4"
+          }
+        ],
+        "anti_farming": {
+          "limit_per_chunk": 40,
+          "reset_after_seconds": 600
+        }
+      }
+    }
+  ]
+}

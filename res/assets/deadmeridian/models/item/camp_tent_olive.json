@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/camp_tent_olive_item",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        -0.0,
+        0
+      ],
+      "scale": [
+        0.513,
+        0.513,
+        0.513
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/school_bus_burnt",
+    "particle": "deadmeridian:block/vehicle/school_bus_burnt"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12.0,
+        0
+      ],
+      "to": [
+        16,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.42188,
+            7.67188,
+            0.92188,
+            7.73438
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.42188,
+            3.89062,
+            0.92188,
+            4.39062
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.76562,
+            0.01562,
+            2.26562,
+            0.51563
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        16,
+        12.0,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.23438,
+            0.01562,
+            6.73438,
+            0.39062
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            7.57812,
+            0.01562,
+            8.07812,
+            0.39062
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.85938,
+            7.76562,
+            13.35938,
+            7.8125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

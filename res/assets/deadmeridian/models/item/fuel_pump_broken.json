@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/fuel_pump_broken",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.63,
+        -2.6,
+        0
+      ],
+      "scale": [
+        0.433,
+        0.433,
+        0.433
+      ]
+    }
+  }
+}

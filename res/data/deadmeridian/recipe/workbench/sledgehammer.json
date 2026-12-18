@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "c_melee",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_block",
+      "count": 2
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 4
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:sledgehammer",
+    "count": 1
+  }
+}

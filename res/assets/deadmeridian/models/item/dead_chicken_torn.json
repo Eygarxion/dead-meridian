@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/dead_chicken_torn",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.577,
+        0.577,
+        0.577
+      ]
+    }
+  }
+}

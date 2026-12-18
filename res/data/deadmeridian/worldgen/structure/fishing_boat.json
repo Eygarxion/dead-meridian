@@ -1,0 +1,23 @@
+{
+  "type": "deadmeridian:afloat",
+  "biomes": "#deadmeridian:has_structure/sea",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:sea/fishing_boat",
+  "draft": 2,
+  "clearance": 24,
+  "min_depth": 5,
+  "distribution": {
+    "family": "fishing_boat",
+    "category": "micro",
+    "rarity": "common",
+    "extent": 13,
+    "family_spacing": 240,
+    "terrain": "any",
+    "exempt": [
+      "budget",
+      "guarantee"
+    ]
+  }
+}

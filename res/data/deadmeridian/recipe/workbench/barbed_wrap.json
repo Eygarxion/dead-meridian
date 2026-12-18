@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "u_armor_effect",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:string",
+      "count": 3
+    },
+    {
+      "item": "minecraft:flint",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:barbed_wrap",
+    "count": 1
+  }
+}

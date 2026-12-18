@@ -1,0 +1,26 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "b_armor_night",
+  "ingredients": [
+    {
+      "item": "deadmeridian:kevlar_fabric",
+      "count": 3
+    },
+    {
+      "item": "deadmeridian:ballistic_plate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    },
+    {
+      "item": "minecraft:black_dye",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:night_leggings",
+    "count": 1
+  }
+}

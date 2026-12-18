@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/mascot_statue",
+    "particle": "deadmeridian:block/decor/mascot_statue"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2.0,
+        0
+      ],
+      "to": [
+        5.0,
+        16,
+        1.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.90625,
+            0.53125,
+            7.21875,
+            1.40625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            13.59375,
+            0.53125,
+            13.65625,
+            1.40625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.03125,
+            3.03125,
+            5.34375,
+            3.09375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

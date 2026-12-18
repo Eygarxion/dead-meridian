@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_hazmat",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.08,
+        -2.41,
+        0
+      ],
+      "scale": [
+        0.457,
+        0.457,
+        0.457
+      ]
+    }
+  }
+}

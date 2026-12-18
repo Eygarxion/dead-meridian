@@ -1,0 +1,336 @@
+{
+ "width": 128,
+ "height": 64,
+ "cubes": [
+  {
+   "part": "right_leg",
+   "index": 0,
+   "w": 3,
+   "h": 11,
+   "d": 3,
+   "mirror": false,
+   "size": [
+    12,
+    14
+   ],
+   "u": 78,
+   "v": 0
+  },
+  {
+   "part": "right_shin",
+   "index": 0,
+   "w": 3,
+   "h": 10,
+   "d": 3,
+   "mirror": false,
+   "size": [
+    12,
+    13
+   ],
+   "u": 90,
+   "v": 0
+  },
+  {
+   "part": "right_shin",
+   "index": 1,
+   "w": 3,
+   "h": 2,
+   "d": 4,
+   "mirror": false,
+   "size": [
+    14,
+    6
+   ],
+   "u": 22,
+   "v": 17
+  },
+  {
+   "part": "left_leg",
+   "index": 0,
+   "w": 3,
+   "h": 11,
+   "d": 3,
+   "mirror": true,
+   "size": [
+    12,
+    14
+   ],
+   "u": 78,
+   "v": 0,
+   "shared": true
+  },
+  {
+   "part": "left_shin",
+   "index": 0,
+   "w": 3,
+   "h": 10,
+   "d": 3,
+   "mirror": true,
+   "size": [
+    12,
+    13
+   ],
+   "u": 90,
+   "v": 0,
+   "shared": true
+  },
+  {
+   "part": "left_shin",
+   "index": 1,
+   "w": 3,
+   "h": 2,
+   "d": 4,
+   "mirror": true,
+   "size": [
+    14,
+    6
+   ],
+   "u": 22,
+   "v": 17,
+   "shared": true
+  },
+  {
+   "part": "hips",
+   "index": 0,
+   "w": 8,
+   "h": 4,
+   "d": 5,
+   "mirror": false,
+   "size": [
+    26,
+    9
+   ],
+   "u": 102,
+   "v": 0
+  },
+  {
+   "part": "torso",
+   "index": 0,
+   "w": 8,
+   "h": 12,
+   "d": 5,
+   "mirror": false,
+   "size": [
+    26,
+    17
+   ],
+   "u": 0,
+   "v": 0
+  },
+  {
+   "part": "torso",
+   "index": 1,
+   "w": 2,
+   "h": 2,
+   "d": 1,
+   "mirror": false,
+   "size": [
+    6,
+    3
+   ],
+   "u": 48,
+   "v": 17
+  },
+  {
+   "part": "torso",
+   "index": 2,
+   "w": 2,
+   "h": 2,
+   "d": 1,
+   "mirror": false,
+   "size": [
+    6,
+    3
+   ],
+   "u": 54,
+   "v": 17
+  },
+  {
+   "part": "torso",
+   "index": 3,
+   "w": 2,
+   "h": 2,
+   "d": 1,
+   "mirror": false,
+   "size": [
+    6,
+    3
+   ],
+   "u": 60,
+   "v": 17
+  },
+  {
+   "part": "head",
+   "index": 0,
+   "w": 7,
+   "h": 7,
+   "d": 7,
+   "mirror": false,
+   "size": [
+    28,
+    14
+   ],
+   "u": 50,
+   "v": 0
+  },
+  {
+   "part": "jaw",
+   "index": 0,
+   "w": 6,
+   "h": 2,
+   "d": 5,
+   "mirror": false,
+   "size": [
+    22,
+    7
+   ],
+   "u": 0,
+   "v": 17
+  },
+  {
+   "part": "right_arm",
+   "index": 0,
+   "w": 3,
+   "h": 13,
+   "d": 3,
+   "mirror": false,
+   "size": [
+    12,
+    16
+   ],
+   "u": 26,
+   "v": 0
+  },
+  {
+   "part": "right_forearm",
+   "index": 0,
+   "w": 3,
+   "h": 12,
+   "d": 3,
+   "mirror": false,
+   "size": [
+    12,
+    15
+   ],
+   "u": 38,
+   "v": 0
+  },
+  {
+   "part": "right_forearm",
+   "index": 1,
+   "w": 1,
+   "h": 5,
+   "d": 1,
+   "mirror": false,
+   "size": [
+    4,
+    6
+   ],
+   "u": 36,
+   "v": 17
+  },
+  {
+   "part": "right_forearm",
+   "index": 2,
+   "w": 1,
+   "h": 5,
+   "d": 1,
+   "mirror": false,
+   "size": [
+    4,
+    6
+   ],
+   "u": 40,
+   "v": 17
+  },
+  {
+   "part": "right_forearm",
+   "index": 3,
+   "w": 1,
+   "h": 4,
+   "d": 1,
+   "mirror": false,
+   "size": [
+    4,
+    5
+   ],
+   "u": 44,
+   "v": 17
+  },
+  {
+   "part": "left_arm",
+   "index": 0,
+   "w": 3,
+   "h": 13,
+   "d": 3,
+   "mirror": true,
+   "size": [
+    12,
+    16
+   ],
+   "u": 26,
+   "v": 0,
+   "shared": true
+  },
+  {
+   "part": "left_forearm",
+   "index": 0,
+   "w": 3,
+   "h": 12,
+   "d": 3,
+   "mirror": true,
+   "size": [
+    12,
+    15
+   ],
+   "u": 38,
+   "v": 0,
+   "shared": true
+  },
+  {
+   "part": "left_forearm",
+   "index": 1,
+   "w": 1,
+   "h": 5,
+   "d": 1,
+   "mirror": true,
+   "size": [
+    4,
+    6
+   ],
+   "u": 36,
+   "v": 17,
+   "shared": true
+  },
+  {
+   "part": "left_forearm",
+   "index": 2,
+   "w": 1,
+   "h": 5,
+   "d": 1,
+   "mirror": true,
+   "size": [
+    4,
+    6
+   ],
+   "u": 40,
+   "v": 17,
+   "shared": true
+  },
+  {
+   "part": "left_forearm",
+   "index": 3,
+   "w": 1,
+   "h": 4,
+   "d": 1,
+   "mirror": true,
+   "size": [
+    4,
+    5
+   ],
+   "u": 44,
+   "v": 17,
+   "shared": true
+  }
+ ]
+}

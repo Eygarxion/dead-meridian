@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/hanging_tendrils"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/hanging_tendrils",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/hanging_tendrils",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/hanging_tendrils",
+      "y": 270
+    }
+  }
+}

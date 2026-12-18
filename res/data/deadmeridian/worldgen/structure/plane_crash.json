@@ -1,0 +1,29 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:micro/plane_crash",
+  "size": 1,
+  "max_distance_from_center": 32,
+  "max_slope": 4,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "plane_crash",
+    "category": "micro",
+    "rarity": "common",
+    "extent": 11,
+    "family_spacing": 1400,
+    "variants": 3,
+    "terrain": "rolling",
+    "exempt": [
+      "budget"
+    ]
+  },
+  "population": {
+    "min": 0,
+    "max": 2,
+    "specials": 0.0
+  }
+}

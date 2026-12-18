@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/iv_stand"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/iv_stand",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/iv_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/iv_stand",
+      "y": 270
+    }
+  }
+}

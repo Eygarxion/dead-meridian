@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/can_pyramid"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/can_pyramid",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/can_pyramid",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/can_pyramid",
+      "y": 270
+    }
+  }
+}

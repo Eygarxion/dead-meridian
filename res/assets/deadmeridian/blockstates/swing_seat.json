@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/swing_seat"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/swing_seat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/swing_seat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/swing_seat",
+      "y": 270
+    }
+  }
+}

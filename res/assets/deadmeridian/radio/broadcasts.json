@@ -1,0 +1,118 @@
+{
+ "tr": [
+  {
+   "text": "Bu bir acil durum yayınıdır. Lütfen evlerinizden çıkmayın.",
+   "seconds": 4.89
+  },
+  {
+   "text": "İkinci bir emre kadar sokağa çıkma yasağı uygulanmaktadır.",
+   "seconds": 4.52
+  },
+  {
+   "text": "Enfekte kişilerle kesinlikle temas kurmayın.",
+   "seconds": 3.95
+  },
+  {
+   "text": "Hastaneler doldu. Lütfen hastanelere gitmeyin.",
+   "seconds": 4.47
+  },
+  {
+   "text": "Ordu, şehre giden tüm yolları kapatmıştır.",
+   "seconds": 3.94
+  },
+  {
+   "text": "Isırılan yakınlarınızı derhal izole edin.",
+   "seconds": 3.5
+  },
+  {
+   "text": "Tahliye konvoyları... iptal edilmiştir.",
+   "seconds": 4.28
+  },
+  {
+   "text": "Bu, ülkemizin sonu olabilir.",
+   "seconds": 3.66
+  },
+  {
+   "text": "Kapılarınızı kilitleyin. Işıklarınızı kapatın.",
+   "seconds": 3.92
+  },
+  {
+   "text": "Su ve yiyeceklerinizi idareli kullanın.",
+   "seconds": 3.69
+  },
+  {
+   "text": "Tekrar ediyorum: Ölüler yürüyor. Onlara yaklaşmayın.",
+   "seconds": 4.84
+  },
+  {
+   "text": "Bu yayını duyuyorsanız... hâlâ umut var.",
+   "seconds": 4.84
+  },
+  {
+   "text": "Hükümetten hâlâ bir açıklama yapılmadı.",
+   "seconds": 3.64
+  },
+  {
+   "text": "Bu, son yayınımız olabilir. Hepinize iyi şanslar.",
+   "seconds": 5.35
+  }
+ ],
+ "en": [
+  {
+   "text": "This is an emergency broadcast. Please stay in your homes.",
+   "seconds": 5.29
+  },
+  {
+   "text": "A curfew is in effect until further notice.",
+   "seconds": 3.92
+  },
+  {
+   "text": "Avoid all contact with infected individuals.",
+   "seconds": 4.39
+  },
+  {
+   "text": "Hospitals are full. Do not go to the hospitals.",
+   "seconds": 4.77
+  },
+  {
+   "text": "The army has sealed all roads into the city.",
+   "seconds": 4.2
+  },
+  {
+   "text": "If a loved one has been bitten, isolate them immediately.",
+   "seconds": 4.51
+  },
+  {
+   "text": "Evacuation convoys have been... cancelled.",
+   "seconds": 4.86
+  },
+  {
+   "text": "This may be the end of our nation.",
+   "seconds": 3.19
+  },
+  {
+   "text": "Lock your doors. Turn off your lights.",
+   "seconds": 3.84
+  },
+  {
+   "text": "Ration your food and water.",
+   "seconds": 3.23
+  },
+  {
+   "text": "I repeat: the dead are walking. Do not approach them.",
+   "seconds": 4.72
+  },
+  {
+   "text": "If you can hear this broadcast... there is still hope.",
+   "seconds": 5.32
+  },
+  {
+   "text": "There is still no statement from the government.",
+   "seconds": 3.79
+  },
+  {
+   "text": "This may be our last broadcast. Good luck to you all.",
+   "seconds": 4.93
+  }
+ ]
+}

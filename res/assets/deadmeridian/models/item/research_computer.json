@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/research_computer",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.43,
+        -1.65,
+        0
+      ],
+      "scale": [
+        0.602,
+        0.602,
+        0.602
+      ]
+    }
+  }
+}

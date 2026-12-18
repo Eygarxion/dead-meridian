@@ -1,0 +1,23 @@
+{
+  "values": [
+    "deadmeridian:aramid_polymer",
+    "deadmeridian:ballistic_plate",
+    "deadmeridian:kevlar_fabric",
+    "deadmeridian:kevlar_fiber",
+    "deadmeridian:sulfuric_acid",
+    "minecraft:bone",
+    "minecraft:chain",
+    "minecraft:charcoal",
+    "minecraft:coal",
+    "minecraft:copper_ingot",
+    "minecraft:glass_bottle",
+    "minecraft:gunpowder",
+    "minecraft:iron_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:leather",
+    "minecraft:paper",
+    "minecraft:redstone",
+    "minecraft:stick",
+    "minecraft:string"
+  ]
+}

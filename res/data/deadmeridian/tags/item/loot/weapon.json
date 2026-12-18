@@ -1,0 +1,25 @@
+{
+  "values": [
+    "deadmeridian:baseball_bat",
+    "deadmeridian:cleaver",
+    "deadmeridian:crowbar",
+    "deadmeridian:fire_axe",
+    "deadmeridian:grenade",
+    "deadmeridian:hammer",
+    "deadmeridian:hunting_knife",
+    "deadmeridian:katana",
+    "deadmeridian:machete",
+    "deadmeridian:metal_pipe",
+    "deadmeridian:molotov",
+    "deadmeridian:pipe_bomb",
+    "deadmeridian:pipe_wrench",
+    "deadmeridian:police_baton",
+    "deadmeridian:sledgehammer",
+    "deadmeridian:smoke_grenade",
+    "deadmeridian:spiked_bat",
+    {
+      "id": "tacz:modern_kinetic_gun",
+      "required": false
+    }
+  ]
+}

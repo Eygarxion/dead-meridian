@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/missile",
+    "particle": "deadmeridian:block/decor/missile"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2.0,
+        2.6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.09611,
+            4.64062,
+            0.59139,
+            4.70312
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            1.47111,
+            1.62264,
+            1.96639,
+            1.70312
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2.0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.20312,
+            0.26562,
+            9.70312,
+            0.70312
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10.57812,
+            1.73438,
+            11.07812,
+            1.79688
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

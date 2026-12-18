@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/wheel_loader",
+    "particle": "deadmeridian:block/vehicle/wheel_loader"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.0,
+        0
+      ],
+      "to": [
+        16,
+        1.5,
+        10.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.92188,
+            4.92188,
+            11.42188,
+            4.96875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.57812,
+            0.64062,
+            4.07812,
+            0.95312
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4.48438,
+            0.01562,
+            4.98438,
+            0.32813
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1.5,
+        0
+      ],
+      "to": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12.89062,
+            4.79688,
+            13.01562,
+            4.875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            13.26562,
+            4.79688,
+            13.39062,
+            4.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14.48438,
+            4.54688,
+            14.60938,
+            4.67188
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14.70312,
+            4.48438,
+            14.82812,
+            4.60938
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

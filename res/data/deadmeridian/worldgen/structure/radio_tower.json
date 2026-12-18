@@ -1,0 +1,25 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:radio_tower/start",
+  "size": 1,
+  "max_distance_from_center": 80,
+  "max_slope": 4,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "radio_tower",
+    "category": "medium",
+    "rarity": "uncommon",
+    "extent": 25,
+    "family_spacing": 900,
+    "loot": "communications"
+  },
+  "population": {
+    "min": 3,
+    "max": 5,
+    "vertical_bias": 3.0
+  }
+}

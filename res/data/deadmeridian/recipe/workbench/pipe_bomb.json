@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "d_explosives",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 3
+    },
+    {
+      "item": "minecraft:string",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:pipe_bomb",
+    "count": 1
+  }
+}

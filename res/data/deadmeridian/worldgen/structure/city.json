@@ -1,0 +1,7 @@
+{
+  "type": "deadmeridian:city",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

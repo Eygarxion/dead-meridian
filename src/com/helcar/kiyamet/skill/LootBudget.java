@@ -1,0 +1,87 @@
+package com.helcar.kiyamet.skill;
+
+import com.helcar.kiyamet.world.structure.FlatJigsawStructure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+
+
+public final class LootBudget extends SavedData {
+    private static final String NAME = "deadmeridian_loot_budget";
+    private final CompoundTag spent = new CompoundTag();
+
+    public final class Ledger {
+        private final String key;
+        private final double budget;
+
+        private Ledger(String key, double budget) {
+            this.key = key;
+            this.budget = budget;
+        }
+
+        public boolean spent() {
+            return spent.getDouble(key) >= budget;
+        }
+
+        public void spend(String category, int count) {
+            double value = category == null ? 0.5 : ScarceLoot.multiplier(LootConfig.VALUES.get(), category);
+            spent.putDouble(key, spent.getDouble(key) + value * count);
+            setDirty();
+        }
+    }
+
+    public static Ledger ledger(LootContext context) {
+        Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
+        ServerLevel level = context.getLevel();
+        if (origin == null) {
+            return null;
+        }
+        StructureStart start = level.structureManager().getStructureWithPieceAt(BlockPos.containing(origin),
+                holder -> holder.value() instanceof FlatJigsawStructure flat && flat.lootBudget() > 0);
+        if (!start.isValid() || !(start.getStructure() instanceof FlatJigsawStructure flat)) {
+            return null;
+        }
+        int tier = flat.profile().map(p -> p.radiation()).orElse(0);
+        double budget = flat.lootBudget() * (1 + LootConfig.RADIATION_BONUS.get() * tier);
+        String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(flat) + "@" + start.getChunkPos().toLong();
+        LootBudget data = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
+        return data.new Ledger(key, budget);
+    }
+
+    public static int crate(LootContext context) {
+        Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
+        if (origin == null) {
+            return 0;
+        }
+        ServerLevel level = context.getLevel();
+        StructureStart start = level.structureManager().getStructureWithPieceAt(BlockPos.containing(origin), holder -> holder.value() instanceof FlatJigsawStructure);
+        if (!start.isValid()) {
+            return 0;
+        }
+        LootBudget data = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
+        String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()) + "@" + start.getChunkPos().toLong() + "#crates";
+        int count = data.spent.getInt(key) + 1;
+        data.spent.putInt(key, count);
+        data.setDirty();
+        return count;
+    }
+
+    private static LootBudget load(CompoundTag tag, HolderLookup.Provider registries) {
+        LootBudget data = new LootBudget();
+        data.spent.merge(tag.getCompound("spent"));
+        return data;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.put("spent", spent);
+        return tag;
+    }
+}

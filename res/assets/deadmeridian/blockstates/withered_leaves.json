@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "deadmeridian:block/withered_leaves"
+      },
+      {
+        "model": "deadmeridian:block/withered_leaves",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/withered_leaves_1"
+      },
+      {
+        "model": "deadmeridian:block/withered_leaves_1",
+        "y": 90
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/food_containers"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/food_containers",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/food_containers",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/food_containers",
+      "y": 270
+    }
+  }
+}

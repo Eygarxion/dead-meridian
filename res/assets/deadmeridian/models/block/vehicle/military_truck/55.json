@@ -1,0 +1,84 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/military_truck",
+    "particle": "deadmeridian:block/vehicle/military_truck"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        9.0,
+        0
+      ],
+      "to": [
+        16,
+        14.0,
+        14.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.17188,
+            6.46875,
+            13.67188,
+            6.625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.10938,
+            2.95312,
+            0.60938,
+            3.39062
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.82812,
+            0.01562,
+            1.32812,
+            0.45313
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14.0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        15.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.92188,
+            6.85938,
+            3.42188,
+            6.92188
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.01562,
+            0.01562,
+            3.51562,
+            0.48438
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

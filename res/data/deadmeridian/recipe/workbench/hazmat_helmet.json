@@ -1,0 +1,30 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "b_armor_hazmat",
+  "ingredients": [
+    {
+      "item": "deadmeridian:kevlar_fabric",
+      "count": 1
+    },
+    {
+      "item": "deadmeridian:aramid_polymer",
+      "count": 3
+    },
+    {
+      "item": "minecraft:glass_pane",
+      "count": 2
+    },
+    {
+      "item": "minecraft:charcoal",
+      "count": 4
+    },
+    {
+      "item": "minecraft:yellow_dye",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:hazmat_helmet",
+    "count": 1
+  }
+}

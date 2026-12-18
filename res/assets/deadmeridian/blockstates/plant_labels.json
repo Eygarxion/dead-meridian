@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/plant_labels"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/plant_labels",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/plant_labels",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/plant_labels",
+      "y": 270
+    }
+  }
+}

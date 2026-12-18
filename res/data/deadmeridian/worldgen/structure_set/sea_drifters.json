@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:life_raft",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:fishing_boat",
+      "weight": 2
+    },
+    {
+      "structure": "deadmeridian:speedboat",
+      "weight": 2
+    },
+    {
+      "structure": "deadmeridian:sailboat",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:distributed",
+    "spacing": 20,
+    "separation": 8,
+    "salt": 73190411
+  }
+}

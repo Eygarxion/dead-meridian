@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_sitting",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.08,
+        -2.68,
+        0
+      ],
+      "scale": [
+        0.436,
+        0.436,
+        0.436
+      ]
+    }
+  }
+}

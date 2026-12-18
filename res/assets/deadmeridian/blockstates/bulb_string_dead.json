@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/bulb_string_dead"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/bulb_string_dead",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/bulb_string_dead",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/bulb_string_dead",
+      "y": 270
+    }
+  }
+}

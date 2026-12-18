@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:story/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.deadmeridian.story.challenge_screamer.title"
+    },
+    "description": {
+      "translate": "advancements.deadmeridian.story.challenge_screamer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

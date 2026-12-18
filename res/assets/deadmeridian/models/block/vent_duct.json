@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "deadmeridian:block/vent_duct",
+    "end": "deadmeridian:block/vent_duct_top"
+  }
+}

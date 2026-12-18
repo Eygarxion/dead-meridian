@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/vending_machine",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.38,
+        -3.08,
+        0
+      ],
+      "scale": [
+        0.446,
+        0.446,
+        0.446
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:zombie_villager",
+    "deadmeridian:swollen",
+    "deadmeridian:runner",
+    "deadmeridian:blind",
+    "deadmeridian:turned",
+    "deadmeridian:spitter"
+  ]
+}

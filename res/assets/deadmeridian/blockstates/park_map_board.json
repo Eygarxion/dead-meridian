@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "deadmeridian:block/park_map_board/0"
+    },
+    "facing=east,part=0": {
+      "model": "deadmeridian:block/park_map_board/0",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "deadmeridian:block/park_map_board/0",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "deadmeridian:block/park_map_board/0",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "deadmeridian:block/park_map_board/1"
+    },
+    "facing=east,part=1": {
+      "model": "deadmeridian:block/park_map_board/1",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "deadmeridian:block/park_map_board/1",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "deadmeridian:block/park_map_board/1",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "deadmeridian:block/park_map_board/2"
+    },
+    "facing=east,part=2": {
+      "model": "deadmeridian:block/park_map_board/2",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "deadmeridian:block/park_map_board/2",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "deadmeridian:block/park_map_board/2",
+      "y": 270
+    },
+    "facing=north,part=3": {
+      "model": "deadmeridian:block/park_map_board/3"
+    },
+    "facing=east,part=3": {
+      "model": "deadmeridian:block/park_map_board/3",
+      "y": 90
+    },
+    "facing=south,part=3": {
+      "model": "deadmeridian:block/park_map_board/3",
+      "y": 180
+    },
+    "facing=west,part=3": {
+      "model": "deadmeridian:block/park_map_board/3",
+      "y": 270
+    },
+    "facing=north,part=4": {
+      "model": "deadmeridian:block/park_map_board/4"
+    },
+    "facing=east,part=4": {
+      "model": "deadmeridian:block/park_map_board/4",
+      "y": 90
+    },
+    "facing=south,part=4": {
+      "model": "deadmeridian:block/park_map_board/4",
+      "y": 180
+    },
+    "facing=west,part=4": {
+      "model": "deadmeridian:block/park_map_board/4",
+      "y": 270
+    },
+    "facing=north,part=5": {
+      "model": "deadmeridian:block/park_map_board/5"
+    },
+    "facing=east,part=5": {
+      "model": "deadmeridian:block/park_map_board/5",
+      "y": 90
+    },
+    "facing=south,part=5": {
+      "model": "deadmeridian:block/park_map_board/5",
+      "y": 180
+    },
+    "facing=west,part=5": {
+      "model": "deadmeridian:block/park_map_board/5",
+      "y": 270
+    },
+    "facing=north,part=6": {
+      "model": "deadmeridian:block/park_map_board/6"
+    },
+    "facing=east,part=6": {
+      "model": "deadmeridian:block/park_map_board/6",
+      "y": 90
+    },
+    "facing=south,part=6": {
+      "model": "deadmeridian:block/park_map_board/6",
+      "y": 180
+    },
+    "facing=west,part=6": {
+      "model": "deadmeridian:block/park_map_board/6",
+      "y": 270
+    },
+    "facing=north,part=7": {
+      "model": "deadmeridian:block/park_map_board/7"
+    },
+    "facing=east,part=7": {
+      "model": "deadmeridian:block/park_map_board/7",
+      "y": 90
+    },
+    "facing=south,part=7": {
+      "model": "deadmeridian:block/park_map_board/7",
+      "y": 180
+    },
+    "facing=west,part=7": {
+      "model": "deadmeridian:block/park_map_board/7",
+      "y": 270
+    },
+    "facing=north,part=8": {
+      "model": "deadmeridian:block/park_map_board/8"
+    },
+    "facing=east,part=8": {
+      "model": "deadmeridian:block/park_map_board/8",
+      "y": 90
+    },
+    "facing=south,part=8": {
+      "model": "deadmeridian:block/park_map_board/8",
+      "y": 180
+    },
+    "facing=west,part=8": {
+      "model": "deadmeridian:block/park_map_board/8",
+      "y": 270
+    }
+  }
+}

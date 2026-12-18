@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/specimen_jars",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.22,
+        2.98,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

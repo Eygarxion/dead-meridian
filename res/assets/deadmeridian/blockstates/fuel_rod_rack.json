@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/fuel_rod_rack"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/fuel_rod_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/fuel_rod_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/fuel_rod_rack",
+      "y": 270
+    }
+  }
+}

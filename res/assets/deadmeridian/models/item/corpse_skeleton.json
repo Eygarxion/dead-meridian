@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_skeleton",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -2.72,
+        3.03,
+        0
+      ],
+      "scale": [
+        0.481,
+        0.481,
+        0.481
+      ]
+    }
+  }
+}

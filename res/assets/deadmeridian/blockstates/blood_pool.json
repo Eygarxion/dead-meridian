@@ -1,0 +1,252 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "deadmeridian:block/blood_pool_1"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 270
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4"
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 90
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_1",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_2",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_3",
+        "y": 180
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 270
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4"
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 90
+      },
+      {
+        "model": "deadmeridian:block/blood_pool_4",
+        "y": 180
+      }
+    ]
+  }
+}

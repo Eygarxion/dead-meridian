@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/broken_control_panel"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/broken_control_panel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/broken_control_panel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/broken_control_panel",
+      "y": 270
+    }
+  }
+}

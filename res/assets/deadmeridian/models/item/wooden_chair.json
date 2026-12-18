@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/wooden_chair",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        -1.39,
+        0
+      ],
+      "scale": [
+        0.606,
+        0.606,
+        0.606
+      ]
+    }
+  }
+}

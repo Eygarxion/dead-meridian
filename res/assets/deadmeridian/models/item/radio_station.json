@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/radio_station",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.63,
+        -1.43,
+        0
+      ],
+      "scale": [
+        0.593,
+        0.593,
+        0.593
+      ]
+    }
+  }
+}

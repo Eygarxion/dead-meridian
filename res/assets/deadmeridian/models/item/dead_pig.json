@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/dead_pig",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -1.75,
+        2.24,
+        0
+      ],
+      "scale": [
+        0.412,
+        0.412,
+        0.412
+      ]
+    }
+  }
+}

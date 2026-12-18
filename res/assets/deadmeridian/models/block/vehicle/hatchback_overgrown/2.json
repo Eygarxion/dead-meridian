@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/hatchback_overgrown",
+    "particle": "deadmeridian:block/vehicle/hatchback_overgrown"
+  },
+  "elements": [
+    {
+      "from": [
+        3.0,
+        -3.0,
+        14.5
+      ],
+      "to": [
+        4.5,
+        8.3,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3.15625,
+            2.65625,
+            3.25,
+            3.375
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            3.3125,
+            2.65625,
+            3.40625,
+            3.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.46875,
+            2.65625,
+            3.5625,
+            3.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.625,
+            2.65625,
+            3.71875,
+            3.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14.21875,
+            6.96875,
+            14.3125,
+            7.0625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14.375,
+            6.96875,
+            14.46875,
+            7.0625
+          ],
+          "texture": "#0"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          16,
+          -3,
+          15
+        ]
+      }
+    }
+  ]
+}

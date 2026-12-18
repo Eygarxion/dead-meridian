@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,falling=false": {
+      "model": "deadmeridian:block/supply_drop"
+    },
+    "facing=east,falling=false": {
+      "model": "deadmeridian:block/supply_drop",
+      "y": 90
+    },
+    "facing=south,falling=false": {
+      "model": "deadmeridian:block/supply_drop",
+      "y": 180
+    },
+    "facing=west,falling=false": {
+      "model": "deadmeridian:block/supply_drop",
+      "y": 270
+    },
+    "facing=north,falling=true": {
+      "model": "deadmeridian:block/supply_drop_chute"
+    },
+    "facing=east,falling=true": {
+      "model": "deadmeridian:block/supply_drop_chute",
+      "y": 90
+    },
+    "facing=south,falling=true": {
+      "model": "deadmeridian:block/supply_drop_chute",
+      "y": 180
+    },
+    "facing=west,falling=true": {
+      "model": "deadmeridian:block/supply_drop_chute",
+      "y": 270
+    }
+  }
+}

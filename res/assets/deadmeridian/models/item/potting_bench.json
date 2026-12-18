@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/potting_bench",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        -0.95,
+        0
+      ],
+      "scale": [
+        0.598,
+        0.598,
+        0.598
+      ]
+    }
+  }
+}

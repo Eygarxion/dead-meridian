@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/military_workbench"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/military_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/military_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/military_workbench",
+      "y": 270
+    }
+  }
+}

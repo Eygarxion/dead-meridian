@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/banner_quarantine",
+    "particle": "deadmeridian:block/decor/banner_quarantine"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14.8
+      ],
+      "to": [
+        15.0,
+        16,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0625,
+            5.6875,
+            1.9375,
+            7.6875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.9375,
+            5.6875,
+            6.0,
+            7.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

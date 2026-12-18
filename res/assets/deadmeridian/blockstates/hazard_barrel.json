@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/hazard_barrel"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/hazard_barrel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/hazard_barrel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/hazard_barrel",
+      "y": 270
+    }
+  }
+}

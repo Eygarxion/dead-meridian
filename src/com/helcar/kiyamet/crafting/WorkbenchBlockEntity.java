@@ -1,0 +1,230 @@
+package com.helcar.kiyamet.crafting;
+
+import com.helcar.kiyamet.registry.ModAttributes;
+import com.helcar.kiyamet.registry.ModBlockEntities;
+import com.helcar.kiyamet.registry.ModRecipes;
+import com.helcar.kiyamet.skill.SkillEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.List;
+
+
+public class WorkbenchBlockEntity extends BlockEntity {
+    public static final int INPUTS = 6;
+    private final SimpleContainer input = new SimpleContainer(INPUTS) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            WorkbenchBlockEntity.this.setChanged();
+        }
+    };
+    private final SimpleContainer output = new SimpleContainer(1) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            WorkbenchBlockEntity.this.setChanged();
+        }
+
+        @Override
+        public boolean canPlaceItem(int slot, ItemStack stack) {
+            return false;
+        }
+    };
+    private ResourceLocation job;
+    private int progress;
+    private int total;
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> progress;
+                case 1 -> total;
+                default -> jobIndex();
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+        }
+
+        @Override
+        public int getCount() {
+            return 3;
+        }
+    };
+
+    public WorkbenchBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.WORKBENCH.get(), pos, state);
+    }
+
+    public SimpleContainer input() {
+        return input;
+    }
+
+    public SimpleContainer output() {
+        return output;
+    }
+
+    public ContainerData data() {
+        return data;
+    }
+
+    private List<RecipeHolder<WorkbenchRecipe>> recipes() {
+        return ModRecipes.workbench(level.getRecipeManager());
+    }
+
+    private int jobIndex() {
+        if (job == null || level == null) {
+            return -1;
+        }
+        List<RecipeHolder<WorkbenchRecipe>> list = recipes();
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).id().equals(job)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private RecipeHolder<WorkbenchRecipe> current() {
+        if (job == null) {
+            return null;
+        }
+        for (RecipeHolder<WorkbenchRecipe> holder : recipes()) {
+            if (holder.id().equals(job)) {
+                return holder;
+            }
+        }
+        return null;
+    }
+
+    public boolean fits(ItemStack result) {
+        ItemStack out = output.getItem(0);
+        return out.isEmpty() || ItemStack.isSameItemSameComponents(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize();
+    }
+
+    public void start(Player player, int index) {
+        List<RecipeHolder<WorkbenchRecipe>> list = recipes();
+        if (index < 0 || index >= list.size()) {
+            return;
+        }
+        RecipeHolder<WorkbenchRecipe> holder = list.get(index);
+        WorkbenchRecipe recipe = holder.value();
+        if (job != null) {
+            if (!job.equals(holder.id())) {
+                player.displayClientMessage(Component.translatable("gui.deadmeridian.workbench.busy"), true);
+            }
+            return;
+        }
+        if (!recipe.matches(input)) {
+            player.displayClientMessage(Component.translatable("gui.deadmeridian.workbench.missing"), true);
+            return;
+        }
+        if (!fits(recipe.result())) {
+            player.displayClientMessage(Component.translatable("gui.deadmeridian.workbench.full"), true);
+            return;
+        }
+        job = holder.id();
+        progress = 0;
+        total = Math.max(20, (int) Math.round(recipe.ticks() * (1.0 - SkillEffects.value(player, ModAttributes.CRAFT_SPEED))));
+        setChanged();
+        level.playSound(null, worldPosition, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.4F, 0.8F);
+    }
+
+    public void cancel() {
+        if (job != null) {
+            job = null;
+            progress = 0;
+            total = 0;
+            setChanged();
+        }
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, WorkbenchBlockEntity bench) {
+        if (bench.job == null) {
+            return;
+        }
+        RecipeHolder<WorkbenchRecipe> holder = bench.current();
+        if (holder == null || !holder.value().matches(bench.input) || !bench.fits(holder.value().result())) {
+            bench.cancel();
+            return;
+        }
+        bench.progress++;
+        if (bench.progress % 20 == 0) {
+            level.playSound(null, pos, SoundEvents.ANVIL_STEP, SoundSource.BLOCKS, 0.25F, 1.2F + level.random.nextFloat() * 0.3F);
+        }
+        if (bench.progress < bench.total) {
+            bench.setChanged();
+            return;
+        }
+        WorkbenchRecipe recipe = holder.value();
+        List<ItemStack> spare = recipe.consume(bench.input);
+        ItemStack out = bench.output.getItem(0);
+        if (out.isEmpty()) {
+            bench.output.setItem(0, recipe.result().copy());
+        } else {
+            out.grow(recipe.result().getCount());
+            bench.output.setChanged();
+        }
+        for (ItemStack stack : spare) {
+            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, stack);
+        }
+        bench.job = null;
+        bench.progress = 0;
+        bench.total = 0;
+        bench.setChanged();
+        level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.7F, 1.0F);
+    }
+
+    public void dropAll() {
+        Containers.dropContents(level, worldPosition, input);
+        Containers.dropContents(level, worldPosition, output);
+        job = null;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        NonNullList<ItemStack> items = NonNullList.withSize(INPUTS + 1, ItemStack.EMPTY);
+        for (int i = 0; i < INPUTS; i++) {
+            items.set(i, input.getItem(i));
+        }
+        items.set(INPUTS, output.getItem(0));
+        ContainerHelper.saveAllItems(tag, items, registries);
+        if (job != null) {
+            tag.putString("Job", job.toString());
+            tag.putInt("Progress", progress);
+            tag.putInt("Total", total);
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        NonNullList<ItemStack> items = NonNullList.withSize(INPUTS + 1, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(tag, items, registries);
+        for (int i = 0; i < INPUTS; i++) {
+            input.setItem(i, items.get(i));
+        }
+        output.setItem(0, items.get(INPUTS));
+        job = tag.contains("Job") ? ResourceLocation.tryParse(tag.getString("Job")) : null;
+        progress = tag.getInt("Progress");
+        total = tag.getInt("Total");
+    }
+}

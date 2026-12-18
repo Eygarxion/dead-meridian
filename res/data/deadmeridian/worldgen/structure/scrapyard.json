@@ -1,0 +1,26 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:scrapyard/start",
+  "size": 2,
+  "max_distance_from_center": 80,
+  "max_slope": 5,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "scrapyard",
+    "category": "large",
+    "rarity": "rare",
+    "extent": 81,
+    "loot": "salvage",
+    "radiation": 1,
+    "variants": 14
+  },
+  "population": {
+    "min": 12,
+    "max": 18,
+    "active_cap": 16
+  }
+}

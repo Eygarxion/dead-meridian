@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/decor/poster_evacuate",
+    "particle": "deadmeridian:block/decor/poster_evacuate"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        0.5,
+        15.0
+      ],
+      "to": [
+        16,
+        16,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.96875,
+            5.96875,
+            14.875,
+            8.875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15.25,
+            5.96875,
+            15.375,
+            8.875
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.0625,
+            9.25,
+            2.96875,
+            9.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

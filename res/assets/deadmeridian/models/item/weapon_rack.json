@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/weapon_rack",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        1.9,
+        -3.64,
+        0
+      ],
+      "scale": [
+        0.518,
+        0.518,
+        0.518
+      ]
+    }
+  }
+}

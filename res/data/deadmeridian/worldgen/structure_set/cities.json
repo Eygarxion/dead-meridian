@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:city_grid",
+    "spacing": 144,
+    "separation": 72,
+    "salt": 40713519
+  }
+}

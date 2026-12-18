@@ -1,0 +1,18 @@
+{
+  "type": "deadmeridian:workbench",
+  "group": "a_materials",
+  "ingredients": [
+    {
+      "item": "deadmeridian:aramid_polymer",
+      "count": 1
+    },
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "deadmeridian:kevlar_fiber",
+    "count": 4
+  }
+}

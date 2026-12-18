@@ -1,0 +1,22 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:professor_zone/start",
+  "size": 1,
+  "max_distance_from_center": 100,
+  "max_slope": 16,
+  "floor_offset": -7,
+  "forced": true,
+  "distribution": {
+    "family": "professor_zone",
+    "category": "story",
+    "rarity": "unique",
+    "extent": 48,
+    "terrain": "any",
+    "loot": "story",
+    "story": true
+  }
+}

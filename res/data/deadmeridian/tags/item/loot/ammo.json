@@ -1,0 +1,10 @@
+{
+  "values": [
+    "deadmeridian:aa_shell",
+    "deadmeridian:hmg_belt",
+    {
+      "id": "tacz:ammo",
+      "required": false
+    }
+  ]
+}

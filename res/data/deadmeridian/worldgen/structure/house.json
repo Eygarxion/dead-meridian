@@ -1,0 +1,31 @@
+{
+  "type": "deadmeridian:flat_jigsaw",
+  "biomes": "#deadmeridian:has_structure/surface_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "deadmeridian:house/start",
+  "size": 1,
+  "max_distance_from_center": 48,
+  "max_slope": 5,
+  "floor_offset": 1,
+  "distribution": {
+    "family": "house",
+    "category": "small",
+    "rarity": "common",
+    "extent": 17,
+    "loot": "residential",
+    "regions": [
+      "rural",
+      "normal",
+      "dense"
+    ],
+    "variants": 3,
+    "family_spacing": 260,
+    "terrain": "rolling"
+  },
+  "population": {
+    "min": 3,
+    "max": 5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/radio_rack",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.45,
+        -3.26,
+        0
+      ],
+      "scale": [
+        0.438,
+        0.438,
+        0.438
+      ]
+    }
+  }
+}

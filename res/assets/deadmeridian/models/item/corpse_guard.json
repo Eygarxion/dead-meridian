@@ -1,0 +1,22 @@
+{
+  "parent": "deadmeridian:block/corpse_guard",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -2.61,
+        2.9,
+        0
+      ],
+      "scale": [
+        0.462,
+        0.462,
+        0.462
+      ]
+    }
+  }
+}

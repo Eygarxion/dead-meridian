@@ -1,0 +1,192 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "deadmeridian:block/dead_leaves_1"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 270
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "deadmeridian:block/dead_leaves_1"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 270
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "deadmeridian:block/dead_leaves_1"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 270
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "deadmeridian:block/dead_leaves_1"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_1",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_2",
+    "y": 270
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3"
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 90
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 180
+   },
+   {
+    "model": "deadmeridian:block/dead_leaves_3",
+    "y": 270
+   }
+  ]
+ }
+}

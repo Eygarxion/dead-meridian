@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/sandbag"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/sandbag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/sandbag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/sandbag",
+      "y": 270
+    }
+  }
+}

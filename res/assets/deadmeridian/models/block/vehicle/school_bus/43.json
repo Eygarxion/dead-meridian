@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "deadmeridian:block/vehicle/school_bus",
+    "particle": "deadmeridian:block/vehicle/school_bus"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12.0,
+        0
+      ],
+      "to": [
+        16,
+        14.0,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.42188,
+            1.39062,
+            0.92188,
+            1.89062
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.76562,
+            2.51562,
+            2.26562,
+            3.01562
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

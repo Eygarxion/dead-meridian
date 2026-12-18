@@ -1,0 +1,78 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "deadmeridian"
+version = "1.0.1"
+displayName = "Dead Meridian"
+logoFile = "logo.png"
+authors = "Eygarxion"
+description = '''
+A zombie apocalypse overhaul: hand-made zombie types with their own models, animations and behaviour, infection, noise-driven hordes, abandoned cities and loot buildings, parkour, finishers and a darker world without skeletons, creepers or spiders.
+'''
+
+[[mixins]]
+config = "deadmeridian.mixins.json"
+
+[[mixins]]
+config = "deadmeridian.arsenal.mixins.json"
+
+[[mixins]]
+config = "deadmeridian.tacz.mixins.json"
+
+[[dependencies.deadmeridian]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "tacz"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "voicechat"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "puffish_skills"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "bettercombat"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "ftbquests"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deadmeridian]]
+modId = "ftbteams"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"

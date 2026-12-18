@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "deadmeridian:block/toy_box"
+    },
+    "facing=east": {
+      "model": "deadmeridian:block/toy_box",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "deadmeridian:block/toy_box",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "deadmeridian:block/toy_box",
+      "y": 270
+    }
+  }
+}
