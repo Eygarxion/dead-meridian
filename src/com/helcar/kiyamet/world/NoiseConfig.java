@@ -36,7 +36,7 @@ public final class NoiseConfig {
         MELEE = b.comment("Player melee hit (medium).").defineInRange("melee", 8.0, 0.0, 256.0);
         PLAYER_COOLDOWN = b.comment("Ticks between two noises of the same kind from one player (stops one action counting twice).").defineInRange("player_cooldown_ticks", 10, 1, 200);
         b.pop().push("blood");
-        BLOOD_LIFETIME = b.comment("Ticks a blood drop stays followable (balance).").defineInRange("lifetime_ticks", 2400, 20, 72000);
+        BLOOD_LIFETIME = b.comment("Ticks a blood drop stays followable.").defineInRange("lifetime_ticks", 2400, 20, 72000);
         BLOOD_DROPS = b.comment("Most blood drops kept per player.").defineInRange("max_drops", 48, 1, 1000);
         b.pop();
         SPEC = b.build();

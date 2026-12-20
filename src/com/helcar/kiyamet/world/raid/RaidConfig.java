@@ -61,8 +61,8 @@ public final class RaidConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Horde and boss raids. Every number here is a provisional balance proposal (task 22).",
-                "Raids run on a timer of real play time, at any hour of the day. When it ends every eligible player group gets a raid; safe zones postpone it.").push("raids");
+        b.comment("Horde and boss raids.",
+                "Raids run on a timer of played time, at any hour of the day; sleeping does not move it. When it ends every eligible player group gets a raid; safe zones postpone it.").push("raids");
         ENABLED = b.comment("Turns raids on or off.").define("enabled", true);
         START_TIME = b.comment("World time (as in /time query, ticks since day 0) before which no raid happens.").defineInRange("start_time", 50000, 0, 100000000);
         FIRST_MIN = b.comment("Shortest wait in real minutes of play between start_time and the first raid.").defineInRange("first_min_minutes", 30, 0, 100000);

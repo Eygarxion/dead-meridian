@@ -14,7 +14,7 @@ Download it on CurseForge by searching for **Dead Meridian**.
 - Survivors, bandits and soldiers with full English and Turkish voice acting
 - A story built around the 7 bosses and the Professor
 - Melee weapons, grenades, armor sets, a military workbench, vehicles
-- Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests and PlayerRevive
+- Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests, PlayerRevive, Sophisticated Backpacks and JEI
 
 ## Requirements
 - Minecraft 1.21.1

@@ -37,7 +37,7 @@ public final class PopulationConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Mob population for Dead Meridian. All values are provisional until every structure is finished.").push("population");
+        b.comment("Mob population for Dead Meridian.").push("population");
         b.comment("Open world zombie spawning around players. Density and special chance grow smoothly from the start value to the max value by full_day.").push("natural");
         START_DENSITY = b.comment("Density multiplier on day 0.").defineInRange("start_density", 0.25, 0.0, 4.0);
         MAX_DENSITY = b.comment("Density multiplier from full_day on (upper limit).").defineInRange("max_density", 1.5, 0.0, 4.0);

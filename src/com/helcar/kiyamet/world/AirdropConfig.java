@@ -20,7 +20,7 @@ public final class AirdropConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Relief package called from the emergency transmitter of a radio tower. Provisional values.").push("airdrop");
+        b.comment("Relief package called from the emergency transmitter of a radio tower.").push("airdrop");
         PARTS = b.comment("Items used up to repair the transmitter, \"item=count\".")
                 .defineListAllowEmpty("repair_parts", List.of("deadmeridian:military_radio=1", "minecraft:redstone=6", "minecraft:copper_ingot=4"), () -> "", o -> o instanceof String);
         MIN_SECONDS = b.comment("Shortest wait in seconds before the package lands.").defineInRange("min_seconds", 60, 15, 3600);

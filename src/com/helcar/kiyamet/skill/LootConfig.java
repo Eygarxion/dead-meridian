@@ -21,7 +21,7 @@ public final class LootConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Loot economy for Dead Meridian chests and containers. Values are provisional until every structure is finished.",
+        b.comment("Loot economy for Dead Meridian chests and containers.",
                 "Story items (tag deadmeridian:loot/story) are never removed, shrunk or duplicated.").push("loot");
         KEEP = b.comment("Chance that each rolled stack is kept.").defineInRange("keep_chance", 0.7, 0.0, 1.0);
         COUNT = b.comment("Stack size multiplier for kept stackable items.").defineInRange("count_scale", 0.6, 0.0, 4.0);
