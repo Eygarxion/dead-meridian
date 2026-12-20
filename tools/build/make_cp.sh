@@ -2,7 +2,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 LIBS="${LIBS:-/mnt/user-data/uploads/libraries}"
-MODS="${MODS:-/mnt/user-data/uploads/Dead Meridian Geli_tirme Profili/mods}"
+MODS="${MODS:-/mnt/user-data/uploads/Dead Meridian Gelistirme/mods}"
 mkdir -p build
 {
   find "$LIBS" -name 'neoforge-*-client.jar'
