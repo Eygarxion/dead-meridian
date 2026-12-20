@@ -1,6 +1,6 @@
 package com.helcar.kiyamet.world;
 
-import com.helcar.deadmeridian.arsenal.parkour.Lean;
+import com.helcar.kiyamet.parkour.Lean;
 import com.helcar.kiyamet.Kiyamet;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;

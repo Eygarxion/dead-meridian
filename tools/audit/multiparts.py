@@ -12,7 +12,7 @@ TURN = {'north': lambda x, z: (x, z), 'east': lambda x, z: (-z, x), 'south': lam
 
 def footprints():
     out = {}
-    for f in glob.glob('src/**/*.java', recursive=True) + glob.glob('buildings/src/**/*.java', recursive=True):
+    for f in glob.glob('src/**/*.java', recursive=True):
         for m in re.finditer(r'"([a-z0-9_]+)"[^;"]*?new int\[\]\[\]\s*\{((?:\s*\{[-\d, ]+\},?)+)\s*\}', open(f, encoding='utf8').read()):
             out[m[1]] = [tuple(map(int, c.split(','))) for c in re.findall(r'\{([-\d, ]+)\}', m[2])]
     return out

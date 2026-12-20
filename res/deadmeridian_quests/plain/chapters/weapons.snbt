@@ -1,0 +1,720 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "weapons"
+	group: ""
+	icon: {
+		id: "deadmeridian:military_workbench"
+	}
+	id: "0AAF950C914FECBE"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			id: "73A39AA6B4804C86"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:crowbar"
+			}
+			tasks: [
+				{
+					id: "6ADE4673FC5CAA3C"
+					type: "item"
+					item: {
+						id: "deadmeridian:crowbar"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "29E63F89E7F22C41"
+			x: 2.5d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:spiked_bat"
+			}
+			tasks: [
+				{
+					id: "6ED23F3C06702B51"
+					type: "item"
+					item: {
+						id: "deadmeridian:spiked_bat"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"73A39AA6B4804C86"
+			]
+		}
+		{
+			id: "383FF18DA307FE0A"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:katana"
+			}
+			tasks: [
+				{
+					id: "5587A244DD5A1E05"
+					type: "item"
+					item: {
+						id: "deadmeridian:katana"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"29E63F89E7F22C41"
+			]
+		}
+		{
+			id: "01A659C21782E98E"
+			x: 2.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:military_workbench"
+			}
+			tasks: [
+				{
+					id: "7E986E1365FAD410"
+					type: "item"
+					item: {
+						id: "deadmeridian:military_workbench"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"73A39AA6B4804C86"
+			]
+		}
+		{
+			id: "700914560C5CDAE3"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:serrated_edge"
+			}
+			tasks: [
+				{
+					id: "1AF798BD60358118"
+					type: "item"
+					item: {
+						id: "deadmeridian:serrated_edge"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "7DE87285A570C892"
+					type: "item"
+					item: {
+						id: "deadmeridian:bandage"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"01A659C21782E98E"
+			]
+		}
+		{
+			id: "327050F33DBAAE6A"
+			x: 7.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:thermite"
+			}
+			tasks: [
+				{
+					id: "59547AF92638A408"
+					type: "item"
+					item: {
+						id: "deadmeridian:thermite"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "54C5F77CECD135B9"
+					type: "item"
+					item: {
+						id: "deadmeridian:nitrogen"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "67FCA09502D24CA8"
+					type: "item"
+					item: {
+						id: "deadmeridian:toxin"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "2B4072E21A655092"
+					type: "item"
+					item: {
+						id: "deadmeridian:shock_coil"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "11351756ECE7834D"
+					type: "item"
+					item: {
+						id: "deadmeridian:molotov"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"700914560C5CDAE3"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "0F4CC7193A149BA5"
+			x: 5.0d
+			y: 1.5d
+			icon: {
+				id: "deadmeridian:reinforced_lining"
+			}
+			tasks: [
+				{
+					id: "5D71E4C2384EC464"
+					type: "item"
+					item: {
+						id: "deadmeridian:reinforced_lining"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"01A659C21782E98E"
+			]
+		}
+		{
+			id: "59DF85909DFE4A00"
+			x: 7.5d
+			y: 1.5d
+			icon: {
+				id: "deadmeridian:extra_plate"
+			}
+			tasks: [
+				{
+					id: "444F8023A16F45B4"
+					type: "item"
+					item: {
+						id: "deadmeridian:extra_plate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "0DA3D721A2267642"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"0F4CC7193A149BA5"
+			]
+		}
+		{
+			id: "5DDD4BF979667246"
+			x: 2.5d
+			y: 3.5d
+			icon: {
+				id: "deadmeridian:police_chestplate"
+			}
+			tasks: [
+				{
+					id: "0B1A68387ADE7C55"
+					type: "item"
+					item: {
+						id: "deadmeridian:police_helmet"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "56CC88CADF4BB4D7"
+					type: "item"
+					item: {
+						id: "deadmeridian:police_chestplate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "633E3CF93445D2F1"
+					type: "item"
+					item: {
+						id: "deadmeridian:police_leggings"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "0A6EC67F05A33151"
+					type: "item"
+					item: {
+						id: "deadmeridian:police_boots"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "299ACAC94D863973"
+					type: "item"
+					item: {
+						id: "deadmeridian:smoke_grenade"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"73A39AA6B4804C86"
+			]
+		}
+		{
+			id: "50E7D52DECE2CB0C"
+			x: 7.5d
+			y: 3.5d
+			icon: {
+				id: "deadmeridian:hazmat_chestplate"
+			}
+			tasks: [
+				{
+					id: "091575FEB42A7175"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_helmet"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "06EFA2E2C0E5ABCC"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_chestplate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "463814B2940BA3AE"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_leggings"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "7F87AD8E481AACA5"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_boots"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "0100FBE1C780AEF4"
+					type: "item"
+					item: {
+						id: "deadmeridian:iodine_pills"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"5DDD4BF979667246"
+			]
+		}
+		{
+			id: "637B31C8F0A52E5D"
+			x: 5.0d
+			y: 5.5d
+			icon: {
+				id: "deadmeridian:ballistic_plate"
+			}
+			tasks: [
+				{
+					id: "361B61203ADE388A"
+					type: "item"
+					item: {
+						id: "deadmeridian:ballistic_plate"
+						count: 1
+					}
+					count: 2L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"5DDD4BF979667246"
+			]
+		}
+		{
+			id: "5CCF90F469F796DA"
+			x: 10.0d
+			y: 4.5d
+			icon: {
+				id: "deadmeridian:juggernaut_chestplate"
+			}
+			tasks: [
+				{
+					id: "513F02F66612973E"
+					type: "item"
+					item: {
+						id: "deadmeridian:juggernaut_helmet"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "2620E6EC8476B129"
+					type: "item"
+					item: {
+						id: "deadmeridian:juggernaut_chestplate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "0EB845DBFE953476"
+					type: "item"
+					item: {
+						id: "deadmeridian:juggernaut_leggings"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "07D776B50876A7A2"
+					type: "item"
+					item: {
+						id: "deadmeridian:juggernaut_boots"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "5AF263CE20A3B9FA"
+					type: "item"
+					item: {
+						id: "deadmeridian:hmg_belt"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"50E7D52DECE2CB0C"
+				"637B31C8F0A52E5D"
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "3313C35897B19200"
+			x: 5.0d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:fire_axe"
+			}
+			tasks: [
+				{
+					id: "1C0BBDC5F16AD436"
+					type: "item"
+					item: {
+						id: "deadmeridian:fire_axe"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"29E63F89E7F22C41"
+			]
+		}
+		{
+			id: "194B8F3E37476C6C"
+			x: 7.5d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:sledgehammer"
+			}
+			tasks: [
+				{
+					id: "393FD1D14B79C6EB"
+					type: "item"
+					item: {
+						id: "deadmeridian:sledgehammer"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "1E980E93F398B729"
+					type: "item"
+					item: {
+						id: "deadmeridian:painkillers"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"3313C35897B19200"
+			]
+		}
+		{
+			id: "197186F0A1F00936"
+			x: 2.5d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:machete"
+			}
+			tasks: [
+				{
+					id: "6B8227EE4228E418"
+					type: "item"
+					item: {
+						id: "deadmeridian:machete"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"29E63F89E7F22C41"
+			]
+		}
+		{
+			id: "7118851214E649A6"
+			x: 10.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:grenade"
+			}
+			tasks: [
+				{
+					id: "6D1B9C59275DF34C"
+					type: "item"
+					item: {
+						id: "deadmeridian:molotov"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "5F092BBA469CC8C8"
+					type: "item"
+					item: {
+						id: "deadmeridian:pipe_bomb"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "4E3469507BC71CE3"
+					type: "item"
+					item: {
+						id: "deadmeridian:grenade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "67F093200A1C8ACD"
+					type: "item"
+					item: {
+						id: "deadmeridian:smoke_grenade"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "5579F2BDECBAA265"
+					type: "item"
+					item: {
+						id: "deadmeridian:grenade"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"29E63F89E7F22C41"
+			]
+		}
+		{
+			id: "750D1E957642FCC6"
+			x: 10.0d
+			y: 3.0d
+			icon: {
+				id: "deadmeridian:night_vision_goggles"
+			}
+			tasks: [
+				{
+					id: "26FD5D2FC17496C0"
+					type: "item"
+					item: {
+						id: "deadmeridian:night_vision_goggles"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"50E7D52DECE2CB0C"
+			]
+		}
+		{
+			id: "32D2672B60579AC6"
+			x: 7.5d
+			y: 5.5d
+			icon: {
+				id: "deadmeridian:forest_chestplate"
+			}
+			tasks: [
+				{
+					id: "089C67BE0C995939"
+					type: "item"
+					item: {
+						id: "deadmeridian:forest_helmet"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "57D1051829FF7E7A"
+					type: "item"
+					item: {
+						id: "deadmeridian:forest_chestplate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "16B2DB7979A6EF76"
+					type: "item"
+					item: {
+						id: "deadmeridian:forest_leggings"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "3728172E6273BF9C"
+					type: "item"
+					item: {
+						id: "deadmeridian:forest_boots"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "0F106F28AA9E66A2"
+					type: "item"
+					item: {
+						id: "deadmeridian:hmg_belt"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"637B31C8F0A52E5D"
+			]
+		}
+	]
+}

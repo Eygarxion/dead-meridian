@@ -203,5 +203,3 @@ if __name__ == '__main__':
     os.makedirs(out, exist_ok=True)
     menu_logo(os.path.join(out, 'menu_logo.png'))
     icon(os.path.join(out, 'logo_core.png'), bg)
-    icon(os.path.join(out, 'logo_buildings.png'), bg, 'BUILDINGS', accent=(0.80, 0.52, 0.12), focus=(0.86, 0.30), zoom=0.36)
-    icon(os.path.join(out, 'logo_arsenal.png'), bg, 'ARSENAL', accent=(0.20, 0.52, 0.62), focus=(0.16, 0.56), zoom=0.34)

@@ -14,7 +14,8 @@
     "BlockStateDropsMixin",
     "ChunkSerializerMixin",
     "ChunkAccessMixin",
-    "LevelChunkMixin"
+    "LevelChunkMixin",
+    "ServerGamePacketListenerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -27,6 +28,10 @@
     "PlayerRendererMixin",
     "EssentialMenuMixin",
     "PlayerModelGogglesMixin",
-    "PlayerModelRideMixin"
+    "PlayerModelRideMixin",
+    "LivingEntitySwimMixin",
+    "PlayerModelParkourMixin",
+    "CameraFinisherMixin",
+    "ExplosionFeelMixin"
   ]
 }

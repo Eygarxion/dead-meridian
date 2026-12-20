@@ -20,14 +20,12 @@ Durum: Normal = tasarlanan deneyim, varsayılan. Kolay/Zor çarpanları öneri; 
 | TaCZ | Silah sesi, yetenek bonusları, NPC/zombi/başlangıç silahları, taret | `tacz_noise`, `tacz_skills`, `tacz_npc_guns` | Ses dinleyicisi kayıtlı değil; NPC'ler yakın dövüş; başlangıç kitinde silah yok |
 | Simple Voice Chat | Konuşma zombi çeker | `voice_chat` | Plugin yüklenmez, etkisi yok |
 | FTB Teams | Hikâye ilerlemesi takımla paylaşılır | `ftb_teams` | Yakındaki oyuncular grup sayılır |
-| FTB Quests | Görev kitabı (datapack/quests klasörü) | Görev dosyasını silmek | Görev yok; oyun ilerler |
+| FTB Quests | Görev kitabı: `config/ftbquests/quests` boşsa mod ilk açılışta kendi bölümlerini kurar (TaCZ varsa silah görevleriyle) | `config/ftbquests/quests` klasörünü silmek (sonraki açılışta yeniden kurulur) | Görev yok; oyun ilerler |
 | Pufferfish's Skills | Yetenek ağacı (datapack) | Modu kaldırmak | Ağaç yok, öznitelikler varsayılan 1.0 |
 | Sophisticated Backpacks | Aksesuar slotu | Modu kaldırmak | Slot kaydı yapılmaz |
 | Better Combat | Ana mod koduyla bağlantı yok | — | Etkisiz |
 | Iris / shader | Kod bağlantısı yok | — | Etkisiz |
 | Hysteria | Kod bağlantısı yok | — | Etkisiz |
-| Dead Meridian Arsenal | Ana moda bağımlı eklenti; tezgâhta geliştirmeler sekmesi (parkur 7 Ara'da kaldırıldı, yeniden tasarlanacak) | Eklentiyi kaldırmak | Tezgâhta geliştirme sekmesi gizlenir |
-| Dead Meridian Buildings | Ana moda bağımlı yapı eklentisi; sıklık `deadmeridian-structures.toml` | Eklentiyi kaldırmak | Yapılar üretilmez |
 
 ## Sürüm matrisi
 

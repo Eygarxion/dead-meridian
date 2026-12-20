@@ -331,7 +331,7 @@ def write_registry(lang, java, recipes, uses, in_loot):
     head = ['# Dead Meridian – Eşya Kaydı', '',
             'Otomatik üretilir: `python3 tools/loot/analyze.py .` (dil dosyası + Java kaynağı + tarifler + loot tabloları). Elle düzenleme yerine betiği güncelle.',
             'Durum: **kaynakta** = registry adı Java\'da birebir geçiyor; **dolaylı kayıt** = döngüyle kaydediliyor (kıyafet seti, blok öğesi) ve öğe modeli var; '
-            '**yalnızca çeviri** = kayıt kanıtı yok. Arsenal eklentileri (planlı) bu listede yok. Mod sütunu: hepsi ana mod (`deadmeridian`); Buildings öğe kaydetmez.',
+            '**yalnızca çeviri** = kayıt kanıtı yok. Mod sütunu: hepsi ana mod (`deadmeridian`); Buildings öğe kaydetmez.',
             'Kategori önerilen loot kategorisidir (`tools/loot/analyze.py::categorize`). Kaynak = loot tablosu ve konteyner başına görünme olasılığı (ScarceLoot sonrası, bonussuz).',
             '', '| Ad | Registry ID | Tür | Kategori | Durum | Tarif (çıktı) | Tarifte kullanım | En sık loot kaynağı |', '|---|---|---|---|---|---|---|---|']
     open(os.path.join(ROOT, 'ITEM_REGISTRY.md'), 'w').write('\n'.join(head + rows) + '\n')

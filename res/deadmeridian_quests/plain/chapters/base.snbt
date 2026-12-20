@@ -1,0 +1,354 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "base"
+	group: ""
+	icon: {
+		id: "deadmeridian:sandbag"
+	}
+	id: "43C55FFFE5CCFC48"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "1238C97C9B58606E"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:map_table"
+			}
+			tasks: [
+				{
+					id: "6285BA135AA251AD"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "120A2B372A03D2A8"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:bunk_bed"
+			}
+			tasks: [
+				{
+					id: "02E1BDF16A716C72"
+					type: "item"
+					item: {
+						id: "deadmeridian:bunk_bed"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1238C97C9B58606E"
+			]
+		}
+		{
+			id: "2A189F7F3520815A"
+			x: 7.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:generator"
+			}
+			tasks: [
+				{
+					id: "7D8C5DBCB4CCEFAE"
+					type: "item"
+					item: {
+						id: "deadmeridian:generator"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "6BF5149ECBDA1EAD"
+					type: "item"
+					item: {
+						id: "deadmeridian:gasoline_can"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"120A2B372A03D2A8"
+			]
+		}
+		{
+			id: "2A2A31E894B22492"
+			x: 10.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:searchlight"
+			}
+			tasks: [
+				{
+					id: "483D70B12EBCEF02"
+					type: "item"
+					item: {
+						id: "deadmeridian:searchlight"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2A189F7F3520815A"
+			]
+		}
+		{
+			id: "24C38C8710867C99"
+			x: 10.0d
+			y: 1.5d
+			icon: {
+				id: "deadmeridian:security_camera"
+			}
+			tasks: [
+				{
+					id: "7B242D2A0AA010FF"
+					type: "item"
+					item: {
+						id: "deadmeridian:security_camera"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2A189F7F3520815A"
+			]
+		}
+		{
+			id: "24B6CA697A4CE5C5"
+			x: 2.5d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:wooden_barricade"
+			}
+			tasks: [
+				{
+					id: "06F648481F3C6887"
+					type: "item"
+					item: {
+						id: "deadmeridian:wooden_barricade"
+						count: 1
+					}
+					count: 4L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"1238C97C9B58606E"
+			]
+		}
+		{
+			id: "448F9D0D6416CED5"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:barbed_wire"
+			}
+			tasks: [
+				{
+					id: "09264DCF631F37BC"
+					type: "item"
+					item: {
+						id: "deadmeridian:barbed_wire"
+						count: 1
+					}
+					count: 8L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"24B6CA697A4CE5C5"
+			]
+		}
+		{
+			id: "27DA33F1AFEF3B9D"
+			x: 7.5d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:sandbag"
+			}
+			tasks: [
+				{
+					id: "71A0942EBFCDF58D"
+					type: "item"
+					item: {
+						id: "deadmeridian:sandbag"
+						count: 1
+					}
+					count: 8L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"448F9D0D6416CED5"
+			]
+		}
+		{
+			id: "0FF936EAD9ACABC9"
+			x: 5.0d
+			y: -3.5d
+			icon: {
+				id: "deadmeridian:bear_trap"
+			}
+			tasks: [
+				{
+					id: "1F3252480ED8873B"
+					type: "item"
+					item: {
+						id: "deadmeridian:bear_trap"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"448F9D0D6416CED5"
+			]
+		}
+		{
+			id: "02BBAC6A562F1B89"
+			x: 7.5d
+			y: -3.5d
+			icon: {
+				id: "deadmeridian:spiked_barrel"
+			}
+			tasks: [
+				{
+					id: "36ECD94E50D17AA3"
+					type: "item"
+					item: {
+						id: "deadmeridian:spiked_barrel"
+						count: 1
+					}
+					count: 2L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"0FF936EAD9ACABC9"
+			]
+		}
+		{
+			id: "458FFD18F2A84E4E"
+			x: 10.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:czech_hedgehog"
+			}
+			tasks: [
+				{
+					id: "3E351CA6262C90F1"
+					type: "item"
+					item: {
+						id: "deadmeridian:czech_hedgehog"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"27DA33F1AFEF3B9D"
+			]
+		}
+		{
+			id: "21673F66EBC13213"
+			x: 12.5d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:hmg_turret"
+			}
+			tasks: [
+				{
+					id: "7FD2A5475AA0D76F"
+					type: "item"
+					item: {
+						id: "deadmeridian:hmg_turret"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "3B1CAC8E912F304B"
+					type: "item"
+					item: {
+						id: "deadmeridian:hmg_belt"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"458FFD18F2A84E4E"
+				"02BBAC6A562F1B89"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "02811ED3F00C1AE6"
+			x: 15.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:aa_gun"
+			}
+			tasks: [
+				{
+					id: "029529A6015C2975"
+					type: "item"
+					item: {
+						id: "deadmeridian:aa_gun"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "3E95B53D921AA696"
+					type: "item"
+					item: {
+						id: "deadmeridian:aa_shell"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"21673F66EBC13213"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+	]
+}

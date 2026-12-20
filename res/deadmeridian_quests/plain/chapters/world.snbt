@@ -1,0 +1,698 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "world"
+	group: ""
+	icon: {
+		id: "minecraft:filled_map"
+	}
+	id: "2D6194D76611A87B"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "101B71EE393686AE"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			tasks: [
+				{
+					id: "6751E39CE75B778C"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "4358A651F726A65C"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:bookshelf"
+			}
+			tasks: [
+				{
+					id: "11C2FB6EE5C7F64E"
+					type: "structure"
+					structure: "deadmeridian:school"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"101B71EE393686AE"
+			]
+		}
+		{
+			id: "3E0505EE8AE01F97"
+			x: 10.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:iron_bars"
+			}
+			tasks: [
+				{
+					id: "27FDFD39EE7BD8D0"
+					type: "structure"
+					structure: "deadmeridian:prison"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"4358A651F726A65C"
+			]
+		}
+		{
+			id: "49678B39200F6B46"
+			x: 5.0d
+			y: 1.5d
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			tasks: [
+				{
+					id: "6E0B43EE369BA845"
+					type: "structure"
+					structure: "deadmeridian:scrapyard"
+				}
+			]
+			rewards: [
+				{
+					id: "37C6793D0FFEFDA0"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"101B71EE393686AE"
+			]
+		}
+		{
+			id: "0E30957825E790BB"
+			x: 7.5d
+			y: 1.5d
+			icon: {
+				id: "deadmeridian:iodine_pills"
+			}
+			tasks: [
+				{
+					id: "463D88E321C81DB9"
+					type: "structure"
+					structure: "deadmeridian:waste_depot"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"49678B39200F6B46"
+			]
+		}
+		{
+			id: "64EE586C1DAEE903"
+			x: 12.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:classified_file"
+			}
+			tasks: [
+				{
+					id: "2D6EEB91D75D311C"
+					type: "structure"
+					structure: "deadmeridian:research_facility"
+				}
+			]
+			rewards: [
+				{
+					id: "4AD1122DD824814C"
+					type: "item"
+					item: {
+						id: "deadmeridian:antidote"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"3E0505EE8AE01F97"
+				"0E30957825E790BB"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "50B97813BB25264D"
+			x: 15.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:keycard"
+			}
+			tasks: [
+				{
+					id: "20AA22E28369D581"
+					type: "advancement"
+					advancement: "deadmeridian:story/met_professor"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "584C65854DF575B4"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"64EE586C1DAEE903"
+			]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "6B0C8D7FD960F17F"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "minecraft:slime_ball"
+			}
+			tasks: [
+				{
+					id: "12E9592F6B18667B"
+					type: "kill"
+					entity: "deadmeridian:spitter"
+					value: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "55E0CBB46A4B2A38"
+					type: "item"
+					item: {
+						id: "deadmeridian:bandage"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"101B71EE393686AE"
+			]
+		}
+		{
+			id: "552B3BD6EE32461B"
+			x: 7.5d
+			y: -2.0d
+			icon: {
+				id: "minecraft:gunpowder"
+			}
+			tasks: [
+				{
+					id: "39306D98B9C46F84"
+					type: "kill"
+					entity: "deadmeridian:swollen"
+					value: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "06B742F8E4668578"
+					type: "item"
+					item: {
+						id: "deadmeridian:pipe_bomb"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"6B0C8D7FD960F17F"
+			]
+		}
+		{
+			id: "51E1D8A94BDC5652"
+			x: 10.0d
+			y: -2.0d
+			icon: {
+				id: "minecraft:bell"
+			}
+			tasks: [
+				{
+					id: "5677E3D664270BEE"
+					type: "kill"
+					entity: "deadmeridian:screamer"
+					value: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "5045C683B055AF25"
+					type: "item"
+					item: {
+						id: "deadmeridian:grenade"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"552B3BD6EE32461B"
+			]
+		}
+		{
+			id: "069C291CE2D3BBBC"
+			x: 2.5d
+			y: 3.5d
+			icon: {
+				id: "minecraft:crossbow"
+			}
+			tasks: [
+				{
+					id: "73646835EC3BEC87"
+					type: "kill"
+					entity: "deadmeridian:bandit"
+					value: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "7BC38FB151A93C28"
+					type: "item"
+					item: {
+						id: "deadmeridian:banknote"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"101B71EE393686AE"
+			]
+		}
+		{
+			id: "2572B4E41BF858CF"
+			x: 5.0d
+			y: 3.5d
+			icon: {
+				id: "deadmeridian:banknote"
+			}
+			tasks: [
+				{
+					id: "16F4707627073417"
+					type: "item"
+					item: {
+						id: "deadmeridian:banknote"
+						count: 1
+					}
+					count: 10L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"069C291CE2D3BBBC"
+			]
+		}
+		{
+			id: "253C1B9163D0EA3E"
+			x: 7.5d
+			y: 3.5d
+			icon: {
+				id: "minecraft:totem_of_undying"
+			}
+			tasks: [
+				{
+					id: "49D7BDEC3F8CD188"
+					type: "kill"
+					entity: "deadmeridian:turned"
+					value: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "651C9FE8A60C05EF"
+					type: "item"
+					item: {
+						id: "deadmeridian:painkillers"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"069C291CE2D3BBBC"
+			]
+		}
+		{
+			id: "5306F2434C737CA9"
+			x: 2.5d
+			y: -4.0d
+			icon: {
+				id: "minecraft:firework_rocket"
+			}
+			tasks: [
+				{
+					id: "1ED70DF6A226E26C"
+					type: "structure"
+					structure: "deadmeridian:fairground"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"101B71EE393686AE"
+			]
+		}
+		{
+			id: "761C595261901C0D"
+			x: 5.0d
+			y: -4.0d
+			icon: {
+				id: "minecraft:campfire"
+			}
+			tasks: [
+				{
+					id: "4597C892CCF5F308"
+					type: "structure"
+					structure: "deadmeridian:burn_pit"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"5306F2434C737CA9"
+			]
+		}
+		{
+			id: "60C073FAE94DF893"
+			x: 7.5d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:concrete_barrier"
+			}
+			tasks: [
+				{
+					id: "47D6D6BC6C0744EB"
+					type: "structure"
+					structure: "deadmeridian:quarantine_outpost"
+				}
+			]
+			rewards: [
+				{
+					id: "76B559B60CEE009F"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"761C595261901C0D"
+			]
+		}
+		{
+			id: "3D261BCD24745B1E"
+			x: 10.0d
+			y: -4.0d
+			icon: {
+				id: "minecraft:turtle_egg"
+			}
+			tasks: [
+				{
+					id: "6756F5961E5C78B9"
+					type: "structure"
+					structure: "deadmeridian:hatchery"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"60C073FAE94DF893"
+			]
+		}
+		{
+			id: "5CF12A09D290EF6B"
+			x: 12.5d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:radiation_sign"
+			}
+			tasks: [
+				{
+					id: "12EDD8955A49988C"
+					type: "structure"
+					structure: "deadmeridian:nuclear_facility"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"3D261BCD24745B1E"
+			]
+		}
+		{
+			id: "58B8E90BFB60E4A5"
+			x: 15.0d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:keycard_reader"
+			}
+			tasks: [
+				{
+					id: "0B70EC18858DE9A4"
+					type: "structure"
+					structure: "deadmeridian:black_site"
+				}
+			]
+			rewards: [
+				{
+					id: "21090995D6C37FB9"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"5CF12A09D290EF6B"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "37A1997BAF600BC4"
+			x: 5.0d
+			y: -3.0d
+			icon: {
+				id: "minecraft:spider_eye"
+			}
+			tasks: [
+				{
+					id: "2A3442757FC0BF48"
+					type: "kill"
+					entity: "deadmeridian:crawler"
+					value: 10L
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"101B71EE393686AE"
+			]
+		}
+		{
+			id: "0549FF2626D7E0B7"
+			x: 7.5d
+			y: -3.0d
+			icon: {
+				id: "minecraft:note_block"
+			}
+			tasks: [
+				{
+					id: "35C5479A4E0DF547"
+					type: "kill"
+					entity: "deadmeridian:blind"
+					value: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "221D87525DBF332E"
+					type: "item"
+					item: {
+						id: "deadmeridian:smoke_grenade"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"37A1997BAF600BC4"
+			]
+		}
+		{
+			id: "5EFB951AC12F7D74"
+			x: 10.0d
+			y: -3.0d
+			icon: {
+				id: "minecraft:lead"
+			}
+			tasks: [
+				{
+					id: "660C28BB7E19ABC1"
+					type: "kill"
+					entity: "deadmeridian:snare"
+					value: 3L
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"0549FF2626D7E0B7"
+			]
+		}
+		{
+			id: "48AC3278C03A2CA8"
+			x: 12.5d
+			y: -3.0d
+			icon: {
+				id: "minecraft:ladder"
+			}
+			tasks: [
+				{
+					id: "12933EC6C1C98673"
+					type: "kill"
+					entity: "deadmeridian:prowler"
+					value: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "3A0C0B5658C56ED4"
+					type: "item"
+					item: {
+						id: "deadmeridian:energy_drink"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"5EFB951AC12F7D74"
+			]
+		}
+		{
+			id: "135E983E9445D2F2"
+			x: 15.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:body_bag"
+			}
+			tasks: [
+				{
+					id: "3A84EA0DEDEB7517"
+					type: "kill"
+					entity: "minecraft:zombie"
+					entityTypeTag: "deadmeridian:zombies"
+					value: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "764C6B55C5AF6376"
+					type: "item"
+					item: {
+						id: "deadmeridian:antidote"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"51E1D8A94BDC5652"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "5E9E0561482F0F39"
+			x: 10.0d
+			y: 3.5d
+			icon: {
+				id: "deadmeridian:second_chance"
+			}
+			tasks: [
+				{
+					id: "7C0495E8440B2D37"
+					type: "item"
+					item: {
+						id: "deadmeridian:second_chance"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"253C1B9163D0EA3E"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "1118FE82EF124795"
+			x: 7.5d
+			y: 5.0d
+			icon: {
+				id: "deadmeridian:engagement_ring"
+			}
+			tasks: [
+				{
+					id: "38B42E25B4666B0C"
+					type: "item"
+					item: {
+						id: "deadmeridian:engagement_ring"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2572B4E41BF858CF"
+			]
+		}
+		{
+			id: "677C1B01044EC1AD"
+			x: 5.0d
+			y: 5.0d
+			icon: {
+				id: "minecraft:saddle"
+			}
+			tasks: [
+				{
+					id: "2226D8D4F000A017"
+					type: "item"
+					item: {
+						id: "minecraft:saddle"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2572B4E41BF858CF"
+			]
+		}
+	]
+}

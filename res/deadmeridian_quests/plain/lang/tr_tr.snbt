@@ -1,0 +1,490 @@
+{
+	"quest.01C8AE48B889FFFE.title": "Meridyen Salgını"
+	"quest.01C8AE48B889FFFE.quest_subtitle": "Her şey nasıl başladı"
+	"quest.01C8AE48B889FFFE.quest_desc": [
+		"&6Meridyen&r, devlet destekli gizli bir biyolojik silah programıydı."
+		""
+		"Virüs ölümcül hastalığı olan gönüllüler üzerinde denendi. Ama her hastalıkla farklı birleşti: mide kanseri olan denek asit tükürmeye başladı, diğerleri bambaşka canavarlara dönüştü. Geliştirilen tedavi mutasyona uğrayanlarda işe yaramadı."
+		""
+		"Obez bir denek şişip patladı ve laboratuvarın duvarını yıktı. Denekler kaçtı. Hükümet bölgeyi beton duvarlarla çevirip içeride kalanları gözden çıkardı."
+		""
+		"Ta ki duvarlara tırmanabilen bir denek, &cFirari&r, karantinayı aşana kadar. Bir hafta içinde kıta, bir ay içinde bütün dünya düştü."
+		""
+		"Hikâyeyi okuduysan işaretle ve hayatta kalmaya başla."
+	]
+	"quest.7ABF5B978DA42F17.title": "Leş Kokusu"
+	"quest.7ABF5B978DA42F17.quest_desc": [
+		"Bir şişkinin patlamasıyla üstüne bulaşan leş kokusu etkisi bitene kadar hayatta kal. Bu süre boyunca bütün zombiler seni koklayıp gelir."
+	]
+	"quest.5735DFFCA8C42D56.title": "Yukarıdan Gelen Ölüm"
+	"quest.5735DFFCA8C42D56.quest_desc": [
+		"Yüksekten üstüne atlayan Firari'nin saldırısından sağ kurtul."
+	]
+	"quest.25C26C911C2DBC73.title": "Sus Bakalım"
+	"quest.25C26C911C2DBC73.quest_desc": [
+		"Bir çığlıkçıyı çığlık atmadan, sürüyü üstüne çağırmadan öldür."
+	]
+	"quest.116F264D6E08CC65.title": "Kaçamazsın"
+	"quest.116F264D6E08CC65.quest_desc": [
+		"3 koşucu zombi öldür."
+	]
+	"quest.72FC5D487738BF87.title": "Sessiz Av"
+	"quest.72FC5D487738BF87.quest_desc": [
+		"Bir kör zombiyi sana saldıramadan alt et."
+	]
+	"quest.3669A79B474145E7.title": "Yere Çivile"
+	"quest.3669A79B474145E7.quest_desc": [
+		"Bir sürünen zombiyi balyozla öldür."
+	]
+	"quest.6F1A62ED8FD9714F.title": "Uzak Dur"
+	"quest.6F1A62ED8FD9714F.quest_desc": [
+		"Bir tükürgeni en az 24 blok uzaktan öldür."
+	]
+	"quest.57DEDF194FA56A7A.title": "Tek Vuruş"
+	"quest.57DEDF194FA56A7A.quest_desc": [
+		"Bir kapanı tek vuruşta öldür."
+	]
+	"quest.0165AFBAD10AA445.title": "ÇOK GİZLİ Dosyayı Bul"
+	"quest.0165AFBAD10AA445.quest_desc": [
+		"Her &eAraştırma Tesisi&r ve her &eNükleer Tesis&r yüzeyinde kilitli bir &cgizli arşiv odası&r var. İçindeki sandıkta mühürlü bir dosya bulacaksın."
+	]
+	"quest.42B8E218B81BFC05.title": "Gizli Dosyayı Oku"
+	"quest.42B8E218B81BFC05.quest_desc": [
+		"Dosyayı sağ tıklayarak aç ve oku. Son sayfada profesörün bulunduğu araştırma merkezinin koordinatları var; &9[Haritada işaretle]&r yazısına tıklarsan ekranında bir işaret belirir."
+	]
+	"quest.534424A928B638D0.title": "Erimiş"
+	"quest.534424A928B638D0.quest_subtitle": "Nükleer Tesis, en alt kattaki reaktör salonu"
+	"quest.534424A928B638D0.quest_desc": [
+		"&6Nerede:&r Nükleer Tesis, en alt kattaki reaktör salonu"
+		""
+		"Radyasyonla eriyen eski reaktör teknisyeni. Radyoaktif çamur fırlatır, yakınında durmak bile tehlikeli."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.488AA8AD6DAA0A91.title": "Kalkanlı Dev"
+	"quest.488AA8AD6DAA0A91.quest_subtitle": "Şehirler, ana caddeler ve meydanlar"
+	"quest.488AA8AD6DAA0A91.quest_desc": [
+		"&6Nerede:&r Şehirler, ana caddeler ve meydanlar"
+		""
+		"Kemikleri zırha dönmüş bir çevik kuvvet polisi. Kalkanıyla hücum eder, önden vurmak işe yaramaz."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.6C45813FDD633DDB.title": "Ucube"
+	"quest.6C45813FDD633DDB.quest_subtitle": "Yakma Çukuru"
+	"quest.6C45813FDD633DDB.quest_desc": [
+		"&6Nerede:&r Yakma Çukuru"
+		""
+		"Yakılamayan cesetlerin birbirine kaynamasıyla oluşmuş dev. Yeri söküp fırlatır, şok dalgası yaratır."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.5C6D30D085AED13C.title": "Avare"
+	"quest.5C6D30D085AED13C.quest_subtitle": "Terk Edilmiş Panayır"
+	"quest.5C6D30D085AED13C.quest_desc": [
+		"&6Nerede:&r Terk Edilmiş Panayır"
+		""
+		"Hiç uyumayan avcı. Duvarlara tutunur, yakaladığını pençeleriyle art arda biçer; çığlığı aklını bulandırır."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.4604E5EE7F47CB4F.title": "Firari"
+	"quest.4604E5EE7F47CB4F.quest_subtitle": "Karantina Duvarı Karakolu"
+	"quest.4604E5EE7F47CB4F.quest_desc": [
+		"&6Nerede:&r Karantina Duvarı Karakolu"
+		""
+		"Duvarı aşıp virüsü dünyaya yayan ilk denek. Her yere tırmanır, yüksekten üstüne atlayıp seni yere çiviler. Canı azalınca koşucuları çağırır."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.70915E3767795BC7.title": "Kuluçka Ana"
+	"quest.70915E3767795BC7.quest_subtitle": "Kuluçkahane: hastalıklı toprak ve kuluçka keseleriyle kaplı enfekte bölge"
+	"quest.70915E3767795BC7.quest_desc": [
+		"&6Nerede:&r Kuluçkahane: hastalıklı toprak ve kuluçka keseleriyle kaplı enfekte bölge"
+		""
+		"Sırtındaki keselerden sürünen zombiler doğuran dev. Asit tükürür; canı azaldıkça keseleri patlar."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.10887FD258B3EDD1.title": "Denek Sıfır"
+	"quest.10887FD258B3EDD1.quest_subtitle": "Kara Saha, yerin altındaki gizli tesis"
+	"quest.10887FD258B3EDD1.quest_desc": [
+		"&6Nerede:&r Kara Saha, yerin altındaki gizli tesis"
+		""
+		"Virüsü ilk taşıyan insan. Düşünebiliyor. Işınlanır, zihinsel dalgasıyla seni kör eder ve çevredeki bütün zombileri üstüne salar."
+		""
+		"Onu öldür ve düşürdüğü parlayan &dDNA örneğini&r al."
+	]
+	"quest.2DE26C968302A062.title": "Meridyen Serumu"
+	"quest.2DE26C968302A062.quest_desc": [
+		"Yedi DNA örneğini de profesöre teslim et ve hikâyenin tamamını dinle. Tedavi hazır olduğunda ilk doz senin."
+	]
+	"chapter.70934691DD0A1269.title": "Meridyen"
+	"chapter.70934691DD0A1269.chapter_subtitle": [
+		"Salgının hikâyesi"
+	]
+	"file.0000000000000001.title": "Dead Meridian"
+	"quest.35F78C12EFF7B235.title": "Hoş Geldin"
+	"quest.35F78C12EFF7B235.quest_desc": [
+		"Dünya bitti. Elindeki başlangıç ekipmanıyla tek başınasın."
+		""
+		"&6Bilmen gerekenler:&r"
+		"- Zombiler sesi duyar: silah sesi, koşma, sesli sohbet. Eğilerek yürürsen sessiz olursun."
+		"- Kanarsan zombiler kan izini takip eder. Bandajla kanamayı durdur."
+		"- Isırılırsan enfekte olursun. Antidot bulamazsan zombiye dönüşürsün ve eşyaların onda kalır."
+		"- Güvenli bölgelerde askerler seni korur, oraya zombi giremez."
+		"- Nether ve End yok. Her şey bu dünyada geçiyor."
+		""
+		"Okuduysan işaretle."
+	]
+	"quest.340F894F206867A1.title": "İlk Kan"
+	"quest.340F894F206867A1.quest_desc": [
+		"10 zombi öldür. Kalabalıklara dalma; tek tek, sessizce."
+	]
+	"quest.0BD9E89C095140B8.title": "Sürü Avcısı"
+	"quest.0BD9E89C095140B8.quest_desc": [
+		"100 zombi öldür. Pufferfish's Skills kuruluysa her öldürme yetenek ağacında tecrübe kazandırır."
+	]
+	"quest.0E3FB0F16DB349E1.title": "Konserve Açacağı"
+	"quest.0E3FB0F16DB349E1.quest_desc": [
+		"Konserveleri açmak için bir konserve açacağı bul. Mutfak tezgâhlarına ve market raflarına bak."
+	]
+	"quest.4B3A45F78F239D9A.title": "Radyasyon Ölçer"
+	"quest.4B3A45F78F239D9A.quest_desc": [
+		"Nükleer tesislerin ve atık depolarının çevresi radyasyonlu. Bir radyasyon ölçer bul ve o bölgelere iyot hapı olmadan girme."
+	]
+	"quest.62EACA528F7A0846.title": "Yara Bandı"
+	"quest.62EACA528F7A0846.quest_desc": [
+		"3 bandaj biriktir. Kanama başladığında hemen sar."
+	]
+	"quest.68F222FC16CD83D1.title": "Antidot"
+	"quest.68F222FC16CD83D1.quest_desc": [
+		"Bir antidot bul. Isırıldığında hayatını kurtaracak tek şey bu. Hastaneler ve araştırma tesisleri en olası yerler."
+	]
+	"quest.22BD910BF07C29E7.title": "Benzinlik"
+	"quest.22BD910BF07C29E7.quest_desc": [
+		"Terk edilmiş bir benzin istasyonu bul. Yiyecek ve yakıt için iyi bir başlangıç."
+	]
+	"quest.2DAF839691E73707.title": "Hastane"
+	"quest.2DAF839691E73707.quest_desc": [
+		"Bir hastane bul. İçerisi tıbbi malzeme dolu ama zombiler de orada."
+	]
+	"quest.01B1E16DAFB7FB8D.title": "Askeri Üs"
+	"quest.01B1E16DAFB7FB8D.quest_desc": [
+		"Bir askeri üs bul. Silah ve zırh için en iyi yer, en tehlikelisi de."
+	]
+	"quest.698D9776B070FB3E.title": "Şehir"
+	"quest.698D9776B070FB3E.quest_desc": [
+		"Bir şehre ulaş. Büyük ganimet, büyük sürüler ve haydutlar seni bekliyor."
+	]
+	"quest.41F6CE3917AE66C6.title": "Kurtarıcı"
+	"quest.41F6CE3917AE66C6.quest_desc": [
+		"Yardım çığlığı duyduğunda git ve bir hayatta kalanı kurtar. Sarı işaret seni yönlendirir, iki dakikan var."
+	]
+	"quest.337E6249D3532636.title": "Güvenli Bölge"
+	"quest.337E6249D3532636.quest_desc": [
+		"Askerlerin koruduğu bir güvenli bölge bul. İçinde silahını indir, yoksa askerler sana düşman olur."
+	]
+	"chapter.234D8D2BB4CE7440.title": "İlk Günler"
+	"chapter.234D8D2BB4CE7440.chapter_subtitle": [
+		"Hayatta kalmanın temelleri"
+	]
+	"quest.73A39AA6B4804C86.title": "Sessiz Ölüm"
+	"quest.73A39AA6B4804C86.quest_desc": [
+		"Bir levye bul. Silah sesi sürüyü çağırır, levye çağırmaz."
+	]
+	"quest.29E63F89E7F22C41.title": "Çivili Dost"
+	"quest.29E63F89E7F22C41.quest_desc": [
+		"Bir dikenli beyzbol sopası edin."
+	]
+	"quest.383FF18DA307FE0A.title": "Son Samuray"
+	"quest.383FF18DA307FE0A.quest_desc": [
+		"Bir katana bul. Çok nadirdir; gökdelenlerin en üst katlarındaki sandık ve dolaplara bak."
+	]
+	"quest.01A659C21782E98E.title": "Askeri Tezgah"
+	"quest.01A659C21782E98E.quest_desc": [
+		"Bir askeri tezgah edin. Silah ve zırh eklentileri burada yapılır."
+	]
+	"quest.700914560C5CDAE3.title": "Keskin Fikir"
+	"quest.700914560C5CDAE3.quest_desc": [
+		"İlk silah eklentini yap: Tırtıklı Ağız."
+	]
+	"quest.327050F33DBAAE6A.title": "Dört Element"
+	"quest.327050F33DBAAE6A.quest_desc": [
+		"Ateş, buz, zehir ve elektrik: dört özel eklentiyi de yap."
+	]
+	"quest.0F4CC7193A149BA5.title": "Takviye"
+	"quest.0F4CC7193A149BA5.quest_desc": [
+		"Zırhın için bir Takviyeli Astar yap."
+	]
+	"quest.59DF85909DFE4A00.title": "Ek Plaka"
+	"quest.59DF85909DFE4A00.quest_desc": [
+		"Zırhına ek plaka tak."
+	]
+	"quest.5DDD4BF979667246.title": "Kanun Benim"
+	"quest.5DDD4BF979667246.quest_desc": [
+		"Polis takımını tamamla. Karakollara ve polis arabalarına bak."
+	]
+	"quest.50E7D52DECE2CB0C.title": "Görünmez Düşman"
+	"quest.50E7D52DECE2CB0C.quest_desc": [
+		"Anti-radyasyon takımını tamamla. Nükleer bölgelere onsuz girme."
+	]
+	"quest.637B31C8F0A52E5D.title": "Kurşun Geçirmez"
+	"quest.637B31C8F0A52E5D.quest_desc": [
+		"2 balistik plaka edin. Haydutlar da ateş ediyor."
+	]
+	"quest.5CCF90F469F796DA.title": "Juggernaut"
+	"quest.5CCF90F469F796DA.quest_desc": [
+		"Juggernaut takımını tamamla. Ağır ve soğuğa dayanıklı, ama sıcakta seni hiç korumaz."
+	]
+	"quest.3313C35897B19200.title": "Camı Kır, Al"
+	"quest.3313C35897B19200.quest_desc": [
+		"Bir itfaiyeci baltası edin. Hem silah hem odun baltası."
+	]
+	"quest.194B8F3E37476C6C.title": "Ağır Abi"
+	"quest.194B8F3E37476C6C.quest_desc": [
+		"Bir balyoz edin. Yavaş ama vurduğunu kaldırmaz."
+	]
+	"quest.197186F0A1F00936.title": "Yol Açan"
+	"quest.197186F0A1F00936.quest_desc": [
+		"Bir pala edin. Hızlı, uzun ve güvenilir."
+	]
+	"quest.7118851214E649A6.title": "Küçük Sürprizler"
+	"quest.7118851214E649A6.quest_desc": [
+		"Molotof, boru bombası, el bombası ve sis bombası: hepsinden bir tane edin."
+	]
+	"quest.750D1E957642FCC6.title": "Karanlıkta Göz"
+	"quest.750D1E957642FCC6.quest_desc": [
+		"Gece görüş gözlüğü bul. Gece avlanan sen ol."
+	]
+	"quest.32D2672B60579AC6.title": "Asker Gibi"
+	"quest.32D2672B60579AC6.quest_desc": [
+		"Orman kamuflajı takımını tamamla."
+	]
+	"chapter.0AAF950C914FECBE.title": "Silah ve Zırh"
+	"chapter.0AAF950C914FECBE.chapter_subtitle": [
+		"Ölüme karşı donan"
+	]
+	"quest.101B71EE393686AE.title": "Duvarın Ötesi"
+	"quest.101B71EE393686AE.quest_desc": [
+		"Salgından geriye boş evler, susmuş kuleler ve mühürlü tesisler kaldı. Her biri Meridyen'in bir parçasını saklıyor."
+		""
+		"Çıkmadan önce su, yemek ve bandaj al."
+	]
+	"quest.4358A651F726A65C.title": "Son Zil"
+	"quest.4358A651F726A65C.quest_desc": [
+		"Bir okul bul."
+	]
+	"quest.3E0505EE8AE01F97.title": "Müebbet"
+	"quest.3E0505EE8AE01F97.quest_desc": [
+		"Hapishaneyi bul. Kapılar kilitliydi; içeridekiler hiç çıkamadı."
+	]
+	"quest.49678B39200F6B46.title": "Hurdalık"
+	"quest.49678B39200F6B46.quest_desc": [
+		"Bir hurdalık bul. Parça ve metal için birebir."
+	]
+	"quest.0E30957825E790BB.title": "Sızıntı"
+	"quest.0E30957825E790BB.quest_desc": [
+		"Atık deposunu bul. İyot hapını almadan yaklaşma."
+	]
+	"quest.64EE586C1DAEE903.title": "Meridyen'in İzinde"
+	"quest.64EE586C1DAEE903.quest_desc": [
+		"Bir araştırma tesisi bul. Virüs buralarda üretildi."
+	]
+	"quest.50B97813BB25264D.title": "Son Umut"
+	"quest.50B97813BB25264D.quest_desc": [
+		"Gizli dosyadaki koordinatları izle ve Prof. Dr. Halil Aydemir ile tanış."
+	]
+	"quest.6B0C8D7FD960F17F.title": "Asit Yağmuru"
+	"quest.6B0C8D7FD960F17F.quest_desc": [
+		"5 tükürgen öldür."
+	]
+	"quest.552B3BD6EE32461B.title": "Patlamadan Önce"
+	"quest.552B3BD6EE32461B.quest_desc": [
+		"5 şişkin öldür. Laboratuvar duvarını yıkan bunlardan biriydi; yakınında durma."
+	]
+	"quest.51E1D8A94BDC5652.title": "Çığlığı Kes"
+	"quest.51E1D8A94BDC5652.quest_desc": [
+		"5 çığlıkçı öldür."
+	]
+	"quest.069C291CE2D3BBBC.title": "İnsan İnsanın Kurdu"
+	"quest.069C291CE2D3BBBC.quest_desc": [
+		"5 haydut alt et. Salgın herkesi iyi birine dönüştürmedi."
+	]
+	"quest.2572B4E41BF858CF.title": "Para Hâlâ Geçiyor"
+	"quest.2572B4E41BF858CF.quest_desc": [
+		"10 kâğıt para biriktir. Güvenli bölgelerde takas yapabilirsin."
+	]
+	"quest.253C1B9163D0EA3E.title": "Eski Dost"
+	"quest.253C1B9163D0EA3E.quest_desc": [
+		"Dönüşmüş birini öldür. Belki bir arkadaşındı, belki de sendin. Üstündeki eşyaları geri al."
+	]
+	"quest.5306F2434C737CA9.title": "Son Gösteri"
+	"quest.5306F2434C737CA9.quest_desc": [
+		"Terk edilmiş panayırı bul. Işıklar sönük ama gösteri bitmedi."
+	]
+	"quest.761C595261901C0D.title": "Küller"
+	"quest.761C595261901C0D.quest_desc": [
+		"Yakma Çukuru'nu bul. Yakılamayanlar hâlâ kıpırdıyor."
+	]
+	"quest.60C073FAE94DF893.title": "Duvarın Dibinde"
+	"quest.60C073FAE94DF893.quest_desc": [
+		"Karantina Duvarı Karakolu'nu bul."
+	]
+	"quest.3D261BCD24745B1E.title": "Yuva"
+	"quest.3D261BCD24745B1E.quest_desc": [
+		"Kuluçkahane'yi bul. Yumurtalara basma."
+	]
+	"quest.5CF12A09D290EF6B.title": "Erime"
+	"quest.5CF12A09D290EF6B.quest_desc": [
+		"Nükleer Tesis'i bul. Radyasyona hazırlıklı git."
+	]
+	"quest.58B8E90BFB60E4A5.title": "Haritada Yok"
+	"quest.58B8E90BFB60E4A5.quest_desc": [
+		"Yerin altındaki Kara Saha'yı bul."
+	]
+	"quest.37A1997BAF600BC4.title": "Ayağının Altında"
+	"quest.37A1997BAF600BC4.quest_desc": [
+		"10 sürünen öldür. Yere bak."
+	]
+	"quest.0549FF2626D7E0B7.title": "Sesini Çıkarma"
+	"quest.0549FF2626D7E0B7.quest_desc": [
+		"5 kör öldür. Seni görmezler ama her adımını duyarlar."
+	]
+	"quest.5EFB951AC12F7D74.title": "Dil Sürçmesi"
+	"quest.5EFB951AC12F7D74.quest_desc": [
+		"3 kapan öldür. Seni diliyle çekmeden yap."
+	]
+	"quest.48AC3278C03A2CA8.title": "Çatıdaki Gölge"
+	"quest.48AC3278C03A2CA8.quest_desc": [
+		"3 kaçak öldür. Yukarı bakmayı unutma."
+	]
+	"quest.135E983E9445D2F2.title": "Binlik"
+	"quest.135E983E9445D2F2.quest_desc": [
+		"1000 zombi öldür."
+	]
+	"quest.5E9E0561482F0F39.title": "İkinci Şans"
+	"quest.5E9E0561482F0F39.quest_desc": [
+		"Boss'lu bir baskını atlat ve lideri öldür. Düşürdüğü eşya yetenek puanlarını geri verir."
+	]
+	"quest.1118FE82EF124795.title": "Hayat Devam Ediyor"
+	"quest.1118FE82EF124795.quest_desc": [
+		"Bir nişan yüzüğü yap. Dünya bitti ama insanlar bitmedi."
+	]
+	"quest.677C1B01044EC1AD.title": "Benzin İstemez"
+	"quest.677C1B01044EC1AD.quest_desc": [
+		"Deri, ip ve demirle bir eyer yap. At, hem sessiz hem hızlıdır."
+	]
+	"chapter.2D6194D76611A87B.title": "Ölü Dünya"
+	"chapter.2D6194D76611A87B.chapter_subtitle": [
+		"Keşif, av ve insanlar"
+	]
+	"quest.1238C97C9B58606E.title": "Bir Çatı Altı"
+	"quest.1238C97C9B58606E.quest_desc": [
+		"Baskınlar artık günün her saatinde gelebilir ve uyuyarak atlatılmaz. Kendine savunulabilir bir yer seç."
+		""
+		"Okuduysan işaretle."
+	]
+	"quest.120A2B372A03D2A8.title": "Koğuş"
+	"quest.120A2B372A03D2A8.quest_desc": [
+		"Bir ranza yap. Ekip büyüyor."
+	]
+	"quest.2A189F7F3520815A.title": "Işık Olsun"
+	"quest.2A189F7F3520815A.quest_desc": [
+		"Bir jeneratör edin."
+	]
+	"quest.2A2A31E894B22492.title": "Işıldak"
+	"quest.2A2A31E894B22492.quest_desc": [
+		"Bir ışıldak kur."
+	]
+	"quest.24C38C8710867C99.title": "Gözüm Üstünde"
+	"quest.24C38C8710867C99.quest_desc": [
+		"Bir güvenlik kamerası edin."
+	]
+	"quest.24B6CA697A4CE5C5.title": "Pencereler"
+	"quest.24B6CA697A4CE5C5.quest_desc": [
+		"4 tahta barikat yap."
+	]
+	"quest.448F9D0D6416CED5.title": "Dikenli Tel"
+	"quest.448F9D0D6416CED5.quest_desc": [
+		"8 dikenli tel yap. Zombileri yavaşlatır."
+	]
+	"quest.27DA33F1AFEF3B9D.title": "Siper"
+	"quest.27DA33F1AFEF3B9D.quest_desc": [
+		"8 kum torbası yap."
+	]
+	"quest.0FF936EAD9ACABC9.title": "Dikkatli Bas"
+	"quest.0FF936EAD9ACABC9.quest_desc": [
+		"Bir ayı kapanı kur."
+	]
+	"quest.02BBAC6A562F1B89.title": "Dikenli Karşılama"
+	"quest.02BBAC6A562F1B89.quest_desc": [
+		"2 dikenli varil yap."
+	]
+	"quest.458FFD18F2A84E4E.title": "Kirpi"
+	"quest.458FFD18F2A84E4E.quest_desc": [
+		"Bir çelik engel (kirpi) yap."
+	]
+	"quest.21673F66EBC13213.title": "Ağır Makineli"
+	"quest.21673F66EBC13213.quest_desc": [
+		"Üssüne bir makineli taret kur."
+	]
+	"quest.02811ED3F00C1AE6.title": "Son Kale"
+	"quest.02811ED3F00C1AE6.quest_desc": [
+		"Bir uçaksavar kur. Artık sen onlara baskın yap."
+	]
+	"chapter.43C55FFFE5CCFC48.title": "Üs ve Savunma"
+	"chapter.43C55FFFE5CCFC48.chapter_subtitle": [
+		"Duvarların arkasında"
+	]
+	"quest.3F5BACEBAD3D99E4.title": "Sarı Tabela"
+	"quest.3F5BACEBAD3D99E4.quest_desc": [
+		"Radyasyonlu bölgeler: nükleer tesis, Kara Saha, atık deposu ve hurdalık."
+		""
+		"Oralardaki sandık ve dolaplarda nadiren &6netherite hurdası&r çıkar. Juggernaut takımı için şart."
+	]
+	"quest.7593F941488A6817.title": "Tık Tık Tık"
+	"quest.7593F941488A6817.quest_desc": [
+		"Bir radyasyon ölçer edin."
+	]
+	"quest.22628E784D4EFE62.title": "İyot"
+	"quest.22628E784D4EFE62.quest_desc": [
+		"3 iyot hapı biriktir."
+	]
+	"quest.3186112B5820813D.title": "İkinci Deri"
+	"quest.3186112B5820813D.quest_desc": [
+		"Anti-radyasyon takımını tamamla. Çevredeki radyasyon sana işlemez."
+	]
+	"quest.60A592A6A18BED39.title": "Parlayan Hurda"
+	"quest.60A592A6A18BED39.quest_desc": [
+		"Radyasyonlu bir bölgede ilk netherite hurdanı bul."
+	]
+	"quest.03136DBAA11BFD2E.title": "Kıyamet Metali"
+	"quest.03136DBAA11BFD2E.quest_desc": [
+		"4 hurda ve 4 altın külçeyle bir netherite külçesi yap."
+	]
+	"quest.39CF8377BF418B5A.title": "Sekiz Külçe"
+	"quest.39CF8377BF418B5A.quest_desc": [
+		"8 netherite külçesi biriktir: tam bir Juggernaut takımına yeter."
+	]
+	"quest.58B0A73AA032F0B5.title": "Eski Dünyanın İnadı"
+	"quest.58B0A73AA032F0B5.quest_desc": [
+		"Mekanik üreticilerle bir netherite kazma yap."
+	]
+	"quest.701547823B09DD90.title": "Sızan Variller"
+	"quest.701547823B09DD90.quest_desc": [
+		"Bir atık deposuna gir."
+	]
+	"quest.4E202C3D72EA7204.title": "Reaktör"
+	"quest.4E202C3D72EA7204.quest_desc": [
+		"Nükleer tesise gir."
+	]
+	"quest.3D4AEA0F06CD818F.title": "En Derin"
+	"quest.3D4AEA0F06CD818F.quest_desc": [
+		"Kara Saha'ya in."
+	]
+	"chapter.0D8F24E4348013C2.title": "Radyasyon"
+	"chapter.0D8F24E4348013C2.chapter_subtitle": [
+		"Kimsenin dönmediği yerler"
+	]
+}

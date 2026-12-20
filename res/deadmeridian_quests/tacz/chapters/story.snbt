@@ -1,0 +1,507 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "story"
+	group: ""
+	icon: {
+		id: "deadmeridian:dna_subject_zero"
+	}
+	id: "70934691DD0A1269"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "01C8AE48B889FFFE"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:dna_subject_zero"
+			}
+			tasks: [
+				{
+					id: "09273701287D026C"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "7ABF5B978DA42F17"
+			x: 3.0d
+			y: -1.6d
+			icon: {
+				id: "minecraft:rotten_flesh"
+			}
+			tasks: [
+				{
+					id: "28DACBA2DF8AFB8B"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_stench"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "50EC6919CF27DE5C"
+					type: "item"
+					item: {
+						id: "deadmeridian:bandage"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "5735DFFCA8C42D56"
+			x: 4.6d
+			y: -1.6d
+			icon: {
+				id: "minecraft:feather"
+			}
+			tasks: [
+				{
+					id: "2942375E06805577"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_pounce"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1D725FED69994FEA"
+					type: "item"
+					item: {
+						id: "deadmeridian:antidote"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "25C26C911C2DBC73"
+			x: 6.2d
+			y: -1.6d
+			icon: {
+				id: "minecraft:bell"
+			}
+			tasks: [
+				{
+					id: "3E77CE7AE2870297"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_screamer"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6E2D24959D0DEF80"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "116F264D6E08CC65"
+			x: 7.800000000000001d
+			y: -1.6d
+			icon: {
+				id: "minecraft:sugar"
+			}
+			tasks: [
+				{
+					id: "048D78B5B9DBEB12"
+					type: "kill"
+					entity: "deadmeridian:runner"
+					value: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "4F93E166ACF212C9"
+					type: "item"
+					item: {
+						id: "deadmeridian:energy_drink"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "72FC5D487738BF87"
+			x: 3.0d
+			y: 1.6d
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+			tasks: [
+				{
+					id: "3F90F23ACAB17467"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_blind"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "2E7A0873441910EE"
+					type: "item"
+					item: {
+						id: "deadmeridian:smoke_grenade"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "3669A79B474145E7"
+			x: 4.6d
+			y: 1.6d
+			icon: {
+				id: "deadmeridian:sledgehammer"
+			}
+			tasks: [
+				{
+					id: "159AAA1968CF222C"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_crawler"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "28602967D9EF93FC"
+					type: "item"
+					item: {
+						id: "deadmeridian:molotov"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "6F1A62ED8FD9714F"
+			x: 6.2d
+			y: 1.6d
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			tasks: [
+				{
+					id: "7590480B133ECB7E"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_spitter"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "58822ED56BC24907"
+					type: "item"
+					item: {
+						id: "deadmeridian:iodine_pills"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "57DEDF194FA56A7A"
+			x: 7.800000000000001d
+			y: 1.6d
+			icon: {
+				id: "minecraft:iron_sword"
+			}
+			tasks: [
+				{
+					id: "045A7A0AEE6F1F35"
+					type: "advancement"
+					advancement: "deadmeridian:story/challenge_snare"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "3EC81949A003FFB2"
+					type: "item"
+					item: {
+						id: "deadmeridian:pipe_bomb"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+		}
+		{
+			id: "0165AFBAD10AA445"
+			x: -4.5d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:classified_file"
+			}
+			tasks: [
+				{
+					id: "043B51FFD6E84F67"
+					type: "item"
+					item: {
+						id: "deadmeridian:classified_file"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"01C8AE48B889FFFE"
+			]
+			shape: "diamond"
+			size: 1.5d
+		}
+		{
+			id: "42B8E218B81BFC05"
+			x: -7.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:written_book"
+			}
+			tasks: [
+				{
+					id: "11AE5D3E42E80A61"
+					type: "advancement"
+					advancement: "deadmeridian:story/classified"
+					criterion: ""
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"0165AFBAD10AA445"
+			]
+			shape: "diamond"
+			size: 1.5d
+		}
+		{
+			id: "534424A928B638D0"
+			x: -10.0d
+			y: -4.800000000000001d
+			icon: {
+				id: "deadmeridian:dna_meltdown"
+			}
+			tasks: [
+				{
+					id: "5AC5A33E16D7E5DE"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_meltdown"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "488AA8AD6DAA0A91"
+			x: -10.0d
+			y: -3.2d
+			icon: {
+				id: "deadmeridian:dna_bulwark"
+			}
+			tasks: [
+				{
+					id: "7004009598E19A60"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_bulwark"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "6C45813FDD633DDB"
+			x: -10.0d
+			y: -1.6d
+			icon: {
+				id: "deadmeridian:dna_abomination"
+			}
+			tasks: [
+				{
+					id: "08D27975479684BC"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_abomination"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "5C6D30D085AED13C"
+			x: -10.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:dna_drifter"
+			}
+			tasks: [
+				{
+					id: "4D19352CBFB94F09"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_drifter"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "4604E5EE7F47CB4F"
+			x: -10.0d
+			y: 1.6d
+			icon: {
+				id: "deadmeridian:dna_runaway"
+			}
+			tasks: [
+				{
+					id: "2A5DEBC3A5D60685"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_runaway"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "70915E3767795BC7"
+			x: -10.0d
+			y: 3.2d
+			icon: {
+				id: "deadmeridian:dna_brood_mother"
+			}
+			tasks: [
+				{
+					id: "43DF327BD3FD7740"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_brood_mother"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "10887FD258B3EDD1"
+			x: -10.0d
+			y: 4.800000000000001d
+			icon: {
+				id: "deadmeridian:dna_subject_zero"
+			}
+			tasks: [
+				{
+					id: "24298F3493211980"
+					type: "item"
+					item: {
+						id: "deadmeridian:dna_subject_zero"
+						count: 1
+					}
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"42B8E218B81BFC05"
+			]
+		}
+		{
+			id: "2DE26C968302A062"
+			x: -13.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:meridian_serum"
+			}
+			tasks: [
+				{
+					id: "0F6B2A37A194861A"
+					type: "advancement"
+					advancement: "deadmeridian:story/cure"
+					criterion: ""
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"534424A928B638D0"
+				"488AA8AD6DAA0A91"
+				"6C45813FDD633DDB"
+				"5C6D30D085AED13C"
+				"4604E5EE7F47CB4F"
+				"70915E3767795BC7"
+				"10887FD258B3EDD1"
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+	]
+}

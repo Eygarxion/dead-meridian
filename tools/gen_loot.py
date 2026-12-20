@@ -62,9 +62,7 @@ def chance(entry, p):
 
 
 def write(path, pools):
-    name = path.split('/')[-1]
-    core = path.startswith('containers/') or name.startswith(('classified', 'nuclear', 'city', 'boss_arena', 'safe_zone'))
-    full = f'{ROOT if core else "buildings/" + ROOT}/{path}.json'
+    full = f'{ROOT}/{path}.json'
     os.makedirs(os.path.dirname(full), exist_ok=True)
     json.dump({'type': 'minecraft:chest', 'pools': pools}, open(full, 'w'), indent=2)
 

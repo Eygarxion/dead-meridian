@@ -37,7 +37,7 @@ public final class StructureConfig {
     static {
         LayoutSettings d = LayoutSettings.defaults();
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Structure distribution for Dead Meridian and Dead Meridian Buildings.",
+        b.comment("Structure distribution for Dead Meridian.",
                 "All values are provisional until every structure is finished. Changes only affect chunks generated afterwards;",
                 "changing them in an existing world can leave visible seams between old and new terrain.").push("structures");
         DENSITY = b.comment("Global multiplier for how many structure candidates are accepted.").defineInRange("density", d.density(), 0.0, 4.0);

@@ -1,7 +1,7 @@
 package com.helcar.kiyamet;
 
-import com.helcar.deadmeridian.arsenal.Arsenal;
-import com.helcar.deadmeridian.buildings.Buildings;
+import com.helcar.kiyamet.compat.QuestBook;
+import com.helcar.kiyamet.registry.SiteSetup;
 import com.helcar.kiyamet.client.menu.MenuConfig;
 import com.helcar.kiyamet.compat.BackpackCompat;
 import com.helcar.kiyamet.compat.ReviveCompat;
@@ -92,8 +92,11 @@ public final class Kiyamet {
     public Kiyamet(IEventBus modBus, ModContainer container) {
         modBus.register(ConfigCheck.class);
         Crew.fillRotationTables();
-        Arsenal.init(modBus, container);
-        Buildings.init(modBus, container);
+        Combat.init(modBus, container);
+        SiteSetup.init(modBus, container);
+        if (ModList.get().isLoaded("ftbquests")) {
+            QuestBook.install();
+        }
         container.registerConfig(ModConfig.Type.COMMON, StructureConfig.SPEC, "deadmeridian-structures.toml");
         container.registerConfig(ModConfig.Type.COMMON, PopulationConfig.SPEC, "deadmeridian-population.toml");
         container.registerConfig(ModConfig.Type.COMMON, LootConfig.SPEC, "deadmeridian-loot.toml");

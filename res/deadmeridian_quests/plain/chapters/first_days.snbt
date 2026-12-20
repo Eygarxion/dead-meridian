@@ -1,0 +1,338 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "first_days"
+	group: ""
+	icon: {
+		id: "deadmeridian:fire_axe"
+	}
+	id: "234D8D2BB4CE7440"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "35F78C12EFF7B235"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:compass"
+			}
+			tasks: [
+				{
+					id: "204E4CFD143585BD"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "340F894F206867A1"
+			x: 2.5d
+			y: 0.0d
+			icon: {
+				id: "minecraft:rotten_flesh"
+			}
+			tasks: [
+				{
+					id: "3558D76A3B9F24C3"
+					type: "kill"
+					entity: "minecraft:zombie"
+					entityTypeTag: "deadmeridian:zombies"
+					value: 10L
+				}
+			]
+			rewards: [
+				{
+					id: "1EA197F99B49FD0E"
+					type: "item"
+					item: {
+						id: "deadmeridian:bandage"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"35F78C12EFF7B235"
+			]
+		}
+		{
+			id: "0BD9E89C095140B8"
+			x: 7.5d
+			y: 0.0d
+			icon: {
+				id: "minecraft:skeleton_skull"
+			}
+			tasks: [
+				{
+					id: "63D5D58CFC68FA78"
+					type: "kill"
+					entity: "minecraft:zombie"
+					entityTypeTag: "deadmeridian:zombies"
+					value: 100L
+				}
+			]
+			rewards: [
+				{
+					id: "181247594F0EA60E"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"340F894F206867A1"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "0E3FB0F16DB349E1"
+			x: 2.5d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:can_opener"
+			}
+			tasks: [
+				{
+					id: "03B641D962A4807F"
+					type: "item"
+					item: {
+						id: "deadmeridian:can_opener"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "5D150BC9A56E2C76"
+					type: "item"
+					item: {
+						id: "deadmeridian:canned_beans"
+						count: 1
+					}
+					count: 1
+				}
+			]
+			dependencies: [
+				"35F78C12EFF7B235"
+			]
+		}
+		{
+			id: "4B3A45F78F239D9A"
+			x: 5.0d
+			y: -2.0d
+			icon: {
+				id: "deadmeridian:geiger_counter"
+			}
+			tasks: [
+				{
+					id: "08868735770FE1C3"
+					type: "item"
+					item: {
+						id: "deadmeridian:geiger_counter"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "0F30C9E1BDC7B8E8"
+					type: "item"
+					item: {
+						id: "deadmeridian:iodine_pills"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"0E3FB0F16DB349E1"
+			]
+		}
+		{
+			id: "62EACA528F7A0846"
+			x: 2.5d
+			y: 2.0d
+			icon: {
+				id: "deadmeridian:bandage"
+			}
+			tasks: [
+				{
+					id: "3DB806ADD9085314"
+					type: "item"
+					item: {
+						id: "deadmeridian:bandage"
+						count: 1
+					}
+					count: 3L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"35F78C12EFF7B235"
+			]
+		}
+		{
+			id: "68F222FC16CD83D1"
+			x: 5.0d
+			y: 2.0d
+			icon: {
+				id: "deadmeridian:antidote"
+			}
+			tasks: [
+				{
+					id: "46921F0364EEE24A"
+					type: "item"
+					item: {
+						id: "deadmeridian:antidote"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"62EACA528F7A0846"
+			]
+		}
+		{
+			id: "22BD910BF07C29E7"
+			x: 2.5d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:jerry_can"
+			}
+			tasks: [
+				{
+					id: "7E9CA8D4D0AB3374"
+					type: "structure"
+					structure: "deadmeridian:gas_station"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"35F78C12EFF7B235"
+			]
+		}
+		{
+			id: "2DAF839691E73707"
+			x: 5.0d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:first_aid_kit"
+			}
+			tasks: [
+				{
+					id: "4E079D9FA3A3DCED"
+					type: "structure"
+					structure: "deadmeridian:hospital"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"22BD910BF07C29E7"
+			]
+		}
+		{
+			id: "01B1E16DAFB7FB8D"
+			x: 7.5d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:ammo_crate"
+			}
+			tasks: [
+				{
+					id: "27421C5515520C3E"
+					type: "structure"
+					structure: "deadmeridian:military_base"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"2DAF839691E73707"
+			]
+		}
+		{
+			id: "698D9776B070FB3E"
+			x: 10.0d
+			y: -4.0d
+			icon: {
+				id: "deadmeridian:traffic_light"
+			}
+			tasks: [
+				{
+					id: "2C6B169BDB738918"
+					type: "structure"
+					structure: "deadmeridian:city"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"01B1E16DAFB7FB8D"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "41F6CE3917AE66C6"
+			x: 2.5d
+			y: 4.0d
+			icon: {
+				id: "deadmeridian:engagement_ring"
+			}
+			tasks: [
+				{
+					id: "4BB52155CD800A83"
+					type: "advancement"
+					advancement: "deadmeridian:story/rescue"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1E23EE1F6102815E"
+					type: "item"
+					item: {
+						id: "deadmeridian:energy_drink"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"35F78C12EFF7B235"
+			]
+		}
+		{
+			id: "337E6249D3532636"
+			x: 5.0d
+			y: 4.0d
+			icon: {
+				id: "deadmeridian:sandbag"
+			}
+			tasks: [
+				{
+					id: "205019D26E44F33F"
+					type: "structure"
+					structure: "#deadmeridian:safe_zone"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"41F6CE3917AE66C6"
+			]
+		}
+	]
+}

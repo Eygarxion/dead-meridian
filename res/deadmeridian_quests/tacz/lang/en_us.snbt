@@ -1,0 +1,498 @@
+{
+	"quest.01C8AE48B889FFFE.title": "The Meridian Outbreak"
+	"quest.01C8AE48B889FFFE.quest_subtitle": "How it all began"
+	"quest.01C8AE48B889FFFE.quest_desc": [
+		"&6Meridian&r was a secret, state-funded bioweapon program."
+		""
+		"The virus was tested on volunteers with terminal illnesses. But it merged differently with every disease: the subject with stomach cancer began spitting acid, others turned into entirely different monsters. The cure that was developed did nothing for the mutated."
+		""
+		"An obese subject swelled, burst and tore down the lab wall. The subjects escaped. The government sealed the region with concrete walls and wrote off everyone inside."
+		""
+		"Until a subject that could climb walls, &cthe Runaway&r, broke the quarantine. Within a week the continent fell, within a month the whole world."
+		""
+		"Tick the box once you have read the story, and start surviving."
+	]
+	"quest.7ABF5B978DA42F17.title": "The Stench"
+	"quest.7ABF5B978DA42F17.quest_desc": [
+		"Survive until the stench from a bloater burst wears off. While it lasts, every zombie can smell you."
+	]
+	"quest.5735DFFCA8C42D56.title": "Death From Above"
+	"quest.5735DFFCA8C42D56.quest_desc": [
+		"Survive a pounce from the Runaway leaping down on you."
+	]
+	"quest.25C26C911C2DBC73.title": "Hush"
+	"quest.25C26C911C2DBC73.quest_desc": [
+		"Kill a screamer before it screams and calls the horde."
+	]
+	"quest.116F264D6E08CC65.title": "Outrun"
+	"quest.116F264D6E08CC65.quest_desc": [
+		"Kill 3 runner zombies."
+	]
+	"quest.72FC5D487738BF87.title": "Silent Hunt"
+	"quest.72FC5D487738BF87.quest_desc": [
+		"Take down a blind zombie before it can hit you."
+	]
+	"quest.3669A79B474145E7.title": "Flatten"
+	"quest.3669A79B474145E7.quest_desc": [
+		"Kill a crawler with a sledgehammer."
+	]
+	"quest.6F1A62ED8FD9714F.title": "Keep Your Distance"
+	"quest.6F1A62ED8FD9714F.quest_desc": [
+		"Kill a spitter from at least 24 blocks away."
+	]
+	"quest.57DEDF194FA56A7A.title": "One Hit"
+	"quest.57DEDF194FA56A7A.quest_desc": [
+		"Kill a snare with a single hit."
+	]
+	"quest.0165AFBAD10AA445.title": "Find the TOP SECRET File"
+	"quest.0165AFBAD10AA445.quest_desc": [
+		"Every &eResearch Facility&r and every &eNuclear Facility&r has a locked &csecret archive room&r on the surface. The chest inside holds a sealed file."
+	]
+	"quest.42B8E218B81BFC05.title": "Read the Classified File"
+	"quest.42B8E218B81BFC05.quest_desc": [
+		"Right-click the file to open and read it. The last page holds the coordinates of the professor's research center; click &9[Mark on screen]&r to get a marker."
+	]
+	"quest.534424A928B638D0.title": "Meltdown"
+	"quest.534424A928B638D0.quest_subtitle": "Nuclear Facility, the reactor hall on the lowest floor"
+	"quest.534424A928B638D0.quest_desc": [
+		"&6Where:&r Nuclear Facility, the reactor hall on the lowest floor"
+		""
+		"A former reactor technician melting with radiation. Hurls radioactive sludge; even standing near it is dangerous."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.488AA8AD6DAA0A91.title": "The Bulwark"
+	"quest.488AA8AD6DAA0A91.quest_subtitle": "Cities, main streets and plazas"
+	"quest.488AA8AD6DAA0A91.quest_desc": [
+		"&6Where:&r Cities, main streets and plazas"
+		""
+		"A riot officer whose bones turned into armor. Charges with his shield; hitting him from the front is useless."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.6C45813FDD633DDB.title": "The Abomination"
+	"quest.6C45813FDD633DDB.quest_subtitle": "The Burn Pit"
+	"quest.6C45813FDD633DDB.quest_desc": [
+		"&6Where:&r The Burn Pit"
+		""
+		"A giant welded together from bodies that were never burned. Tears up the ground and throws it, makes shockwaves."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.5C6D30D085AED13C.title": "The Drifter"
+	"quest.5C6D30D085AED13C.quest_subtitle": "The Abandoned Fairground"
+	"quest.5C6D30D085AED13C.quest_desc": [
+		"&6Where:&r The Abandoned Fairground"
+		""
+		"The hunter that never sleeps. Clings to walls, shreds whatever it catches with a flurry of claws; its scream clouds your mind."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.4604E5EE7F47CB4F.title": "The Runaway"
+	"quest.4604E5EE7F47CB4F.quest_subtitle": "The Quarantine Wall Outpost"
+	"quest.4604E5EE7F47CB4F.quest_desc": [
+		"&6Where:&r The Quarantine Wall Outpost"
+		""
+		"The first subject to climb the wall and spread the virus. Climbs anything, pounces from above and pins you down. Calls runners when hurt."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.70915E3767795BC7.title": "The Brood Mother"
+	"quest.70915E3767795BC7.quest_subtitle": "The Hatchery: an infected zone of diseased ground and brood sacs"
+	"quest.70915E3767795BC7.quest_desc": [
+		"&6Where:&r The Hatchery: an infected zone of diseased ground and brood sacs"
+		""
+		"A giant birthing crawlers from the sacs on her back. Spits acid; her sacs burst as she weakens."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.10887FD258B3EDD1.title": "Subject Zero"
+	"quest.10887FD258B3EDD1.quest_subtitle": "The Black Site, a secret facility underground"
+	"quest.10887FD258B3EDD1.quest_desc": [
+		"&6Where:&r The Black Site, a secret facility underground"
+		""
+		"The first human carrier. It can think. Blinks around, blinds you with a psychic pulse and turns every zombie nearby against you."
+		""
+		"Kill it and pick up the glowing &dDNA sample&r it drops."
+	]
+	"quest.2DE26C968302A062.title": "The Meridian Serum"
+	"quest.2DE26C968302A062.quest_desc": [
+		"Deliver all seven DNA samples to the professor and hear the whole story. When the cure is ready, the first dose is yours."
+	]
+	"chapter.70934691DD0A1269.title": "Meridian"
+	"chapter.70934691DD0A1269.chapter_subtitle": [
+		"The story of the outbreak"
+	]
+	"file.0000000000000001.title": "Dead Meridian"
+	"quest.35F78C12EFF7B235.title": "Welcome"
+	"quest.35F78C12EFF7B235.quest_desc": [
+		"The world has ended. You are alone with your starting gear."
+		""
+		"&6What you need to know:&r"
+		"- Zombies hear noise: gunfire, sprinting, voice chat. Sneak to stay quiet."
+		"- If you bleed, zombies follow the blood trail. Stop bleeding with bandages."
+		"- A bite infects you. Without an antidote you turn into a zombie, and it keeps your items."
+		"- Safe zones are guarded by soldiers; zombies cannot get in."
+		"- There is no Nether and no End. Everything happens in this world."
+		""
+		"Tick the box once you have read it."
+	]
+	"quest.340F894F206867A1.title": "First Blood"
+	"quest.340F894F206867A1.quest_desc": [
+		"Kill 10 zombies. Do not charge into crowds; one at a time, quietly."
+	]
+	"quest.7BB9C869B74CA3DB.title": "Firearm"
+	"quest.7BB9C869B74CA3DB.quest_desc": [
+		"Find a firearm. Police cars, stations and military bases are your best bet. Remember: every shot calls every zombie around."
+	]
+	"quest.0BD9E89C095140B8.title": "Horde Hunter"
+	"quest.0BD9E89C095140B8.quest_desc": [
+		"Kill 100 zombies. With Pufferfish's Skills installed, every kill earns skill tree experience."
+	]
+	"quest.0E3FB0F16DB349E1.title": "Can Opener"
+	"quest.0E3FB0F16DB349E1.quest_desc": [
+		"Find a can opener to open canned food. Check kitchen counters and store shelves."
+	]
+	"quest.4B3A45F78F239D9A.title": "Geiger Counter"
+	"quest.4B3A45F78F239D9A.quest_desc": [
+		"The land around nuclear facilities and waste depots is irradiated. Find a Geiger counter and never go in without iodine pills."
+	]
+	"quest.62EACA528F7A0846.title": "Patched Up"
+	"quest.62EACA528F7A0846.quest_desc": [
+		"Collect 3 bandages. Wrap up as soon as you start bleeding."
+	]
+	"quest.68F222FC16CD83D1.title": "Antidote"
+	"quest.68F222FC16CD83D1.quest_desc": [
+		"Find an antidote. It is the only thing that saves you after a bite. Hospitals and research facilities are the likeliest places."
+	]
+	"quest.22BD910BF07C29E7.title": "Gas Station"
+	"quest.22BD910BF07C29E7.quest_desc": [
+		"Find an abandoned gas station. A good start for food and fuel."
+	]
+	"quest.2DAF839691E73707.title": "Hospital"
+	"quest.2DAF839691E73707.quest_desc": [
+		"Find a hospital. Full of medical supplies, and full of zombies."
+	]
+	"quest.01B1E16DAFB7FB8D.title": "Military Base"
+	"quest.01B1E16DAFB7FB8D.quest_desc": [
+		"Find a military base. The best place for guns and armor, and the most dangerous."
+	]
+	"quest.698D9776B070FB3E.title": "The City"
+	"quest.698D9776B070FB3E.quest_desc": [
+		"Reach a city. Big loot, big hordes and bandits are waiting."
+	]
+	"quest.41F6CE3917AE66C6.title": "Rescuer"
+	"quest.41F6CE3917AE66C6.quest_desc": [
+		"When you hear a cry for help, go and save a survivor. The yellow marker guides you; you have two minutes."
+	]
+	"quest.337E6249D3532636.title": "Safe Zone"
+	"quest.337E6249D3532636.quest_desc": [
+		"Find a safe zone guarded by soldiers. Lower your weapon inside or the soldiers turn on you."
+	]
+	"chapter.234D8D2BB4CE7440.title": "First Days"
+	"chapter.234D8D2BB4CE7440.chapter_subtitle": [
+		"The basics of staying alive"
+	]
+	"quest.73A39AA6B4804C86.title": "Silent Death"
+	"quest.73A39AA6B4804C86.quest_desc": [
+		"Find a crowbar. Gunfire calls the horde; a crowbar does not."
+	]
+	"quest.29E63F89E7F22C41.title": "Spiked Friend"
+	"quest.29E63F89E7F22C41.quest_desc": [
+		"Get a spiked baseball bat."
+	]
+	"quest.383FF18DA307FE0A.title": "The Last Samurai"
+	"quest.383FF18DA307FE0A.quest_desc": [
+		"Find a katana. Very rare; check chests and cabinets on the top floors of skyscrapers."
+	]
+	"quest.01A659C21782E98E.title": "Military Workbench"
+	"quest.01A659C21782E98E.quest_desc": [
+		"Get a military workbench. Weapon and armor attachments are made here."
+	]
+	"quest.700914560C5CDAE3.title": "Sharp Idea"
+	"quest.700914560C5CDAE3.quest_desc": [
+		"Make your first weapon attachment: the Serrated Edge."
+	]
+	"quest.327050F33DBAAE6A.title": "Four Elements"
+	"quest.327050F33DBAAE6A.quest_desc": [
+		"Fire, ice, poison and electricity: make all four special attachments."
+	]
+	"quest.0F4CC7193A149BA5.title": "Reinforced"
+	"quest.0F4CC7193A149BA5.quest_desc": [
+		"Make a Reinforced Lining for your armor."
+	]
+	"quest.59DF85909DFE4A00.title": "Extra Plate"
+	"quest.59DF85909DFE4A00.quest_desc": [
+		"Fit an extra plate to your armor."
+	]
+	"quest.5DDD4BF979667246.title": "I Am the Law"
+	"quest.5DDD4BF979667246.quest_desc": [
+		"Complete the police set. Check stations and police cars."
+	]
+	"quest.50E7D52DECE2CB0C.title": "The Invisible Enemy"
+	"quest.50E7D52DECE2CB0C.quest_desc": [
+		"Complete the hazmat set. Never enter a nuclear zone without it."
+	]
+	"quest.637B31C8F0A52E5D.title": "Bulletproof"
+	"quest.637B31C8F0A52E5D.quest_desc": [
+		"Get 2 ballistic plates. The bandits shoot back."
+	]
+	"quest.5CCF90F469F796DA.title": "Juggernaut"
+	"quest.5CCF90F469F796DA.quest_desc": [
+		"Complete the Juggernaut set. Heavy and warm, but no help at all in the heat."
+	]
+	"quest.3313C35897B19200.title": "Break the Glass"
+	"quest.3313C35897B19200.quest_desc": [
+		"Get a fire axe. A weapon and a wood axe in one."
+	]
+	"quest.194B8F3E37476C6C.title": "Heavy Hitter"
+	"quest.194B8F3E37476C6C.quest_desc": [
+		"Get a sledgehammer. Slow, but nothing gets back up."
+	]
+	"quest.197186F0A1F00936.title": "Trailblazer"
+	"quest.197186F0A1F00936.quest_desc": [
+		"Get a machete. Fast, long and reliable."
+	]
+	"quest.7118851214E649A6.title": "Little Surprises"
+	"quest.7118851214E649A6.quest_desc": [
+		"Molotov, pipe bomb, grenade and smoke grenade: get one of each."
+	]
+	"quest.42B8CFA3406E81DD.title": "Gun Smith Table"
+	"quest.42B8CFA3406E81DD.quest_desc": [
+		"Build a gun smith table for guns, ammo and attachments."
+	]
+	"quest.750D1E957642FCC6.title": "Eyes in the Dark"
+	"quest.750D1E957642FCC6.quest_desc": [
+		"Find night vision goggles. Be the one who hunts at night."
+	]
+	"quest.32D2672B60579AC6.title": "Like a Soldier"
+	"quest.32D2672B60579AC6.quest_desc": [
+		"Complete the forest camo set."
+	]
+	"chapter.0AAF950C914FECBE.title": "Weapons and Armor"
+	"chapter.0AAF950C914FECBE.chapter_subtitle": [
+		"Gear up against death"
+	]
+	"quest.101B71EE393686AE.title": "Beyond the Wall"
+	"quest.101B71EE393686AE.quest_desc": [
+		"The outbreak left empty houses, silent towers and sealed facilities. Each hides a piece of Meridian."
+		""
+		"Pack water, food and bandages before you leave."
+	]
+	"quest.4358A651F726A65C.title": "The Last Bell"
+	"quest.4358A651F726A65C.quest_desc": [
+		"Find a school."
+	]
+	"quest.3E0505EE8AE01F97.title": "Life Sentence"
+	"quest.3E0505EE8AE01F97.quest_desc": [
+		"Find the prison. The doors were locked; nobody inside ever left."
+	]
+	"quest.49678B39200F6B46.title": "Scrapyard"
+	"quest.49678B39200F6B46.quest_desc": [
+		"Find a scrapyard, perfect for parts and metal."
+	]
+	"quest.0E30957825E790BB.title": "The Leak"
+	"quest.0E30957825E790BB.quest_desc": [
+		"Find the waste depot. Do not go near without iodine pills."
+	]
+	"quest.64EE586C1DAEE903.title": "On Meridian's Trail"
+	"quest.64EE586C1DAEE903.quest_desc": [
+		"Find a research facility. The virus was made in places like this."
+	]
+	"quest.50B97813BB25264D.title": "The Last Hope"
+	"quest.50B97813BB25264D.quest_desc": [
+		"Follow the coordinates in the classified file and meet Prof. Dr. Halil Aydemir."
+	]
+	"quest.6B0C8D7FD960F17F.title": "Acid Rain"
+	"quest.6B0C8D7FD960F17F.quest_desc": [
+		"Kill 5 spitters."
+	]
+	"quest.552B3BD6EE32461B.title": "Before It Blows"
+	"quest.552B3BD6EE32461B.quest_desc": [
+		"Kill 5 bloaters. One of these tore down the lab wall, so stay back."
+	]
+	"quest.51E1D8A94BDC5652.title": "Cut the Scream"
+	"quest.51E1D8A94BDC5652.quest_desc": [
+		"Kill 5 screamers."
+	]
+	"quest.069C291CE2D3BBBC.title": "Wolf to Man"
+	"quest.069C291CE2D3BBBC.quest_desc": [
+		"Take down 5 bandits. The outbreak did not make everyone a better person."
+	]
+	"quest.2572B4E41BF858CF.title": "Money Still Talks"
+	"quest.2572B4E41BF858CF.quest_desc": [
+		"Collect 10 banknotes. You can trade in safe zones."
+	]
+	"quest.253C1B9163D0EA3E.title": "Old Friend"
+	"quest.253C1B9163D0EA3E.quest_desc": [
+		"Kill one of the Turned. Maybe a friend, maybe you. Take the belongings back."
+	]
+	"quest.5306F2434C737CA9.title": "The Last Show"
+	"quest.5306F2434C737CA9.quest_desc": [
+		"Find the abandoned fairground. The lights are out, but the show is not over."
+	]
+	"quest.761C595261901C0D.title": "Ashes"
+	"quest.761C595261901C0D.quest_desc": [
+		"Find the Burn Pit. What would not burn still moves."
+	]
+	"quest.60C073FAE94DF893.title": "At the Wall"
+	"quest.60C073FAE94DF893.quest_desc": [
+		"Find the Quarantine Wall Outpost."
+	]
+	"quest.3D261BCD24745B1E.title": "The Nest"
+	"quest.3D261BCD24745B1E.quest_desc": [
+		"Find the Hatchery. Do not step on the eggs."
+	]
+	"quest.5CF12A09D290EF6B.title": "Meltdown"
+	"quest.5CF12A09D290EF6B.quest_desc": [
+		"Find the Nuclear Facility. Go prepared for radiation."
+	]
+	"quest.58B8E90BFB60E4A5.title": "Not on the Map"
+	"quest.58B8E90BFB60E4A5.quest_desc": [
+		"Find the Black Site, deep underground."
+	]
+	"quest.37A1997BAF600BC4.title": "Underfoot"
+	"quest.37A1997BAF600BC4.quest_desc": [
+		"Kill 10 crawlers. Watch the ground."
+	]
+	"quest.0549FF2626D7E0B7.title": "Not a Sound"
+	"quest.0549FF2626D7E0B7.quest_desc": [
+		"Kill 5 blind ones. They cannot see you, but they hear every step."
+	]
+	"quest.5EFB951AC12F7D74.title": "Slip of the Tongue"
+	"quest.5EFB951AC12F7D74.quest_desc": [
+		"Kill 3 snares before they reel you in."
+	]
+	"quest.48AC3278C03A2CA8.title": "Shadow on the Roof"
+	"quest.48AC3278C03A2CA8.quest_desc": [
+		"Kill 3 prowlers. Remember to look up."
+	]
+	"quest.135E983E9445D2F2.title": "One Thousand"
+	"quest.135E983E9445D2F2.quest_desc": [
+		"Kill 1000 zombies."
+	]
+	"quest.5E9E0561482F0F39.title": "Second Chance"
+	"quest.5E9E0561482F0F39.quest_desc": [
+		"Survive a boss raid and kill its leader. The item it drops refunds your skill points."
+	]
+	"quest.1118FE82EF124795.title": "Life Goes On"
+	"quest.1118FE82EF124795.quest_desc": [
+		"Make an engagement ring. The world ended; people did not."
+	]
+	"quest.677C1B01044EC1AD.title": "Runs on Hay"
+	"quest.677C1B01044EC1AD.quest_desc": [
+		"Make a saddle from leather, string and iron. A horse is quiet and fast."
+	]
+	"chapter.2D6194D76611A87B.title": "The Dead World"
+	"chapter.2D6194D76611A87B.chapter_subtitle": [
+		"Exploration, hunting and people"
+	]
+	"quest.1238C97C9B58606E.title": "A Roof Overhead"
+	"quest.1238C97C9B58606E.quest_desc": [
+		"Raids can come at any hour, and you cannot sleep through them. Pick a place you can defend."
+		""
+		"Tick the box once you have read it."
+	]
+	"quest.120A2B372A03D2A8.title": "Barracks"
+	"quest.120A2B372A03D2A8.quest_desc": [
+		"Make a bunk bed. The crew is growing."
+	]
+	"quest.2A189F7F3520815A.title": "Let There Be Light"
+	"quest.2A189F7F3520815A.quest_desc": [
+		"Get a generator."
+	]
+	"quest.2A2A31E894B22492.title": "Searchlight"
+	"quest.2A2A31E894B22492.quest_desc": [
+		"Set up a searchlight."
+	]
+	"quest.24C38C8710867C99.title": "Watching You"
+	"quest.24C38C8710867C99.quest_desc": [
+		"Get a security camera."
+	]
+	"quest.24B6CA697A4CE5C5.title": "The Windows"
+	"quest.24B6CA697A4CE5C5.quest_desc": [
+		"Make 4 wooden barricades."
+	]
+	"quest.448F9D0D6416CED5.title": "Barbed Wire"
+	"quest.448F9D0D6416CED5.quest_desc": [
+		"Make 8 barbed wire. It slows zombies down."
+	]
+	"quest.27DA33F1AFEF3B9D.title": "Cover"
+	"quest.27DA33F1AFEF3B9D.quest_desc": [
+		"Make 8 sandbags."
+	]
+	"quest.0FF936EAD9ACABC9.title": "Watch Your Step"
+	"quest.0FF936EAD9ACABC9.quest_desc": [
+		"Set a bear trap."
+	]
+	"quest.02BBAC6A562F1B89.title": "Spiky Welcome"
+	"quest.02BBAC6A562F1B89.quest_desc": [
+		"Make 2 spiked barrels."
+	]
+	"quest.458FFD18F2A84E4E.title": "Hedgehog"
+	"quest.458FFD18F2A84E4E.quest_desc": [
+		"Make a czech hedgehog."
+	]
+	"quest.21673F66EBC13213.title": "Heavy Machine Gun"
+	"quest.21673F66EBC13213.quest_desc": [
+		"Mount a machine gun turret at your base."
+	]
+	"quest.02811ED3F00C1AE6.title": "The Last Fortress"
+	"quest.02811ED3F00C1AE6.quest_desc": [
+		"Set up an anti-aircraft gun. Now you raid them."
+	]
+	"chapter.43C55FFFE5CCFC48.title": "Base and Defense"
+	"chapter.43C55FFFE5CCFC48.chapter_subtitle": [
+		"Behind the walls"
+	]
+	"quest.3F5BACEBAD3D99E4.title": "The Yellow Sign"
+	"quest.3F5BACEBAD3D99E4.quest_desc": [
+		"Radioactive areas: the nuclear facility, the Black Site, waste depots and scrapyards."
+		""
+		"Chests and cabinets there rarely hold &6netherite scrap&r, which the Juggernaut set needs."
+	]
+	"quest.7593F941488A6817.title": "Tick Tick Tick"
+	"quest.7593F941488A6817.quest_desc": [
+		"Get a Geiger counter."
+	]
+	"quest.22628E784D4EFE62.title": "Iodine"
+	"quest.22628E784D4EFE62.quest_desc": [
+		"Collect 3 iodine pills."
+	]
+	"quest.3186112B5820813D.title": "Second Skin"
+	"quest.3186112B5820813D.quest_desc": [
+		"Complete the hazmat set. Ambient radiation cannot touch you."
+	]
+	"quest.60A592A6A18BED39.title": "Glowing Scrap"
+	"quest.60A592A6A18BED39.quest_desc": [
+		"Find your first netherite scrap in a radioactive area."
+	]
+	"quest.03136DBAA11BFD2E.title": "Doomsday Metal"
+	"quest.03136DBAA11BFD2E.quest_desc": [
+		"Make a netherite ingot from 4 scrap and 4 gold ingots."
+	]
+	"quest.39CF8377BF418B5A.title": "Eight Ingots"
+	"quest.39CF8377BF418B5A.quest_desc": [
+		"Collect 8 netherite ingots, enough for a full Juggernaut set."
+	]
+	"quest.58B0A73AA032F0B5.title": "Old World Stubbornness"
+	"quest.58B0A73AA032F0B5.quest_desc": [
+		"Make a netherite pickaxe with mechanical crafters."
+	]
+	"quest.701547823B09DD90.title": "Leaking Drums"
+	"quest.701547823B09DD90.quest_desc": [
+		"Enter a waste depot."
+	]
+	"quest.4E202C3D72EA7204.title": "The Reactor"
+	"quest.4E202C3D72EA7204.quest_desc": [
+		"Enter the nuclear facility."
+	]
+	"quest.3D4AEA0F06CD818F.title": "The Deepest"
+	"quest.3D4AEA0F06CD818F.quest_desc": [
+		"Go down into the Black Site."
+	]
+	"chapter.0D8F24E4348013C2.title": "Radiation"
+	"chapter.0D8F24E4348013C2.chapter_subtitle": [
+		"Where nobody comes back from"
+	]
+}

@@ -1,7 +1,7 @@
 package com.helcar.kiyamet.registry;
 
-import com.helcar.deadmeridian.buildings.BuildingBlocks;
 import com.helcar.kiyamet.Kiyamet;
+import com.helcar.kiyamet.attach.AttachRegistry;
 import com.helcar.kiyamet.item.AccessoryItem;
 import com.helcar.kiyamet.fuel.FuelCanItem;
 import com.helcar.kiyamet.item.AircraftItem;
@@ -180,6 +180,7 @@ public final class ModItems {
                 ModWeapons.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                 ModArmor.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                 ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                AttachRegistry.ITEM_MAP.values().forEach(item -> output.accept(item.get()));
                 FUNCTIONAL.forEach(block -> output.accept(block.get()));
             })
             .build());
@@ -193,8 +194,8 @@ public final class ModItems {
                         .filter(item -> ModBlocks.CORPSES.stream().noneMatch(corpse -> corpse.get().asItem() == item))
                         .filter(item -> FUNCTIONAL.stream().noneMatch(block -> block.get().asItem() == item))
                         .forEach(output::accept);
-                BuildingBlocks.ITEMS.getEntries().stream().map(DeferredHolder::get)
-                        .filter(item -> BuildingBlocks.CORPSES.stream().noneMatch(corpse -> corpse.get().asItem() == item))
+                SiteBlocks.ITEMS.getEntries().stream().map(DeferredHolder::get)
+                        .filter(item -> SiteBlocks.CORPSES.stream().noneMatch(corpse -> corpse.get().asItem() == item))
                         .forEach(output::accept);
             })
             .build());
@@ -204,7 +205,7 @@ public final class ModItems {
             .withTabsBefore(DECOR_TAB.getId())
             .displayItems((parameters, output) -> {
                 ModBlocks.CORPSES.forEach(corpse -> output.accept(corpse.get()));
-                BuildingBlocks.CORPSES.forEach(corpse -> output.accept(corpse.get()));
+                SiteBlocks.CORPSES.forEach(corpse -> output.accept(corpse.get()));
             })
             .build());
 

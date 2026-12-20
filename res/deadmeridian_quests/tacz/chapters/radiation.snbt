@@ -1,0 +1,331 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "radiation"
+	group: ""
+	icon: {
+		id: "deadmeridian:geiger_counter"
+	}
+	id: "0D8F24E4348013C2"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			id: "3F5BACEBAD3D99E4"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:radiation_sign"
+			}
+			tasks: [
+				{
+					id: "425E1A9AD27A36A2"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "7593F941488A6817"
+			x: 2.5d
+			y: -1.0d
+			icon: {
+				id: "deadmeridian:geiger_counter"
+			}
+			tasks: [
+				{
+					id: "581FD8BF65726E05"
+					type: "item"
+					item: {
+						id: "deadmeridian:geiger_counter"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"3F5BACEBAD3D99E4"
+			]
+		}
+		{
+			id: "22628E784D4EFE62"
+			x: 2.5d
+			y: 1.0d
+			icon: {
+				id: "deadmeridian:iodine_pills"
+			}
+			tasks: [
+				{
+					id: "2E40E3E0C7199090"
+					type: "item"
+					item: {
+						id: "deadmeridian:iodine_pills"
+						count: 1
+					}
+					count: 3L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"3F5BACEBAD3D99E4"
+			]
+		}
+		{
+			id: "3186112B5820813D"
+			x: 5.0d
+			y: 0.0d
+			icon: {
+				id: "deadmeridian:hazmat_chestplate"
+			}
+			tasks: [
+				{
+					id: "07E9FEABC99BADEE"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_helmet"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "416D555531599925"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_chestplate"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "445D56D8591AD187"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_leggings"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+				{
+					id: "62BE511BAD09762A"
+					type: "item"
+					item: {
+						id: "deadmeridian:hazmat_boots"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"7593F941488A6817"
+				"22628E784D4EFE62"
+			]
+		}
+		{
+			id: "60A592A6A18BED39"
+			x: 7.5d
+			y: -1.0d
+			icon: {
+				id: "minecraft:netherite_scrap"
+			}
+			tasks: [
+				{
+					id: "552AFD5D688359DF"
+					type: "item"
+					item: {
+						id: "minecraft:netherite_scrap"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "3BFFFB999FC78D6A"
+					type: "item"
+					item: {
+						id: "deadmeridian:iodine_pills"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"3186112B5820813D"
+			]
+		}
+		{
+			id: "03136DBAA11BFD2E"
+			x: 10.0d
+			y: -1.0d
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			tasks: [
+				{
+					id: "36AD58036CC74C5C"
+					type: "item"
+					item: {
+						id: "minecraft:netherite_ingot"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"60A592A6A18BED39"
+			]
+		}
+		{
+			id: "39CF8377BF418B5A"
+			x: 12.5d
+			y: -1.0d
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			tasks: [
+				{
+					id: "016ED623BDF7CEB2"
+					type: "item"
+					item: {
+						id: "minecraft:netherite_ingot"
+						count: 1
+					}
+					count: 8L
+					consume_items: false
+				}
+			]
+			rewards: [
+				{
+					id: "09C5B908DFA83800"
+					type: "item"
+					item: {
+						id: "deadmeridian:ballistic_plate"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"03136DBAA11BFD2E"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+		{
+			id: "58B0A73AA032F0B5"
+			x: 15.0d
+			y: -1.0d
+			icon: {
+				id: "minecraft:netherite_pickaxe"
+			}
+			tasks: [
+				{
+					id: "6E628D0FCB3344C9"
+					type: "item"
+					item: {
+						id: "minecraft:netherite_pickaxe"
+						count: 1
+					}
+					count: 1L
+					consume_items: false
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"39CF8377BF418B5A"
+			]
+		}
+		{
+			id: "701547823B09DD90"
+			x: 7.5d
+			y: 1.0d
+			icon: {
+				id: "deadmeridian:hazard_barrel"
+			}
+			tasks: [
+				{
+					id: "1946D5008BE42BC4"
+					type: "structure"
+					structure: "deadmeridian:waste_depot"
+				}
+			]
+			rewards: [ ]
+			dependencies: [
+				"3186112B5820813D"
+			]
+		}
+		{
+			id: "4E202C3D72EA7204"
+			x: 10.0d
+			y: 1.0d
+			icon: {
+				id: "deadmeridian:control_panel"
+			}
+			tasks: [
+				{
+					id: "7AF56C755CBBB10C"
+					type: "structure"
+					structure: "deadmeridian:nuclear_facility"
+				}
+			]
+			rewards: [
+				{
+					id: "3A7AD16566BD3285"
+					type: "item"
+					item: {
+						id: "deadmeridian:iodine_pills"
+						count: 1
+					}
+					count: 3
+				}
+			]
+			dependencies: [
+				"701547823B09DD90"
+			]
+		}
+		{
+			id: "3D4AEA0F06CD818F"
+			x: 12.5d
+			y: 1.0d
+			icon: {
+				id: "deadmeridian:keycard_reader"
+			}
+			tasks: [
+				{
+					id: "2BF5E8F7D7E7111F"
+					type: "structure"
+					structure: "deadmeridian:black_site"
+				}
+			]
+			rewards: [
+				{
+					id: "06036196801BFC3D"
+					type: "item"
+					item: {
+						id: "deadmeridian:first_aid_kit"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"4E202C3D72EA7204"
+			]
+			shape: "hexagon"
+			size: 1.3d
+		}
+	]
+}
