@@ -4,8 +4,8 @@ import os
 import re
 import tomllib
 
-MODS = {'deadmeridian': 'res', 'deadmeridian_modpack': 'modpack/res'}
-SRC = {'deadmeridian': 'src', 'deadmeridian_modpack': 'modpack/src'}
+MODS = {'deadmeridian': 'res'}
+SRC = {'deadmeridian': 'src'}
 problems = []
 known = set()
 for mod, root in MODS.items():
