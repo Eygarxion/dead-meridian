@@ -4,16 +4,17 @@ A zombie apocalypse mod for **Minecraft 1.21.1** on **NeoForge**.
 
 The Meridian virus started as a secret bioweapon program. The test subjects escaped, the walls fell, and now the world belongs to the dead. Survive, scavenge abandoned cities, hunt down the seven subjects of Project Meridian, and bring their DNA to the one man who might still build a cure.
 
-Download it on CurseForge by searching for **Dead Meridian**.
+Download it on CurseForge: https://www.curseforge.com/minecraft/mc-mods/dead-meridian
 
 ## Features
 - Special zombies with their own models, sounds and behavior; they react to noise, light and blood, break doors and climb on each other
 - 7 bosses, each in its own location
 - Ruined cities, hospitals, prisons, military bases, research facilities, ships and oil rigs
-- Night raids, infection, bleeding and radiation
+- Zombie raids that can hit at any hour, infection, bleeding and radiation
 - Survivors, bandits and soldiers with full English and Turkish voice acting
 - A story built around the 7 bosses and the Professor
-- Melee weapons, grenades, armor sets, a military workbench, vehicles
+- Melee weapons, grenades, armor sets and a military workbench
+- Drivable vehicles that run on fuel: a motorcycle, a gyrocopter and a scrap Huey helicopter
 - Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests, PlayerRevive, Sophisticated Backpacks and JEI
 
 ## Requirements
