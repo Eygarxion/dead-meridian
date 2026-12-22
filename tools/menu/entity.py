@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'boss_preview'))
 import common
 
 pv = common.pv
-MODELS = os.path.join(ROOT, 'src/com/helcar/kiyamet/client/model')
+MODELS = os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/client/model')
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')
 
 PLAYER = '''

@@ -99,7 +99,7 @@ def java(durations=None):
     keys = sorted(LINES)
     durations = durations or {k: max(ticks(LINES[k][0]), ticks(LINES[k][1])) for k in keys}
     rows = ',\n'.join('            Map.entry("%s", %d)' % (k, durations[k]) for k in keys)
-    return '''package com.helcar.kiyamet.entity;
+    return '''package com.eygarxion.deadmeridian.entity;
 
 import java.util.Map;
 
@@ -137,7 +137,7 @@ if __name__ == '__main__':
                     best = max(best, float(out.strip() or 0))
             durs[k] = int(best * 20) + 16 if best else max(ticks(LINES[k][0]), ticks(LINES[k][1]))
         src = java(durs)
-        open(os.path.join(root, 'src/com/helcar/kiyamet/entity/ProfessorLines.java'), 'w').write(src)
+        open(os.path.join(root, 'src/com/eygarxion/deadmeridian/entity/ProfessorLines.java'), 'w').write(src)
     else:
-        open(os.path.join(root, 'src/com/helcar/kiyamet/entity/ProfessorLines.java'), 'w').write(java())
+        open(os.path.join(root, 'src/com/eygarxion/deadmeridian/entity/ProfessorLines.java'), 'w').write(java())
     print(len(LINES), 'lines', sum(len(v[0]) + len(v[1]) for v in LINES.values()), 'chars')

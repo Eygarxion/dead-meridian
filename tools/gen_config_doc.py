@@ -1,16 +1,16 @@
 import re, sys
 FILES = [
- ("deadmeridian-profile.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/GameProfile.java"),
- ("deadmeridian-population.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/population/PopulationConfig.java"),
- ("deadmeridian-structures.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/structure/StructureConfig.java"),
- ("deadmeridian-loot.toml","Ana mod","COMMON","src/com/helcar/kiyamet/skill/LootConfig.java"),
- ("deadmeridian-raids.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/raid/RaidConfig.java"),
- ("deadmeridian-progression.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/ProgressionConfig.java"),
- ("deadmeridian-status.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/StatusConfig.java"),
- ("deadmeridian-noise.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/NoiseConfig.java"),
- ("deadmeridian-client.toml","Ana mod","CLIENT","src/com/helcar/kiyamet/client/menu/MenuConfig.java"),
- ("deadmeridian-airdrop.toml","Ana mod","COMMON","src/com/helcar/kiyamet/world/AirdropConfig.java"),
- ("deadmeridian-effects-client.toml","Ana mod","CLIENT","src/com/helcar/kiyamet/client/feel/FeelConfig.java"),
+ ("deadmeridian-profile.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/GameProfile.java"),
+ ("deadmeridian-population.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/population/PopulationConfig.java"),
+ ("deadmeridian-structures.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/structure/StructureConfig.java"),
+ ("deadmeridian-loot.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/skill/LootConfig.java"),
+ ("deadmeridian-raids.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/raid/RaidConfig.java"),
+ ("deadmeridian-progression.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/ProgressionConfig.java"),
+ ("deadmeridian-status.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/StatusConfig.java"),
+ ("deadmeridian-noise.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/NoiseConfig.java"),
+ ("deadmeridian-client.toml","Ana mod","CLIENT","src/com/eygarxion/deadmeridian/client/menu/MenuConfig.java"),
+ ("deadmeridian-airdrop.toml","Ana mod","COMMON","src/com/eygarxion/deadmeridian/world/AirdropConfig.java"),
+ ("deadmeridian-effects-client.toml","Ana mod","CLIENT","src/com/eygarxion/deadmeridian/client/feel/FeelConfig.java"),
 ]
 APPROVED = {"bleed_min_seconds","bleed_max_seconds","bleed_interval_seconds","bleed_damage","first_aid_heal","painkiller_seconds","energy_seconds","stench_seconds","iodine_seconds","iodine_intake","profile"}
 pat = re.compile(r'(?:\.comment\((?P<c>(?:"(?:[^"\\]|\\.)*"\s*,?\s*)+)\))?\s*\.?(?P<k>defineInRange|defineList|defineListAllowEmpty|define|defineEnum)\(\s*"(?P<n>[a-z_0-9]+)"\s*,\s*(?P<a>[^;]*?)\)\s*;', re.S)

@@ -5,12 +5,12 @@ import re
 
 A = 'res/assets/deadmeridian/'
 D = 'res/data/deadmeridian/'
-reg = open('src/com/helcar/kiyamet/registry/ModItems.java').read() + open('src/com/helcar/kiyamet/registry/ModWeapons.java').read()
-blocks_src = open('src/com/helcar/kiyamet/registry/ModBlocks.java').read()
+reg = open('src/com/eygarxion/deadmeridian/registry/ModItems.java').read() + open('src/com/eygarxion/deadmeridian/registry/ModWeapons.java').read()
+blocks_src = open('src/com/eygarxion/deadmeridian/registry/ModBlocks.java').read()
 items = set(re.findall(r'ITEMS\.register\("([a-z0-9_]+)"', reg))
 items |= {n + '_spawn_egg' for n in re.findall(r'egg\("([a-z0-9_]+)"', reg)}
 items |= set(re.findall(r'(?:blunt|blade)\("([a-z0-9_]+)"', reg))
-for name in re.findall(r'outfit\("([a-z_]+)"', open('src/com/helcar/kiyamet/registry/ModArmor.java').read()):
+for name in re.findall(r'outfit\("([a-z_]+)"', open('src/com/eygarxion/deadmeridian/registry/ModArmor.java').read()):
     items |= {name + '_' + t for t in ('helmet', 'chestplate', 'leggings', 'boots')}
 blocks = set(re.findall(r'(?:block|container)\("([a-z0-9_]+)"', blocks_src))
 blocks.discard('main')

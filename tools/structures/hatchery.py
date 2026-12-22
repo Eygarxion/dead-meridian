@@ -1367,9 +1367,9 @@ def assemble():
                         nxt.append(c)
         edge = nxt
     rows = [''.join(chr(48 + min(reach, dist.get((x, z), reach))) for x in range(-pad, SIZE + pad)) for z in range(-pad, SIZE + pad)]
-    java = os.path.join(DATA, '..', '..', '..', 'src/com/helcar/kiyamet/world/structure/HatcheryMask.java')
+    java = os.path.join(DATA, '..', '..', '..', 'src/com/eygarxion/deadmeridian/world/structure/HatcheryMask.java')
     with open(java, 'w') as f:
-        f.write('package com.helcar.kiyamet.world.structure;\n\npublic final class HatcheryMask {\n    public static final int CENTER = %d;\n    public static final int REACH = %d;\n    private static final int PAD = %d;\n'
+        f.write('package com.eygarxion.deadmeridian.world.structure;\n\npublic final class HatcheryMask {\n    public static final int CENTER = %d;\n    public static final int REACH = %d;\n    private static final int PAD = %d;\n'
                 '    private static final String[] ROWS = {\n%s\n    };\n\n    private HatcheryMask() {\n    }\n\n    public static int distance(int x, int z) {\n'
                 '        int row = z + PAD;\n        int column = x + PAD;\n        if (row < 0 || row >= ROWS.length || column < 0 || column >= ROWS[row].length()) {\n'
                 '            return Integer.MAX_VALUE;\n        }\n        int d = ROWS[row].charAt(column) - \'0\';\n        return d >= REACH ? Integer.MAX_VALUE : d;\n    }\n}\n'

@@ -171,7 +171,7 @@ def main():
     paint(cubes, tex)
     Image.fromarray(tex.astype(np.uint8), 'RGBA').save(os.path.join(A.TEX_DIR, 'juggernaut.png'))
     names = {'helmet': 'head', 'chestplate': 'chest', 'leggings': 'legs', 'boots': 'feet'}
-    body = ['package com.helcar.kiyamet.client.model.armor;', '',
+    body = ['package com.eygarxion.deadmeridian.client.model.armor;', '',
             'import net.minecraft.client.model.geom.PartPose;',
             'import net.minecraft.client.model.geom.builders.CubeDeformation;',
             'import net.minecraft.client.model.geom.builders.CubeListBuilder;',

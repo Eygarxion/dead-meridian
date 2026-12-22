@@ -5,7 +5,7 @@ import sys
 from PIL import Image
 
 W, H = 256, 128
-OUT_JAVA = sys.argv[1] if len(sys.argv) > 1 else 'src/com/helcar/kiyamet/client/model/MotorcycleModel.java'
+OUT_JAVA = sys.argv[1] if len(sys.argv) > 1 else 'src/com/eygarxion/deadmeridian/client/model/MotorcycleModel.java'
 OUT_PNG = sys.argv[2] if len(sys.argv) > 2 else 'res/assets/deadmeridian/textures/entity/motorcycle.png'
 
 rng = random.Random(1947)
@@ -350,10 +350,10 @@ def camel(name):
     return head + ''.join(r.capitalize() for r in rest)
 
 
-TEMPLATE = '''package com.helcar.kiyamet.client.model;
+TEMPLATE = '''package com.eygarxion.deadmeridian.client.model;
 
-import com.helcar.kiyamet.Kiyamet;
-import com.helcar.kiyamet.entity.Motorcycle;
+import com.eygarxion.deadmeridian.DeadMeridian;
+import com.eygarxion.deadmeridian.entity.Motorcycle;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -368,7 +368,7 @@ import net.minecraft.util.Mth;
 
 
 public class MotorcycleModel extends EntityModel<Motorcycle> {
-    public static final ModelLayerLocation LAYER = new ModelLayerLocation(Kiyamet.id("motorcycle"), "main");
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(DeadMeridian.id("motorcycle"), "main");
 
     private final ModelPart root;
     private final ModelPart front;

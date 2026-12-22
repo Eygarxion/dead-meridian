@@ -10,7 +10,7 @@ import armorbuild as A
 from armorbuild import Slot, Cube
 
 ROOT = A.ROOT
-JAVA = os.path.join(ROOT, 'src/com/helcar/kiyamet/client/model/armor/OutfitModels.java')
+JAVA = os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/client/model/armor/OutfitModels.java')
 TEX = os.path.join(ROOT, 'res/assets/deadmeridian/textures/models/armor')
 CHILD = re.compile(r'(\w+)\.addOrReplaceChild\("(\w+)", CubeListBuilder\.create\(\)(.*?),\s*PartPose\.(offset|offsetAndRotation|ZERO)\(?([^;]*?)\)?\);', re.S)
 BOX = re.compile(r'\.texOffs\((\d+), (\d+)\)(\.mirror\(\))?\.addBox\(([-\d.]+)F, ([-\d.]+)F, ([-\d.]+)F, ([\d.]+)F, ([\d.]+)F, ([\d.]+)F(?:, new CubeDeformation\(([-\d.]+)F(?:, ([-\d.]+)F, ([-\d.]+)F)?\))?\)')

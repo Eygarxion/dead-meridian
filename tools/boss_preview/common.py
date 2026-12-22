@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 _src = open(os.path.join(ROOT, 'tools', 'preview.py')).read().replace("if __name__ == '__main__':", 'if False:')
 pv = {}
 exec(compile(_src, 'preview', 'exec'), pv)
-MODELS = os.path.join(ROOT, 'src/com/helcar/kiyamet/client/model')
+MODELS = os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/client/model')
 TEX = os.path.join(ROOT, 'res/assets/deadmeridian/textures/entity')
 
 

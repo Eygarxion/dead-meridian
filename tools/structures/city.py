@@ -18,7 +18,7 @@ SIZES = {'plaza': (36, 36), 'core': (36, 36), 'outer_full': (36, 36), 'half': (1
 
 
 def catalog():
-    source = open(os.path.join(ROOT, 'src/com/helcar/kiyamet/world/city/CityCatalog.java')).read()
+    source = open(os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/world/city/CityCatalog.java')).read()
     return set(re.findall(r'entry\("([a-z_/]+)"', source))
 
 

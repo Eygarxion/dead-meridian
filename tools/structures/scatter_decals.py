@@ -49,7 +49,7 @@ def pick(rng, table):
     return table[-1][0]
 
 
-def near_kiyamet(s, x, y, z):
+def near_deadmeridian(s, x, y, z):
     for dx in (-1, 0, 1):
         for dz in (-1, 0, 1):
             n = s.get(x + dx, y, z + dz) or ''
@@ -75,7 +75,7 @@ def run(path):
         below = s.get(x, y - 1, z) or 'air'
         if not full(below) or below in ('grass_block', 'water', 'lava') or rng.random() > DENSITY:
             continue
-        if (s.get(x, y + 1, z) or 'air') != 'air' or not indoors(s, x, y, z) or near_kiyamet(s, x, y, z):
+        if (s.get(x, y + 1, z) or 'air') != 'air' or not indoors(s, x, y, z) or near_deadmeridian(s, x, y, z):
             continue
         s.mod(pick(rng, table), x, y, z, rng.choice(('north', 'south', 'east', 'west')))
         placed += 1

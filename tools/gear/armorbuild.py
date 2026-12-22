@@ -8,7 +8,7 @@ import mats as M
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TEX_DIR = os.path.join(ROOT, 'res/assets/deadmeridian/textures/models/armor')
-JAVA_DIR = os.path.join(ROOT, 'src/com/helcar/kiyamet/client/model/armor')
+JAVA_DIR = os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/client/model/armor')
 PREV_DIR = '/home/claude/prev'
 HD = 2
 
@@ -284,7 +284,7 @@ def build_set(name, cls, slots, preview_skin=True):
     paint(all_cubes, tex)
     os.makedirs(TEX_DIR, exist_ok=True)
     Image.fromarray(tex.astype(np.uint8), 'RGBA').save(os.path.join(TEX_DIR, name + '.png'))
-    body = ['package com.helcar.kiyamet.client.model.armor;', '',
+    body = ['package com.eygarxion.deadmeridian.client.model.armor;', '',
             'import net.minecraft.client.model.geom.PartPose;',
             'import net.minecraft.client.model.geom.builders.CubeDeformation;',
             'import net.minecraft.client.model.geom.builders.CubeListBuilder;',
