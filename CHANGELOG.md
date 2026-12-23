@@ -1,0 +1,44 @@
+# Changelog
+
+## 1.0.2
+
+**Screens**
+- The starting gear screen fits every window size and GUI scale. The cards rearrange themselves, and the screen scrolls when there still isn't enough room. Long descriptions are no longer cut off.
+- Military Workbench: materials take two rows when needed, amounts are below the icons, and long names are shown in full. The JEI page has room for recipes with 10 materials.
+- Survivor screen: the buttons are in front of the panel, the one under the mouse is easy to see, and unavailable ones are darker.
+- Professor screen: "Deliver DNA" fits its button.
+- The potion swirls of your own bleeding and infection no longer cover your view in first person. Other players still see them, and so do you in third person.
+
+**Fixed**
+- The items of a player who died infected could be lost: in a safe zone, on Peaceful, or with `doMobLoot` off.
+- The motorcycle, gyrocopter and Scrap Huey couldn't be crafted at all. Their recipes need more materials than the workbench has slots. What doesn't fit is taken from your inventory now.
+- Zombies couldn't break wooden doors that were placed from the inside and waited in front of them forever.
+- Killing the Abomination, Bulwark, Drifter or Meltdown didn't raise the threat level.
+- Using your own ender chest, backpack, vehicle trunk, accessories, your partner's bag or a workbench in a safe zone counted as theft.
+- Survivors restocked their daily trades when you left the world and came back.
+- The tail and rotor of the helicopters, and the arms of the Brood Mother, disappeared when the body was out of view.
+- A rescue from one world could carry over into the next one you opened.
+- A Drifter saved while clinging to a wall hung in the air after loading.
+- Smoke grenade clouds started over after loading.
+- The turret ammo screen could be used from far away, or after the turret was broken.
+- Molotovs thrown by zombies set blocks on fire with `mobGriefing` off.
+- Some lines and the trap bait came right away instead of after a short delay.
+
+**Good to know**
+- The Nether and the End are closed in Dead Meridian and ocean monuments don't generate. Mods that add bosses there load fine, but you can't reach those bosses in normal play.
+- PlayerRevive, Sophisticated Backpacks and JEI are now listed as optional mods. None of them is required.
+- Worlds, items and settings from 1.0.1 are kept. If you go back to 1.0.1 while a workbench is building a vehicle, the materials are in a barrel in its output slot.
+- For addon authors: the Java package is `com.eygarxion.deadmeridian` now. The mod id and all registry names are the same.
+
+## 1.0.1
+
+- Quest book included: with FTB Quests installed, the Dead Meridian quests (story, boss DNA hunt, challenges, first days, weapons, world, base and radiation chapters) install automatically on first launch. Existing quest books are never overwritten. TaCZ-specific quests appear only when TaCZ is installed.
+- Weapon attachments sit in the main Dead Meridian creative tab, and the workbench category is called "Weapon Attachments".
+- The separate "Building Blocks" creative tab is gone; its blocks are in the Decoration and Corpses tabs.
+- Removed a leftover test command.
+- The mod list links to the CurseForge page and the GitHub issue tracker.
+- Internal cleanup: everything is one mod now, no leftover add-on names.
+
+## 1.0.0
+
+- Initial release.

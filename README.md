@@ -6,6 +6,8 @@ The Meridian virus started as a secret bioweapon program. The test subjects esca
 
 Download it on CurseForge: https://www.curseforge.com/minecraft/mc-mods/dead-meridian
 
+What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+
 ## Features
 - Special zombies with their own models, sounds and behavior; they react to noise, light and blood, break doors and climb on each other
 - 7 bosses, each in its own location
