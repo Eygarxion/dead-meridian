@@ -7,8 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -72,8 +70,8 @@ public class Turned extends DeadMeridianZombie {
     }
 
     @Override
-    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
-        super.dropCustomDeathLoot(level, source, recentlyHit);
+    protected void dropEquipment() {
+        super.dropEquipment();
         for (ItemStack stack : carried) {
             spawnAtLocation(stack);
         }
@@ -82,6 +80,11 @@ public class Turned extends DeadMeridianZombie {
             spawnAtLocation(getBack());
             entityData.set(BACK, ItemStack.EMPTY);
         }
+    }
+
+    @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return carried.isEmpty() && getBack().isEmpty();
     }
 
     public Optional<UUID> getProfileId() {

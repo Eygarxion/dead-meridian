@@ -14,6 +14,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
@@ -50,11 +51,27 @@ public class BreakObstacleGoal extends Goal {
     }
 
     private BlockPos findObstacle(LivingEntity target) {
-        Vec3 toward = target.position().subtract(mob.position()).multiply(1.0, 0.0, 1.0);
+        BlockPos found = findToward(target.position());
+        Path path = mob.getNavigation().getPath();
+        if (found == null && path != null && !path.isDone()) {
+            found = findToward(path.getNextEntityPos(mob));
+        }
+        return found;
+    }
+
+    private BlockPos findToward(Vec3 point) {
+        Vec3 toward = point.subtract(mob.position()).multiply(1.0, 0.0, 1.0);
         if (toward.lengthSqr() < 1.0E-4) {
             return null;
         }
         toward = toward.normalize();
+        for (double lift : new double[]{0.4, 1.4}) {
+            Vec3 from = mob.position().add(0.0, lift, 0.0);
+            BlockPos pos = BlockPos.containing(from);
+            if (breakable(pos) && mob.level().getBlockState(pos).getCollisionShape(mob.level(), pos).clip(from, from.add(toward), pos) != null) {
+                return pos;
+            }
+        }
         for (double step : new double[]{0.7, 1.2, 1.7}) {
             for (double lift : new double[]{0.4, 1.4}) {
                 BlockPos pos = BlockPos.containing(mob.position().add(toward.scale(step)).add(0.0, lift, 0.0));

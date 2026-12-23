@@ -24,7 +24,7 @@ public final class SoundCrowd {
     private static final double CLOSE = 7.0 * 7.0;
     private static final Map<ResourceLocation, Deque<Long>> RECENT = new HashMap<>();
     private static final Deque<Long> ALL = new ArrayDeque<>();
-    private static final String[] PRIORITY = {"screamer.", "abomination.", "bulwark.", "drifter.", "meltdown.", "raid.", "bandit.", "survivor."};
+    private static final String[] PRIORITY = {"screamer.", "abomination.", "bulwark.", "drifter.", "meltdown.", "runaway.", "brood_mother.", "subject_zero.", "raid.", "bandit.", "survivor."};
 
     private SoundCrowd() {
     }
@@ -53,7 +53,7 @@ public final class SoundCrowd {
 
     private static boolean priority(ResourceLocation id) {
         if (!id.getNamespace().equals(DeadMeridian.MOD_ID)) {
-            return false;
+            return !id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE);
         }
         String path = id.getPath();
         for (String prefix : PRIORITY) {

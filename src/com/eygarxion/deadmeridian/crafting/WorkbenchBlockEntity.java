@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -22,6 +24,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -46,6 +49,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
             return false;
         }
     };
+    private final List<ItemStack> held = new ArrayList<>();
     private ResourceLocation job;
     private int progress;
     private int total;
@@ -132,13 +136,16 @@ public class WorkbenchBlockEntity extends BlockEntity {
             }
             return;
         }
-        if (!recipe.matches(input)) {
+        if (!recipe.ready(input, player.getInventory())) {
             player.displayClientMessage(Component.translatable("gui.deadmeridian.workbench.missing"), true);
             return;
         }
         if (!fits(recipe.result())) {
             player.displayClientMessage(Component.translatable("gui.deadmeridian.workbench.full"), true);
             return;
+        }
+        if (recipe.oversized()) {
+            held.addAll(recipe.gather(input, player.getInventory()));
         }
         job = holder.id();
         progress = 0;
@@ -152,8 +159,29 @@ public class WorkbenchBlockEntity extends BlockEntity {
             job = null;
             progress = 0;
             total = 0;
+            release();
             setChanged();
         }
+    }
+
+    private void release() {
+        for (ItemStack stack : held) {
+            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, stack);
+        }
+        held.clear();
+    }
+
+    private List<ItemStack> spend() {
+        List<ItemStack> spare = new ArrayList<>();
+        for (ItemStack stack : held) {
+            ItemStack remainder = stack.getCraftingRemainingItem();
+            if (!remainder.isEmpty()) {
+                remainder.setCount(stack.getCount());
+                spare.add(remainder);
+            }
+        }
+        held.clear();
+        return spare;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, WorkbenchBlockEntity bench) {
@@ -161,7 +189,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
             return;
         }
         RecipeHolder<WorkbenchRecipe> holder = bench.current();
-        if (holder == null || !holder.value().matches(bench.input) || !bench.fits(holder.value().result())) {
+        if (holder == null || bench.held.isEmpty() && !holder.value().matches(bench.input) || !bench.fits(holder.value().result())) {
             bench.cancel();
             return;
         }
@@ -174,7 +202,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
             return;
         }
         WorkbenchRecipe recipe = holder.value();
-        List<ItemStack> spare = recipe.consume(bench.input);
+        List<ItemStack> spare = bench.held.isEmpty() ? recipe.consume(bench.input) : bench.spend();
         ItemStack out = bench.output.getItem(0);
         if (out.isEmpty()) {
             bench.output.setItem(0, recipe.result().copy());
@@ -195,6 +223,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
     public void dropAll() {
         Containers.dropContents(level, worldPosition, input);
         Containers.dropContents(level, worldPosition, output);
+        release();
         job = null;
     }
 
@@ -212,6 +241,13 @@ public class WorkbenchBlockEntity extends BlockEntity {
             tag.putInt("Progress", progress);
             tag.putInt("Total", total);
         }
+        if (!held.isEmpty()) {
+            ListTag list = new ListTag();
+            for (ItemStack stack : held) {
+                list.add(stack.save(registries));
+            }
+            tag.put("Held", list);
+        }
     }
 
     @Override
@@ -226,5 +262,9 @@ public class WorkbenchBlockEntity extends BlockEntity {
         job = tag.contains("Job") ? ResourceLocation.tryParse(tag.getString("Job")) : null;
         progress = tag.getInt("Progress");
         total = tag.getInt("Total");
+        held.clear();
+        for (Tag stack : tag.getList("Held", Tag.TAG_COMPOUND)) {
+            ItemStack.parse(registries, stack).ifPresent(held::add);
+        }
     }
 }

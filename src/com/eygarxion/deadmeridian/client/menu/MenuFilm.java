@@ -30,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -277,7 +278,7 @@ public final class MenuFilm {
                     for (int i = 0; i < frames; i++) {
                         JsonArray r = rects.get(i).getAsJsonArray();
                         boxes[i] = new int[]{r.get(0).getAsInt(), r.get(1).getAsInt(), r.get(2).getAsInt(), r.get(3).getAsInt()};
-                        images[i] = bytes(manager, DeadMeridian.id(ROOT + name + "/" + String.format("%04d", i) + ".jpg"));
+                        images[i] = bytes(manager, DeadMeridian.id(ROOT + name + "/" + String.format(Locale.ROOT, "%04d", i) + ".jpg"));
                         if (images[i] == null) {
                             release(layers);
                             release(images);

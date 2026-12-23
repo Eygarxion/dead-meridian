@@ -1,9 +1,9 @@
 package com.eygarxion.deadmeridian.world;
 
 import com.eygarxion.deadmeridian.network.PlayerSpeech;
-import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.HashMap;
@@ -31,11 +31,11 @@ public final class PlayerVoices {
     }
 
     public static void sayLater(ServerPlayer player, String key, int ticks) {
-        player.server.tell(new TickTask(player.server.getTickCount() + ticks, () -> {
-            if (player.isAlive()) {
+        Later.run(player.server, ticks, () -> {
+            if (player.isAlive() && !player.hasDisconnected()) {
                 say(player, key);
             }
-        }));
+        });
     }
 
     @SubscribeEvent
@@ -51,5 +51,11 @@ public final class PlayerVoices {
         if (player.getFoodData().getFoodLevel() <= 4 && player.tickCount % 1200 == 0) {
             say(player, "hungry");
         }
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        LAST.remove(event.getEntity().getUUID());
+        LOW.remove(event.getEntity().getUUID());
     }
 }

@@ -1,5 +1,6 @@
 package com.eygarxion.deadmeridian.world;
 
+import com.eygarxion.deadmeridian.crafting.WorkbenchMenu;
 import com.eygarxion.deadmeridian.entity.Soldier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -9,11 +10,13 @@ import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.PlayerEnderChestContainer;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,10 +43,18 @@ public final class ZoneLaw {
     private ZoneLaw() {
     }
 
+    private static boolean own(Slot slot, ServerPlayer player) {
+        return slot.container == player.getInventory() || slot.container instanceof PlayerEnderChestContainer
+                || slot.container instanceof Belongings || slot instanceof SlotItemHandler;
+    }
+
     private static int stored(AbstractContainerMenu menu, ServerPlayer player) {
         int total = 0;
+        if (menu instanceof WorkbenchMenu) {
+            return total;
+        }
         for (Slot slot : menu.slots) {
-            if (slot.container != player.getInventory() && slot.hasItem()) {
+            if (!own(slot, player) && slot.hasItem()) {
                 total += slot.getItem().getCount();
             }
         }

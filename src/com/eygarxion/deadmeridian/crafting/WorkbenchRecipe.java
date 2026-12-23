@@ -110,6 +110,35 @@ public record WorkbenchRecipe(String group, List<SizedIngredient> ingredients, I
         return true;
     }
 
+    public boolean oversized() {
+        return ingredients.size() > WorkbenchBlockEntity.INPUTS;
+    }
+
+    public boolean ready(Container input, Inventory inventory) {
+        return oversized() ? reachable(input, inventory) : matches(input);
+    }
+
+    public List<ItemStack> gather(Container input, Inventory inventory) {
+        List<ItemStack> taken = new ArrayList<>();
+        for (SizedIngredient need : ingredients) {
+            int left = take(input, 0, input.getContainerSize(), need, need.count(), taken);
+            left = take(inventory, 0, inventory.items.size(), need, left, taken);
+            take(inventory, inventory.getContainerSize() - 1, inventory.getContainerSize(), need, left, taken);
+        }
+        return taken;
+    }
+
+    private static int take(Container container, int from, int to, SizedIngredient need, int left, List<ItemStack> taken) {
+        for (int i = from; i < to && left > 0; i++) {
+            if (need.ingredient().test(container.getItem(i))) {
+                ItemStack stack = container.removeItem(i, left);
+                left -= stack.getCount();
+                taken.add(stack);
+            }
+        }
+        return left;
+    }
+
     public List<ItemStack> consume(Container input) {
         List<ItemStack> spare = new ArrayList<>();
         for (SizedIngredient need : ingredients) {

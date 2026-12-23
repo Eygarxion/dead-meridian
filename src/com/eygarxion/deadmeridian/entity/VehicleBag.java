@@ -1,5 +1,6 @@
 package com.eygarxion.deadmeridian.entity;
 
+import com.eygarxion.deadmeridian.world.Belongings;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -16,7 +17,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
 
-final class VehicleBag extends SimpleContainer {
+final class VehicleBag extends SimpleContainer implements Belongings {
     private final Entity owner;
     private final String title;
 

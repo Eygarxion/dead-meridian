@@ -147,6 +147,7 @@ public final class InfectionEvents {
         if (!infected) {
             return;
         }
+        TURNED.remove(player.getUUID());
         ServerLevel level = player.serverLevel();
         Turned turned = ModEntities.TURNED.get().create(level);
         if (turned == null) {
@@ -155,10 +156,12 @@ public final class InfectionEvents {
         turned.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
         turned.finalizeSpawn(level, level.getCurrentDifficultyAt(player.blockPosition()), MobSpawnType.CONVERSION, null);
         turned.copyFrom(player);
+        if (!level.addFreshEntity(turned)) {
+            return;
+        }
         if (!level.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
             turned.wearOnBack(player.getData(ModAttachments.ACCESSORIES).extractItem(AccessorySlots.BACK, 64, false));
         }
-        level.addFreshEntity(turned);
         TURNED.put(player.getUUID(), turned);
     }
 

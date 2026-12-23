@@ -161,7 +161,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             return;
         }
         WorkbenchRecipe recipe = selectedRecipe();
-        if (recipe != null && recipe.matches(menu.input()) && fits(recipe.result())) {
+        if (recipe != null && recipe.ready(menu.input(), inventory()) && fits(recipe.result())) {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, indexOf(selected));
         }
     }
@@ -178,7 +178,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             action.active = true;
         } else {
             action.setMessage(Component.translatable("gui.deadmeridian.workbench.craft"));
-            action.active = recipe != null && recipe.matches(menu.input()) && fits(recipe.result());
+            action.active = recipe != null && recipe.ready(menu.input(), inventory()) && fits(recipe.result());
         }
         if (!dragging) {
             yaw += 1.2F;
@@ -243,7 +243,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 g.fill(x + LIST_X, ry, x + LIST_X + 1, ry + ROW_H - 1, 0xFFE3C35A);
             }
             g.renderItem(recipe.result(), x + LIST_X + 1, ry);
-            int color = recipe.matches(menu.input()) ? READY : recipe.reachable(menu.input(), inventory()) ? PLACE : MUTED;
+            int color = recipe.ready(menu.input(), inventory()) ? READY : recipe.reachable(menu.input(), inventory()) ? PLACE : MUTED;
             g.drawString(font, font.plainSubstrByWidth(recipe.result().getHoverName().getString(), LIST_W - 26), x + LIST_X + 19, ry + 5, color, false);
         }
         if (shown.size() > ROWS) {
@@ -338,7 +338,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         } else if (!fits(recipe.result())) {
             text = Component.translatable("gui.deadmeridian.workbench.full");
             color = MISSING;
-        } else if (recipe.matches(menu.input())) {
+        } else if (recipe.ready(menu.input(), inventory())) {
             text = Component.translatable("gui.deadmeridian.workbench.ready");
             color = READY;
         } else if (recipe.reachable(menu.input(), inventory())) {

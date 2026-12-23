@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import com.eygarxion.deadmeridian.network.BanditSpeech;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -111,6 +112,10 @@ public final class BanditChatter {
 
     private static int roles(List<Line> scene) {
         return scene.stream().mapToInt(Line::role).max().orElse(0) + 1;
+    }
+
+    public static void forget(ServerStoppedEvent event) {
+        SQUADS.clear();
     }
 
     private static Squad squad(Bandit bandit) {

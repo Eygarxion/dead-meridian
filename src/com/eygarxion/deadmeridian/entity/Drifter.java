@@ -162,6 +162,9 @@ public class Drifter extends DeadMeridianZombie {
     protected void customServerAiStep() {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
+        if (isNoGravity() && getAction() != ACTION_CLING) {
+            setNoGravity(false);
+        }
     }
 
     @Override

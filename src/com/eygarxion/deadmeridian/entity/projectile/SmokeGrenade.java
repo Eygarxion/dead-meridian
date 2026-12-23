@@ -26,6 +26,7 @@ public class SmokeGrenade extends BouncingThrowable {
     private static final int GROW = 50;
     private static final int FADE = 80;
 
+    private static final int UNLIT = Integer.MIN_VALUE;
     private static final EntityDataAccessor<Integer> SMOKE_START = SynchedEntityData.defineId(SmokeGrenade.class, EntityDataSerializers.INT);
 
     public SmokeGrenade(EntityType<? extends SmokeGrenade> type, Level level) {
@@ -39,7 +40,7 @@ public class SmokeGrenade extends BouncingThrowable {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(SMOKE_START, -1);
+        builder.define(SMOKE_START, UNLIT);
     }
 
     @Override
@@ -47,9 +48,13 @@ public class SmokeGrenade extends BouncingThrowable {
         return ModWeapons.SMOKE_GRENADE.get();
     }
 
+    private int clock() {
+        return (int) level().getGameTime();
+    }
+
     public float smokeAge(float partialTick) {
         int start = entityData.get(SMOKE_START);
-        return start < 0 ? -1.0F : tickCount - start + partialTick;
+        return start == UNLIT ? -1.0F : clock() - start + partialTick;
     }
 
     public float cloudRadius(float partialTick) {
@@ -90,14 +95,14 @@ public class SmokeGrenade extends BouncingThrowable {
     @Override
     protected void fuseTick() {
         int start = entityData.get(SMOKE_START);
-        if (start < 0) {
+        if (start == UNLIT) {
             if (isResting() || age > 60) {
-                entityData.set(SMOKE_START, tickCount);
+                entityData.set(SMOKE_START, clock());
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.2F, 0.6F);
             }
             return;
         }
-        int t = tickCount - start;
+        int t = clock() - start;
         if (t % 45 == 0 && t < DURATION - FADE) {
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.5F, 0.5F);
         }
@@ -126,7 +131,7 @@ public class SmokeGrenade extends BouncingThrowable {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         int start = entityData.get(SMOKE_START);
-        tag.putInt("Smoke", start < 0 ? -1 : tickCount - start);
+        tag.putInt("Smoke", start == UNLIT ? -1 : clock() - start);
     }
 
     @Override
@@ -134,7 +139,7 @@ public class SmokeGrenade extends BouncingThrowable {
         super.readAdditionalSaveData(tag);
         int smoke = tag.getInt("Smoke");
         if (tag.contains("Smoke") && smoke >= 0) {
-            entityData.set(SMOKE_START, tickCount - smoke);
+            entityData.set(SMOKE_START, clock() - smoke);
         }
     }
 }

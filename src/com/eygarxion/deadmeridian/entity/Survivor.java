@@ -18,6 +18,7 @@ import com.eygarxion.deadmeridian.registry.ModEntities;
 import com.eygarxion.deadmeridian.registry.ModItems;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.registry.ModWeapons;
+import com.eygarxion.deadmeridian.world.Belongings;
 import com.eygarxion.deadmeridian.world.Genders;
 import com.eygarxion.deadmeridian.world.RescueEvents;
 import com.eygarxion.deadmeridian.world.SafeZones;
@@ -154,12 +155,7 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
     private static final EntityDataAccessor<Byte> ACT = SynchedEntityData.defineId(Survivor.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> MALE = SynchedEntityData.defineId(Survivor.class, EntityDataSerializers.BOOLEAN);
 
-    private final SimpleContainer inventory = new SimpleContainer(9) {
-        @Override
-        public boolean stillValid(Player player) {
-            return Survivor.this.isAlive() && player.distanceToSqr(Survivor.this) < 64.0;
-        }
-    };
+    private final SimpleContainer inventory = new Pack();
     private final Map<UUID, Bond> bonds = new HashMap<>();
     private Mode mode = Mode.WANDER;
     private int role;
@@ -191,6 +187,17 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
 
     private float aimO, aim, kneelO, kneel, sitO, sit, talkO, talk, recoilO, recoil, actO, act;
     private Act shownAct = Act.NONE;
+
+    private final class Pack extends SimpleContainer implements Belongings {
+        private Pack() {
+            super(9);
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return isAlive() && player.distanceToSqr(Survivor.this) < 64.0;
+        }
+    }
 
     private static final class Bond {
         int trust;
@@ -1259,6 +1266,8 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
             tag.put("Home", NbtUtils.writeBlockPos(home));
         }
         tag.putInt("Role", role);
+        tag.putLong("StockDay", stockDay);
+        tag.putIntArray("Sold", sold);
         if (bed != null) {
             tag.put("Bed", NbtUtils.writeBlockPos(bed));
         }
@@ -1305,6 +1314,8 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         post = NbtUtils.readBlockPos(tag, "Post").orElse(null);
         home = NbtUtils.readBlockPos(tag, "Home").orElse(null);
         role = tag.getInt("Role");
+        stockDay = tag.contains("StockDay") ? tag.getLong("StockDay") : -1L;
+        sold = tag.getIntArray("Sold");
         bed = NbtUtils.readBlockPos(tag, "Bed").orElse(null);
         if (home != null && mode == Mode.WANDER) {
             restrictTo(home, 24);

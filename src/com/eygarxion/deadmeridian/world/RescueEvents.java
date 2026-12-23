@@ -13,7 +13,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -30,6 +29,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
@@ -362,11 +362,11 @@ public final class RescueEvents {
             level.addFreshEntity(bandit);
             bandit.setTarget(player);
         }
-        level.getServer().tell(new TickTask(level.getServer().getTickCount() + 240, () -> {
+        Later.run(level.getServer(), 240, () -> {
             if (victim.isAlive() && (level.getNearestPlayer(victim, 16.0) == null)) {
                 victim.discard();
             }
-        }));
+        });
     }
 
     private static List<Bandit> captors(ServerLevel level, Event e) {
@@ -503,6 +503,11 @@ public final class RescueEvents {
                 e.player = null;
             }
         });
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        EVENTS.clear();
     }
 
     public static boolean decoy(Mob mob) {

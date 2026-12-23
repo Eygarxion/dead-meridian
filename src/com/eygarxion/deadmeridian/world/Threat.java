@@ -1,7 +1,7 @@
 package com.eygarxion.deadmeridian.world;
 
-import com.eygarxion.deadmeridian.entity.StoryBoss;
 import com.eygarxion.deadmeridian.registry.ModAttachments;
+import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.world.population.PopulationConfig;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.ChatFormatting;
@@ -114,7 +114,7 @@ public final class Threat {
             CACHE.remove(player.getUUID());
             return;
         }
-        if (!(dead instanceof StoryBoss) || RaidManager.raidBoss(dead) || !(dead.level() instanceof ServerLevel level)) {
+        if (!dead.getType().is(ModTags.BOSSES) || RaidManager.raidBoss(dead) || !(dead.level() instanceof ServerLevel level)) {
             return;
         }
         for (ServerPlayer player : level.players()) {
