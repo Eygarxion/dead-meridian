@@ -27,6 +27,9 @@ No other mods are required.
 ## Compatibility
 The Nether and the End are closed in this mod, and vanilla structures such as ocean monuments don't generate. Bosses of other mods that need them (an Ender Dragon, Wither or Elder Guardian rework, for example) load fine but can't be reached in normal play.
 
+## World generation
+When a new world is created, the mod looks for suitable places for the boss areas and the research facility within ±7,000 blocks of the world center (0, 0) on the X and Z axes, and for cities within ±8,000 blocks. These are search limits, not a guarantee that every structure generates in every world.
+
 ## Reporting bugs
 Open an issue on this repository, or leave a comment on the CurseForge page. Please include your `logs/latest.log` and the list of mods you use.
 
