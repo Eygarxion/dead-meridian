@@ -24,6 +24,9 @@ Download it on CurseForge: https://www.curseforge.com/minecraft/mc-mods/dead-mer
 
 No other mods are required.
 
+## Compatibility
+The Nether and the End are closed in this mod, and vanilla structures such as ocean monuments don't generate. Bosses of other mods that need them (an Ender Dragon, Wither or Elder Guardian rework, for example) load fine but can't be reached in normal play.
+
 ## Reporting bugs
 Open an issue on this repository, or leave a comment on the CurseForge page. Please include your `logs/latest.log` and the list of mods you use.
 

@@ -19,6 +19,7 @@ import java.util.Arrays;
 
 
 public class WorkbenchCategory implements IRecipeCategory<WorkbenchRecipe> {
+    private static final int COLUMNS = 5;
     private final IDrawable icon;
 
     public WorkbenchCategory(IGuiHelper gui) {
@@ -37,7 +38,7 @@ public class WorkbenchCategory implements IRecipeCategory<WorkbenchRecipe> {
 
     @Override
     public int getWidth() {
-        return 150;
+        return 160;
     }
 
     @Override
@@ -54,15 +55,15 @@ public class WorkbenchCategory implements IRecipeCategory<WorkbenchRecipe> {
     public void setRecipe(IRecipeLayoutBuilder builder, WorkbenchRecipe recipe, IFocusGroup focuses) {
         int i = 0;
         for (SizedIngredient need : recipe.ingredients()) {
-            builder.addSlot(RecipeIngredientRole.INPUT, 2 + (i % 4) * 19, 2 + (i / 4) * 19).setStandardSlotBackground()
+            builder.addSlot(RecipeIngredientRole.INPUT, 2 + i % COLUMNS * 19, 2 + i / COLUMNS * 19).setStandardSlotBackground()
                     .addItemStacks(Arrays.asList(need.getItems()));
             i++;
         }
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 124, 12).setStandardSlotBackground().addItemStack(recipe.result());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 134, 12).setStandardSlotBackground().addItemStack(recipe.result());
     }
 
     @Override
     public void draw(WorkbenchRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-        graphics.drawString(Minecraft.getInstance().font, "→", 100, 16, 0xFF555555, false);
+        graphics.drawString(Minecraft.getInstance().font, "→", 110, 16, 0xFF555555, false);
     }
 }

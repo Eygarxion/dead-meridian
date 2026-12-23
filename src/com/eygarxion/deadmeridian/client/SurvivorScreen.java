@@ -62,34 +62,37 @@ public class SurvivorScreen extends Screen {
         int mode = view.mode() & 3;
         boolean child = (flags & Survivor.FLAG_CHILD) != 0;
         boolean adult = !child;
-        add(x, y, w, "greet", Survivor.ACT_GREET, true);
-        add(x + w + 4, y, w, "chat", Survivor.ACT_CHAT, true);
-        if (adult) {
-            add(x, y + 22, w, "flirt", Survivor.ACT_FLIRT, (flags & Survivor.FLAG_ROMANCE) != 0);
-        } else {
-            add(x, y + 22, w, "play", Survivor.ACT_PLAY, true);
-        }
+        Button greet = add(x, y, w, "greet", Survivor.ACT_GREET, true);
+        fit(greet, add(x + w + 4, y, w, "chat", Survivor.ACT_CHAT, true));
+        Button second = adult ? add(x, y + 22, w, "flirt", Survivor.ACT_FLIRT, (flags & Survivor.FLAG_ROMANCE) != 0)
+                : add(x, y + 22, w, "play", Survivor.ACT_PLAY, true);
         gift = add(x + w + 4, y + 22, w, "gift", Survivor.ACT_GIFT, true);
+        fit(second, gift);
         boolean following = mode == Survivor.Mode.FOLLOW.ordinal();
         boolean staying = mode == Survivor.Mode.STAY.ordinal();
-        add(x, y + 44, w, following ? "stay" : "follow", following ? Survivor.ACT_STAY : Survivor.ACT_FOLLOW, true);
-        add(x + w + 4, y + 44, w, "wander", Survivor.ACT_WANDER, following || staying);
-        add(x, y + 66, w, "inventory", Survivor.ACT_INVENTORY, adult && (flags & Survivor.FLAG_SPOUSE) != 0);
-        addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.survivor.close"), b -> onClose()).bounds(x + w + 4, y + 66, w, 20).build());
+        Button order = add(x, y + 44, w, following ? "stay" : "follow", following ? Survivor.ACT_STAY : Survivor.ACT_FOLLOW, true);
+        fit(order, add(x + w + 4, y + 44, w, "wander", Survivor.ACT_WANDER, following || staying));
+        Button inventory = add(x, y + 66, w, "inventory", Survivor.ACT_INVENTORY, adult && (flags & Survivor.FLAG_SPOUSE) != 0);
+        fit(inventory, addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.survivor.close"), b -> onClose()).bounds(x + w + 4, y + 66, w, 20).build()));
         keepsake = null;
-        if (adult) {
-            add(x, y + 88, w, "trade", Survivor.ACT_TRADE, true);
-        } else {
-            add(x, y + 88, w, "hug", Survivor.ACT_HUG, true);
-            if ((flags & Survivor.FLAG_KEEPSAKE) == 0) {
-                keepsake = add(x + w + 4, y + 88, w, "keepsake", Survivor.ACT_KEEPSAKE, true);
-            }
+        Button last = adult ? add(x, y + 88, w, "trade", Survivor.ACT_TRADE, true) : add(x, y + 88, w, "hug", Survivor.ACT_HUG, true);
+        if (!adult && (flags & Survivor.FLAG_KEEPSAKE) == 0) {
+            keepsake = add(x + w + 4, y + 88, w, "keepsake", Survivor.ACT_KEEPSAKE, true);
+            fit(last, keepsake);
         }
         if ((flags & Survivor.FLAG_SPOUSE) != 0) {
-            add(x + w + 4, y + 88, w, (flags & Survivor.FLAG_EXPECTING) != 0 ? "expecting" : "baby", Survivor.ACT_BABY, (flags & Survivor.FLAG_EXPECTING) == 0);
+            fit(last, add(x + w + 4, y + 88, w, (flags & Survivor.FLAG_EXPECTING) != 0 ? "expecting" : "baby", Survivor.ACT_BABY, (flags & Survivor.FLAG_EXPECTING) == 0));
         } else if ((flags & Survivor.FLAG_ROMANCE) != 0 && tier >= 4) {
             propose = add(x + w + 4, y + 88, w, "propose", Survivor.ACT_PROPOSE, true);
+            fit(last, propose);
         }
+    }
+
+    private void fit(Button left, Button right) {
+        int[] widths = ButtonRow.widths(left.getWidth() + 4 + right.getWidth(), 4, font.width(left.getMessage()), font.width(right.getMessage()));
+        left.setWidth(widths[0]);
+        right.setX(left.getX() + widths[0] + 4);
+        right.setWidth(widths[1]);
     }
 
     private Button add(int x, int y, int w, String key, int action, boolean active) {
@@ -121,6 +124,22 @@ public class SurvivorScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
+        for (var child : children()) {
+            if (child instanceof Button button) {
+                int bx = button.getX();
+                int by = button.getY();
+                if (!button.active) {
+                    graphics.fill(bx, by, bx + button.getWidth(), by + button.getHeight(), 0x78141210);
+                } else if (button.isHoveredOrFocused()) {
+                    graphics.renderOutline(bx, by, button.getWidth(), button.getHeight(), 0xFFFFD890);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         int x = left();
         int y = top();
         graphics.fill(x, y, x + PANEL_W, y + PANEL_H, 0xD8141210);

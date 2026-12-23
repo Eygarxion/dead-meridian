@@ -50,8 +50,6 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     private static final int CENTER_X = 126;
     private static final int CENTER_W = 106;
     private static final int PREVIEW_Y = 6;
-    private static final int PREVIEW_H = 62;
-    private static final int NEED_Y = 126;
     private static final int RIGHT_X = 238;
     private static final int BORDER = 0xFF5F5A44;
     private static final int PANEL = 0xFF1C1B17;
@@ -143,6 +141,16 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     private WorkbenchRecipe selectedRecipe() {
         int index = selected == null ? -1 : indexOf(selected);
         return index < 0 ? null : all.get(index).value();
+    }
+
+    private static String title(ItemStack result) {
+        return result.getHoverName().getString() + (result.getCount() > 1 ? " x" + result.getCount() : "");
+    }
+
+    private NeedLayout needs() {
+        WorkbenchRecipe recipe = selectedRecipe();
+        return recipe == null ? new NeedLayout(0, 1)
+                : new NeedLayout(recipe.ingredients().size(), font.width(title(recipe.result())) > CENTER_W ? 2 : 1);
     }
 
     private WorkbenchRecipe jobRecipe() {
@@ -244,7 +252,15 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             }
             g.renderItem(recipe.result(), x + LIST_X + 1, ry);
             int color = recipe.ready(menu.input(), inventory()) ? READY : recipe.reachable(menu.input(), inventory()) ? PLACE : MUTED;
-            g.drawString(font, font.plainSubstrByWidth(recipe.result().getHoverName().getString(), LIST_W - 26), x + LIST_X + 19, ry + 5, color, false);
+            Component name = recipe.result().getHoverName();
+            if (font.width(name) <= LIST_W - 26) {
+                g.drawString(font, name.getString(), x + LIST_X + 19, ry + 5, color, false);
+            } else {
+                List<FormattedCharSequence> parts = font.split(Component.literal(name.getString()), (int) ((LIST_W - 26) / 0.8F));
+                for (int i = 0; i < Math.min(2, parts.size()); i++) {
+                    small(g, parts.get(i), x + LIST_X + 19, ry + 2 + i * 7, color);
+                }
+            }
         }
         if (shown.size() > ROWS) {
             int track = ROWS * ROW_H - 1;
@@ -254,13 +270,14 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             g.fill(x + LIST_X + LIST_W - 4, y + LIST_Y + pos, x + LIST_X + LIST_W - 1, y + LIST_Y + pos + bar, 0xFF8A8466);
         }
         WorkbenchRecipe recipe = selectedRecipe();
-        g.fill(x + CENTER_X, y + PREVIEW_Y, x + CENTER_X + CENTER_W, y + PREVIEW_Y + PREVIEW_H, 0xFF0B0B09);
-        for (int i = 0; i < 4; i++) {
+        int previewH = needs().previewH();
+        g.fill(x + CENTER_X, y + PREVIEW_Y, x + CENTER_X + CENTER_W, y + PREVIEW_Y + previewH, 0xFF0B0B09);
+        for (int i = 0; i < previewH / 14; i++) {
             g.fill(x + CENTER_X, y + PREVIEW_Y + 14 + i * 14, x + CENTER_X + CENTER_W, y + PREVIEW_Y + 15 + i * 14, 0x14E3C35A);
         }
         if (recipe != null) {
-            g.enableScissor(x + CENTER_X, y + PREVIEW_Y, x + CENTER_X + CENTER_W, y + PREVIEW_Y + PREVIEW_H);
-            preview(g, recipe.result(), x + CENTER_X + CENTER_W / 2, y + PREVIEW_Y + PREVIEW_H / 2, partialTick);
+            g.enableScissor(x + CENTER_X, y + PREVIEW_Y, x + CENTER_X + CENTER_W, y + PREVIEW_Y + previewH);
+            preview(g, recipe.result(), x + CENTER_X + CENTER_W / 2, y + PREVIEW_Y + previewH / 2, partialTick);
             g.disableScissor();
             details(g, recipe, x, y);
         }
@@ -281,47 +298,61 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
 
     private void details(GuiGraphics g, WorkbenchRecipe recipe, int x, int y) {
         ItemStack result = recipe.result();
-        String name = result.getHoverName().getString() + (result.getCount() > 1 ? " x" + result.getCount() : "");
-        g.drawString(font, font.plainSubstrByWidth(name, CENTER_W), x + CENTER_X, y + 72, TEXT, false);
+        NeedLayout needs = needs();
+        List<FormattedCharSequence> names = font.split(Component.literal(title(result)), CENTER_W);
+        for (int i = 0; i < Math.min(2, names.size()); i++) {
+            g.drawString(font, names.get(i), x + CENTER_X, y + needs.nameY() + i * 10, TEXT, false);
+        }
         List<Component> lines = result.getTooltipLines(Item.TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.Default.NORMAL);
         int line = 0;
-        for (int i = 1; i < lines.size() && line < 4; i++) {
+        for (int i = 1; i < lines.size() && line < needs.tipLines(); i++) {
             if (lines.get(i).getString().isBlank()) {
                 continue;
             }
             List<FormattedCharSequence> parts = font.split(lines.get(i), (int) (CENTER_W / 0.8F));
             if (!parts.isEmpty()) {
-                g.pose().pushPose();
-                g.pose().translate(x + CENTER_X, y + 83 + line * 8, 0);
-                g.pose().scale(0.8F, 0.8F, 1.0F);
-                g.drawString(font, parts.get(0), 0, 0, MUTED, false);
-                g.pose().popPose();
+                small(g, parts.get(0), x + CENTER_X, y + needs.tipY() + line * 8, MUTED);
                 line++;
             }
         }
-        g.drawString(font, Component.translatable("gui.deadmeridian.workbench.required"), x + CENTER_X, y + NEED_Y - 10, MUTED, false);
+        g.drawString(font, Component.translatable("gui.deadmeridian.workbench.required"), x + CENTER_X, y + needs.labelY(), MUTED, false);
         long ticks = minecraft.level.getGameTime();
-        int ix = x + CENTER_X;
-        for (SizedIngredient need : recipe.ingredients()) {
+        List<SizedIngredient> ingredients = recipe.ingredients();
+        List<String> counts = new ArrayList<>();
+        float scale = 1.0F;
+        for (SizedIngredient need : ingredients) {
+            String count = Math.min(need.count(), WorkbenchRecipe.count(menu.input(), 0, menu.input().getContainerSize(), need)) + "/" + need.count();
+            counts.add(count);
+            scale = Math.min(scale, needs.countScale(font.width(count)));
+        }
+        for (int i = 0; i < ingredients.size(); i++) {
+            SizedIngredient need = ingredients.get(i);
             ItemStack[] options = need.ingredient().getItems();
             if (options.length == 0) {
                 continue;
             }
-            ItemStack shownStack = options[(int) (ticks / 30 % options.length)].copyWithCount(1);
+            int ix = x + needs.x(i);
+            int iy = y + needs.y(i);
             int station = WorkbenchRecipe.count(menu.input(), 0, menu.input().getContainerSize(), need);
             int held = WorkbenchRecipe.count(inventory(), need);
             int color = station >= need.count() ? READY : station + held >= need.count() ? PLACE : MISSING;
-            g.fill(ix - 1, y + NEED_Y - 1, ix + 17, y + NEED_Y + 17, 0xFF0C0C0A);
-            g.renderOutline(ix - 1, y + NEED_Y - 1, 18, 18, color);
-            g.renderItem(shownStack, ix, y + NEED_Y);
-            String count = station + "/" + need.count();
+            g.fill(ix - 1, iy - 1, ix + 17, iy + 17, 0xFF0C0C0A);
+            g.renderOutline(ix - 1, iy - 1, 18, 18, color);
+            g.renderItem(options[(int) (ticks / 30 % options.length)].copyWithCount(1), ix, iy);
             g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.pose().scale(0.75F, 0.75F, 1.0F);
-            g.drawString(font, count, (int) ((ix + 17) / 0.75F) - font.width(count), (int) ((y + NEED_Y + 12) / 0.75F), color, true);
+            g.pose().translate(ix + 8 - font.width(counts.get(i)) * scale / 2.0F, iy + 18, 0);
+            g.pose().scale(scale, scale, 1.0F);
+            g.drawString(font, counts.get(i), 0, 0, color, true);
             g.pose().popPose();
-            ix += 21;
         }
+    }
+
+    private void small(GuiGraphics g, FormattedCharSequence text, int x, int y, int color) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.8F, 0.8F, 1.0F);
+        g.drawString(font, text, 0, 0, color, false);
+        g.pose().popPose();
     }
 
     private void status(GuiGraphics g, WorkbenchRecipe recipe, int x, int y) {
@@ -349,16 +380,18 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             color = MISSING;
         }
         List<FormattedCharSequence> lines = font.split(text, 88);
-        for (int i = 0; i < Math.min(3, lines.size()); i++) {
+        int shownLines = Math.min(4, lines.size());
+        for (int i = 0; i < shownLines; i++) {
             g.drawString(font, lines.get(i), x, y + i * 10, color, false);
         }
+        int timeY = y + Math.max(34, shownLines * 10 + 1);
         if (job != null) {
             int left = Math.max(0, menu.total() - menu.progress());
             g.drawString(font, Component.translatable("gui.deadmeridian.workbench.remaining", String.format(Locale.ROOT, "%.1f", left / 20.0F)),
-                    x, y + 34, PLACE, false);
+                    x, timeY, PLACE, false);
         } else if (recipe != null) {
             g.drawString(font, Component.translatable("gui.deadmeridian.workbench.time", String.format(Locale.ROOT, "%.1f", Math.max(20, Math.round(recipe.ticks() * (1.0 - SkillEffects.value(minecraft.player, ModAttributes.CRAFT_SPEED)))) / 20.0F)),
-                    x, y + 34, MUTED, false);
+                    x, timeY, MUTED, false);
         }
     }
 
@@ -433,7 +466,11 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, RIGHT_X + 4, 9, TEXT, false);
+        if (font.width(title) > W - RIGHT_X - 10) {
+            small(g, title.getVisualOrderText(), RIGHT_X + 4, 10, TEXT);
+        } else {
+            g.drawString(font, title, RIGHT_X + 4, 9, TEXT, false);
+        }
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
     }
 
@@ -455,24 +492,21 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             g.renderTooltip(font, shown.get(scroll + row).value().result(), mouseX, mouseY);
         }
         WorkbenchRecipe recipe = selectedRecipe();
-        if (recipe != null && mouseY >= topPos + NEED_Y && mouseY < topPos + NEED_Y + 16) {
-            int slot = (mouseX - leftPos - CENTER_X) / 21;
-            List<SizedIngredient> needs = recipe.ingredients();
-            if (mouseX >= leftPos + CENTER_X && slot < needs.size()) {
-                SizedIngredient need = needs.get(slot);
-                ItemStack[] options = need.ingredient().getItems();
-                if (options.length > 0) {
-                    ItemStack stack = options[(int) (minecraft.level.getGameTime() / 30 % options.length)];
-                    List<Component> lines = new ArrayList<>();
-                    lines.add(stack.getHoverName());
-                    lines.add(Component.translatable("gui.deadmeridian.workbench.counts",
-                            WorkbenchRecipe.count(menu.input(), 0, menu.input().getContainerSize(), need), WorkbenchRecipe.count(inventory(), need), need.count())
-                            .withStyle(s -> s.withColor(MUTED)));
-                    g.renderComponentTooltip(font, lines, mouseX, mouseY);
-                }
+        NeedLayout needs = needs();
+        for (int i = 0; recipe != null && i < recipe.ingredients().size(); i++) {
+            SizedIngredient need = recipe.ingredients().get(i);
+            ItemStack[] options = need.ingredient().getItems();
+            if (options.length > 0 && inside(mouseX, mouseY, leftPos + needs.x(i) - 1, topPos + needs.y(i) - 1, 18, 26)) {
+                ItemStack stack = options[(int) (minecraft.level.getGameTime() / 30 % options.length)];
+                List<Component> lines = new ArrayList<>();
+                lines.add(stack.getHoverName());
+                lines.add(Component.translatable("gui.deadmeridian.workbench.counts",
+                        WorkbenchRecipe.count(menu.input(), 0, menu.input().getContainerSize(), need), WorkbenchRecipe.count(inventory(), need), need.count())
+                        .withStyle(s -> s.withColor(MUTED)));
+                g.renderComponentTooltip(font, lines, mouseX, mouseY);
             }
         }
-        if (inside(mouseX, mouseY, leftPos + CENTER_X, topPos + PREVIEW_Y, CENTER_W, PREVIEW_H) && !dragging) {
+        if (inside(mouseX, mouseY, leftPos + CENTER_X, topPos + PREVIEW_Y, CENTER_W, needs().previewH()) && !dragging) {
             g.renderTooltip(font, Component.translatable("gui.deadmeridian.workbench.rotate"), mouseX, mouseY);
         }
         renderTooltip(g, mouseX, mouseY);
@@ -529,7 +563,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 }
                 return true;
             }
-            if (inside(mouseX, mouseY, leftPos + CENTER_X, topPos + PREVIEW_Y, CENTER_W, PREVIEW_H)) {
+            if (inside(mouseX, mouseY, leftPos + CENTER_X, topPos + PREVIEW_Y, CENTER_W, needs().previewH())) {
                 dragging = true;
                 return true;
             }

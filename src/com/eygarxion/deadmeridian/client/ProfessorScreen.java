@@ -91,23 +91,29 @@ public class ProfessorScreen extends Screen {
             }).bounds(x + 2 * (w + 4), top() + PANEL_H - 28, w, 20).build());
             return;
         }
-        int w = (PANEL_W - 28 - 12) / 4;
         boolean met = (view.story() & Story.MET) != 0;
-        Button talk = Button.builder(Component.translatable(met ? "gui.deadmeridian.professor.talk" : "gui.deadmeridian.professor.greet"),
-                b -> PacketDistributor.sendToServer(new ProfessorCommand(entity, Professor.ACT_TALK))).bounds(x, y, w, 20).build();
-        Button deliver = Button.builder(Component.translatable("gui.deadmeridian.professor.deliver"),
-                b -> PacketDistributor.sendToServer(new ProfessorCommand(entity, Professor.ACT_DELIVER))).bounds(x + w + 4, y, w, 20).build();
-        Button replay = Button.builder(Component.translatable("gui.deadmeridian.professor.records"), b -> {
+        Component talkText = Component.translatable(met ? "gui.deadmeridian.professor.talk" : "gui.deadmeridian.professor.greet");
+        Component deliverText = Component.translatable("gui.deadmeridian.professor.deliver");
+        Component recordsText = Component.translatable("gui.deadmeridian.professor.records");
+        Component closeText = Component.translatable("gui.deadmeridian.survivor.close");
+        int[] w = ButtonRow.widths(PANEL_W - 28, 4, font.width(talkText), font.width(deliverText), font.width(recordsText), font.width(closeText));
+        int deliverX = x + w[0] + 4;
+        int recordsX = deliverX + w[1] + 4;
+        Button talk = Button.builder(talkText,
+                b -> PacketDistributor.sendToServer(new ProfessorCommand(entity, Professor.ACT_TALK))).bounds(x, y, w[0], 20).build();
+        Button deliver = Button.builder(deliverText,
+                b -> PacketDistributor.sendToServer(new ProfessorCommand(entity, Professor.ACT_DELIVER))).bounds(deliverX, y, w[1], 20).build();
+        Button replay = Button.builder(recordsText, b -> {
             records = true;
             rebuildWidgets();
-        }).bounds(x + 2 * (w + 4), y, w, 20).build();
+        }).bounds(recordsX, y, w[2], 20).build();
         talk.active = !view.busy();
         deliver.active = !view.busy() && met;
         replay.active = met;
         addRenderableWidget(talk);
         addRenderableWidget(deliver);
         addRenderableWidget(replay);
-        addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.survivor.close"), b -> onClose()).bounds(x + 3 * (w + 4), y, w, 20).build());
+        addRenderableWidget(Button.builder(closeText, b -> onClose()).bounds(recordsX + w[2] + 4, y, w[3], 20).build());
     }
 
     private boolean unlocked(int record) {

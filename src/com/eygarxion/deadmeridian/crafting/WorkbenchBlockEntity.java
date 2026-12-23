@@ -7,6 +7,7 @@ import com.eygarxion.deadmeridian.skill.SkillEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -20,6 +21,8 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -227,6 +230,15 @@ public class WorkbenchBlockEntity extends BlockEntity {
         job = null;
     }
 
+    private ItemStack crate() {
+        if (held.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack crate = new ItemStack(Items.BARREL);
+        crate.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(held));
+        return crate;
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -234,7 +246,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
         for (int i = 0; i < INPUTS; i++) {
             items.set(i, input.getItem(i));
         }
-        items.set(INPUTS, output.getItem(0));
+        items.set(INPUTS, output.isEmpty() ? crate() : output.getItem(0));
         ContainerHelper.saveAllItems(tag, items, registries);
         if (job != null) {
             tag.putString("Job", job.toString());
@@ -258,7 +270,6 @@ public class WorkbenchBlockEntity extends BlockEntity {
         for (int i = 0; i < INPUTS; i++) {
             input.setItem(i, items.get(i));
         }
-        output.setItem(0, items.get(INPUTS));
         job = tag.contains("Job") ? ResourceLocation.tryParse(tag.getString("Job")) : null;
         progress = tag.getInt("Progress");
         total = tag.getInt("Total");
@@ -266,5 +277,6 @@ public class WorkbenchBlockEntity extends BlockEntity {
         for (Tag stack : tag.getList("Held", Tag.TAG_COMPOUND)) {
             ItemStack.parse(registries, stack).ifPresent(held::add);
         }
+        output.setItem(0, !held.isEmpty() && items.get(INPUTS).is(Items.BARREL) ? ItemStack.EMPTY : items.get(INPUTS));
     }
 }
