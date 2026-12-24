@@ -6,7 +6,7 @@ import sys
 import bpy
 import numpy as np
 
-OUT = os.environ.get('MENU_OUT', '/home/claude/menu/out')
+OUT = os.environ.get('MENU_OUT', '/tmp/dm/menu/out')
 
 
 def conv(p):

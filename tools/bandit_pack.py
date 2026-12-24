@@ -10,7 +10,7 @@ from bandit_chunks import chunks, d
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'res')
 SOUNDS = os.path.join(ROOT, 'assets', 'deadmeridian', 'sounds', 'bandit')
-CLEAN = '/home/claude/snd/el.py'
+CLEAN = '/tmp/dm/snd/el.py'
 TAG = re.compile(r'\[[^\]]*\]\s*')
 
 

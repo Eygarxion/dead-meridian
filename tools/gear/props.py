@@ -11,7 +11,7 @@ from itembuild import ROOT, build, fit, Q_TP, Q_FP, solve_translation, all_verti
 from weapons import rod
 
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')
-PREV = '/home/claude/prev'
+PREV = '/tmp/dm/prev'
 
 
 def throwable_display(boxes, tp_scale=0.4, fp_scale=0.34, gui_rot=(18, -32, 0), ground=0.24):

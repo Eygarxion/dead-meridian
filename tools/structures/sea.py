@@ -10,7 +10,7 @@ import lib
 from kit import BUILDINGS_DATA, footprint, turn
 
 M = 'deadmeridian:'
-PREV = '/home/claude/prev/sea'
+PREV = '/tmp/dm/prev/sea'
 STEP = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0)}
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 FAMILY_SPACING = {'life_raft': 160, 'fishing_boat': 240, 'speedboat': 240, 'sailboat': 240, 'cargo_ship': 1500, 'oil_rig': 1200}

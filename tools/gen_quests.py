@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/k2/quests/ftbquests/quests'
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'quests/ftbquests/quests'
 
 
 def qid(name):

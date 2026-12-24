@@ -312,4 +312,4 @@ if __name__ == '__main__':
         for j, lang in enumerate(('en', 'tr')):
             im = Image.open(os.path.join(OUT, '%s_%s.png' % (key, lang)))
             sheet.alpha_composite(im, (j * W, i * H))
-    sheet.save('/home/claude/prev/writing_sheet.png')
+    sheet.save('/tmp/dm/prev/writing_sheet.png')

@@ -7,7 +7,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-VANILLA = os.environ.get('MC_ASSETS', '/home/claude/mc/assets')
+VANILLA = os.environ.get('MC_ASSETS', '/tmp/dm/mc/assets')
 ROOTS = {
     'minecraft': [os.path.join(VANILLA, 'minecraft')],
     'deadmeridian': [os.path.join(ROOT, 'res/assets/deadmeridian')],

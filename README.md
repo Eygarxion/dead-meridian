@@ -40,5 +40,9 @@ The mod is built without Gradle. `build.sh` compiles `src/` with `javac` against
 
 `tools/` holds the Python scripts used to generate structures, textures, models, sounds and data. They are not part of the mod jar.
 
+## Credits
+
+Made with support from Claude (Anthropic).
+
 ## License
 All Rights Reserved. See [LICENSE](LICENSE).

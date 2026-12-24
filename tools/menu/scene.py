@@ -12,7 +12,7 @@ import mcmesh
 import nbt
 
 CITY = os.path.join(mcmesh.ROOT, 'res/data/deadmeridian/structure/city')
-OUT = os.environ.get('MENU_OUT', '/home/claude/menu/out')
+OUT = os.environ.get('MENU_OUT', '/tmp/dm/menu/out')
 G = 0
 VEHICLES = {'sedan': (2, 2, 3), 'taxi': (2, 2, 3), 'police_car': (2, 2, 3), 'hatchback': (2, 2, 3), 'suv': (2, 2, 4),
             'offroad_tan': (2, 2, 4), 'offroad_flipped': (2, 2, 4), 'ambulance': (2, 3, 5), 'truck_cab': (3, 3, 4),

@@ -12,7 +12,7 @@ import anim
 import post
 import shot
 
-OUT = os.environ.get('MENU_OUT', '/home/claude/menu/out')
+OUT = os.environ.get('MENU_OUT', '/tmp/dm/menu/out')
 WORK = os.path.join(OUT, 'frames')
 W, H = 1920, 1080
 DIST = {'player': 4.9}

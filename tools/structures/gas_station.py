@@ -375,8 +375,8 @@ tree(44, 33, 5)
 weather()
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/prev/gas_station.nbt'
+    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/dm/prev/gas_station.nbt'
     n, p = S.save(out)
     print('blocks', n, 'palette', p)
-    S.render('/home/claude/prev/gas_station_a.png', yaw=-30, pitch=32)
-    S.render('/home/claude/prev/gas_station_b.png', yaw=150, pitch=32)
+    S.render('/tmp/dm/prev/gas_station_a.png', yaw=-30, pitch=32)
+    S.render('/tmp/dm/prev/gas_station_b.png', yaw=150, pitch=32)

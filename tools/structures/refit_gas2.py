@@ -49,7 +49,7 @@ def main():
     s.vehicle('sedan_burnt', 22, 1, 29, 'south')
     print('moved', moved)
     s.save(PATH, finish=False)
-    s.render('/home/claude/prev/gas_station_refit2.png', yaw=-30, pitch=40)
+    s.render('/tmp/dm/prev/gas_station_refit2.png', yaw=-30, pitch=40)
 
 
 if __name__ == '__main__':

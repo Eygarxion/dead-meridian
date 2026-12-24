@@ -359,5 +359,5 @@ def church():
 if __name__ == '__main__':
     p = church()
     print(p.write(preview=False))
-    p.render('/home/claude/prev/structures/church_new_a.png', yaw=-35, pitch=22, scale=13, size=(1500, 1300))
-    p.render('/home/claude/prev/structures/church_new_b.png', yaw=145, pitch=22, scale=13, size=(1500, 1300))
+    p.render('/tmp/dm/prev/structures/church_new_a.png', yaw=-35, pitch=22, scale=13, size=(1500, 1300))
+    p.render('/tmp/dm/prev/structures/church_new_b.png', yaw=145, pitch=22, scale=13, size=(1500, 1300))

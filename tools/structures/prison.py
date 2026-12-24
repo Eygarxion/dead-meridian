@@ -575,12 +575,12 @@ if __name__ == '__main__':
     build()
     path = os.path.join(ROOT, 'res/data/deadmeridian/structure/prison.nbt')
     S.save(path)
-    S.render('/home/claude/prev/prison_a.png', yaw=-30, pitch=34)
-    S.render('/home/claude/prev/prison_b.png', yaw=150, pitch=34)
+    S.render('/tmp/dm/prev/prison_a.png', yaw=-30, pitch=34)
+    S.render('/tmp/dm/prev/prison_b.png', yaw=150, pitch=34)
     cut = Struct(SX, SY, SZ)
     cut.blocks = {k: v for k, v in S.blocks.items() if k[1] < 5 or (k[1] < 10 and not (CELLS[0] <= k[0] <= CELLS[1] and CELLS[2] <= k[2] <= CELLS[3]))}
     cut.blocks = {k: v for k, v in cut.blocks.items() if k[1] < 5}
-    cut.render('/home/claude/prev/prison_cut.png', yaw=-30, pitch=62)
+    cut.render('/tmp/dm/prev/prison_cut.png', yaw=-30, pitch=62)
     names = {}
     for n, _ in S.blocks.values():
         names[n] = names.get(n, 0) + 1

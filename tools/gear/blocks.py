@@ -11,7 +11,7 @@ from itembuild import ROOT, build
 
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')
 DATA = os.path.join(ROOT, 'res/data')
-PREV = '/home/claude/prev'
+PREV = '/tmp/dm/prev'
 C = M.C
 
 

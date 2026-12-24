@@ -102,7 +102,7 @@ class Bulwark:
 
 
 class Operator:
-    skin = '/home/claude/mc/assets/minecraft/textures/entity/player/wide/steve.png'
+    skin = '/tmp/dm/mc/assets/minecraft/textures/entity/player/wide/steve.png'
     armor = os.path.join(ASSETS, 'textures/models/armor/night.png')
     goggles = os.path.join(ASSETS, 'textures/block/worn/night_vision_down.png')
 

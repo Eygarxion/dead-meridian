@@ -11,7 +11,7 @@ from core import Box, blit, build_faces, fbm3, pack, paint_faces, rand2, rasteri
 from blocks import ASSETS, DATA, write
 
 C = M.C
-PREV = '/home/claude/prev/vehicles'
+PREV = '/tmp/dm/prev/vehicles'
 
 GLYPHS = {
     'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],

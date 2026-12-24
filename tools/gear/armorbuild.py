@@ -9,7 +9,7 @@ import mats as M
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TEX_DIR = os.path.join(ROOT, 'res/assets/deadmeridian/textures/models/armor')
 JAVA_DIR = os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/client/model/armor')
-PREV_DIR = '/home/claude/prev'
+PREV_DIR = '/tmp/dm/prev'
 HD = 2
 
 PIVOTS = {

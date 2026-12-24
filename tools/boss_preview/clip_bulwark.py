@@ -1,5 +1,5 @@
 import sys, itertools
-sys.path.insert(0,'/home/claude/k2/tools/boss_preview')
+sys.path.insert(0,'tools/boss_preview')
 import numpy as np
 from common import clip_report
 import bulwark as B

@@ -828,9 +828,9 @@ def assemble(sets, floors, seed, depth=5, max_dist=56):
 if __name__ == '__main__':
     sets = {f: build_set(f) for f in (2, 3)}
     write_data(sets)
-    os.makedirs('/home/claude/prev', exist_ok=True)
+    os.makedirs('/tmp/dm/prev', exist_ok=True)
     for floors, seed in ((2, 1), (3, 2), (2, 3), (3, 4)):
         comp, names = assemble(sets, floors, seed)
         rooms = [n for n in names if n.startswith('rooms') or n in ('stairwell', 'quarantine')]
         print('floors', floors, 'seed', seed, 'pieces', len(names), 'rooms', len(rooms), 'size', comp.size)
-        comp.render('/home/claude/prev/hosp_%d_%d.png' % (floors, seed), yaw=-30, pitch=35, scale=11, size=(1700, 1200))
+        comp.render('/tmp/dm/prev/hosp_%d_%d.png' % (floors, seed), yaw=-30, pitch=35, scale=11, size=(1700, 1200))

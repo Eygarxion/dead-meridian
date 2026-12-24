@@ -10,4 +10,4 @@ for pos, name in chests.items():
     S.nbt[pos] = {'id': name, 'LootTable': 'deadmeridian:chests/gas_station'}
 out = os.path.join(ROOT, 'res/data/deadmeridian/structure/gas_station.nbt')
 print(S.save(out), 'keep', round(placed / cands, 3))
-S.render('/home/claude/prev/gas_station_final.png', yaw=-30, pitch=32)
+S.render('/tmp/dm/prev/gas_station_final.png', yaw=-30, pitch=32)

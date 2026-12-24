@@ -40,7 +40,7 @@ def main():
         if free(s, x, 1, z) and s.get(x, 0, z):
             s.mod('trash_bin', x, 1, z, f)
     s.save(PATH)
-    s.render('/home/claude/prev/gas_station_refit.png', yaw=-30, pitch=40)
+    s.render('/tmp/dm/prev/gas_station_refit.png', yaw=-30, pitch=40)
 
 
 if __name__ == '__main__':
