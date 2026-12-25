@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0
+
+**The special zombies, from scratch**
+- New models and textures for all 15: the Abomination, Bulwark, Meltdown, Drifter, Runaway, Brood Mother, Subject Zero, Prowler, Screamer, Runner, Blind, Crawler, Spitter, Snare and Swollen.
+- New animations for everything they do. Feet stay where they are put down, bodies lean into turns and stairs, and loose parts swing along. Every ability, blow, hit and death has its own.
+- A boss takes two and a half seconds to go down instead of one.
+- The Bulwark on the title screen is the new one too.
+
+**Fixed**
+- The Prowler's leap never looked right because the game kept turning it back towards its old path: it slid along while crouching and flew sideways or backwards. It faces you now, crouches on the spot and comes straight at you. The Runaway and the Snare had the same problem.
+- Zombies that stood still and attacked could be turned up to 75 degrees away from what they were hitting.
+- The Snare turns with whoever it is pulling in.
+
+**Good to know**
+- Worlds and settings from 1.0.2 are kept. The server and everyone on it need the same version.
+- Resource packs that change the old zombie textures don't fit the new models.
+
 ## 1.0.2
 
 **Screens**

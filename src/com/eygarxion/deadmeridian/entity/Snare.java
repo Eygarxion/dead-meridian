@@ -21,7 +21,6 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -41,15 +40,12 @@ public class Snare extends DeadMeridianZombie {
     private static final EntityDataAccessor<Integer> TETHER = SynchedEntityData.defineId(Snare.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CLIMBING = SynchedEntityData.defineId(Snare.class, EntityDataSerializers.BOOLEAN);
 
-    private int stateStart;
     private int pullTicks;
     private byte seenState;
     private int globSearch;
     private SnareGlob glob;
     private Vec3 tongueEnd;
     private int retract;
-    private float climbAmount;
-    private float climbAmountO;
     public Vec3 cinematicTongue;
     public float cinematicReach;
 
@@ -78,7 +74,7 @@ public class Snare extends DeadMeridianZombie {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new WallClimberNavigation(this, level);
+        return new ClimbNavigation(this, level);
     }
 
     @Override
@@ -102,8 +98,6 @@ public class Snare extends DeadMeridianZombie {
     }
 
     private void tickTongue() {
-        climbAmountO = climbAmount;
-        climbAmount = climbing() ? Math.min(1.0F, climbAmount + 0.25F) : Math.max(0.0F, climbAmount - 0.15F);
         byte state = getState();
         if (seenState == STATE_AIM && state != STATE_AIM) {
             globSearch = 4;
@@ -133,10 +127,6 @@ public class Snare extends DeadMeridianZombie {
         } else if (retract > 0) {
             retract--;
         }
-    }
-
-    public float climb(float partialTick) {
-        return climbAmountO + (climbAmount - climbAmountO) * partialTick;
     }
 
     public float tongueOut(float partialTick) {
@@ -173,6 +163,7 @@ public class Snare extends DeadMeridianZombie {
             release(caught);
             return;
         }
+        getLookControl().setLookAt(caught, 30.0F, 30.0F);
         Vec3 toward = getEyePosition().subtract(caught.position()).normalize();
         double strength = 0.34;
         Vec3 motion = caught.getDeltaMovement().scale(0.4).add(toward.x * strength, Math.max(0.05, toward.y * strength) + 0.04, toward.z * strength);
@@ -242,29 +233,17 @@ public class Snare extends DeadMeridianZombie {
     protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
     }
 
+    @Override
+    protected boolean focused() {
+        return getState() != STATE_IDLE;
+    }
+
     public byte getState() {
         return entityData.get(STATE);
     }
 
     public void setState(byte state) {
         entityData.set(STATE, state);
-        stateStart = tickCount;
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (STATE.equals(key) && level().isClientSide()) {
-            stateStart = tickCount;
-        }
-    }
-
-    public float aim(float partialTick) {
-        return getState() == STATE_AIM ? Math.min(1.0F, (tickCount - stateStart + partialTick) / AIM_TICKS) : 0.0F;
-    }
-
-    public float pull(float partialTick) {
-        return getState() == STATE_PULL ? Math.min(1.0F, (tickCount - stateStart + partialTick) / 4.0F) : 0.0F;
     }
 
     @Override

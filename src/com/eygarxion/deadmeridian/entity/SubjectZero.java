@@ -45,16 +45,6 @@ public class SubjectZero extends StoryBoss {
         return new SubjectZeroCombatGoal(this);
     }
 
-    @Override
-    protected int actionLength(byte action) {
-        return switch (action) {
-            case ACTION_PULSE -> PULSE_TICKS;
-            case ACTION_BLINK -> BLINK_TICKS;
-            case ACTION_LAUGH -> LAUGH_TICKS;
-            default -> 20;
-        };
-    }
-
     public boolean nextHorde() {
         float frac = getHealth() / getMaxHealth();
         int due = frac < 0.25F ? 2 : frac < 0.5F ? 1 : 0;

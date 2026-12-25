@@ -39,7 +39,6 @@ public class Meltdown extends DeadMeridianZombie {
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.deadmeridian.meltdown"),
             BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10);
-    private int actionStart;
 
     public Meltdown(EntityType<? extends Meltdown> type, Level level) {
         super(type, level);
@@ -79,20 +78,22 @@ public class Meltdown extends DeadMeridianZombie {
 
     public void setAction(byte action) {
         entityData.set(ACTION, action);
-        actionStart = tickCount;
-    }
-
-    public float actionProgress(float partialTick) {
-        int length = getAction() == ACTION_VENT ? VENT_TICKS : LOB_TICKS;
-        return Math.min(1.0F, (tickCount - actionStart + partialTick) / length);
     }
 
     @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (ACTION.equals(key) && level().isClientSide()) {
-            actionStart = tickCount;
-        }
+    protected boolean focused() {
+        return getAction() != ACTION_NONE;
+    }
+
+    @Override
+    public int corpseTicks() {
+        return 48;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        bossEvent.setProgress(0.0F);
     }
 
     public boolean enraged() {

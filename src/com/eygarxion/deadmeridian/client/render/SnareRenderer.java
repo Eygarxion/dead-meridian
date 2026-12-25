@@ -1,32 +1,34 @@
 package com.eygarxion.deadmeridian.client.render;
 
-import com.eygarxion.deadmeridian.DeadMeridian;
-import com.eygarxion.deadmeridian.client.model.SnareModel;
+import com.eygarxion.deadmeridian.client.rig.RigRenderer;
+import com.eygarxion.deadmeridian.client.rig.SnareRig;
 import com.eygarxion.deadmeridian.entity.Snare;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
-import org.joml.Vector4f;
 
 
-public class SnareRenderer extends ZombieTypeRenderer<Snare, SnareModel> {
-    private static final float SCALE = 0.86F;
+public class SnareRenderer extends RigRenderer<Snare> {
     private static final int SEGMENTS = 16;
-    private static final ResourceLocation TEXTURE = DeadMeridian.id("textures/entity/snare.png");
-    private static final float U = 29.5F / 128.0F;
-    private static final float V = 21.5F / 64.0F;
+
+    private final SnareRig rig;
+    private final float[] flesh;
 
     public SnareRenderer(EntityRendererProvider.Context context) {
-        super(context, new SnareModel(context.bakeLayer(SnareModel.LAYER)), 0.5F, "snare", SCALE);
+        super(context, "snare", 0.5F, (mob, cue) -> {
+            cue.action = mob.getState();
+            cue.flag = mob.climbing();
+            cue.reach = mob.tongueOut(1.0F) > 0.0F;
+        });
+        rig = (SnareRig) model.rig;
+        flesh = rig.flesh();
     }
 
     @Override
@@ -56,7 +58,7 @@ public class SnareRenderer extends ZombieTypeRenderer<Snare, SnareModel> {
         boolean taut = entity.tethered() != null;
         float wobble = (entity.tickCount + partialTick) * 0.7F;
         PoseStack.Pose pose = poseStack.last();
-        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
         Vector3f[] centers = new Vector3f[SEGMENTS + 1];
         float[] radii = new float[SEGMENTS + 1];
         for (int i = 0; i <= SEGMENTS; i++) {
@@ -78,23 +80,18 @@ public class SnareRenderer extends ZombieTypeRenderer<Snare, SnareModel> {
         }
     }
 
+    /** The mouth as it was just drawn, from the feet of the mob. */
     private Vec3 mouth(Snare entity, float partialTick) {
-        PoseStack stack = new PoseStack();
-        float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
-        stack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
-        stack.scale(-1.0F, -1.0F, 1.0F);
-        stack.scale(SCALE, SCALE, SCALE);
-        stack.translate(0.0F, -1.501F, 0.0F);
-        getModel().tongueTip(stack);
-        Vector4f point = stack.last().pose().transform(new Vector4f(0.0F, 0.0F, 0.0F, 1.0F));
-        return new Vec3(point.x(), point.y(), point.z());
+        Vector3f at = rig.mouth(new Vector3f()).mul(rig.scale * entity.getScale() / 16.0F);
+        at.rotateY((180.0F - Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot)) * Mth.DEG_TO_RAD);
+        return new Vec3(at.x, at.y, at.z);
     }
 
     private static Vector3f offset(Vector3f side, Vector3f up, float angle, float radius) {
         return new Vector3f(side).mul(Mth.cos(angle) * radius).add(new Vector3f(up).mul(Mth.sin(angle) * radius));
     }
 
-    private static void quad(VertexConsumer consumer, PoseStack.Pose pose, Vector3f from, Vector3f to, float r0, float r1, Vector3f side, Vector3f up,
+    private void quad(VertexConsumer consumer, PoseStack.Pose pose, Vector3f from, Vector3f to, float r0, float r1, Vector3f side, Vector3f up,
                              float a0, float a1, Vector3f normal, float shade, int light) {
         Vector3f p0 = new Vector3f(from).add(offset(side, up, a0, r0));
         Vector3f p1 = new Vector3f(from).add(offset(side, up, a1, r0));
@@ -102,7 +99,7 @@ public class SnareRenderer extends ZombieTypeRenderer<Snare, SnareModel> {
         Vector3f p3 = new Vector3f(to).add(offset(side, up, a0, r1));
         int color = (0xFF << 24) | ((int) (255 * shade) << 16) | ((int) (255 * shade) << 8) | (int) (255 * shade);
         for (Vector3f p : new Vector3f[]{p0, p1, p2, p3}) {
-            consumer.addVertex(pose, p.x, p.y, p.z).setColor(color).setUv(U, V).setOverlay(OverlayTexture.NO_OVERLAY)
+            consumer.addVertex(pose, p.x, p.y, p.z).setColor(color).setUv(flesh[0], flesh[1]).setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(light).setNormal(pose, normal.x, normal.y, normal.z);
         }
     }

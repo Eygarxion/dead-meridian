@@ -6,7 +6,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 
@@ -28,8 +26,6 @@ public class Runaway extends StoryBoss {
     public static final int CROUCH_TICKS = 9;
     public static final int SCREECH_TICKS = 36;
     public static final int PIN_TICKS = 34;
-    private float climb;
-    private float climbO;
     private static final EntityDataAccessor<Boolean> CLIMBING = SynchedEntityData.defineId(Runaway.class, EntityDataSerializers.BOOLEAN);
 
     public Runaway(EntityType<? extends Runaway> type, Level level) {
@@ -57,7 +53,7 @@ public class Runaway extends StoryBoss {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new WallClimberNavigation(this, level);
+        return new ClimbNavigation(this, level);
     }
 
     @Override
@@ -65,31 +61,14 @@ public class Runaway extends StoryBoss {
         return new RunawayCombatGoal(this);
     }
 
-    @Override
-    protected int actionLength(byte action) {
-        return switch (action) {
-            case ACTION_CROUCH -> CROUCH_TICKS;
-            case ACTION_SCREECH -> SCREECH_TICKS;
-            case ACTION_PIN -> PIN_TICKS;
-            default -> 20;
-        };
-    }
-
     public boolean climbing() {
         return entityData.get(CLIMBING);
-    }
-
-    public float climb(float partialTick) {
-        return Mth.lerp(partialTick, climbO, climb);
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide()) {
-            climbO = climb;
-            climb = Mth.clamp(climb + (climbing() && !onGround() ? 0.25F : -0.2F), 0.0F, 1.0F);
-        } else {
+        if (!level().isClientSide()) {
             boolean climb = horizontalCollision && getAction() == ACTION_NONE;
             if (climb != climbing()) {
                 entityData.set(CLIMBING, climb);

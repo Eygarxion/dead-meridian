@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,13 +27,7 @@ public class Screamer extends DeadMeridianZombie {
     private static final EntityDataAccessor<Byte> STATE = SynchedEntityData.defineId(Screamer.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> CRIES = SynchedEntityData.defineId(Screamer.class, EntityDataSerializers.BYTE);
 
-    public final AnimationState alertAnimation = new AnimationState();
-    public final AnimationState screamAnimation = new AnimationState();
     private ScreamerAlarmGoal alarm;
-    private float alertAmount;
-    private float alertAmountO;
-    private float screamAmount;
-    private float screamAmountO;
 
     public Screamer(EntityType<? extends Screamer> type, Level level) {
         super(type, level);
@@ -56,28 +49,9 @@ public class Screamer extends DeadMeridianZombie {
         builder.define(CRIES, (byte) 0);
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-        if (level().isClientSide()) {
-            byte state = getState();
-            alertAmountO = alertAmount;
-            screamAmountO = screamAmount;
-            alertAmount = approach(alertAmount, state == STATE_ALERT ? 1.0F : 0.0F, 0.2F, 0.12F);
-            screamAmount = approach(screamAmount, state == STATE_SCREAM ? 1.0F : 0.0F, 0.25F, 0.07F);
-        }
-    }
-
-    private static float approach(float value, float goal, float up, float down) {
-        return value < goal ? Math.min(goal, value + up) : Math.max(goal, value - down);
-    }
-
-    public float alert(float partialTick) {
-        return alertAmountO + (alertAmount - alertAmountO) * partialTick;
-    }
-
-    public float scream(float partialTick) {
-        return screamAmountO + (screamAmount - screamAmountO) * partialTick;
+    /** Counts the screams, so that the client knows when a new one begins. */
+    public int cries() {
+        return entityData.get(CRIES);
     }
 
     public void cry() {
@@ -90,6 +64,11 @@ public class Screamer extends DeadMeridianZombie {
         goalSelector.addGoal(1, alarm);
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
+    }
+
+    @Override
+    protected boolean focused() {
+        return getState() != STATE_IDLE;
     }
 
     public byte getState() {
@@ -107,23 +86,6 @@ public class Screamer extends DeadMeridianZombie {
 
     public boolean screamed() {
         return screamed;
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (!level().isClientSide()) {
-            return;
-        }
-        if (STATE.equals(key)) {
-            if (getState() == STATE_ALERT) {
-                alertAnimation.start(tickCount);
-            } else {
-                alertAnimation.stop();
-            }
-        } else if (CRIES.equals(key)) {
-            screamAnimation.start(tickCount);
-        }
     }
 
     @Override

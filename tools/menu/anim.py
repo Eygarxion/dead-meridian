@@ -67,5 +67,4 @@ PITCH = [(0, 0), (2.2, 4), (4.0, 4), (5.6, 0), (12, 0)]
 
 def bulwark(t):
     t = t % LOOP
-    return dict(pos=(A[0], 1.0, A[1]), yaw=168.0, head_yaw=track(t, HEAD), head_pitch=track(t, PITCH),
-                limb_swing=0.0, amount=0.0, age=t * 2 * math.pi / (4.0 * 0.07))
+    return dict(pos=(A[0], 1.0, A[1]), yaw=168.0, head_yaw=track(t, HEAD), head_pitch=track(t, PITCH), frame=round(t * FPS))

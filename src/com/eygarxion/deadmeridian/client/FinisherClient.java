@@ -78,6 +78,17 @@ public final class FinisherClient {
         return active;
     }
 
+    /** How far a finisher has tipped its victim over by now: from 0, still on its own feet, to 1. */
+    public static float tipped(LivingEntity entity, float partial) {
+        Victim victim = VICTIMS.get(entity.getId());
+        if (victim == null) {
+            return 0.0F;
+        }
+        FinisherClips.Clip clip = FinisherClips.get(victim.clip);
+        float[] frame = clip.victim(Math.min((float) (entity.level().getGameTime() - victim.start) + partial, (float) clip.length));
+        return Mth.clamp((Math.max(Math.abs(frame[V_PITCH]), Math.abs(frame[V_ROLL])) - 12.0F) / 25.0F, 0.0F, 1.0F);
+    }
+
     public static void charge(int value) {
         need = Math.max(0, value);
     }

@@ -2,30 +2,14 @@ package com.eygarxion.deadmeridian.client;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.block.MonitorBlock;
-import com.eygarxion.deadmeridian.client.model.AbominationModel;
 import com.eygarxion.deadmeridian.client.model.AircraftModel;
 import com.eygarxion.deadmeridian.client.model.BanditModel;
-import com.eygarxion.deadmeridian.client.model.BlindModel;
-import com.eygarxion.deadmeridian.client.model.BroodMotherModel;
-import com.eygarxion.deadmeridian.client.model.BulwarkModel;
-import com.eygarxion.deadmeridian.client.model.CrawlerModel;
-import com.eygarxion.deadmeridian.client.model.DrifterModel;
-import com.eygarxion.deadmeridian.client.model.MeltdownModel;
 import com.eygarxion.deadmeridian.client.model.MotorcycleModel;
-import com.eygarxion.deadmeridian.client.model.ProwlerModel;
-import com.eygarxion.deadmeridian.client.model.RunawayModel;
-import com.eygarxion.deadmeridian.client.model.RunnerModel;
-import com.eygarxion.deadmeridian.client.model.ScreamerModel;
-import com.eygarxion.deadmeridian.client.model.SnareModel;
-import com.eygarxion.deadmeridian.client.model.SpitterModel;
-import com.eygarxion.deadmeridian.client.model.SubjectZeroModel;
 import com.eygarxion.deadmeridian.client.model.SurvivorModel;
-import com.eygarxion.deadmeridian.client.model.SwollenModel;
 import com.eygarxion.deadmeridian.client.model.armor.OutfitModels;
 import com.eygarxion.deadmeridian.client.render.AbominationRenderer;
 import com.eygarxion.deadmeridian.client.render.AircraftRenderer;
 import com.eygarxion.deadmeridian.client.render.BanditRenderer;
-import com.eygarxion.deadmeridian.client.render.BulwarkRenderer;
 import com.eygarxion.deadmeridian.client.render.HurledBlockRenderer;
 import com.eygarxion.deadmeridian.client.render.MotorcycleRenderer;
 import com.eygarxion.deadmeridian.client.render.ProfessorRenderer;
@@ -39,7 +23,7 @@ import com.eygarxion.deadmeridian.client.render.TurnedRenderer;
 import com.eygarxion.deadmeridian.client.render.TurretRenderer;
 import com.eygarxion.deadmeridian.client.render.WallWritingRenderer;
 import com.eygarxion.deadmeridian.client.render.WheelchairRenderer;
-import com.eygarxion.deadmeridian.client.render.ZombieTypeRenderer;
+import com.eygarxion.deadmeridian.client.rig.RigRenderer;
 import com.eygarxion.deadmeridian.entity.Aircraft;
 import com.eygarxion.deadmeridian.entity.Motorcycle;
 import com.eygarxion.deadmeridian.item.OutfitArmorItem;
@@ -74,27 +58,12 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(SwollenModel.LAYER, SwollenModel::createBodyLayer);
-        event.registerLayerDefinition(ProwlerModel.LAYER, ProwlerModel::createBodyLayer);
-        event.registerLayerDefinition(ScreamerModel.LAYER, ScreamerModel::createBodyLayer);
-        event.registerLayerDefinition(SpitterModel.LAYER, SpitterModel::createBodyLayer);
-        event.registerLayerDefinition(SnareModel.LAYER, SnareModel::createBodyLayer);
         event.registerLayerDefinition(AircraftModel.GYROCOPTER, AircraftModel::gyrocopter);
         event.registerLayerDefinition(AircraftModel.HUEY, AircraftModel::huey);
         event.registerLayerDefinition(MotorcycleModel.LAYER, MotorcycleModel::create);
-        event.registerLayerDefinition(DrifterModel.LAYER, DrifterModel::createBodyLayer);
-        event.registerLayerDefinition(RunawayModel.LAYER, RunawayModel::createBodyLayer);
-        event.registerLayerDefinition(BroodMotherModel.LAYER, BroodMotherModel::createBodyLayer);
-        event.registerLayerDefinition(SubjectZeroModel.LAYER, SubjectZeroModel::createBodyLayer);
-        event.registerLayerDefinition(MeltdownModel.LAYER, MeltdownModel::createBodyLayer);
-        event.registerLayerDefinition(AbominationModel.LAYER, AbominationModel::createBodyLayer);
-        event.registerLayerDefinition(BulwarkModel.LAYER, BulwarkModel::createBodyLayer);
         event.registerLayerDefinition(BanditModel.LAYER, BanditModel::createBodyLayer);
         event.registerLayerDefinition(SurvivorModel.LAYER, SurvivorModel::createBodyLayer);
         event.registerLayerDefinition(SurvivorModel.MALE_LAYER, SurvivorModel::createMaleLayer);
-        event.registerLayerDefinition(RunnerModel.LAYER, RunnerModel::createBodyLayer);
-        event.registerLayerDefinition(BlindModel.LAYER, BlindModel::createBodyLayer);
-        event.registerLayerDefinition(CrawlerModel.LAYER, CrawlerModel::createBodyLayer);
         OutfitModels.registerLayers(event);
     }
 
@@ -121,37 +90,41 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.TURRET.get(), TurretRenderer::new);
         event.registerEntityRenderer(ModEntities.SWOLLEN.get(), SwollenRenderer::new);
         event.registerEntityRenderer(ModEntities.ABOMINATION.get(), AbominationRenderer::new);
-        event.registerEntityRenderer(ModEntities.BULWARK.get(), BulwarkRenderer::new);
+        event.registerEntityRenderer(ModEntities.BULWARK.get(), context -> new RigRenderer<>(context, "bulwark", 1.2F, (mob, cue) -> {
+            cue.action = mob.getAction();
+            cue.flag = mob.guarding();
+        }));
         event.registerEntityRenderer(ModEntities.BANDIT.get(), BanditRenderer::new);
         event.registerEntityRenderer(ModEntities.SURVIVOR.get(), SurvivorRenderer::new);
         event.registerEntityRenderer(ModEntities.WHEELCHAIR.get(), WheelchairRenderer::new);
         event.registerEntityRenderer(ModEntities.SOLDIER.get(), SoldierRenderer::new);
         event.registerEntityRenderer(ModEntities.PROFESSOR.get(), ProfessorRenderer::new);
-        event.registerEntityRenderer(ModEntities.PROWLER.get(), context ->
-                new ZombieTypeRenderer<>(context, new ProwlerModel(context.bakeLayer(ProwlerModel.LAYER)), 0.5F, "prowler", 1.0F));
-        event.registerEntityRenderer(ModEntities.SCREAMER.get(), context ->
-                new ZombieTypeRenderer<>(context, new ScreamerModel(context.bakeLayer(ScreamerModel.LAYER)), 0.35F, "screamer", 0.72F));
-        event.registerEntityRenderer(ModEntities.RUNNER.get(), context ->
-                new ZombieTypeRenderer<>(context, new RunnerModel(context.bakeLayer(RunnerModel.LAYER)), 0.5F, "runner", 0.95F));
-        event.registerEntityRenderer(ModEntities.BLIND.get(), context ->
-                new ZombieTypeRenderer<>(context, new BlindModel(context.bakeLayer(BlindModel.LAYER)), 0.5F, "blind", 0.95F));
-        event.registerEntityRenderer(ModEntities.CRAWLER.get(), context ->
-                new ZombieTypeRenderer<>(context, new CrawlerModel(context.bakeLayer(CrawlerModel.LAYER)), 0.5F, "crawler", 1.0F));
-        event.registerEntityRenderer(ModEntities.SPITTER.get(), context ->
-                new ZombieTypeRenderer<>(context, new SpitterModel(context.bakeLayer(SpitterModel.LAYER)), 0.5F, "spitter", 1.0F));
+        event.registerEntityRenderer(ModEntities.PROWLER.get(), context -> new RigRenderer<>(context, "prowler", 0.5F, (mob, cue) -> {
+            cue.action = mob.getPhase();
+            cue.flag = mob.isClimbing();
+            cue.shy = mob.isWatched();
+        }));
+        event.registerEntityRenderer(ModEntities.SCREAMER.get(), context -> new RigRenderer<>(context, "screamer", 0.35F, (mob, cue) -> {
+            cue.action = mob.getState();
+            cue.strikes = mob.cries();
+        }));
+        event.registerEntityRenderer(ModEntities.RUNNER.get(), context -> new RigRenderer<>(context, "runner", 0.5F, (mob, cue) -> {
+        }));
+        event.registerEntityRenderer(ModEntities.BLIND.get(), context -> new RigRenderer<>(context, "blind", 0.5F, (mob, cue) -> cue.flag = mob.isListening()));
+        event.registerEntityRenderer(ModEntities.CRAWLER.get(), context -> new RigRenderer<>(context, "crawler", 0.5F, (mob, cue) -> {
+        }));
+        event.registerEntityRenderer(ModEntities.SPITTER.get(), context -> new RigRenderer<>(context, "spitter", 0.5F, (mob, cue) -> cue.action = mob.getState()));
         event.registerEntityRenderer(ModEntities.ACID_SPIT.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SNARE.get(), SnareRenderer::new);
         event.registerEntityRenderer(ModEntities.SNARE_GLOB.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.DRIFTER.get(), context ->
-                new ZombieTypeRenderer<>(context, new DrifterModel(context.bakeLayer(DrifterModel.LAYER)), 0.95F, "drifter", 1.4F));
-        event.registerEntityRenderer(ModEntities.RUNAWAY.get(), context ->
-                new ZombieTypeRenderer<>(context, new RunawayModel(context.bakeLayer(RunawayModel.LAYER)), 1.0F, "runaway", 1.5F));
-        event.registerEntityRenderer(ModEntities.BROOD_MOTHER.get(), context ->
-                new ZombieTypeRenderer<>(context, new BroodMotherModel(context.bakeLayer(BroodMotherModel.LAYER)), 2.0F, "brood_mother", 2.0F));
-        event.registerEntityRenderer(ModEntities.SUBJECT_ZERO.get(), context ->
-                new ZombieTypeRenderer<>(context, new SubjectZeroModel(context.bakeLayer(SubjectZeroModel.LAYER)), 0.9F, "subject_zero", 1.6F));
-        event.registerEntityRenderer(ModEntities.MELTDOWN.get(), context ->
-                new ZombieTypeRenderer<>(context, new MeltdownModel(context.bakeLayer(MeltdownModel.LAYER)), 1.4F, "meltdown", 1.25F));
+        event.registerEntityRenderer(ModEntities.DRIFTER.get(), context -> new RigRenderer<>(context, "drifter", 0.95F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.RUNAWAY.get(), context -> new RigRenderer<>(context, "runaway", 1.0F, (mob, cue) -> {
+            cue.action = mob.getAction();
+            cue.flag = mob.climbing() && !mob.onGround();
+        }));
+        event.registerEntityRenderer(ModEntities.BROOD_MOTHER.get(), context -> new RigRenderer<>(context, "brood_mother", 2.0F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.SUBJECT_ZERO.get(), context -> new RigRenderer<>(context, "subject_zero", 0.9F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.MELTDOWN.get(), context -> new RigRenderer<>(context, "meltdown", 1.4F, (mob, cue) -> cue.action = mob.getAction()));
         event.registerEntityRenderer(ModEntities.RAD_SLUDGE.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.TURNED.get(), TurnedRenderer::new);
         event.registerEntityRenderer(ModEntities.HURLED_BLOCK.get(), HurledBlockRenderer::new);

@@ -32,17 +32,6 @@ def add(name, quads, texture, emission=None):
     return R.quad_mesh(name, verts, uv, None, mat)
 
 
-def characters(player_pose, player_yaw, player_pos, bulwark):
-    op = entity.Operator()
-    q = op.quads(player_pos, player_yaw, player_pose)
-    lens = glow_map(op.goggles, os.path.join(OUT, 'goggles_glow.png'), lambda im: ((im[..., 1] > im[..., 0] * 1.25) & (im[..., 1] > 110)).astype(np.float32))
-    objs = [add('p_skin', q['skin'], op.skin), add('p_armor', q['armor'], op.armor), add('p_goggles', q['goggles'], op.goggles, (lens, 6.0))]
-    b = entity.Bulwark()
-    black = glow_map(b.glow, os.path.join(OUT, 'bulwark_glow.png'), lambda im: (im[..., 3] > 10).astype(np.float32))
-    objs.append(add('bulwark', b.quads(**bulwark), b.texture, (black, 5.0)))
-    return objs
-
-
 def player_quads(op, state):
     pose = op.pose(head=state['head'], body=state['body'], right_arm=state['right_arm'], left_arm=state['left_arm'], right_leg=state['right_leg'],
                    left_leg=state['left_leg'], shift=state['shift'])
@@ -50,7 +39,7 @@ def player_quads(op, state):
 
 
 def bulwark_quads(b, state):
-    return b.quads(**state)
+    return b.quads(state['frame'])
 
 
 def build(t=0.0, city=True, player=True, bulwark=True):

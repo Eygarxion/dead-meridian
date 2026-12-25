@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -42,12 +41,6 @@ public class Abomination extends DeadMeridianZombie {
 
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(Abomination.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Optional<BlockState>> HELD_BLOCK = SynchedEntityData.defineId(Abomination.class, EntityDataSerializers.OPTIONAL_BLOCK_STATE);
-
-    public final AnimationState slamAnimation = new AnimationState();
-    public final AnimationState grabAnimation = new AnimationState();
-    public final AnimationState ripAnimation = new AnimationState();
-    public final AnimationState roarAnimation = new AnimationState();
-    public final AnimationState quakeAnimation = new AnimationState();
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.deadmeridian.abomination"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -97,6 +90,22 @@ public class Abomination extends DeadMeridianZombie {
         entityData.set(ACTION, action);
     }
 
+    @Override
+    protected boolean focused() {
+        return getAction() != ACTION_NONE;
+    }
+
+    @Override
+    public int corpseTicks() {
+        return 50;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        bossEvent.setProgress(0.0F);
+    }
+
     public boolean enraged() {
         return getHealth() < getMaxHealth() * 0.5F;
     }
@@ -107,27 +116,6 @@ public class Abomination extends DeadMeridianZombie {
 
     public void setHeldBlock(BlockState state) {
         entityData.set(HELD_BLOCK, Optional.ofNullable(state).filter(s -> !s.is(Blocks.AIR)));
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (ACTION.equals(key) && level().isClientSide()) {
-            byte action = getAction();
-            toggle(slamAnimation, action == ACTION_SLAM);
-            toggle(grabAnimation, action == ACTION_GRAB);
-            toggle(ripAnimation, action == ACTION_RIP);
-            toggle(roarAnimation, action == ACTION_ROAR);
-            toggle(quakeAnimation, action == ACTION_QUAKE);
-        }
-    }
-
-    private void toggle(AnimationState state, boolean running) {
-        if (running) {
-            state.start(tickCount);
-        } else {
-            state.stop();
-        }
     }
 
     @Override

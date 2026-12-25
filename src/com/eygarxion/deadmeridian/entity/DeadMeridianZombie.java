@@ -2,10 +2,13 @@ package com.eygarxion.deadmeridian.entity;
 
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -14,6 +17,11 @@ import net.minecraft.world.level.pathfinder.PathType;
 
 
 public abstract class DeadMeridianZombie extends Zombie {
+    /** Kept by the client: what the body of this mob remembers of its last ticks. */
+    public Object motion;
+    /** Blows struck so far, as far as the client has seen them. */
+    public int strikes;
+
     protected DeadMeridianZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
         setPathfindingMalus(PathType.DAMAGE_OTHER, 0.0F);
@@ -73,5 +81,38 @@ public abstract class DeadMeridianZombie extends Zombie {
     @Override
     protected ItemStack getSkull() {
         return ItemStack.EMPTY;
+    }
+
+    @Override
+    public void swing(InteractionHand hand) {
+        super.swing(hand);
+        if (level().isClientSide()) {
+            strikes++;
+        }
+    }
+
+    /** Whether the mob is doing something it has to face its target for. */
+    protected boolean focused() {
+        return false;
+    }
+
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new CombatBodyControl(this);
+    }
+
+    /** Ticks the body stays after death. A boss needs longer to fall than the second vanilla grants. */
+    public int corpseTicks() {
+        return 20;
+    }
+
+    @Override
+    protected void tickDeath() {
+        if (corpseTicks() <= 20) {
+            super.tickDeath();
+        } else if (++deathTime >= corpseTicks() && !level().isClientSide() && !isRemoved()) {
+            level().broadcastEntityEvent(this, EntityEvent.POOF);
+            remove(RemovalReason.KILLED);
+        }
     }
 }

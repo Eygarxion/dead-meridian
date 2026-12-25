@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -35,14 +33,8 @@ public class Prowler extends DeadMeridianZombie {
     private static final EntityDataAccessor<Boolean> CLIMBING = SynchedEntityData.defineId(Prowler.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> WATCHED = SynchedEntityData.defineId(Prowler.class, EntityDataSerializers.BOOLEAN);
 
-    public final AnimationState crouchAnimation = new AnimationState();
-    public final AnimationState leapAnimation = new AnimationState();
-    public final AnimationState shyAnimation = new AnimationState();
-    public final AnimationState landAnimation = new AnimationState();
     private static final EntityDimensions LOW = EntityDimensions.scalable(0.7F, 1.35F).withEyeHeight(1.15F);
     private boolean scaling;
-    private float climbAmount;
-    private float climbAmountO;
 
     public Prowler(EntityType<? extends Prowler> type, Level level) {
         super(type, level);
@@ -76,17 +68,14 @@ public class Prowler extends DeadMeridianZombie {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new WallClimberNavigation(this, level);
+        return new ClimbNavigation(this, level);
     }
 
     @Override
     public void tick() {
         noPhysics = scaling;
         super.tick();
-        if (level().isClientSide()) {
-            climbAmountO = climbAmount;
-            climbAmount = isClimbing() ? Math.min(1.0F, climbAmount + 0.25F) : Math.max(0.0F, climbAmount - 0.15F);
-        } else {
+        if (!level().isClientSide()) {
             if (!scaling && isNoGravity()) {
                 setNoGravity(false);
             }
@@ -126,8 +115,9 @@ public class Prowler extends DeadMeridianZombie {
         return entityData.get(CLIMBING);
     }
 
-    public float climb(float partialTick) {
-        return climbAmountO + (climbAmount - climbAmountO) * partialTick;
+    @Override
+    protected boolean focused() {
+        return getPhase() == PHASE_CROUCH || getPhase() == PHASE_LEAP;
     }
 
     @Override
@@ -152,31 +142,6 @@ public class Prowler extends DeadMeridianZombie {
         super.onSyncedDataUpdated(key);
         if (PHASE.equals(key)) {
             refreshDimensions();
-        }
-        if (PHASE.equals(key) && level().isClientSide()) {
-            byte phase = getPhase();
-            if (phase == PHASE_RECOVER) {
-                landAnimation.start(tickCount);
-            } else {
-                landAnimation.stop();
-            }
-            if (phase == PHASE_CROUCH) {
-                crouchAnimation.start(tickCount);
-            } else {
-                crouchAnimation.stop();
-            }
-            if (phase == PHASE_LEAP) {
-                leapAnimation.start(tickCount);
-            } else {
-                leapAnimation.stop();
-            }
-        }
-        if (WATCHED.equals(key) && level().isClientSide()) {
-            if (isWatched()) {
-                shyAnimation.start(tickCount);
-            } else {
-                shyAnimation.stop();
-            }
         }
     }
 

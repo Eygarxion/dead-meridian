@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/Eygarxion/dead-meridian/issues"
 
 [[mods]]
 modId = "deadmeridian"
-version = "1.0.2"
+version = "1.1.0"
 displayName = "Dead Meridian"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/dead-meridian"
 logoFile = "logo.png"

@@ -48,16 +48,6 @@ public class BroodMother extends StoryBoss {
         return new BroodMotherCombatGoal(this);
     }
 
-    @Override
-    protected int actionLength(byte action) {
-        return switch (action) {
-            case ACTION_BIRTH -> BIRTH_TICKS;
-            case ACTION_SPIT -> SPIT_TICKS;
-            case ACTION_SLAM -> SLAM_TICKS;
-            default -> 20;
-        };
-    }
-
     public int burstStage() {
         return burstStage;
     }

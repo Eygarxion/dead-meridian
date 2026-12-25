@@ -14,10 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -53,17 +51,8 @@ public class Bulwark extends DeadMeridianZombie {
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(Bulwark.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> GUARDING = SynchedEntityData.defineId(Bulwark.class, EntityDataSerializers.BOOLEAN);
 
-    public final AnimationState chargeAnimation = new AnimationState();
-    public final AnimationState stunAnimation = new AnimationState();
-    public final AnimationState punchAnimation = new AnimationState();
-    public final AnimationState bashAnimation = new AnimationState();
-    public final AnimationState liftAnimation = new AnimationState();
-    public final AnimationState roarAnimation = new AnimationState();
-
     private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.deadmeridian.bulwark"),
             BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
-    private float guard;
-    private float guardO;
     private int guardTicks;
     private int shieldBroken;
     private int shots;
@@ -128,43 +117,25 @@ public class Bulwark extends DeadMeridianZombie {
         entityData.set(GUARDING, false);
     }
 
-    public float guard(float partialTick) {
-        return Mth.lerp(partialTick, guardO, guard);
+    @Override
+    protected boolean focused() {
+        return getAction() != ACTION_NONE && getAction() != ACTION_STUN;
+    }
+
+    @Override
+    public int corpseTicks() {
+        return 50;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        ejectPassengers();
+        bossEvent.setProgress(0.0F);
     }
 
     public boolean enraged() {
         return getHealth() < getMaxHealth() * 0.5F;
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (ACTION.equals(key) && level().isClientSide()) {
-            byte action = getAction();
-            toggle(chargeAnimation, action == ACTION_CHARGE);
-            toggle(stunAnimation, action == ACTION_STUN);
-            toggle(punchAnimation, action == ACTION_PUNCH);
-            toggle(bashAnimation, action == ACTION_BASH);
-            toggle(liftAnimation, action == ACTION_LIFT);
-            toggle(roarAnimation, action == ACTION_ROAR);
-        }
-    }
-
-    private void toggle(AnimationState state, boolean running) {
-        if (running) {
-            state.start(tickCount);
-        } else {
-            state.stop();
-        }
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (level().isClientSide()) {
-            guardO = guard;
-            guard += Mth.clamp((guarding() ? 1.0F : 0.0F) - guard, -0.15F, 0.15F);
-        }
     }
 
     @Override
@@ -254,8 +225,8 @@ public class Bulwark extends DeadMeridianZombie {
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        float yaw = yBodyRot * Mth.DEG_TO_RAD;
-        return new Vec3(-Mth.cos(yaw) * 0.6 - Mth.sin(yaw) * 0.2, dimensions.height() + 0.1, -Mth.sin(yaw) * 0.6 + Mth.cos(yaw) * 0.2);
+        // held up on the left hand, right above the head
+        return new Vec3(0.0, dimensions.height() + 0.05 * scale, 0.0);
     }
 
     @Override

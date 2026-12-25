@@ -6,9 +6,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -25,13 +23,6 @@ public abstract class StoryBoss extends DeadMeridianZombie {
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(StoryBoss.class, EntityDataSerializers.BYTE);
 
     private final ServerBossEvent bossEvent;
-    private int actionStart;
-    private final float[] blend = new float[8];
-    private final float[] blendO = new float[8];
-    private int strikeTicks;
-    private boolean strikeRight;
-    private float lift;
-    private float liftO;
 
     protected StoryBoss(EntityType<? extends Zombie> type, Level level, String name, BossEvent.BossBarColor color) {
         super(type, level);
@@ -56,79 +47,28 @@ public abstract class StoryBoss extends DeadMeridianZombie {
 
     protected abstract Goal combatGoal();
 
-    protected abstract int actionLength(byte action);
-
     public byte getAction() {
         return entityData.get(ACTION);
     }
 
     public void setAction(byte action) {
         entityData.set(ACTION, action);
-        actionStart = tickCount;
-    }
-
-    public int actionTicks() {
-        return tickCount - actionStart;
-    }
-
-    public float actionProgress(float partialTick) {
-        return Math.min(1.0F, (tickCount - actionStart + partialTick) / Math.max(1, actionLength(getAction())));
     }
 
     @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (ACTION.equals(key) && level().isClientSide()) {
-            actionStart = tickCount;
-        }
-    }
-
-    public float blend(byte action, float partialTick) {
-        return Mth.lerp(partialTick, blendO[action], blend[action]);
-    }
-
-    public float strike(float partialTick) {
-        return strikeTicks <= 0 ? -1.0F : Mth.clamp(1.0F - (strikeTicks - partialTick) / strikeLength(), 0.0F, 1.0F);
-    }
-
-    public boolean strikeRight() {
-        return strikeRight;
-    }
-
-    public float lift(float partialTick) {
-        return Mth.lerp(partialTick, liftO, lift);
-    }
-
-    protected int strikeLength() {
-        return 12;
+    protected boolean focused() {
+        return getAction() != ACTION_NONE;
     }
 
     @Override
-    public void swing(InteractionHand hand) {
-        super.swing(hand);
-        if (level().isClientSide()) {
-            strikeRight = !strikeRight;
-            strikeTicks = strikeLength();
-        }
+    public int corpseTicks() {
+        return 48;
     }
 
     @Override
-    public void tick() {
-        double before = getY();
-        super.tick();
-        if (!level().isClientSide()) {
-            return;
-        }
-        byte action = getAction();
-        for (int i = 1; i < blend.length; i++) {
-            blendO[i] = blend[i];
-            blend[i] = Mth.clamp(blend[i] + (i == action ? 0.34F : -0.2F), 0.0F, 1.0F);
-        }
-        liftO = lift;
-        lift += ((float) (getY() - before) - lift) * 0.5F;
-        if (strikeTicks > 0) {
-            strikeTicks--;
-        }
+    public void die(DamageSource source) {
+        super.die(source);
+        bossEvent.setProgress(0.0F);
     }
 
     public boolean enraged() {

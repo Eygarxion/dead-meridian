@@ -9,9 +9,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -36,19 +34,11 @@ public class Drifter extends DeadMeridianZombie {
     public static final int FLURRY_TICKS = 40;
     public static final int CROUCH_TICKS = 10;
     public static final int SCREAM_TICKS = 34;
-    public static final int STRIKE_TICKS = 12;
 
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(Drifter.class, EntityDataSerializers.BYTE);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.deadmeridian.drifter"),
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
-    private int actionStart;
-    private final float[] blend = new float[7];
-    private final float[] blendO = new float[7];
-    private int strikeTicks;
-    private boolean strikeRight;
-    private float lift;
-    private float liftO;
 
     public Drifter(EntityType<? extends Drifter> type, Level level) {
         super(type, level);
@@ -89,69 +79,22 @@ public class Drifter extends DeadMeridianZombie {
 
     public void setAction(byte action) {
         entityData.set(ACTION, action);
-        actionStart = tickCount;
-    }
-
-    public float actionProgress(float partialTick) {
-        int length = switch (getAction()) {
-            case ACTION_CROUCH -> CROUCH_TICKS;
-            case ACTION_SCREAM -> SCREAM_TICKS;
-            case ACTION_FLURRY -> FLURRY_TICKS;
-            default -> 20;
-        };
-        return Math.min(1.0F, (tickCount - actionStart + partialTick) / length);
     }
 
     @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (ACTION.equals(key) && level().isClientSide()) {
-            actionStart = tickCount;
-        }
-    }
-
-    public float blend(byte action, float partialTick) {
-        return Mth.lerp(partialTick, blendO[action], blend[action]);
-    }
-
-    public float strike(float partialTick) {
-        return strikeTicks <= 0 ? -1.0F : Mth.clamp(1.0F - (strikeTicks - partialTick) / STRIKE_TICKS, 0.0F, 1.0F);
-    }
-
-    public boolean strikeRight() {
-        return strikeRight;
-    }
-
-    public float lift(float partialTick) {
-        return Mth.lerp(partialTick, liftO, lift);
+    protected boolean focused() {
+        return getAction() != ACTION_NONE;
     }
 
     @Override
-    public void swing(InteractionHand hand) {
-        super.swing(hand);
-        if (level().isClientSide()) {
-            strikeRight = !strikeRight;
-            strikeTicks = STRIKE_TICKS;
-        }
+    public int corpseTicks() {
+        return 46;
     }
 
     @Override
-    public void tick() {
-        double before = getY();
-        super.tick();
-        if (!level().isClientSide()) {
-            return;
-        }
-        byte action = getAction();
-        for (int i = 1; i < blend.length; i++) {
-            blendO[i] = blend[i];
-            blend[i] = Mth.clamp(blend[i] + (i == action ? 0.34F : -0.2F), 0.0F, 1.0F);
-        }
-        liftO = lift;
-        lift += ((float) (getY() - before) - lift) * 0.5F;
-        if (strikeTicks > 0) {
-            strikeTicks--;
-        }
+    public void die(DamageSource source) {
+        super.die(source);
+        bossEvent.setProgress(0.0F);
     }
 
     public boolean enraged() {

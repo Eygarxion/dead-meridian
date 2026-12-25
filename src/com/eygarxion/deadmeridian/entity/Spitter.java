@@ -29,8 +29,6 @@ public class Spitter extends DeadMeridianZombie {
 
     private static final EntityDataAccessor<Byte> STATE = SynchedEntityData.defineId(Spitter.class, EntityDataSerializers.BYTE);
 
-    private int stateStart;
-
     public Spitter(EntityType<? extends Spitter> type, Level level) {
         super(type, level);
         xpReward = 8;
@@ -59,35 +57,17 @@ public class Spitter extends DeadMeridianZombie {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    @Override
+    protected boolean focused() {
+        return getState() != STATE_IDLE;
+    }
+
     public byte getState() {
         return entityData.get(STATE);
     }
 
     public void setState(byte state) {
         entityData.set(STATE, state);
-        stateStart = tickCount;
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (STATE.equals(key) && level().isClientSide()) {
-            stateStart = tickCount;
-        }
-    }
-
-    public float swell(float partialTick) {
-        if (getState() != STATE_CHARGE) {
-            return 0.0F;
-        }
-        return Math.min(1.0F, (tickCount - stateStart + partialTick) / CHARGE_TICKS);
-    }
-
-    public float spit(float partialTick) {
-        if (getState() != STATE_SPIT) {
-            return 0.0F;
-        }
-        return Math.min(1.0F, (tickCount - stateStart + partialTick) / SPIT_TICKS);
     }
 
     @Override

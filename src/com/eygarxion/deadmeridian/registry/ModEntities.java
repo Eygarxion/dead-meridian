@@ -58,7 +58,7 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Swollen>> SWOLLEN = ENTITY_TYPES.register("swollen",
             () -> EntityType.Builder.of(Swollen::new, MobCategory.MONSTER).sized(1.1F, 1.95F).eyeHeight(1.7F).clientTrackingRange(8).build("swollen"));
     public static final DeferredHolder<EntityType<?>, EntityType<Prowler>> PROWLER = ENTITY_TYPES.register("prowler",
-            () -> EntityType.Builder.of(Prowler::new, MobCategory.MONSTER).sized(0.7F, 1.9F).eyeHeight(1.65F).clientTrackingRange(10).build("prowler"));
+            () -> EntityType.Builder.of(Prowler::new, MobCategory.MONSTER).sized(0.7F, 1.9F).eyeHeight(1.65F).clientTrackingRange(10).updateInterval(1).build("prowler"));
     public static final DeferredHolder<EntityType<?>, EntityType<Screamer>> SCREAMER = ENTITY_TYPES.register("screamer",
             () -> EntityType.Builder.of(Screamer::new, MobCategory.MONSTER).sized(0.45F, 1.1F).eyeHeight(0.95F).clientTrackingRange(8).build("screamer"));
     public static final DeferredHolder<EntityType<?>, EntityType<Abomination>> ABOMINATION = ENTITY_TYPES.register("abomination",
@@ -80,11 +80,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<SnareGlob>> SNARE_GLOB = ENTITY_TYPES.register("snare_glob",
             () -> EntityType.Builder.<SnareGlob>of(SnareGlob::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(8).updateInterval(1).build("snare_glob"));
     public static final DeferredHolder<EntityType<?>, EntityType<Drifter>> DRIFTER = ENTITY_TYPES.register("drifter",
-            () -> EntityType.Builder.of(Drifter::new, MobCategory.MONSTER).sized(1.0F, 4.5F).eyeHeight(4.1F).clientTrackingRange(12).build("drifter"));
+            () -> EntityType.Builder.of(Drifter::new, MobCategory.MONSTER).sized(1.0F, 4.5F).eyeHeight(4.1F).clientTrackingRange(12).updateInterval(1).build("drifter"));
     public static final DeferredHolder<EntityType<?>, EntityType<Meltdown>> MELTDOWN = ENTITY_TYPES.register("meltdown",
             () -> EntityType.Builder.of(Meltdown::new, MobCategory.MONSTER).sized(1.9F, 4.4F).eyeHeight(3.9F).clientTrackingRange(12).build("meltdown"));
     public static final DeferredHolder<EntityType<?>, EntityType<Runaway>> RUNAWAY = ENTITY_TYPES.register("runaway",
-            () -> EntityType.Builder.of(Runaway::new, MobCategory.MONSTER).sized(1.3F, 3.7F).eyeHeight(3.3F).clientTrackingRange(12).build("runaway"));
+            () -> EntityType.Builder.of(Runaway::new, MobCategory.MONSTER).sized(1.3F, 3.7F).eyeHeight(3.3F).clientTrackingRange(12).updateInterval(1).build("runaway"));
     public static final DeferredHolder<EntityType<?>, EntityType<BroodMother>> BROOD_MOTHER = ENTITY_TYPES.register("brood_mother",
             () -> EntityType.Builder.of(BroodMother::new, MobCategory.MONSTER).sized(2.8F, 3.4F).eyeHeight(2.7F).clientTrackingRange(12).build("brood_mother"));
     public static final DeferredHolder<EntityType<?>, EntityType<SubjectZero>> SUBJECT_ZERO = ENTITY_TYPES.register("subject_zero",

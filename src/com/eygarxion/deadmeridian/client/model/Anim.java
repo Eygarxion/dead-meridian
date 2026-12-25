@@ -2,38 +2,10 @@ package com.eygarxion.deadmeridian.client.model;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
-
 
 public final class Anim {
     private Anim() {
-    }
-
-    public static float elapsed(AnimationState state, float ageInTicks) {
-        if (!state.isStarted()) {
-            return -1.0F;
-        }
-        state.updateTime(ageInTicks, 1.0F);
-        return state.getAccumulatedTime() / 1000.0F;
-    }
-
-    public static float rise(AnimationState state, float ageInTicks, float seconds) {
-        float time = elapsed(state, ageInTicks);
-        if (time < 0.0F) {
-            return 0.0F;
-        }
-        return smooth(Mth.clamp(time / seconds, 0.0F, 1.0F));
-    }
-
-    public static float window(float time, float start, float end) {
-        if (time < start) {
-            return 0.0F;
-        }
-        if (time > end) {
-            return 1.0F;
-        }
-        return smooth((time - start) / (end - start));
     }
 
     public static float smooth(float t) {
@@ -101,12 +73,6 @@ public final class Anim {
             left.y += Mth.clamp(-Mth.sin(Mth.HALF_PI + step) * 4.0F * speed, -4.0F, 0.0F) * 0.5F;
             right.z += Mth.clamp(Mth.sin(Mth.HALF_PI + step) * 6.0F * lift + 3.0F * speed, -6.0F, 1.0F) * 0.4F;
             left.z += Mth.clamp(Mth.sin(-Mth.HALF_PI + step) * 6.0F * lift + 3.0F * speed, -6.0F, 1.0F) * 0.4F;
-        }
-    }
-
-    public static void blendX(ModelPart part, float x, float weight) {
-        if (weight > 0.0F) {
-            part.xRot = Mth.lerp(weight, part.xRot, x);
         }
     }
 }

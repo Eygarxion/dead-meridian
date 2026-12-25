@@ -8,11 +8,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'boss_preview'))
-
-import common
-
-pv = common.pv
+pv = {}
+exec(compile(open(os.path.join(ROOT, 'tools', 'preview.py')).read().replace("if __name__ == '__main__':", 'if False:'), 'preview', 'exec'), pv)
 MODELS = os.path.join(ROOT, 'src/com/eygarxion/deadmeridian/client/model')
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')
 
@@ -88,17 +85,16 @@ def place(verts, pos, yaw, scale=1.0):
 
 
 class Bulwark:
+    """Its idle as the game draws it, one pose for each frame of the film. bulwark.npz holds verts [frames, quads, 4, 3] in the scene and uv [quads, 4, 2]."""
     texture = os.path.join(ASSETS, 'textures/entity/bulwark.png')
     glow = os.path.join(ASSETS, 'textures/entity/bulwark_glow.png')
-    scale = 1.3
 
-    def quads(self, pos, yaw, head_yaw=0.0, head_pitch=0.0, **anim):
-        import bulwark
-        m = bulwark.pose(**anim)
-        m.set('head', yr=math.radians(head_yaw) * 0.7)
-        m.add('head', xr=math.radians(head_pitch) * 0.5)
-        verts, uvs = model_quads(m.parts, m.p, (128, 128))
-        return place(verts, pos, yaw, self.scale), uvs.astype(np.float32)
+    def __init__(self):
+        data = np.load(os.path.join(os.environ.get('MENU_OUT', '/tmp/dm/menu/out'), 'bulwark.npz'))
+        self.verts, self.uv = data['verts'], data['uv']
+
+    def quads(self, frame):
+        return self.verts[frame % len(self.verts)], self.uv
 
 
 class Operator:

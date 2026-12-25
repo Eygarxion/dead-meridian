@@ -10,7 +10,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -35,7 +34,6 @@ public class BlindZombie extends DeadMeridianZombie implements Noise.Listener {
 
     private static final EntityDataAccessor<Boolean> LISTENING = SynchedEntityData.defineId(BlindZombie.class, EntityDataSerializers.BOOLEAN);
 
-    public final AnimationState listenAnimation = new AnimationState();
     private final Map<Player, Vec3> lastPositions = new WeakHashMap<>();
     private Vec3 lastHeard;
     private int lastHeardTick = -1000;
@@ -162,18 +160,6 @@ public class BlindZombie extends DeadMeridianZombie implements Noise.Listener {
 
     public boolean isListening() {
         return entityData.get(LISTENING);
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (LISTENING.equals(key) && level().isClientSide()) {
-            if (isListening()) {
-                listenAnimation.start(tickCount);
-            } else {
-                listenAnimation.stop();
-            }
-        }
     }
 
     @Override
