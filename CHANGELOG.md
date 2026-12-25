@@ -6,7 +6,10 @@
 - New models and textures for all 15: the Abomination, Bulwark, Meltdown, Drifter, Runaway, Brood Mother, Subject Zero, Prowler, Screamer, Runner, Blind, Crawler, Spitter, Snare and Swollen.
 - New animations for everything they do. Feet stay where they are put down, bodies lean into turns and stairs, and loose parts swing along. Every ability, blow, hit and death has its own.
 - A boss takes two and a half seconds to go down instead of one.
-- The Bulwark on the title screen is the new one too.
+
+**Title screen**
+- Same street, same scene, filmed again. The lookout has a new model and a lot more to do: he leans out, watches the Bulwark, pulls back and signals to you.
+- The Bulwark is the new one. The street is wet, and the flickering lamp shows in it.
 
 **Fixed**
 - The Prowler's leap never looked right because the game kept turning it back towards its old path: it slid along while crouching and flew sideways or backwards. It faces you now, crouches on the spot and comes straight at you. The Runaway and the Snare had the same problem.

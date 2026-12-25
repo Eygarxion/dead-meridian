@@ -177,6 +177,12 @@ public final class MenuFilm {
         int size = film.lampSize;
         graphics.setColor(1.0F, 1.0F, 1.0F, Mth.clamp(level, 0.0F, 1.0F));
         graphics.blit(GLOW, film.lampX - size / 2, film.lampY - size / 2, size, size, 0.0F, 0.0F, 128, 128, 128, 128);
+        // the wet street flickers with it
+        int[] puddle = film.puddle;
+        if (puddle != null) {
+            graphics.setColor(1.0F, 1.0F, 1.0F, Mth.clamp(level * 0.7F, 0.0F, 1.0F));
+            graphics.blit(GLOW, puddle[0] - puddle[2] / 2, puddle[1] - puddle[3] / 2, puddle[2], puddle[3], 0.0F, 0.0F, 128, 128, 128, 128);
+        }
     }
 
     private static void motes(GuiGraphics graphics, float time) {
@@ -255,7 +261,7 @@ public final class MenuFilm {
         }
     }
 
-    private record Film(float fps, int frames, float loop, int lampX, int lampY, int lampSize, List<Layer> layers) {
+    private record Film(float fps, int frames, float loop, int lampX, int lampY, int lampSize, int[] puddle, List<Layer> layers) {
         static Film read(ResourceManager manager) {
             long begin = Util.getMillis();
             Optional<Resource> index = manager.getResource(DeadMeridian.id(ROOT + "film.json"));
@@ -268,6 +274,8 @@ public final class MenuFilm {
                 int frames = root.get("frames").getAsInt();
                 float fps = root.get("fps").getAsFloat();
                 JsonArray lamp = root.getAsJsonArray("lamp");
+                JsonArray wet = root.getAsJsonArray("puddle");
+                int[] puddle = wet == null ? null : new int[]{wet.get(0).getAsInt(), wet.get(1).getAsInt(), wet.get(2).getAsInt(), wet.get(3).getAsInt()};
                 long total = 0L;
                 for (var element : root.getAsJsonArray("layers")) {
                     JsonObject object = element.getAsJsonObject();
@@ -290,7 +298,7 @@ public final class MenuFilm {
                 }
                 LOGGER.info("Menu scene: {} frames in {} layers, {} MB compressed, read in {} ms", frames, layers.size(),
                         String.format("%.1f", total / 1048576.0), Util.getMillis() - begin);
-                return new Film(fps, frames, frames / fps, lamp.get(0).getAsInt(), lamp.get(1).getAsInt(), lamp.get(2).getAsInt(), layers);
+                return new Film(fps, frames, frames / fps, lamp.get(0).getAsInt(), lamp.get(1).getAsInt(), lamp.get(2).getAsInt(), puddle, layers);
             } catch (IOException | RuntimeException e) {
                 LOGGER.error("Menu scene could not be read", e);
                 release(layers);
