@@ -31,19 +31,37 @@ final class RigLoader {
     static Rig load(ResourceManager manager, String name) {
         try (NativeImage base = open(manager, texture(name), NativeImage::read);
              NativeImage glow = open(manager, texture(name + "_glow"), NativeImage::read)) {
-            Skeleton bones = open(manager, DeadMeridian.id("rigs/" + name + ".geo.json"), in -> new Skeleton(json(in), new Skeleton.Pixels() {
-                @Override
-                public boolean holes(float u0, float v0, float u1, float v1) {
-                    return any(base, u0, v0, u1, v1, false);
-                }
-
-                @Override
-                public boolean glows(float u0, float v0, float u1, float v1) {
-                    return any(glow, u0, v0, u1, v1, true);
-                }
-            }));
-            return Rigs.make(name, bones, open(manager, DeadMeridian.id("rigs/" + name + ".clips.json"), in -> Clip.read(json(in), bones)));
+            return make(manager, name, bones(manager, name, base, glow));
         }
+    }
+
+    /** A body that gets its skin later. Nobody knows yet where that one has holes, so every face counts as if it had some. */
+    static Rig bare(ResourceManager manager, String name, String clips) {
+        return make(manager, clips, bones(manager, name, null, null));
+    }
+
+    static Skeleton bones(ResourceManager manager, String name, ResourceLocation texture) {
+        try (NativeImage base = open(manager, texture, NativeImage::read)) {
+            return bones(manager, name, base, null);
+        }
+    }
+
+    private static Skeleton bones(ResourceManager manager, String name, NativeImage base, NativeImage glow) {
+        return open(manager, DeadMeridian.id("rigs/" + name + ".geo.json"), in -> new Skeleton(json(in), new Skeleton.Pixels() {
+            @Override
+            public boolean holes(float u0, float v0, float u1, float v1) {
+                return base == null || any(base, u0, v0, u1, v1, false);
+            }
+
+            @Override
+            public boolean glows(float u0, float v0, float u1, float v1) {
+                return glow != null && any(glow, u0, v0, u1, v1, true);
+            }
+        }));
+    }
+
+    private static Rig make(ResourceManager manager, String name, Skeleton bones) {
+        return Rigs.make(name, bones, open(manager, DeadMeridian.id("rigs/" + name + ".clips.json"), in -> Clip.read(json(in), bones)));
     }
 
     /** Takes the topmost version of a file that can be read. A broken resource pack should not keep the game from starting. */

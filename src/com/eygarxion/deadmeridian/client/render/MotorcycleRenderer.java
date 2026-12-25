@@ -1,7 +1,8 @@
 package com.eygarxion.deadmeridian.client.render;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
-import com.eygarxion.deadmeridian.client.model.MotorcycleModel;
+import com.eygarxion.deadmeridian.client.rig.Pose;
+import com.eygarxion.deadmeridian.client.rig.RigMesh;
 import com.eygarxion.deadmeridian.entity.Motorcycle;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -16,11 +17,17 @@ import net.minecraft.util.Mth;
 
 public class MotorcycleRenderer extends EntityRenderer<Motorcycle> {
     private static final ResourceLocation TEXTURE = DeadMeridian.id("textures/entity/motorcycle.png");
-    private final MotorcycleModel model;
+    private final RigMesh mesh;
+    private final int front;
+    private final int frontWheel;
+    private final int rearWheel;
 
     public MotorcycleRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model = new MotorcycleModel(context.bakeLayer(MotorcycleModel.LAYER));
+        this.mesh = RigMesh.load(context.getResourceManager(), "motorcycle", "entity/motorcycle");
+        this.front = mesh.bones.find("front");
+        this.frontWheel = mesh.bones.find("front_wheel");
+        this.rearWheel = mesh.bones.find("rear_wheel");
         this.shadowRadius = 0.6F;
     }
 
@@ -34,8 +41,13 @@ public class MotorcycleRenderer extends EntityRenderer<Motorcycle> {
         pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, bike.pitchO, bike.pitch)));
         pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTick, bike.leanO, bike.lean)));
         pose.scale(-1.0F, -1.0F, 1.0F);
-        model.setupAnim(bike, 0.0F, 0.0F, partialTick, 0.0F, 0.0F);
-        model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, OverlayTexture.NO_OVERLAY, -1);
+        float spin = Mth.wrapDegrees(Mth.lerp(partialTick, bike.wheelO, bike.wheel) * Mth.RAD_TO_DEG);
+        Pose turns = mesh.loosen();
+        turns.turn(frontWheel, spin, 0.0F, 0.0F);
+        turns.turn(rearWheel, spin, 0.0F, 0.0F);
+        turns.turn(front, 0.0F, Mth.lerp(partialTick, bike.steerO, bike.steer), 0.0F);
+        mesh.set();
+        mesh.draw(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, OverlayTexture.NO_OVERLAY, -1);
         pose.popPose();
         super.render(bike, entityYaw, partialTick, pose, buffers, light);
     }

@@ -2,8 +2,10 @@ package com.eygarxion.deadmeridian.client;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.accessory.AccessorySlots;
+import com.eygarxion.deadmeridian.client.model.armor.OutfitModels;
 import com.eygarxion.deadmeridian.item.JuggernautArmorItem;
 import com.eygarxion.deadmeridian.item.NightVisionGogglesItem;
+import com.eygarxion.deadmeridian.item.OutfitArmorItem;
 import com.eygarxion.deadmeridian.registry.ModAttachments;
 import com.eygarxion.deadmeridian.registry.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -47,26 +49,34 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         if (!goggles.isEmpty() && player.getId() != AccessoryClient.hiddenHead) {
             draw(pose, buffers, light, goggles, getParentModel().head, NightVisionGogglesItem.isDown(goggles) ? GOGGLES_DOWN : GOGGLES_UP, 0.0F, -4.0F, 0.0F);
         }
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         ItemStack geiger = slots.find(ModItems.GEIGER_COUNTER.get());
         if (!geiger.isEmpty()) {
-            draw(pose, buffers, light, geiger, getParentModel().body, GEIGER, 2.2F, 3.4F, -2.0F);
+            draw(pose, buffers, light, geiger, getParentModel().body, GEIGER, 2.2F, 3.4F, front(chest, 1.2F, 3.2F, 1.0F, 5.0F));
         }
-        float front = player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem ? -2.8F : -2.2F;
         ItemStack sensor = slots.find(ModItems.MOTION_SENSOR.get());
         if (!sensor.isEmpty()) {
-            draw(pose, buffers, light, sensor, getParentModel().body, SENSOR, 2.0F, 3.6F, front);
+            draw(pose, buffers, light, sensor, getParentModel().body, SENSOR, 2.0F, 3.6F, front(chest, 1.0F, 3.0F, 1.0F, 5.0F));
         }
         ItemStack radio = slots.find(ModItems.MILITARY_RADIO.get());
         if (!radio.isEmpty()) {
-            draw(pose, buffers, light, radio, getParentModel().body, RADIO, 2.5F, 8.4F, front);
+            draw(pose, buffers, light, radio, getParentModel().body, RADIO, 2.5F, 8.4F, front(chest, 1.4F, 3.6F, 6.0F, 11.0F));
         }
         ItemStack guard = slots.getStackInSlot(AccessorySlots.ARM);
         if (guard.is(ModItems.BITE_GUARD.get())) {
             boolean slim = player.getSkin().model() == PlayerSkin.Model.SLIM;
-            boolean bulky = player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof JuggernautArmorItem;
+            boolean bulky = chest.getItem() instanceof JuggernautArmorItem;
             float grow = bulky ? 1.2F : 1.0F;
             draw(pose, buffers, light, guard, getParentModel().leftArm, GUARD, slim && !bulky ? 0.5F : 1.0F, 5.6F, 0.0F, slim && !bulky ? 0.84F : grow, grow);
         }
+    }
+
+    /** How far forward a device has to sit to be on top of the clothes, and not in a pouch. */
+    private static float front(ItemStack chest, float x0, float x1, float y0, float y1) {
+        if (chest.getItem() instanceof OutfitArmorItem outfit) {
+            return OutfitModels.of(outfit.outfit(), EquipmentSlot.CHEST).front(x0, x1, y0, y1) + 0.3F;
+        }
+        return chest.getItem() instanceof ArmorItem ? -2.8F : -2.2F;
     }
 
     private static void draw(PoseStack pose, MultiBufferSource buffers, int light, ItemStack stack, ModelPart part, ModelResourceLocation model,

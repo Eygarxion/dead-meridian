@@ -30,6 +30,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -425,7 +426,8 @@ public final class FinisherClient {
             }
         }
 
-        @SubscribeEvent
+        /** Last of all, because the pose pushed here only comes off again if nobody stops the drawing. */
+        @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void onRenderPre(RenderLivingEvent.Pre<?, ?> event) {
             LivingEntity entity = event.getEntity();
             Victim victim = entity instanceof Player ? null : VICTIMS.get(entity.getId());

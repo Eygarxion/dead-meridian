@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
-
-final class ClipConsumer implements VertexConsumer {
+/** Lets through what lies on one side of a plane, in the space the pose comes from. */
+public final class ClipConsumer implements VertexConsumer {
     private static final int X = 0;
     private static final int Y = 1;
     private static final int Z = 2;
@@ -29,7 +29,7 @@ final class ClipConsumer implements VertexConsumer {
     private int overlay;
     private int light;
 
-    ClipConsumer begin(VertexConsumer out, Matrix4f pose, float plane, boolean upper) {
+    public ClipConsumer begin(VertexConsumer out, Matrix4f pose, float plane, boolean upper) {
         this.out = out;
         this.plane = plane;
         this.upper = upper;

@@ -2,9 +2,7 @@ package com.eygarxion.deadmeridian.client;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.block.MonitorBlock;
-import com.eygarxion.deadmeridian.client.model.AircraftModel;
 import com.eygarxion.deadmeridian.client.model.BanditModel;
-import com.eygarxion.deadmeridian.client.model.MotorcycleModel;
 import com.eygarxion.deadmeridian.client.model.SurvivorModel;
 import com.eygarxion.deadmeridian.client.model.armor.OutfitModels;
 import com.eygarxion.deadmeridian.client.render.AbominationRenderer;
@@ -19,11 +17,12 @@ import com.eygarxion.deadmeridian.client.render.SoldierRenderer;
 import com.eygarxion.deadmeridian.client.render.SurvivorRenderer;
 import com.eygarxion.deadmeridian.client.render.SwollenRenderer;
 import com.eygarxion.deadmeridian.client.render.ThrowableRenderer;
-import com.eygarxion.deadmeridian.client.render.TurnedRenderer;
 import com.eygarxion.deadmeridian.client.render.TurretRenderer;
 import com.eygarxion.deadmeridian.client.render.WallWritingRenderer;
 import com.eygarxion.deadmeridian.client.render.WheelchairRenderer;
 import com.eygarxion.deadmeridian.client.rig.RigRenderer;
+import com.eygarxion.deadmeridian.client.rig.TurnedRenderer;
+import com.eygarxion.deadmeridian.client.rig.Walkers;
 import com.eygarxion.deadmeridian.entity.Aircraft;
 import com.eygarxion.deadmeridian.entity.Motorcycle;
 import com.eygarxion.deadmeridian.item.OutfitArmorItem;
@@ -58,18 +57,15 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(AircraftModel.GYROCOPTER, AircraftModel::gyrocopter);
-        event.registerLayerDefinition(AircraftModel.HUEY, AircraftModel::huey);
-        event.registerLayerDefinition(MotorcycleModel.LAYER, MotorcycleModel::create);
         event.registerLayerDefinition(BanditModel.LAYER, BanditModel::createBodyLayer);
         event.registerLayerDefinition(SurvivorModel.LAYER, SurvivorModel::createBodyLayer);
         event.registerLayerDefinition(SurvivorModel.MALE_LAYER, SurvivorModel::createMaleLayer);
-        OutfitModels.registerLayers(event);
     }
 
     @SubscribeEvent
-    public static void rebakeLayers(EntityRenderersEvent.AddLayers event) {
-        OutfitModels.clearCache();
+    public static void loadOutfits(EntityRenderersEvent.AddLayers event) {
+        OutfitModels.load(event.getContext().getResourceManager());
+        Walkers.load(event.getContext());
     }
 
     @SubscribeEvent
@@ -133,8 +129,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.PIPE_BOMB.get(), ThrowableRenderer::new);
         event.registerEntityRenderer(ModEntities.GRENADE.get(), ThrowableRenderer::new);
         event.registerEntityRenderer(ModEntities.SMOKE_GRENADE.get(), SmokeGrenadeRenderer::new);
-        event.registerEntityRenderer(ModEntities.GYROCOPTER.get(), context -> new AircraftRenderer(context, AircraftModel.GYROCOPTER, "gyrocopter"));
-        event.registerEntityRenderer(ModEntities.HUEY.get(), context -> new AircraftRenderer(context, AircraftModel.HUEY, "huey"));
+        event.registerEntityRenderer(ModEntities.GYROCOPTER.get(), context -> new AircraftRenderer(context, "gyrocopter"));
+        event.registerEntityRenderer(ModEntities.HUEY.get(), context -> new AircraftRenderer(context, "huey"));
         Aircraft.controls = AircraftControls::read;
         Aircraft.sound = AircraftSound::track;
         event.registerEntityRenderer(ModEntities.MOTORCYCLE.get(), MotorcycleRenderer::new);

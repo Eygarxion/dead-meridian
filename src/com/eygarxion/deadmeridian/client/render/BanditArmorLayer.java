@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.client.render;
 
 import com.eygarxion.deadmeridian.client.model.BanditModel;
+import com.eygarxion.deadmeridian.client.model.armor.OutfitModel;
 import com.eygarxion.deadmeridian.entity.Bandit;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
@@ -21,6 +22,6 @@ public class BanditArmorLayer extends HumanoidArmorLayer<Bandit, BanditModel, Hu
     @Override
     protected Model getArmorModelHook(Bandit bandit, ItemStack stack, EquipmentSlot slot, HumanoidModel<Bandit> model) {
         Model chosen = super.getArmorModelHook(bandit, stack, slot, model);
-        return chosen.getClass() == HumanoidModel.class ? bent.wrap((HumanoidModel<?>) chosen, getParentModel()) : chosen;
+        return chosen.getClass() == HumanoidModel.class || chosen instanceof OutfitModel ? bent.wrap((HumanoidModel<?>) chosen, getParentModel()) : chosen;
     }
 }

@@ -23,6 +23,8 @@ public final class Rigs {
             case "crawler" -> new CrawlerRig(bones, clips);
             case "spitter" -> new SpitterRig(bones, clips);
             case "snare" -> new SnareRig(bones, clips);
+            case "turned" -> new TurnedRig(bones, clips);
+            case "walker" -> new WalkerRig(bones, clips);
             default -> throw new IllegalArgumentException("no rig for " + name);
         };
     }

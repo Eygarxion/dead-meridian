@@ -15,6 +15,7 @@ public final class FeelConfig {
     public static final ModConfigSpec.DoubleValue LOW_HEALTH_AT;
     public static final ModConfigSpec.BooleanValue BREATHING;
     public static final ModConfigSpec.BooleanValue BLEEDING;
+    public static final ModConfigSpec.BooleanValue ZOMBIES;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -39,6 +40,10 @@ public final class FeelConfig {
                 .define("breathing", true);
         BLEEDING = builder.comment("Red pulse at the screen edges while bleeding.")
                 .define("bleeding_pulse", true);
+        builder.pop();
+        builder.push("zombies");
+        ZOMBIES = builder.comment("Plain zombies and husks bend at the knees and elbows and move like the special ones. A resource pack that brings its own zombie always goes first.")
+                .define("moving_bodies", true);
         builder.pop();
         SPEC = builder.build();
     }

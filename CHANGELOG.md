@@ -7,8 +7,17 @@
 - New animations for everything they do. Feet stay where they are put down, bodies lean into turns and stairs, and loose parts swing along. Every ability, blow, hit and death has its own.
 - A boss takes two and a half seconds to go down instead of one.
 
+**People, places and machines**
+- New skins for all bandits and survivors: drawn pixel by pixel, with coats, hoods and hair on a second layer. Their models are the same.
+- The hatchery fits the new Brood Mother: eggs, flesh, ground, trees and the growth on the glass.
+- New models for the seven outfits, the motorcycle, the gyrocopter, the Scrap Huey and both turrets. You can look through the windows of the aircraft, from outside and from the cockpit.
+- All 18 corpses have been redone, in the same poses and places.
+- Plain zombies and husks bend their knees and elbows too, and there are five ways they drag themselves along. A resource pack that brings its own zombie still goes first, and `moving_bodies` in `deadmeridian-effects-client.toml` turns it off.
+- Players who have turned bend their knees and elbows. Now and then they look at their own hand as if they should know it, and they go down on their knees before they fall.
+- Devices on your chest sit on top of the outfit, not inside a pouch.
+
 **Title screen**
-- Same street, same scene, filmed again. The lookout has a new model and a lot more to do: he leans out, watches the Bulwark, pulls back and signals to you.
+- Same street, same scene, filmed again. The lookout wears the night outfit of the game and has a lot more to do: he leans out, watches the Bulwark, pulls back and signals to you.
 - The Bulwark is the new one. The street is wet, and the flickering lamp shows in it.
 
 **Fixed**

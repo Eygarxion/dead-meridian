@@ -1,9 +1,9 @@
 package com.eygarxion.deadmeridian.client;
 
+import com.eygarxion.deadmeridian.client.model.armor.OutfitModel;
 import com.eygarxion.deadmeridian.client.model.armor.OutfitModels;
 import com.eygarxion.deadmeridian.item.OutfitArmorItem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -29,13 +29,13 @@ public final class FirstPersonArmor {
         if (!(chest.getItem() instanceof OutfitArmorItem item)) {
             return;
         }
-        HumanoidModel<?> armor = OutfitModels.get(item.outfit(), EquipmentSlot.CHEST, null);
+        OutfitModel armor = OutfitModels.of(item.outfit(), EquipmentSlot.CHEST);
         ModelPart arm = right ? armor.rightArm : armor.leftArm;
         arm.copyFrom(bodyArm);
         arm.visible = true;
         lift(pose);
-        arm.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(item.getArmorTexture(chest, player, EquipmentSlot.CHEST, null, false))),
-                light, OverlayTexture.NO_OVERLAY);
+        armor.piece(arm, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(item.getArmorTexture(chest, player, EquipmentSlot.CHEST, null, false))),
+                light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
         pose.popPose();
     }
 }

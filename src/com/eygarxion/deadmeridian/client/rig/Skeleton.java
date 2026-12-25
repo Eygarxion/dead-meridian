@@ -33,6 +33,8 @@ public final class Skeleton {
     final String[] names;
     final int[] parents;
     final float[] pivots;
+    /** Where the joints are before anything moves. */
+    private final float[] joints;
     final float[] rest;
     final float[][] quads;
     final byte[][] traits;
@@ -53,6 +55,7 @@ public final class Skeleton {
         quads = new float[size][];
         traits = new byte[size][];
         float[] at = new float[size * 3];
+        joints = at;
         for (int i = 0; i < size; i++) {
             JsonObject bone = bones.get(i).getAsJsonObject();
             names[i] = bone.get("name").getAsString();
@@ -173,6 +176,10 @@ public final class Skeleton {
             values[i] = array.get(i).getAsFloat();
         }
         return values;
+    }
+
+    public float joint(int bone, int axis) {
+        return joints[bone * 3 + axis];
     }
 
     /** The index of a bone, or -1 when this model has none of that name. */

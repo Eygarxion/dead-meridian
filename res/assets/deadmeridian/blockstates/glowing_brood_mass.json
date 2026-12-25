@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "deadmeridian:block/glowing_brood_mass"
-    }
-  }
-}
+{"variants":{"":[{"model":"deadmeridian:block/glowing_brood_mass","weight":3},{"model":"deadmeridian:block/glowing_brood_mass","y":90,"weight":3},{"model":"deadmeridian:block/glowing_brood_mass","y":180,"weight":3},{"model":"deadmeridian:block/glowing_brood_mass","y":270,"weight":3},{"model":"deadmeridian:block/glowing_brood_mass_1","weight":3},{"model":"deadmeridian:block/glowing_brood_mass_1","y":90,"weight":3},{"model":"deadmeridian:block/glowing_brood_mass_1","y":180,"weight":3},{"model":"deadmeridian:block/glowing_brood_mass_1","y":270,"weight":3}]}}
