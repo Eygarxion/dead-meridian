@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Wheelchair extends Entity {
+public class Wheelchair extends Ride {
     private static final double SEAT = 0.2875;
     private static final double FORWARD = 0.12;
     private static final double BACKWARD = 0.06;
@@ -44,14 +44,8 @@ public class Wheelchair extends Entity {
     private static final Map<Integer, Long> HELD = new HashMap<>();
 
     private float yawSpeed;
-    private float yawStep;
     private int empty;
     private int stuck;
-    private int lerpSteps;
-    private double lerpX;
-    private double lerpY;
-    private double lerpZ;
-    private double lerpYRot;
 
     public Wheelchair(EntityType<? extends Wheelchair> type, Level level) {
         super(type, level);
@@ -93,11 +87,6 @@ public class Wheelchair extends Entity {
     }
 
     @Override
-    public boolean isPickable() {
-        return !isRemoved();
-    }
-
-    @Override
     public boolean canBeCollidedWith() {
         return false;
     }
@@ -115,11 +104,6 @@ public class Wheelchair extends Entity {
             return;
         }
         super.move(type, delta);
-    }
-
-    @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        return false;
     }
 
     @Override
@@ -178,13 +162,7 @@ public class Wheelchair extends Entity {
 
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-        Vec3 attach = passenger.getVehicleAttachmentPoint(this);
-        Vec3 ahead = Vec3.directionFromRotation(0.0F, getYRot()).scale(0.1);
-        move.accept(passenger, getX() + ahead.x - attach.x, getY() + SEAT - attach.y, getZ() + ahead.z - attach.z);
-        if (yawStep != 0.0F) {
-            passenger.setYRot(passenger.getYRot() + yawStep);
-            passenger.setYHeadRot(passenger.getYHeadRot() + yawStep);
-        }
+        seat(passenger, Vec3.directionFromRotation(0.0F, getYRot()).scale(0.1).add(0.0, SEAT, 0.0), move);
         clampTurn(passenger);
     }
 
@@ -291,46 +269,6 @@ public class Wheelchair extends Entity {
         Direction facing = Direction.fromYRot(getYRot());
         level().setBlock(pos, ModBlocks.WHEELCHAIR.get().defaultBlockState().setValue(DecorBlock.FACING, facing), Block.UPDATE_ALL);
         discard();
-    }
-
-    private void tickLerp() {
-        if (isControlledByLocalInstance()) {
-            lerpSteps = 0;
-            syncPacketPositionCodec(getX(), getY(), getZ());
-        }
-        if (lerpSteps > 0) {
-            lerpPositionAndRotationStep(lerpSteps, lerpX, lerpY, lerpZ, lerpYRot, 0.0);
-            lerpSteps--;
-        }
-    }
-
-    @Override
-    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
-        lerpX = x;
-        lerpY = y;
-        lerpZ = z;
-        lerpYRot = yRot;
-        lerpSteps = 6;
-    }
-
-    @Override
-    public double lerpTargetX() {
-        return lerpSteps > 0 ? lerpX : getX();
-    }
-
-    @Override
-    public double lerpTargetY() {
-        return lerpSteps > 0 ? lerpY : getY();
-    }
-
-    @Override
-    public double lerpTargetZ() {
-        return lerpSteps > 0 ? lerpZ : getZ();
-    }
-
-    @Override
-    public float lerpTargetYRot() {
-        return lerpSteps > 0 ? (float) lerpYRot : getYRot();
     }
 
     @Override

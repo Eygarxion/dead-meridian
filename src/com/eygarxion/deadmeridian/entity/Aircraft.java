@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public class Aircraft extends Entity implements HasCustomInventoryScreen {
+public class Aircraft extends Ride implements HasCustomInventoryScreen {
     public static Supplier<float[]> controls = () -> new float[3];
     private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(Aircraft.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(Aircraft.class, EntityDataSerializers.FLOAT);
@@ -41,11 +41,6 @@ public class Aircraft extends Entity implements HasCustomInventoryScreen {
     private final VehicleBag bag;
     public final Kind kind;
     private final Supplier<? extends Item> drop;
-    private int lerpSteps;
-    private double lerpX;
-    private double lerpY;
-    private double lerpZ;
-    private double lerpYRot;
     public float rotor;
     public float rotorO;
     public float tilt;
@@ -53,7 +48,6 @@ public class Aircraft extends Entity implements HasCustomInventoryScreen {
     public float roll;
     public float rollO;
     private float yawSpeed;
-    private float yawStep;
     private float spin;
     public static Consumer<Aircraft> sound = aircraft -> {
     };
@@ -87,21 +81,6 @@ public class Aircraft extends Entity implements HasCustomInventoryScreen {
     @Override
     public boolean canBeCollidedWith() {
         return true;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return !isRemoved();
-    }
-
-    @Override
-    public boolean isPushable() {
-        return false;
-    }
-
-    @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        return false;
     }
 
     @Override
@@ -176,12 +155,7 @@ public class Aircraft extends Entity implements HasCustomInventoryScreen {
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
         int index = getPassengers().indexOf(passenger);
         Vec3 seat = kind.seat[Math.max(0, Math.min(index, kind.seat.length - 1))].scale(kind.scale).yRot(-getYRot() * Mth.DEG_TO_RAD);
-        Vec3 attach = passenger.getVehicleAttachmentPoint(this);
-        move.accept(passenger, getX() + seat.x - attach.x, getY() + seat.y - attach.y, getZ() + seat.z - attach.z);
-        if (yawStep != 0.0F) {
-            passenger.setYRot(passenger.getYRot() + yawStep);
-            passenger.setYHeadRot(passenger.getYHeadRot() + yawStep);
-        }
+        seat(passenger, seat, move);
         if (passenger instanceof LivingEntity living) {
             living.setYBodyRot(getYRot());
         }
@@ -321,44 +295,9 @@ public class Aircraft extends Entity implements HasCustomInventoryScreen {
         return isRemoved() || !isAlive() || onGround() || nearGround() || isInWater();
     }
 
-    private void tickLerp() {
-        if (isControlledByLocalInstance()) {
-            lerpSteps = 0;
-            syncPacketPositionCodec(getX(), getY(), getZ());
-        }
-        if (lerpSteps > 0) {
-            lerpPositionAndRotationStep(lerpSteps, lerpX, lerpY, lerpZ, lerpYRot, 0.0);
-            lerpSteps--;
-        }
-    }
-
     @Override
-    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
-        lerpX = x;
-        lerpY = y;
-        lerpZ = z;
-        lerpYRot = yRot;
-        lerpSteps = 10;
-    }
-
-    @Override
-    public double lerpTargetX() {
-        return lerpSteps > 0 ? lerpX : getX();
-    }
-
-    @Override
-    public double lerpTargetY() {
-        return lerpSteps > 0 ? lerpY : getY();
-    }
-
-    @Override
-    public double lerpTargetZ() {
-        return lerpSteps > 0 ? lerpZ : getZ();
-    }
-
-    @Override
-    public float lerpTargetYRot() {
-        return lerpSteps > 0 ? (float) lerpYRot : getYRot();
+    protected int glide() {
+        return 10;
     }
 
     @Override

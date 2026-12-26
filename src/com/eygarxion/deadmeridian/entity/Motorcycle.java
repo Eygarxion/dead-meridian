@@ -35,7 +35,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.function.Consumer;
 
-public class Motorcycle extends Entity implements HasCustomInventoryScreen {
+public class Motorcycle extends Ride implements HasCustomInventoryScreen {
     public static Consumer<Motorcycle> sound = bike -> {
     };
     private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(Motorcycle.class, EntityDataSerializers.INT);
@@ -56,13 +56,7 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
     private float yawSpeed;
     private boolean wasGrounded;
     private boolean lifting;
-    private float yawStep;
     private Vec3 last;
-    private int lerpSteps;
-    private double lerpX;
-    private double lerpY;
-    private double lerpZ;
-    private double lerpYRot;
     public float wheel;
     public float wheelO;
     public float steer;
@@ -113,23 +107,8 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
     }
 
     @Override
-    public boolean isPickable() {
-        return !isRemoved();
-    }
-
-    @Override
-    public boolean isPushable() {
-        return false;
-    }
-
-    @Override
     public float maxUpStep() {
         return 1.05F;
-    }
-
-    @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        return false;
     }
 
     @Override
@@ -206,13 +185,7 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
         int index = Mth.clamp(getPassengers().indexOf(passenger), 0, SEATS.length - 1);
-        Vec3 seat = SEATS[index].yRot(-getYRot() * Mth.DEG_TO_RAD);
-        Vec3 attach = passenger.getVehicleAttachmentPoint(this);
-        move.accept(passenger, getX() + seat.x - attach.x, getY() + seat.y - attach.y, getZ() + seat.z - attach.z);
-        if (yawStep != 0.0F) {
-            passenger.setYRot(passenger.getYRot() + yawStep);
-            passenger.setYHeadRot(passenger.getYHeadRot() + yawStep);
-        }
+        seat(passenger, SEATS[index].yRot(-getYRot() * Mth.DEG_TO_RAD), move);
         if (passenger instanceof LivingEntity living) {
             living.setYBodyRot(getYRot());
         }
@@ -386,46 +359,6 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
                 }
             }
         }
-    }
-
-    private void tickLerp() {
-        if (isControlledByLocalInstance()) {
-            lerpSteps = 0;
-            syncPacketPositionCodec(getX(), getY(), getZ());
-        }
-        if (lerpSteps > 0) {
-            lerpPositionAndRotationStep(lerpSteps, lerpX, lerpY, lerpZ, lerpYRot, 0.0);
-            lerpSteps--;
-        }
-    }
-
-    @Override
-    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
-        lerpX = x;
-        lerpY = y;
-        lerpZ = z;
-        lerpYRot = yRot;
-        lerpSteps = 6;
-    }
-
-    @Override
-    public double lerpTargetX() {
-        return lerpSteps > 0 ? lerpX : getX();
-    }
-
-    @Override
-    public double lerpTargetY() {
-        return lerpSteps > 0 ? lerpY : getY();
-    }
-
-    @Override
-    public double lerpTargetZ() {
-        return lerpSteps > 0 ? lerpZ : getZ();
-    }
-
-    @Override
-    public float lerpTargetYRot() {
-        return lerpSteps > 0 ? (float) lerpYRot : getYRot();
     }
 
     @Override
