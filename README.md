@@ -2,6 +2,8 @@
 
 A zombie apocalypse mod for **Minecraft 1.21.1** on **NeoForge**.
 
+![All 15 special zombies in a ruined city](docs/horde.webp)
+
 The Meridian virus started as a secret bioweapon program. The test subjects escaped, the walls fell, and now the world belongs to the dead. Survive, scavenge abandoned cities, hunt down the seven subjects of Project Meridian, and bring their DNA to the one man who might still build a cure.
 
 Download it on CurseForge: https://www.curseforge.com/minecraft/mc-mods/dead-meridian
@@ -19,6 +21,13 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md)
 - 20 finishers for zombies that are one hit away from death (G by default)
 - Drivable vehicles that run on fuel: a motorcycle, a gyrocopter and a scrap Huey helicopter
 - Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests, PlayerRevive, Sophisticated Backpacks and JEI
+
+## Pictures
+| | |
+|---|---|
+| ![Bulwark](docs/bulwark.webp) | ![Prowler](docs/prowler.webp) |
+| ![Drifter](docs/drifter.webp) | ![Brood Mother](docs/brood-mother.webp) |
+| ![Meltdown](docs/meltdown.webp) | ![A finisher on a Spitter](docs/finisher.webp) |
 
 ## Requirements
 - Minecraft 1.21.1
