@@ -35,7 +35,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-
 public class TurretBlockEntity extends BlockEntity {
     public enum Kind {
         HMG(3, 9.0F, 1.1F, 110.0, 0.0F, 50),

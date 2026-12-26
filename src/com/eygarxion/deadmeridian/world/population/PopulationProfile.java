@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.world.population;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-
 public record PopulationProfile(int min, int max, float specials, int banditsMin, int banditsMax, int cap, double respawnDays, double respawnShare,
                                 double verticalBias) {
     public static final Codec<PopulationProfile> CODEC = RecordCodecBuilder.create(instance -> instance.group(

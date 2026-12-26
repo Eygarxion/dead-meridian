@@ -16,10 +16,10 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class InfectionZones {
     public static final ResourceKey<Structure> HATCHERY = ResourceKey.create(Registries.STRUCTURE, DeadMeridian.id("hatchery"));

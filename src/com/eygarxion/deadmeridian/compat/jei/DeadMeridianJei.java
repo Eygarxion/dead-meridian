@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.fml.ModList;
 
-
 @JeiPlugin
 public class DeadMeridianJei implements IModPlugin {
     public static final RecipeType<WorkbenchRecipe> WORKBENCH = RecipeType.create(DeadMeridian.MOD_ID, "workbench", WorkbenchRecipe.class);
@@ -37,10 +36,12 @@ public class DeadMeridianJei implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         if (Minecraft.getInstance().level != null) {
-            registration.addRecipes(WORKBENCH, ModRecipes.workbench(Minecraft.getInstance().level.getRecipeManager()).stream().map(RecipeHolder::value).toList());
+            registration.addRecipes(WORKBENCH,
+                    ModRecipes.workbench(Minecraft.getInstance().level.getRecipeManager()).stream().map(RecipeHolder::value).toList());
         }
         registration.addIngredientInfo(ModWeapons.KATANA.get(), Component.translatable("jei.deadmeridian.info.katana"));
-        registration.addIngredientInfo(ModItems.HMG_BELT.get(), Component.translatable(ModList.get().isLoaded("tacz") ? "jei.deadmeridian.info.hmg_belt_tacz" : "jei.deadmeridian.info.hmg_belt"));
+        registration.addIngredientInfo(ModItems.HMG_BELT.get(), Component.translatable(ModList.get().isLoaded("tacz")
+                ? "jei.deadmeridian.info.hmg_belt_tacz" : "jei.deadmeridian.info.hmg_belt"));
         registration.addIngredientInfo(ModItems.AA_SHELL.get(), Component.translatable("jei.deadmeridian.info.aa_shell"));
         registration.addIngredientInfo(ModItems.SCRAP_ROTOR.get(), Component.translatable("jei.deadmeridian.info.scrap_rotor"));
         registration.addIngredientInfo(ModItems.GYROCOPTER.get(), Component.translatable("jei.deadmeridian.info.aircraft"));

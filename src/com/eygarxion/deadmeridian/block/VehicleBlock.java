@@ -22,8 +22,8 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import java.util.Map;
 
+import java.util.Map;
 
 public class VehicleBlock extends HorizontalDirectionalBlock implements EntityBlock, Usable {
     private static final ThreadLocal<VehicleType> PENDING = new ThreadLocal<>();

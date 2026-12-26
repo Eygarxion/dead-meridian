@@ -43,13 +43,14 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
+
 import java.util.Optional;
 
 import static com.eygarxion.deadmeridian.finisher.FinisherClips.*;
 
-
 public final class FinisherClient {
-    public static final KeyMapping KEY = new KeyMapping("key.deadmeridian.finisher", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories.deadmeridian");
+    public static final KeyMapping KEY = new KeyMapping("key.deadmeridian.finisher", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G,
+            "key.categories.deadmeridian");
     private static final int APPROACH = 6;
     private static int candidate = -1;
     private static int need;
@@ -94,7 +95,8 @@ public final class FinisherClient {
             if (distance >= best) {
                 continue;
             }
-            if (player.level().clip(new ClipContext(eye, hit.get(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getType() != HitResult.Type.MISS) {
+            if (player.level().clip(new ClipContext(eye, hit.get(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                    .getType() != HitResult.Type.MISS) {
                 continue;
             }
             best = distance;

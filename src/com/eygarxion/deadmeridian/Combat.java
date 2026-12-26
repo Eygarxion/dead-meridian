@@ -1,13 +1,14 @@
 package com.eygarxion.deadmeridian;
 
-import com.eygarxion.deadmeridian.attach.AttachRegistry;
 import com.eygarxion.deadmeridian.attach.AttachMenu;
+import com.eygarxion.deadmeridian.attach.AttachRegistry;
 import com.eygarxion.deadmeridian.attach.AttachmentEffects;
 import com.eygarxion.deadmeridian.client.FinisherClient;
 import com.eygarxion.deadmeridian.client.LeanClient;
 import com.eygarxion.deadmeridian.client.ParkourAnimations;
 import com.eygarxion.deadmeridian.client.feel.FeelConfig;
 import com.eygarxion.deadmeridian.compat.TaczLock;
+import com.eygarxion.deadmeridian.crafting.WorkbenchExtension;
 import com.eygarxion.deadmeridian.finisher.FinisherServer;
 import com.eygarxion.deadmeridian.network.FinisherCharge;
 import com.eygarxion.deadmeridian.network.FinisherRequest;
@@ -18,7 +19,6 @@ import com.eygarxion.deadmeridian.network.ParkourAction;
 import com.eygarxion.deadmeridian.network.ParkourAnim;
 import com.eygarxion.deadmeridian.parkour.Lean;
 import com.eygarxion.deadmeridian.parkour.ParkourServer;
-import com.eygarxion.deadmeridian.crafting.WorkbenchExtension;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,7 +32,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-
 
 public final class Combat {
     public static final String MOD_ID = DeadMeridian.MOD_ID;

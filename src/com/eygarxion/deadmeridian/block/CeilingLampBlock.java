@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class CeilingLampBlock extends DecorBlock implements Powered, Usable {
     public CeilingLampBlock(Properties properties) {
         super(properties, true, new double[]{1, 12.5, 4, 15, 16, 12});
@@ -40,7 +39,8 @@ public class CeilingLampBlock extends DecorBlock implements Powered, Usable {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getClockWise()).setValue(BlockStateProperties.LIT, this instanceof FlickeringLampBlock);
+        BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getClockWise())
+                .setValue(BlockStateProperties.LIT, this instanceof FlickeringLampBlock);
         return canSurvive(state, context.getLevel(), context.getClickedPos()) ? state : null;
     }
 
@@ -50,7 +50,8 @@ public class CeilingLampBlock extends DecorBlock implements Powered, Usable {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos,
+            BlockPos neighborPos) {
         if (direction == Direction.UP && !canSurvive(state, level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }

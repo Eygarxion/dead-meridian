@@ -35,7 +35,8 @@ public abstract class ModelPartBendMixin implements Bendable {
         deadmeridian$bend = Bend.of(other);
     }
 
-    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V", at = @At("HEAD"),
+            cancellable = true)
     private void deadmeridian$draw(PoseStack stack, VertexConsumer out, int light, int overlay, int color, CallbackInfo callback) {
         Bend bend = deadmeridian$bend;
         if (bend == null || !visible) {

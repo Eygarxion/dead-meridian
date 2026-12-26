@@ -11,13 +11,13 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
-import java.util.List;
 
+import java.util.List;
 
 public class AccessoryMenu extends AbstractContainerMenu {
     public static final int PANEL_X = -21;
-    private static final List<ResourceLocation> ACCESSORY_ICONS = List.of(DeadMeridian.id("item/empty_slot_eyes"), DeadMeridian.id("item/empty_slot_device"), DeadMeridian.id("item/empty_slot_back"),
-            DeadMeridian.id("item/empty_slot_arm"));
+    private static final List<ResourceLocation> ACCESSORY_ICONS = List.of(DeadMeridian.id("item/empty_slot_eyes"),
+            DeadMeridian.id("item/empty_slot_device"), DeadMeridian.id("item/empty_slot_back"), DeadMeridian.id("item/empty_slot_arm"));
     private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final ResourceLocation[] ARMOR_ICONS = {InventoryMenu.EMPTY_ARMOR_SLOT_HELMET, InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE,
             InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS, InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS};
@@ -74,7 +74,8 @@ public class AccessoryMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
         } else if (!moveItemStackTo(stack, 0, ARMOR_START, false) && !moveToArmor(player, stack)) {
-            boolean moved = index < HOTBAR_START ? moveItemStackTo(stack, HOTBAR_START, END, false) : moveItemStackTo(stack, INVENTORY_START, HOTBAR_START, false);
+            boolean moved = index < HOTBAR_START ? moveItemStackTo(stack, HOTBAR_START, END, false)
+                    : moveItemStackTo(stack, INVENTORY_START, HOTBAR_START, false);
             if (!moved) {
                 return ItemStack.EMPTY;
             }

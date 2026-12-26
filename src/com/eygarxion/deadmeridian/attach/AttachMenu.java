@@ -14,7 +14,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-
 public class AttachMenu extends AbstractContainerMenu {
     public static final int TARGET = 0;
     public static final int EFFECT = 1;

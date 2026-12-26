@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.saveddata.SavedData;
 
-
 public final class FuelReserves extends SavedData {
     private static final String NAME = "deadmeridian_fuel_reserves";
     private static final int MOST = 20;
@@ -25,8 +24,8 @@ public final class FuelReserves extends SavedData {
     }
 
     public static BlockPos base(BlockPos pos, BlockState state) {
-        return state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER
-                ? pos.below() : pos;
+        return state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
     }
 
     public static int left(ServerLevel level, BlockPos pos) {

@@ -7,7 +7,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-
 public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
     private static final int BAR_X = 72;
     private static final int BAR_Y = 24;
@@ -74,8 +73,10 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
         g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
         int left = menu.burn();
-        String clock = left >= 3600 ? String.format("%d:%02d:%02d", left / 3600, left / 60 % 60, left % 60) : String.format("%d:%02d", left / 60, left % 60);
-        Component state = Component.translatable(menu.running() ? "gui.deadmeridian.generator.running" : menu.enabled() ? "gui.deadmeridian.generator.no_fuel" : "gui.deadmeridian.generator.stopped");
+        String clock = left >= 3600 ? String.format("%d:%02d:%02d", left / 3600, left / 60 % 60, left % 60)
+                : String.format("%d:%02d", left / 60, left % 60);
+        Component state = Component.translatable(menu.running() ? "gui.deadmeridian.generator.running"
+                : menu.enabled() ? "gui.deadmeridian.generator.no_fuel" : "gui.deadmeridian.generator.stopped");
         g.drawString(font, state, BAR_X, 13, 0x404040, false);
         g.drawString(font, clock, BAR_X, BAR_Y + 14, 0x404040, false);
         g.drawString(font, Component.translatable("gui.deadmeridian.generator.fuel"), 14, 26, 0x404040, false);

@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.client;
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.block.MonitorBlockEntity;
 import com.eygarxion.deadmeridian.registry.ModBlocks;
-import java.util.List;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -39,6 +38,7 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
+import java.util.List;
 
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class CameraView implements LayeredDraw.Layer {
@@ -100,7 +100,8 @@ public final class CameraView implements LayeredDraw.Layer {
     private static boolean signal() {
         Minecraft minecraft = Minecraft.getInstance();
         BlockPos pos = cameras.get(index);
-        return switchTicks <= 0 && minecraft.level != null && minecraft.level.isLoaded(pos) && minecraft.level.getBlockState(pos).is(ModBlocks.SECURITY_CAMERA.get());
+        return switchTicks <= 0 && minecraft.level != null && minecraft.level.isLoaded(pos)
+                && minecraft.level.getBlockState(pos).is(ModBlocks.SECURITY_CAMERA.get());
     }
 
     private static void place(boolean snap) {
@@ -269,7 +270,8 @@ public final class CameraView implements LayeredDraw.Layer {
         long day = minecraft.level == null ? 0 : minecraft.level.getDayTime();
         long hours = (day / 1000 + 6) % 24;
         long minutes = (day % 1000) * 60 / 1000;
-        String clock = String.format("%s %d  %02d:%02d", Component.translatable("hud.deadmeridian.camera.day").getString(), day / 24000 + 1, hours, minutes);
+        String clock = String.format("%s %d  %02d:%02d", Component.translatable("hud.deadmeridian.camera.day").getString(), day / 24000 + 1, hours,
+                minutes);
         graphics.drawString(font, clock, width - font.width(clock) - 12, 12, 0xFFFFFFFF, true);
         Component hint = Component.translatable("hud.deadmeridian.camera.hint", minecraft.options.keyLeft.getTranslatedKeyMessage(),
                 minecraft.options.keyRight.getTranslatedKeyMessage(), minecraft.options.keyShift.getTranslatedKeyMessage());

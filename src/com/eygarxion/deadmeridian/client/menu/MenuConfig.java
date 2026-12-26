@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.menu;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-
 public final class MenuConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ANIMATED;

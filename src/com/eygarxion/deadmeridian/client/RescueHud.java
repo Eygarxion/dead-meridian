@@ -13,9 +13,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
 import java.util.HashMap;
 import java.util.Map;
-
 
 public class RescueHud implements LayeredDraw.Layer {
     private static final ResourceLocation ICON = DeadMeridian.id("textures/gui/rescue_marker.png");

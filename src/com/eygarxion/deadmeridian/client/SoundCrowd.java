@@ -10,11 +10,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
-
 
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class SoundCrowd {
@@ -24,7 +24,8 @@ public final class SoundCrowd {
     private static final double CLOSE = 7.0 * 7.0;
     private static final Map<ResourceLocation, Deque<Long>> RECENT = new HashMap<>();
     private static final Deque<Long> ALL = new ArrayDeque<>();
-    private static final String[] PRIORITY = {"screamer.", "abomination.", "bulwark.", "drifter.", "meltdown.", "runaway.", "brood_mother.", "subject_zero.", "raid.", "bandit.", "survivor."};
+    private static final String[] PRIORITY = {"screamer.", "abomination.", "bulwark.", "drifter.", "meltdown.", "runaway.", "brood_mother.",
+            "subject_zero.", "raid.", "bandit.", "survivor."};
 
     private SoundCrowd() {
     }

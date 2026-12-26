@@ -19,11 +19,11 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
+
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
-
 
 public class ScarceLoot extends LootModifier {
     public interface Step {
@@ -31,7 +31,8 @@ public class ScarceLoot extends LootModifier {
     }
 
     public static final MapCodec<ScarceLoot> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, ScarceLoot::new));
-    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<ScarceLoot>> SCARCE_LOOT = ExtraLoot.SERIALIZERS.register("scarce_loot", () -> CODEC);
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<ScarceLoot>> SCARCE_LOOT = ExtraLoot.SERIALIZERS.register("scarce_loot",
+            () -> CODEC);
     public static final List<Step> STEPS = new CopyOnWriteArrayList<>();
     public static final TagKey<Item> STORY = TagKey.create(Registries.ITEM, DeadMeridian.id("loot/story"));
     private static final double CHEST_BONUS = 1.25;
@@ -60,11 +61,13 @@ public class ScarceLoot extends LootModifier {
     private static ObjectArrayList<ItemStack> thin(ObjectArrayList<ItemStack> loot, LootContext context) {
         loot.removeIf(stack -> stack.is(Items.ENCHANTED_BOOK));
         ResourceLocation id = context.getQueriedLootTableId();
-        if (id.equals(AMMO_CRATE) && LootBudget.crate(context) > LootConfig.FULL_CRATES.get() && context.getRandom().nextDouble() >= LootConfig.SPARE_CRATE.get()) {
+        if (id.equals(AMMO_CRATE) && LootBudget.crate(context) > LootConfig.FULL_CRATES.get()
+                && context.getRandom().nextDouble() >= LootConfig.SPARE_CRATE.get()) {
             loot.clear();
             return loot;
         }
-        if (!id.getNamespace().equals(DeadMeridian.MOD_ID) || LootConfig.UNTOUCHED.get().contains(id.getPath()) || id.getPath().contains("classified")) {
+        if (!id.getNamespace().equals(DeadMeridian.MOD_ID) || LootConfig.UNTOUCHED.get().contains(id.getPath())
+                || id.getPath().contains("classified")) {
             return loot;
         }
         boolean container = id.getPath().startsWith("containers/");
@@ -77,7 +80,8 @@ public class ScarceLoot extends LootModifier {
             return loot;
         }
         LootBudget.Ledger ledger = LootBudget.ledger(context);
-        double keep = LootConfig.KEEP.get() * multiplier(LootConfig.TABLE_KEEP.get(), id.getPath()) * GameProfile.loot() * (container ? 1.0 : CHEST_BONUS);
+        double keep = LootConfig.KEEP.get() * multiplier(LootConfig.TABLE_KEEP.get(), id.getPath()) * GameProfile.loot()
+                * (container ? 1.0 : CHEST_BONUS);
         ObjectArrayList<ItemStack> kept = new ObjectArrayList<>();
         for (ItemStack stack : loot) {
             if (stack.is(STORY)) {

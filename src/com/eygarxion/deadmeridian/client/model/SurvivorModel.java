@@ -18,9 +18,9 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Pose;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
 import java.util.EnumSet;
 import java.util.Set;
-
 
 public class SurvivorModel extends HumanoidModel<Survivor> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(DeadMeridian.id("survivor"), "main");
@@ -82,7 +82,8 @@ public class SurvivorModel extends HumanoidModel<Survivor> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F), PartPose.ZERO);
-        root.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)), PartPose.ZERO);
+        root.addOrReplaceChild("hat",
+                CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)), PartPose.ZERO);
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
                 .texOffs(64, 0).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F)
                 .texOffs(88, 0).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, CLOTH), PartPose.ZERO);
@@ -118,13 +119,14 @@ public class SurvivorModel extends HumanoidModel<Survivor> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F), PartPose.ZERO);
-        root.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.45F)), PartPose.ZERO);
+        root.addOrReplaceChild("hat",
+                CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.45F)), PartPose.ZERO);
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
                 .texOffs(64, 0).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F)
                 .texOffs(88, 0).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, CLOTH), PartPose.ZERO);
-        body.addOrReplaceChild("bust", CubeListBuilder.create()
-                .texOffs(0, 26).addBox(-3.5F, 0.0F, -0.9F, 7.0F, 3.0F, 2.0F)
-                .texOffs(18, 26).addBox(-3.5F, 0.0F, -0.9F, 7.0F, 3.0F, 2.0F, CLOTH), PartPose.offsetAndRotation(0.0F, 1.8F, -1.6F, -0.38F, 0.0F, 0.0F));
+        body.addOrReplaceChild("bust",
+                CubeListBuilder.create().texOffs(0, 26).addBox(-3.5F, 0.0F, -0.9F, 7.0F, 3.0F, 2.0F).texOffs(18, 26)
+                        .addBox(-3.5F, 0.0F, -0.9F, 7.0F, 3.0F, 2.0F, CLOTH), PartPose.offsetAndRotation(0.0F, 1.8F, -1.6F, -0.38F, 0.0F, 0.0F));
 
         PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create()
                 .texOffs(0, 16).addBox(-2.0F, -2.0F, -2.0F, 3.0F, 6.0F, 4.0F)

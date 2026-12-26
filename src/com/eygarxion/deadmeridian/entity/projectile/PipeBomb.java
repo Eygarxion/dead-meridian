@@ -14,7 +14,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import org.joml.Vector3f;
 
-
 public class PipeBomb extends BouncingThrowable {
     private static final int FUSE = 200;
     private static final float POWER = 3.2F;
@@ -46,13 +45,15 @@ public class PipeBomb extends BouncingThrowable {
             lure();
         }
         if (age >= FUSE) {
-            level().explode(this, damageSources().explosion(this, getOwner()), null, getX(), getY() + 0.2, getZ(), POWER, false, Level.ExplosionInteraction.NONE);
+            level().explode(this, damageSources().explosion(this, getOwner()), null, getX(), getY() + 0.2, getZ(), POWER, false,
+                    Level.ExplosionInteraction.NONE);
             discard();
         }
     }
 
     private void lure() {
-        for (Mob mob : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(LURE_RADIUS), mob -> mob.isAlive() && mob.getType().is(ModTags.ZOMBIES))) {
+        for (Mob mob : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(LURE_RADIUS),
+                mob -> mob.isAlive() && mob.getType().is(ModTags.ZOMBIES))) {
             if (mob.distanceToSqr(this) > LURE_RADIUS * LURE_RADIUS) {
                 continue;
             }

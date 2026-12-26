@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
-
 public final class Fixtures {
     public static final TagKey<Block> FIXTURE = TagKey.create(Registries.BLOCK, DeadMeridian.id("structure_fixture"));
 

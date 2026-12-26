@@ -16,7 +16,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 
-
 public final class Crew {
     public static final int WIDTH = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
     private static final ThreadLocal<Boolean> MEMBER = ThreadLocal.withInitial(() -> false);

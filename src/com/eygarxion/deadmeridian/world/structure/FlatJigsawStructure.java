@@ -37,6 +37,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.neoforged.neoforge.common.Tags;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -97,8 +98,9 @@ public class FlatJigsawStructure extends Structure implements Distributed {
     private final Optional<PopulationProfile> population;
     private final double lootBudget;
 
-    public FlatJigsawStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int size, int maxDistance, int maxSlope, int floorOffset,
-                               int surfaceMargin, boolean forced, Optional<Profile> profile, Optional<PopulationProfile> population, double lootBudget) {
+    public FlatJigsawStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int size, int maxDistance, int maxSlope,
+            int floorOffset, int surfaceMargin, boolean forced, Optional<Profile> profile, Optional<PopulationProfile> population,
+            double lootBudget) {
         super(settings);
         this.startPool = startPool;
         this.size = size;
@@ -139,7 +141,8 @@ public class FlatJigsawStructure extends Structure implements Distributed {
             Distribution.Admission admission = Distribution.admit(context, this);
             if (admission.managed() && admission.site() != null && admission.layout().ease(admission.site()) >= FORCE) {
                 ChunkPos chunk = context.chunkPos();
-                return forcedPoint(context, context.chunkGenerator(), context.heightAccessor(), context.randomState(), chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
+                return forcedPoint(context, context.chunkGenerator(), context.heightAccessor(), context.randomState(), chunk.getMiddleBlockX(),
+                        chunk.getMiddleBlockZ());
             }
         }
         return super.findValidGenerationPoint(context);
@@ -176,7 +179,8 @@ public class FlatJigsawStructure extends Structure implements Distributed {
     }
 
     @Override
-    public boolean siteFits(RegistryAccess registries, ChunkGenerator generator, RandomState random, long seed, LevelHeightAccessor heights, int x, int z) {
+    public boolean siteFits(RegistryAccess registries, ChunkGenerator generator, RandomState random, long seed, LevelHeightAccessor heights, int x,
+            int z) {
         return groundFits(terrain(registries, generator, random, seed, heights, biomes()), x, z);
     }
 
@@ -365,7 +369,8 @@ public class FlatJigsawStructure extends Structure implements Distributed {
                 (x, z) -> biomes.contains(Distribution.surfaceBiome(generator, random, heights, x, z)));
     }
 
-    public static int[] settle(ChunkGenerator generator, LevelHeightAccessor heights, RandomState randomState, int centerX, int centerZ, int halfX, int halfZ) {
+    public static int[] settle(ChunkGenerator generator, LevelHeightAccessor heights, RandomState randomState, int centerX, int centerZ, int halfX,
+            int halfZ) {
         int bestX = centerX;
         int bestZ = centerZ;
         long bestScore = Long.MAX_VALUE;
@@ -418,7 +423,8 @@ public class FlatJigsawStructure extends Structure implements Distributed {
 
     public static int roughness(ChunkGenerator generator, LevelHeightAccessor heights, RandomState random, int centerX, int centerZ, int half) {
         int[] tops = new int[25];
-        Crew.each(tops.length, i -> tops[i] = TerrainCache.exactDry(generator, centerX + (i % 5 - 2) * half / 2, centerZ + (i / 5 - 2) * half / 2, heights, random));
+        Crew.each(tops.length, i -> tops[i] = TerrainCache.exactDry(generator, centerX + (i % 5 - 2) * half / 2, centerZ + (i / 5 - 2) * half / 2,
+                heights, random));
         int wet = 0;
         for (int i = 0; i < tops.length; i++) {
             if (tops[i] == TerrainCache.WET) {
@@ -439,9 +445,10 @@ public class FlatJigsawStructure extends Structure implements Distributed {
         return floorOffset;
     }
 
-    private Optional<GenerationStub> forcedPoint(GenerationContext context, ChunkGenerator generator, LevelHeightAccessor heights, RandomState randomState,
-                                                 int centerX, int centerZ) {
-        int surface = Math.max(generator.getSeaLevel() + 1, generator.getFirstOccupiedHeight(centerX, centerZ, Heightmap.Types.WORLD_SURFACE_WG, heights, randomState));
+    private Optional<GenerationStub> forcedPoint(GenerationContext context, ChunkGenerator generator, LevelHeightAccessor heights,
+            RandomState randomState, int centerX, int centerZ) {
+        int surface = Math.max(generator.getSeaLevel() + 1, generator.getFirstOccupiedHeight(centerX, centerZ, Heightmap.Types.WORLD_SURFACE_WG,
+                heights, randomState));
         BlockPos start = new BlockPos(centerX, surface, centerZ);
         Optional<GenerationStub> stub = JigsawPlacement.addPieces(context, startPool, Optional.empty(), size, start, false, Optional.empty(),
                 maxDistance, PoolAliasLookup.EMPTY, JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS);

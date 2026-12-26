@@ -24,16 +24,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-
 @Mixin(ConfiguredFeature.class)
 public abstract class ConfiguredFeatureMixin {
     @Inject(method = "place", at = @At("HEAD"), cancellable = true)
-    private void deadmeridian$keepClear(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin, CallbackInfoReturnable<Boolean> callback) {
+    private void deadmeridian$keepClear(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin,
+            CallbackInfoReturnable<Boolean> callback) {
         Feature<?> feature = ((ConfiguredFeature<?, ?>) (Object) this).feature();
         boolean bulky = feature instanceof TreeFeature || feature instanceof AbstractHugeMushroomFeature || feature instanceof BambooFeature
                 || feature instanceof BlockBlobFeature || feature instanceof LakeFeature || feature instanceof RootSystemFeature;
-        boolean buried = feature instanceof OreFeature || feature instanceof VegetationPatchFeature || feature instanceof GeodeFeature || feature instanceof MonsterRoomFeature
-                || feature instanceof SpringFeature;
+        boolean buried = feature instanceof OreFeature || feature instanceof VegetationPatchFeature || feature instanceof GeodeFeature
+                || feature instanceof MonsterRoomFeature || feature instanceof SpringFeature;
         if (!bulky && !buried || level.getLevel().dimension() != Level.OVERWORLD) {
             return;
         }

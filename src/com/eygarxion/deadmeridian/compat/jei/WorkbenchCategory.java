@@ -15,8 +15,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import java.util.Arrays;
 
+import java.util.Arrays;
 
 public class WorkbenchCategory implements IRecipeCategory<WorkbenchRecipe> {
     private static final int COLUMNS = 5;

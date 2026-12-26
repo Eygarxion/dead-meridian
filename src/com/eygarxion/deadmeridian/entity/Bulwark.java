@@ -33,7 +33,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-
 public class Bulwark extends DeadMeridianZombie {
     public static final byte ACTION_NONE = 0;
     public static final byte ACTION_CHARGE = 1;

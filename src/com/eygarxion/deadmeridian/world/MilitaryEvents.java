@@ -36,15 +36,16 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-
 public final class MilitaryEvents {
     private static final TagKey<Structure> SAFE_ZONE = TagKey.create(Registries.STRUCTURE, DeadMeridian.id("safe_zone"));
-    private static final int[][] PROBES = {{0, 0}, {48, 0}, {-48, 0}, {0, 48}, {0, -48}, {96, 0}, {-96, 0}, {0, 96}, {0, -96}, {64, 64}, {-64, 64}, {64, -64}, {-64, -64}};
+    private static final int[][] PROBES = {{0, 0}, {48, 0}, {-48, 0}, {0, 48}, {0, -48}, {96, 0}, {-96, 0}, {0, 96}, {0, -96}, {64, 64}, {-64, 64},
+            {64, -64}, {-64, -64}};
     private static final int GATE_INSET = 7;
     private static final int CORNER_INSET = 13;
     private static final int POST_RADIUS = 9;
@@ -108,7 +109,8 @@ public final class MilitaryEvents {
                 }
                 for (StructureStart start : level.structureManager().startsForStructure(new ChunkPos(pos),
                         structure -> registry.wrapAsHolder(structure).is(SAFE_ZONE))) {
-                    BoundingBox box = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(piece -> piece.getBoundingBox()).toList()).orElse(start.getBoundingBox());
+                    BoundingBox box = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(piece -> piece.getBoundingBox()).toList())
+                            .orElse(start.getBoundingBox());
                     int offset = start.getStructure() instanceof FlatJigsawStructure flat ? flat.floorOffset() : 1;
                     BlockPos center = new BlockPos(box.getCenter().getX(), box.minY() + 2 - offset, box.getCenter().getZ());
                     if (!seen.add(center)) {
@@ -157,7 +159,8 @@ public final class MilitaryEvents {
         List<BlockPos> beds = civilians < civilianTarget ? beds(level, zone, inner) : List.of();
         int settled = civilians;
         for (int i = civilians; i < civilianTarget; i++) {
-            BlockPos spot = beds.isEmpty() ? null : spot(level, beds.get(random.nextInt(beds.size())).atY(zone.center.getY()), 2, random, zone.center.getY());
+            BlockPos spot = beds.isEmpty() ? null : spot(level, beds.get(random.nextInt(beds.size())).atY(zone.center.getY()), 2, random,
+                    zone.center.getY());
             if (spot == null) {
                 spot = spot(level, zone.center, inner, random, zone.center.getY());
             }
@@ -196,10 +199,10 @@ public final class MilitaryEvents {
         int y = zone.center.getY();
         int midX = box.getCenter().getX();
         int midZ = box.getCenter().getZ();
-        int[][] spots = {{midX, box.minZ() + GATE_INSET}, {midX, box.maxZ() - GATE_INSET}, {box.minX() + GATE_INSET, midZ}, {box.maxX() - GATE_INSET, midZ},
-                {box.minX() + CORNER_INSET, box.minZ() + CORNER_INSET}, {box.maxX() - CORNER_INSET, box.minZ() + CORNER_INSET},
-                {box.minX() + CORNER_INSET, box.maxZ() - CORNER_INSET}, {box.maxX() - CORNER_INSET, box.maxZ() - CORNER_INSET},
-                {midX - 6, midZ + 6}, {midX + 6, midZ - 6}};
+        int[][] spots = {{midX, box.minZ() + GATE_INSET}, {midX, box.maxZ() - GATE_INSET}, {box.minX() + GATE_INSET, midZ},
+                {box.maxX() - GATE_INSET, midZ}, {box.minX() + CORNER_INSET, box.minZ() + CORNER_INSET},
+                {box.maxX() - CORNER_INSET, box.minZ() + CORNER_INSET}, {box.minX() + CORNER_INSET, box.maxZ() - CORNER_INSET},
+                {box.maxX() - CORNER_INSET, box.maxZ() - CORNER_INSET}, {midX - 6, midZ + 6}, {midX + 6, midZ - 6}};
         List<Soldier> guards = level.getEntitiesOfClass(Soldier.class, AABB.of(box).inflate(STRAY), Soldier::guard);
         int spawned = 0;
         for (int i = 0; i < spots.length && guards.size() + spawned < target; i++) {
@@ -217,7 +220,8 @@ public final class MilitaryEvents {
         }
     }
 
-    private static boolean spawnSquad(ServerLevel level, BlockPos around, int spread, int size, int camo, BlockPos post, int postRadius, RandomSource random) {
+    private static boolean spawnSquad(ServerLevel level, BlockPos around, int spread, int size, int camo, BlockPos post, int postRadius,
+            RandomSource random) {
         BlockPos spot = spot(level, around, spread, random, post != null ? post.getY() : Integer.MAX_VALUE);
         if (spot == null) {
             return false;
@@ -303,7 +307,8 @@ public final class MilitaryEvents {
             return;
         }
         Holder<Biome> biome = level.getBiome(center.atY(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, center.getX(), center.getZ())));
-        int camo = level.isNight() ? Soldier.NIGHT : biome.is(Tags.Biomes.IS_DESERT) || biome.is(Tags.Biomes.IS_BADLANDS) || biome.is(Tags.Biomes.IS_SAVANNA) ? Soldier.DESERT : Soldier.FOREST;
+        int camo = level.isNight() ? Soldier.NIGHT : biome.is(Tags.Biomes.IS_DESERT) || biome.is(Tags.Biomes.IS_BADLANDS)
+                || biome.is(Tags.Biomes.IS_SAVANNA) ? Soldier.DESERT : Soldier.FOREST;
         spawnSquad(level, center, 4, 2 + random.nextInt(2), camo, null, 0, random);
     }
 

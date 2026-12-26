@@ -13,7 +13,6 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
-
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class RaidClient {
     private static final int SHAKE = 150;

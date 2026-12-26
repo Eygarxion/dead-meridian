@@ -9,7 +9,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record KitChoice(byte value) implements CustomPacketPayload {
     public static final Type<KitChoice> TYPE = new Type<>(DeadMeridian.id("kit_choice"));
     public static final StreamCodec<ByteBuf, KitChoice> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BYTE, KitChoice::value, KitChoice::new);

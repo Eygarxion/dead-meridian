@@ -11,10 +11,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class NoiseEvents {
     private static final Map<UUID, long[]> LAST = new HashMap<>();

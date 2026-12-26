@@ -45,6 +45,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -52,7 +53,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
-
 
 public final class Populations {
     public static final String CELL = "deadmeridian_cell";
@@ -176,7 +176,8 @@ public final class Populations {
         PopulationData.State state = new PopulationData.State();
         state.box = cell.box();
         List<Mob> legacy = level.getEntitiesOfClass(Mob.class, AABB.of(cell.box()).inflate(2),
-                m -> m.isAlive() && cellOf(m) == 0 && m.isPersistenceRequired() && (m.getType().is(ModTags.ZOMBIES) || m instanceof Bandit && !(m instanceof Soldier)) && !boss(m));
+                m -> m.isAlive() && cellOf(m) == 0 && m.isPersistenceRequired()
+                        && (m.getType().is(ModTags.ZOMBIES) || m instanceof Bandit && !(m instanceof Soldier)) && !boss(m));
         if (!legacy.isEmpty() && legacy.size() >= Math.max(1, (cell.zombies() + cell.bandits()) / 3)) {
             for (Mob mob : legacy) {
                 mob.getPersistentData().putLong(CELL, cell.key());
@@ -210,7 +211,8 @@ public final class Populations {
 
     private static void wake(ServerLevel level, Cell cell, PopulationData.State state) {
         long now = level.getGameTime();
-        boolean home = level.players().stream().anyMatch(p -> p.getRespawnPosition() != null && state.box.inflatedBy(8).isInside(p.getRespawnPosition()));
+        boolean home = level.players().stream().anyMatch(p -> p.getRespawnPosition() != null
+                && state.box.inflatedBy(8).isInside(p.getRespawnPosition()));
         if (state.cleared >= 0 && now - state.cleared >= cell.respawnDays() * 24000 && !home) {
             int count = (int) Math.round(state.base * cell.respawnShare());
             if (cell.fixed()) {
@@ -268,7 +270,8 @@ public final class Populations {
     private static Mob spawnFresh(ServerLevel level, Cell cell, CompoundTag tag, List<ServerPlayer> players) {
         EntityType<?> type = EntityType.byString(tag.getString("id")).orElse(EntityType.ZOMBIE);
         boolean bandit = type == ModEntities.BANDIT.get();
-        BlockPos fire = bandit && cell.camp() != null && level.isLoaded(cell.camp()) && level.getBlockState(cell.camp()).is(Blocks.CAMPFIRE) ? cell.camp() : null;
+        BlockPos fire = bandit && cell.camp() != null && level.isLoaded(cell.camp()) && level.getBlockState(cell.camp()).is(Blocks.CAMPFIRE)
+                ? cell.camp() : null;
         RandomSource random = level.getRandom();
         BlockPos spot = fire != null ? around(level, fire, players, random) : spot(level, cell, players, random);
         if (spot == null || !(type.create(level) instanceof Mob mob)) {
@@ -292,7 +295,8 @@ public final class Populations {
             mob.getPersistentData().putBoolean(FIXED, true);
         }
         if (mob instanceof Bandit recruit) {
-            List<Bandit> camp = level.getEntitiesOfClass(Bandit.class, AABB.of(cell.box()).inflate(STRAY), b -> b.isAlive() && cellOf(b) == cell.key());
+            List<Bandit> camp = level.getEntitiesOfClass(Bandit.class, AABB.of(cell.box()).inflate(STRAY),
+                    b -> b.isAlive() && cellOf(b) == cell.key());
             if (camp.isEmpty()) {
                 if (fire != null) {
                     recruit.pitchCamp(fire, 4800);
@@ -306,7 +310,8 @@ public final class Populations {
     }
 
     private static void store(ServerLevel level, long key, PopulationData.State state) {
-        List<Mob> mobs = level.getEntitiesOfClass(Mob.class, AABB.of(state.box).inflate(STRAY, 8, STRAY), m -> m.isAlive() && !m.isPassenger() && cellOf(m) == key);
+        List<Mob> mobs = level.getEntitiesOfClass(Mob.class, AABB.of(state.box).inflate(STRAY, 8, STRAY),
+                m -> m.isAlive() && !m.isPassenger() && cellOf(m) == key);
         for (Mob mob : mobs) {
             CompoundTag tag = new CompoundTag();
             if (mob.saveAsPassenger(tag)) {
@@ -317,7 +322,8 @@ public final class Populations {
         }
         int bandits = 0;
         for (Tag entry : state.pending) {
-            bandits += ((CompoundTag) entry).getString("id").equals(BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.BANDIT.get()).toString()) ? 1 : 0;
+            bandits += ((CompoundTag) entry).getString("id").equals(BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.BANDIT.get()).toString()) ? 1
+                    : 0;
         }
         int zombies = state.pending.size() - bandits;
         long now = level.getGameTime();
@@ -428,8 +434,9 @@ public final class Populations {
     }
 
     private static boolean standable(ServerLevel level, BlockPos pos) {
-        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
-                && level.getFluidState(pos).isEmpty() && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty() && level.getFluidState(pos).isEmpty()
+                && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
     private static boolean hidden(ServerLevel level, BlockPos pos, List<ServerPlayer> players) {
@@ -441,8 +448,8 @@ public final class Populations {
             if (d < min * min) {
                 return false;
             }
-            if (d < sight * sight && level.clip(new ClipContext(player.getEyePosition(), head, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player))
-                    .getType() == HitResult.Type.MISS) {
+            if (d < sight * sight && level.clip(new ClipContext(player.getEyePosition(), head, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE,
+                    player)).getType() == HitResult.Type.MISS) {
                 return false;
             }
         }
@@ -501,8 +508,8 @@ public final class Populations {
 
     private static Cell cell(StructureStart start, long key) {
         BoundingBox box = start.getBoundingBox();
-        PopulationProfile profile = start.getStructure() instanceof FlatJigsawStructure flat && flat.population().isPresent() ? flat.population().get()
-                : fallback(box);
+        PopulationProfile profile = start.getStructure() instanceof FlatJigsawStructure flat && flat.population().isPresent()
+                ? flat.population().get() : fallback(box);
         int zombies = (profile.min() + profile.max() + 1) / 2;
         int bandits = profile.banditsMax() <= 0 ? 0 : (profile.banditsMin() + profile.banditsMax() + 1) / 2;
         List<BoundingBox> parts = new ArrayList<>();

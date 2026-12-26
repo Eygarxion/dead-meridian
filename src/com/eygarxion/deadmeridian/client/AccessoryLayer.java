@@ -26,7 +26,6 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-
 public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     public static final ModelResourceLocation GOGGLES_UP = ModelResourceLocation.standalone(DeadMeridian.id("block/worn/night_vision_up"));
     public static final ModelResourceLocation GOGGLES_DOWN = ModelResourceLocation.standalone(DeadMeridian.id("block/worn/night_vision_down"));
@@ -48,7 +47,8 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         AccessorySlots slots = player.getData(ModAttachments.ACCESSORIES);
         ItemStack goggles = slots.find(ModItems.NIGHT_VISION_GOGGLES.get());
         if (!goggles.isEmpty() && player.getId() != AccessoryClient.hiddenHead) {
-            draw(pose, buffers, light, goggles, getParentModel().head, NightVisionGogglesItem.isDown(goggles) ? GOGGLES_DOWN : GOGGLES_UP, 0.0F, -4.0F, 0.0F);
+            draw(pose, buffers, light, goggles, getParentModel().head, NightVisionGogglesItem.isDown(goggles) ? GOGGLES_DOWN : GOGGLES_UP, 0.0F,
+                    -4.0F, 0.0F);
         }
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         ItemStack geiger = slots.find(ModItems.GEIGER_COUNTER.get());
@@ -68,7 +68,8 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             boolean slim = player.getSkin().model() == PlayerSkin.Model.SLIM;
             boolean bulky = chest.getItem() instanceof JuggernautArmorItem;
             float grow = bulky ? 1.2F : 1.0F;
-            draw(pose, buffers, light, guard, getParentModel().leftArm, GUARD, slim && !bulky ? 0.5F : 1.0F, 5.6F, 0.0F, slim && !bulky ? 0.84F : grow, grow);
+            draw(pose, buffers, light, guard, getParentModel().leftArm, GUARD, slim && !bulky ? 0.5F : 1.0F, 5.6F, 0.0F,
+                    slim && !bulky ? 0.84F : grow, grow);
         }
     }
 

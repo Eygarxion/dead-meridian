@@ -11,7 +11,6 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.PathfindingContext;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 
-
 public class GateNavigation extends GroundPathNavigation {
     public GateNavigation(Mob mob, Level level) {
         super(mob, level);

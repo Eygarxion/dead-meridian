@@ -4,8 +4,6 @@ import com.eygarxion.deadmeridian.client.render.Bend;
 import com.eygarxion.deadmeridian.client.rig.RigMesh;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import java.util.IdentityHashMap;
-import java.util.Map;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,6 +12,9 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.IdentityHashMap;
+import java.util.Map;
 
 public final class OutfitModel extends HumanoidModel<LivingEntity> {
     private final RigMesh mesh;

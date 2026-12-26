@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class StretcherBlock extends DecorBlock implements Usable {
     public StretcherBlock(Properties properties) {
         this(properties, new double[]{2, 0, 0, 14, 12.5, 16});
@@ -63,9 +62,11 @@ public class StretcherBlock extends DecorBlock implements Usable {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos,
+            BlockPos neighborPos) {
         if (direction == towardOther(state)) {
-            boolean paired = neighborState.is(this) && neighborState.getValue(BlockStateProperties.BED_PART) != state.getValue(BlockStateProperties.BED_PART);
+            boolean paired = neighborState.is(this)
+                    && neighborState.getValue(BlockStateProperties.BED_PART) != state.getValue(BlockStateProperties.BED_PART);
             return paired ? state : Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);

@@ -1,9 +1,10 @@
 package com.eygarxion.deadmeridian.client.rig;
 
 import com.google.common.collect.MapMaker;
-import java.util.Map;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.monster.Zombie;
+
+import java.util.Map;
 
 final class WalkerModel extends RigModel<Zombie> {
     private static final int VANILLA_DEATH = 20;

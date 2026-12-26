@@ -6,11 +6,11 @@ import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
+
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-
 
 public final class TurnedSkins {
     private static final UUID FALLBACK = new UUID(0L, 0L);

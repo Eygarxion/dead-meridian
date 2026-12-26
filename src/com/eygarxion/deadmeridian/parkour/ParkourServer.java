@@ -17,10 +17,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class ParkourServer {
     private static final Map<UUID, State> STATES = new HashMap<>();

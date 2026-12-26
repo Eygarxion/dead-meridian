@@ -11,7 +11,6 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record OpenAccessories() implements CustomPacketPayload {
     public static final OpenAccessories INSTANCE = new OpenAccessories();
     public static final Type<OpenAccessories> TYPE = new Type<>(DeadMeridian.id("open_accessories"));

@@ -11,7 +11,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 
-
 public class GateGoal extends Goal {
     private final PathfinderMob mob;
     private BlockPos gate;
@@ -30,7 +29,8 @@ public class GateGoal extends Goal {
         for (int i = path.getNextNodeIndex(); i < Math.min(path.getNextNodeIndex() + 2, path.getNodeCount()); i++) {
             Node node = path.getNode(i);
             BlockPos pos = node.asBlockPos();
-            if (mob.distanceToSqr(pos.getX() + 0.5, mob.getY(), pos.getZ() + 0.5) < 4.0 && GateNavigation.closedGate(mob.level().getBlockState(pos))) {
+            if (mob.distanceToSqr(pos.getX() + 0.5, mob.getY(), pos.getZ() + 0.5) < 4.0
+                    && GateNavigation.closedGate(mob.level().getBlockState(pos))) {
                 gate = pos;
                 return true;
             }

@@ -17,7 +17,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
-
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class SmokeView implements LayeredDraw.Layer {
     private static final float FOG_RED = 0.6F;
@@ -30,7 +29,8 @@ public final class SmokeView implements LayeredDraw.Layer {
             return 0.0F;
         }
         float best = minecraft.player != null && minecraft.player.hasEffect(ModEffects.SMOKE_BLIND) ? 0.85F : 0.0F;
-        for (SmokeGrenade smoke : minecraft.level.getEntitiesOfClass(SmokeGrenade.class, new AABB(point, point).inflate(SmokeGrenade.MAX_RADIUS + 2.0))) {
+        for (SmokeGrenade smoke : minecraft.level.getEntitiesOfClass(SmokeGrenade.class,
+                new AABB(point, point).inflate(SmokeGrenade.MAX_RADIUS + 2.0))) {
             best = Math.max(best, smoke.densityAt(point, partialTick));
         }
         return best;

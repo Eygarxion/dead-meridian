@@ -25,6 +25,7 @@ import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.slf4j.Logger;
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
@@ -39,7 +40,6 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.IntStream;
-
 
 public final class CityPlans {
     public static final ResourceKey<StructureSet> SET = ResourceKey.create(Registries.STRUCTURE_SET, DeadMeridian.id("cities"));
@@ -69,8 +69,8 @@ public final class CityPlans {
         PENDING.clear();
     }
 
-    public static CityPlan ready(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights, HolderSet<Biome> biomes,
-                                 RegistryAccess registries) {
+    public static CityPlan ready(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights,
+            HolderSet<Biome> biomes, RegistryAccess registries) {
         long key = CityPlan.mix(seed, center.x, 0, center.z);
         CityPlan plan = CACHE.get(key);
         if (plan == null && PENDING.add(key)) {
@@ -195,8 +195,8 @@ public final class CityPlans {
         }
     }
 
-    public static CityPlan get(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights, HolderSet<Biome> biomes,
-                               RegistryAccess registries) {
+    public static CityPlan get(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights,
+            HolderSet<Biome> biomes, RegistryAccess registries) {
         long key = CityPlan.mix(seed, center.x, 0, center.z);
         CityPlan plan = CACHE.get(key);
         if (plan != null) {
@@ -245,8 +245,8 @@ public final class CityPlans {
         CACHE.remove(key);
     }
 
-    private static CityPlan compute(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights, HolderSet<Biome> biomes,
-                                    RegistryAccess registries) {
+    private static CityPlan compute(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights,
+            HolderSet<Biome> biomes, RegistryAccess registries) {
         if (!likely(seed, center)) {
             return CityPlan.invalid();
         }
@@ -254,18 +254,20 @@ public final class CityPlans {
         if (professor != null) {
             int reach = CityPlan.DISTRICT * 16 * CityPlan.DISTRICT_REACH + CityPlan.DISTRICT * 8 + PROFESSOR_GAP;
             int half = professor.profile().extent() + professor.slack();
-            if (Math.abs(professor.x() - center.getMiddleBlockX()) < reach + half && Math.abs(professor.z() - center.getMiddleBlockZ()) < reach + half) {
+            if (Math.abs(professor.x() - center.getMiddleBlockX()) < reach + half
+                    && Math.abs(professor.z() - center.getMiddleBlockZ()) < reach + half) {
                 return CityPlan.invalid();
             }
         }
         Sampler terrain = new Sampler(seed, center, generator, random, heights);
         boolean lenient = forced(seed, center);
-        Holder<Biome> guess = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(center.getMiddleBlockX()), QuartPos.fromBlock(generator.getSeaLevel() + 4),
-                QuartPos.fromBlock(center.getMiddleBlockZ()), random.sampler());
+        Holder<Biome> guess = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(center.getMiddleBlockX()),
+                QuartPos.fromBlock(generator.getSeaLevel() + 4), QuartPos.fromBlock(center.getMiddleBlockZ()), random.sampler());
         if (!lenient && !biomes.contains(guess)) {
             return CityPlan.invalid();
         }
-        CityPlan plan = CityPlan.create(seed, center.getMiddleBlockX(), center.getMiddleBlockZ(), terrain, generator.getSeaLevel(), lenient, hard(seed, center));
+        CityPlan plan = CityPlan.create(seed, center.getMiddleBlockX(), center.getMiddleBlockZ(), terrain, generator.getSeaLevel(), lenient,
+                hard(seed, center));
         terrain.store();
         if (!plan.valid) {
             return plan;
@@ -283,7 +285,8 @@ public final class CityPlans {
         return claimed(generator, registries, random, seed, heights, pos.x, pos.z);
     }
 
-    public static boolean intrudes(RegistryAccess registries, ChunkGenerator generator, RandomState random, long seed, LevelHeightAccessor heights, BoundingBox box) {
+    public static boolean intrudes(RegistryAccess registries, ChunkGenerator generator, RandomState random, long seed, LevelHeightAccessor heights,
+            BoundingBox box) {
         for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
             for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
                 if (claimed(generator, registries, random, seed, heights, cx, cz)) {
@@ -294,7 +297,8 @@ public final class CityPlans {
         return false;
     }
 
-    private static boolean claimed(ChunkGenerator generator, RegistryAccess registries, RandomState random, long seed, LevelHeightAccessor heights, int x, int z) {
+    private static boolean claimed(ChunkGenerator generator, RegistryAccess registries, RandomState random, long seed, LevelHeightAccessor heights,
+            int x, int z) {
         StructureSet set = registries.registryOrThrow(Registries.STRUCTURE_SET).get(SET);
         Structure city = registries.registryOrThrow(Registries.STRUCTURE).get(CITY);
         if (set == null || city == null || !(set.placement() instanceof CityPlacement placement)) {

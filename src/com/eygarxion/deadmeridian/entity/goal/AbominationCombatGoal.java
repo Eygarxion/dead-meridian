@@ -20,10 +20,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Set;
-
 
 public class AbominationCombatGoal extends Goal {
     private static final int SLAM_TICKS = 18;
@@ -341,7 +341,8 @@ public class AbominationCombatGoal extends Goal {
         if (brute.level() instanceof ServerLevel level) {
             BlockState ground = level.getBlockState(BlockPos.containing(ringCenter).below());
             if (!ground.isAir()) {
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), ringCenter.x, ringCenter.y + 0.2, ringCenter.z, 80, 1.0, 0.3, 1.0, 0.3);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), ringCenter.x, ringCenter.y + 0.2, ringCenter.z, 80, 1.0,
+                        0.3, 1.0, 0.3);
             }
             level.sendParticles(ParticleTypes.EXPLOSION, ringCenter.x, ringCenter.y + 0.5, ringCenter.z, 2, 0.4, 0.2, 0.4, 0.0);
         }
@@ -376,7 +377,8 @@ public class AbominationCombatGoal extends Goal {
             }
         }
         AABB band = new AABB(ringCenter, ringCenter).inflate(ringRadius + 1.0, 2.5, ringRadius + 1.0);
-        for (LivingEntity victim : brute.level().getEntitiesOfClass(LivingEntity.class, band, e -> e != brute && e.isAlive() && !ringHits.contains(e.getId()))) {
+        for (LivingEntity victim : brute.level().getEntitiesOfClass(LivingEntity.class, band,
+                e -> e != brute && e.isAlive() && !ringHits.contains(e.getId()))) {
             double distance = Math.sqrt(victim.distanceToSqr(ringCenter.x, victim.getY(), ringCenter.z));
             if (Math.abs(distance - ringRadius) > 0.8 || Math.abs(victim.getY() - ringCenter.y) > 2.0) {
                 continue;

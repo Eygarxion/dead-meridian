@@ -11,7 +11,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record TurretFire(float yaw, float pitch) implements CustomPacketPayload {
     public static final Type<TurretFire> TYPE = new Type<>(DeadMeridian.id("turret_fire"));
     public static final StreamCodec<ByteBuf, TurretFire> STREAM_CODEC = StreamCodec.composite(

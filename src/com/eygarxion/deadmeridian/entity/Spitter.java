@@ -18,7 +18,6 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-
 public class Spitter extends DeadMeridianZombie {
     public static final byte STATE_IDLE = 0;
     public static final byte STATE_CHARGE = 1;

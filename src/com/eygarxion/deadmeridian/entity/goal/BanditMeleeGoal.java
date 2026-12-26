@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.entity.goal;
 import com.eygarxion.deadmeridian.entity.Bandit;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 
-
 public class BanditMeleeGoal extends MeleeAttackGoal {
     private final Bandit bandit;
 

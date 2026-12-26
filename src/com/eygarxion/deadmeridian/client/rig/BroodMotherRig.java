@@ -54,7 +54,8 @@ public final class BroodMotherRig extends Biped {
         }
         pose.turn(sacs, bounce * 0.4F - ahead * 0.15F + quake * 0.7F, 0.0F, -slow * 0.35F + quake);
         float breath = 0.012F * sin(time * 1.8F);
-        pose.scale(belly, 1.0F + breath + swell * 0.07F - spent * 0.05F, 1.0F + breath - bounce * 0.006F, 1.0F + breath + swell * 0.09F - spent * 0.06F);
+        pose.scale(belly, 1.0F + breath + swell * 0.07F - spent * 0.05F, 1.0F + breath - bounce * 0.006F,
+                1.0F + breath + swell * 0.09F - spent * 0.06F);
         pose.turn(belly, bounce * 0.6F, 0.0F, -side * 0.6F + quake * 1.4F);
         pose.shift(belly, 0.0F, bounce * 0.08F, 0.0F);
         float step = cos(TURN * motion.phase(partial)) * going;
@@ -71,6 +72,7 @@ public final class BroodMotherRig extends Biped {
     @Override
     public float glow(Motion motion, Cue cue, float partial, float time) {
         float labour = motion.weight("birth", partial) * Ease.window(motion.time("birth", partial), 0.0F, 15.0F, 17.0F, 20.0F);
-        return (0.88F + 0.12F * sin(time * 1.9F) + 0.7F * labour) * (1.0F - 0.85F * motion.weight("death", partial) * Ease.ramp(motion.time("death", partial), 14.0F, 40.0F));
+        return (0.88F + 0.12F * sin(time * 1.9F) + 0.7F * labour) * (1.0F - 0.85F * motion.weight("death", partial)
+                * Ease.ramp(motion.time("death", partial), 14.0F, 40.0F));
     }
 }

@@ -4,12 +4,12 @@ import com.eygarxion.deadmeridian.compat.FtbTeams;
 import com.eygarxion.deadmeridian.world.GameProfile;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-
 
 public final class StoryTeams {
     private static final boolean FTB = ModList.get().isLoaded("ftbteams");

@@ -8,8 +8,6 @@ import com.eygarxion.deadmeridian.entity.Snare;
 import com.eygarxion.deadmeridian.finisher.FinisherClips;
 import com.eygarxion.deadmeridian.network.FinisherStart;
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -36,6 +34,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class FinisherStage {
     private static final int REACH = 6;
@@ -210,7 +211,8 @@ public final class FinisherStage {
 
     public static Show start(FinisherStart start) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || !(level.getEntity(start.player()) instanceof LivingEntity performer) || !(level.getEntity(start.target()) instanceof LivingEntity victim)) {
+        if (level == null || !(level.getEntity(start.player()) instanceof LivingEntity performer)
+                || !(level.getEntity(start.target()) instanceof LivingEntity victim)) {
             return null;
         }
         SHOWS.removeIf(show -> show.performer == start.player() && show.clip.length <= show.performance.ticks() || show.victim == start.target());

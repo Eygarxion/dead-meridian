@@ -19,10 +19,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
-
 
 public final class AttachRegistry {
     private static final String ID = Combat.MOD_ID;
@@ -41,9 +41,10 @@ public final class AttachRegistry {
     public static final DeferredHolder<MobEffect, MobEffect> TOXIN = EFFECTS.register("toxin",
             () -> new DamageEffect(0x5E8A1E, 25, 1.0F));
     public static final DeferredHolder<MobEffect, MobEffect> STUN = EFFECTS.register("stun",
-            () -> new StunEffect()
-                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, ResourceLocation.fromNamespaceAndPath(ID, "stun_speed"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-                    .addAttributeModifier(Attributes.ATTACK_DAMAGE, ResourceLocation.fromNamespaceAndPath(ID, "stun_damage"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            () -> new StunEffect().addAttributeModifier(Attributes.MOVEMENT_SPEED, ResourceLocation.fromNamespaceAndPath(ID, "stun_speed"), -1.0,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.ATTACK_DAMAGE, ResourceLocation.fromNamespaceAndPath(ID, "stun_damage"), -1.0,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     static {
         for (Attachment attachment : Attachment.values()) {
@@ -51,7 +52,6 @@ public final class AttachRegistry {
                     new Item.Properties().stacksTo(16).rarity(attachment.effect() ? Rarity.UNCOMMON : Rarity.COMMON))));
         }
     }
-
 
     private AttachRegistry() {
     }

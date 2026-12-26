@@ -22,9 +22,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.EnumSet;
 import java.util.Set;
-
 
 public final class BanditGuns {
     private static final String[][] TIERS = {
@@ -288,7 +288,8 @@ public final class BanditGuns {
             double dz = aim.z - eye.z;
             float spread = ((bandit.getPose() == Pose.CROUCHING ? 1.6F : 2.4F) + (float) distance * 0.16F) * gunner.spread();
             float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F + (float) bandit.getRandom().nextGaussian() * spread;
-            float pitch = (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG) + (float) bandit.getRandom().nextGaussian() * spread * 0.6F;
+            float pitch = (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG) + (float) bandit.getRandom()
+                    .nextGaussian() * spread * 0.6F;
             IGunOperator operator = IGunOperator.fromLivingEntity(bandit);
             ShootResult result = operator.shoot(() -> pitch, () -> yaw);
             if (result == ShootResult.SUCCESS) {

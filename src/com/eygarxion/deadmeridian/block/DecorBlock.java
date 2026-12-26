@@ -13,8 +13,8 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import java.util.Map;
 
+import java.util.Map;
 
 public class DecorBlock extends HorizontalDirectionalBlock {
     private final MapCodec<DecorBlock> codec = MapCodec.unit(this);

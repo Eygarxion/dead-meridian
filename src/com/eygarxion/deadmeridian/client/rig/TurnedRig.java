@@ -61,7 +61,8 @@ public final class TurnedRig extends Biped {
         for (int s = 0; s < 2; s++) {
             float beat = time * 4.2F + s * 2.3F;
             float claw = sin(beat) + 0.5F * sin(beat * 1.9F);
-            pose.turn(arm[s], (-80.0F - s * 9.0F + 4.0F * claw + 5.0F * sin(TURN * step + s * 3.0F)) * by, -SIDES[s] * (9.0F - 3.0F * claw) * by, SIDES[s] * 5.0F * by);
+            pose.turn(arm[s], (-80.0F - s * 9.0F + 4.0F * claw + 5.0F * sin(TURN * step + s * 3.0F)) * by, -SIDES[s] * (9.0F - 3.0F * claw) * by,
+                    SIDES[s] * 5.0F * by);
             pose.turn(fore[s], (-2.0F - 7.0F * claw + s * 6.0F) * by, 0.0F, 0.0F);
             pose.turn(hand[s], (-6.0F + 16.0F * sin(beat * 1.3F + 1.0F)) * by, 0.0F, SIDES[s] * 6.0F * claw * by);
             pose.turn(clav[s], 0.0F, -SIDES[s] * 9.0F * by, 0.0F);

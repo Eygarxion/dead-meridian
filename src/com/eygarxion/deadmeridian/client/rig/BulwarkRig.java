@@ -1,7 +1,8 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Map;
 import org.joml.Quaternionf;
+
+import java.util.Map;
 
 public final class BulwarkRig extends Biped {
     private static final int GUARD = 0;
@@ -81,9 +82,11 @@ public final class BulwarkRig extends Biped {
         if (shut <= 0.0F) {
             return;
         }
-        arms[RIGHT].solve(pose, 7.0F + grip.stepX, 37.0F + grip.stepY + pose.world(hips).m31() - 28.0F, -21.0F + grip.stepZ, turn.rotationY(0.5F), shut);
+        arms[RIGHT].solve(pose, 7.0F + grip.stepX, 37.0F + grip.stepY + pose.world(hips).m31() - 28.0F, -21.0F + grip.stepZ, turn.rotationY(0.5F),
+                shut);
         float step = cos(TURN * motion.phase(partial)) * motion.going(partial);
         pose.place(shield);
-        pose.face(shield, turn.rotationY((float) Math.toRadians(82.0F + 4.0F * step)).rotateZ((float) Math.toRadians(-5.0F - pose.footPitch(shield))), shut);
+        pose.face(shield,
+                turn.rotationY((float) Math.toRadians(82.0F + 4.0F * step)).rotateZ((float) Math.toRadians(-5.0F - pose.footPitch(shield))), shut);
     }
 }

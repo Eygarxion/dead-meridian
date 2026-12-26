@@ -5,8 +5,8 @@ import com.eygarxion.deadmeridian.world.Threat;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class FollowBloodGoal extends Goal {
     private static final double SCENT_RANGE = 12.0;

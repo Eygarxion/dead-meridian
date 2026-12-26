@@ -17,11 +17,12 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class AccessoryControls {
-    public static final KeyMapping GOGGLES = new KeyMapping("key.deadmeridian.goggles", InputConstants.Type.KEYSYM, InputConstants.KEY_N, "key.categories.deadmeridian");
-    public static final KeyMapping OPEN = new KeyMapping("key.deadmeridian.accessories", InputConstants.Type.KEYSYM, InputConstants.KEY_J, "key.categories.deadmeridian");
+    public static final KeyMapping GOGGLES = new KeyMapping("key.deadmeridian.goggles", InputConstants.Type.KEYSYM, InputConstants.KEY_N,
+            "key.categories.deadmeridian");
+    public static final KeyMapping OPEN = new KeyMapping("key.deadmeridian.accessories", InputConstants.Type.KEYSYM, InputConstants.KEY_J,
+            "key.categories.deadmeridian");
     static final WidgetSprites SPRITES = new WidgetSprites(DeadMeridian.id("accessories_button"), DeadMeridian.id("accessories_button_highlighted"));
     private static ImageButton button;
 
@@ -31,7 +32,8 @@ public final class AccessoryControls {
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {
         if (event.getScreen() instanceof InventoryScreen screen) {
-            button = new ImageButton(screen.getGuiLeft() + 63, screen.getGuiTop() + 9, 11, 11, SPRITES, b -> PacketDistributor.sendToServer(OpenAccessories.INSTANCE));
+            button = new ImageButton(screen.getGuiLeft() + 63, screen.getGuiTop() + 9, 11, 11, SPRITES,
+                    b -> PacketDistributor.sendToServer(OpenAccessories.INSTANCE));
             button.setTooltip(Tooltip.create(Component.translatable("container.deadmeridian.accessories")));
             event.addListener(button);
         }

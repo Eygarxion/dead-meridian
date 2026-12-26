@@ -8,9 +8,9 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
+
 import java.util.List;
 import java.util.Map;
-
 
 public final class CityPainter {
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
@@ -40,16 +40,17 @@ public final class CityPainter {
     private static final BlockState[] RUBBLE = {Blocks.COBBLESTONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(), CONCRETE,
             Blocks.GRAVEL.defaultBlockState(), DECK, Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState()};
     private static final String[] CORPSES = {"corpse_bitten", "corpse_legless", "corpse_torso", "corpse_skeleton", "body_bag", "corpse_rubble"};
-    private static final Map<String, int[]> VEHICLES = Map.ofEntries(
-            Map.entry("sedan_crashed", new int[]{2, 3}), Map.entry("sedan_burnt", new int[]{2, 3}), Map.entry("sedan_blue", new int[]{2, 3}),
-            Map.entry("taxi", new int[]{2, 3}), Map.entry("police_car", new int[]{2, 3}), Map.entry("hatchback_stripped", new int[]{2, 3}),
-            Map.entry("hatchback_overgrown", new int[]{2, 3}), Map.entry("suv_black", new int[]{2, 4}), Map.entry("suv_black_burnt", new int[]{2, 4}),
-            Map.entry("offroad_flipped", new int[]{2, 4}), Map.entry("ambulance", new int[]{2, 5}), Map.entry("truck_cab", new int[]{3, 4}),
-            Map.entry("city_bus", new int[]{3, 10}), Map.entry("city_bus_wrecked", new int[]{3, 10}), Map.entry("school_bus_burnt", new int[]{3, 10}));
-    private static final String[] TOWN_CARS = {"sedan_crashed", "sedan_burnt", "sedan_blue", "taxi", "taxi", "police_car", "suv_black", "suv_black_burnt",
-            "hatchback_stripped", "offroad_flipped", "ambulance", "truck_cab", "sedan_crashed", "sedan_burnt"};
-    private static final String[] SUBURB_CARS = {"hatchback_overgrown", "hatchback_stripped", "sedan_blue", "sedan_burnt", "suv_black", "offroad_flipped",
-            "sedan_crashed", "hatchback_overgrown"};
+    private static final Map<String, int[]> VEHICLES = Map.ofEntries(Map.entry("sedan_crashed", new int[]{2, 3}),
+            Map.entry("sedan_burnt", new int[]{2, 3}), Map.entry("sedan_blue", new int[]{2, 3}), Map.entry("taxi", new int[]{2, 3}),
+            Map.entry("police_car", new int[]{2, 3}), Map.entry("hatchback_stripped", new int[]{2, 3}),
+            Map.entry("hatchback_overgrown", new int[]{2, 3}), Map.entry("suv_black", new int[]{2, 4}),
+            Map.entry("suv_black_burnt", new int[]{2, 4}), Map.entry("offroad_flipped", new int[]{2, 4}), Map.entry("ambulance", new int[]{2, 5}),
+            Map.entry("truck_cab", new int[]{3, 4}), Map.entry("city_bus", new int[]{3, 10}), Map.entry("city_bus_wrecked", new int[]{3, 10}),
+            Map.entry("school_bus_burnt", new int[]{3, 10}));
+    private static final String[] TOWN_CARS = {"sedan_crashed", "sedan_burnt", "sedan_blue", "taxi", "taxi", "police_car", "suv_black",
+            "suv_black_burnt", "hatchback_stripped", "offroad_flipped", "ambulance", "truck_cab", "sedan_crashed", "sedan_burnt"};
+    private static final String[] SUBURB_CARS = {"hatchback_overgrown", "hatchback_stripped", "sedan_blue", "sedan_burnt", "suv_black",
+            "offroad_flipped", "sedan_crashed", "hatchback_overgrown"};
     private static final String[] BUSES = {"city_bus", "city_bus_wrecked", "school_bus_burnt"};
 
     private CityPainter() {
@@ -487,7 +488,8 @@ public final class CityPainter {
                 if (span.collapsed() && v + 4 >= gapStart - 1 && v <= gapEnd + 1) {
                     continue;
                 }
-                String id = CityPlan.random(k, 8, n, 0) < 0.1 ? "city_bus_wrecked" : TOWN_CARS[(int) (CityPlan.random(k, 9, n, 0) * TOWN_CARS.length)];
+                String id = CityPlan.random(k, 8, n, 0) < 0.1 ? "city_bus_wrecked"
+                        : TOWN_CARS[(int) (CityPlan.random(k, 9, n, 0) * TOWN_CARS.length)];
                 int[] size = VEHICLES.get(id);
                 if (v + size[1] > length - 1) {
                     continue;

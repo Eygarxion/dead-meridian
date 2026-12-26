@@ -2,8 +2,8 @@ package com.eygarxion.deadmeridian.registry;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.attach.AttachRegistry;
-import com.eygarxion.deadmeridian.item.AccessoryItem;
 import com.eygarxion.deadmeridian.fuel.FuelCanItem;
+import com.eygarxion.deadmeridian.item.AccessoryItem;
 import com.eygarxion.deadmeridian.item.AircraftItem;
 import com.eygarxion.deadmeridian.item.AntidoteItem;
 import com.eygarxion.deadmeridian.item.BiteGuardItem;
@@ -21,14 +21,9 @@ import com.eygarxion.deadmeridian.story.SerumItem;
 import com.eygarxion.deadmeridian.story.Story;
 import com.eygarxion.deadmeridian.world.RadiationEvents;
 import com.eygarxion.deadmeridian.world.StatusConfig;
-import net.minecraft.resources.ResourceLocation;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -47,6 +42,11 @@ import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 
 public final class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, DeadMeridian.MOD_ID);
@@ -70,59 +70,76 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> BANDIT_EGG = egg("bandit", ModEntities.BANDIT, 0x2E2B28, 0xA8322C);
     public static final DeferredHolder<Item, Item> SURVIVOR_EGG = egg("survivor", ModEntities.SURVIVOR, 0x7A2A2C, 0xE0B48C);
     public static final DeferredHolder<Item, Item> SOLDIER_EGG = egg("soldier", ModEntities.SOLDIER, 0x4B5233, 0x1E2116);
-    public static final DeferredHolder<Item, Item> SULFURIC_ACID = ITEMS.register("sulfuric_acid", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> SULFURIC_ACID = ITEMS.register("sulfuric_acid",
+            () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredHolder<Item, Item> ARAMID_POLYMER = ITEMS.register("aramid_polymer", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> KEVLAR_FIBER = ITEMS.register("kevlar_fiber", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> KEVLAR_FABRIC = ITEMS.register("kevlar_fabric", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> BALLISTIC_PLATE = ITEMS.register("ballistic_plate", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> BALLISTIC_PLATE = ITEMS.register("ballistic_plate",
+            () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredHolder<Item, Item> HMG_BELT = ITEMS.register("hmg_belt", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredHolder<Item, Item> AA_SHELL = ITEMS.register("aa_shell", () -> new Item(new Item.Properties().stacksTo(32)));
-    public static final DeferredHolder<Item, Item> SECOND_CHANCE = ITEMS.register("second_chance", () -> new SecondChanceItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
-    public static final DeferredHolder<Item, Item> ENGAGEMENT_RING = ITEMS.register("engagement_ring", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-    public static final DeferredHolder<Item, Item> GEIGER_COUNTER = ITEMS.register("geiger_counter", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> NIGHT_VISION_GOGGLES = ITEMS.register("night_vision_goggles", () -> new NightVisionGogglesItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> MOTION_SENSOR = ITEMS.register("motion_sensor", () -> new MotionSensorItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> MILITARY_RADIO = ITEMS.register("military_radio", () -> new AccessoryItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> BITE_GUARD = ITEMS.register("bite_guard", () -> new BiteGuardItem(new Item.Properties().durability(150)));
+    public static final DeferredHolder<Item, Item> SECOND_CHANCE = ITEMS.register("second_chance",
+            () -> new SecondChanceItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredHolder<Item, Item> ENGAGEMENT_RING = ITEMS.register("engagement_ring",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> GEIGER_COUNTER = ITEMS.register("geiger_counter",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> NIGHT_VISION_GOGGLES = ITEMS.register("night_vision_goggles",
+            () -> new NightVisionGogglesItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> MOTION_SENSOR = ITEMS.register("motion_sensor",
+            () -> new MotionSensorItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> MILITARY_RADIO = ITEMS.register("military_radio",
+            () -> new AccessoryItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> BITE_GUARD = ITEMS.register("bite_guard",
+            () -> new BiteGuardItem(new Item.Properties().durability(150)));
     public static final DeferredHolder<Item, Item> KEYCARD = ITEMS.register("keycard", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> ANTIDOTE = ITEMS.register("antidote", () -> new AntidoteItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
-    public static final DeferredHolder<Item, Item> GASOLINE_CAN = ITEMS.register("gasoline_can", () -> new FuelCanItem(new Item.Properties().stacksTo(4), true));
-    public static final DeferredHolder<Item, Item> EMPTY_GASOLINE_CAN = ITEMS.register("empty_gasoline_can", () -> new FuelCanItem(new Item.Properties().stacksTo(16), false));
+    public static final DeferredHolder<Item, Item> ANTIDOTE = ITEMS.register("antidote",
+            () -> new AntidoteItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
+    public static final DeferredHolder<Item, Item> GASOLINE_CAN = ITEMS.register("gasoline_can",
+            () -> new FuelCanItem(new Item.Properties().stacksTo(4), true));
+    public static final DeferredHolder<Item, Item> EMPTY_GASOLINE_CAN = ITEMS.register("empty_gasoline_can",
+            () -> new FuelCanItem(new Item.Properties().stacksTo(16), false));
     public static final DeferredHolder<Item, Item> SCRAP_ROTOR = ITEMS.register("scrap_rotor", () -> new Item(new Item.Properties().stacksTo(16)));
-    public static final DeferredHolder<Item, Item> GYROCOPTER = ITEMS.register("gyrocopter", () -> new AircraftItem(ModEntities.GYROCOPTER, new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> HUEY = ITEMS.register("huey", () -> new AircraftItem(ModEntities.HUEY, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-    public static final DeferredHolder<Item, Item> MOTORCYCLE = ITEMS.register("motorcycle", () -> new MotorcycleItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> CAN_OPENER = ITEMS.register("can_opener", () -> new CanOpenerItem(new Item.Properties().durability(94)));
-    public static final DeferredHolder<Item, Item> BANDAGE = ITEMS.register("bandage", () -> new SupplyItem(new Item.Properties().stacksTo(16), 32, UseAnim.NONE,
-            SoundEvents.WOOL_PLACE, entity -> {
+    public static final DeferredHolder<Item, Item> GYROCOPTER = ITEMS.register("gyrocopter",
+            () -> new AircraftItem(ModEntities.GYROCOPTER, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> HUEY = ITEMS.register("huey",
+            () -> new AircraftItem(ModEntities.HUEY, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> MOTORCYCLE = ITEMS.register("motorcycle",
+            () -> new MotorcycleItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CAN_OPENER = ITEMS.register("can_opener",
+            () -> new CanOpenerItem(new Item.Properties().durability(94)));
+    public static final DeferredHolder<Item, Item> BANDAGE = ITEMS.register("bandage",
+            () -> new SupplyItem(new Item.Properties().stacksTo(16), 32, UseAnim.NONE, SoundEvents.WOOL_PLACE, entity -> {
                 entity.heal(3.0F);
                 entity.removeEffect(ModEffects.BLEEDING);
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
             }));
-    public static final DeferredHolder<Item, Item> FIRST_AID_KIT = ITEMS.register("first_aid_kit", () -> new SupplyItem(new Item.Properties().stacksTo(4).rarity(Rarity.UNCOMMON), 60, UseAnim.NONE,
-            SoundEvents.ARMOR_EQUIP_LEATHER.value(), entity -> {
+    public static final DeferredHolder<Item, Item> FIRST_AID_KIT = ITEMS.register("first_aid_kit",
+            () -> new SupplyItem(new Item.Properties().stacksTo(4).rarity(Rarity.UNCOMMON), 60, UseAnim.NONE,
+                    SoundEvents.ARMOR_EQUIP_LEATHER.value(), entity -> {
                 entity.heal(StatusConfig.FIRST_AID_HEAL.get().floatValue());
                 entity.removeEffect(ModEffects.BLEEDING);
                 entity.removeEffect(MobEffects.POISON);
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1));
             }));
-    public static final DeferredHolder<Item, Item> PAINKILLERS = ITEMS.register("painkillers", () -> new SupplyItem(new Item.Properties().stacksTo(8), 24, UseAnim.EAT,
-            SoundEvents.GENERIC_EAT, entity -> {
+    public static final DeferredHolder<Item, Item> PAINKILLERS = ITEMS.register("painkillers",
+            () -> new SupplyItem(new Item.Properties().stacksTo(8), 24, UseAnim.EAT, SoundEvents.GENERIC_EAT, entity -> {
                 int ticks = StatusConfig.PAINKILLER_SECONDS.get() * 20;
                 entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                 entity.removeEffect(MobEffects.CONFUSION);
                 entity.addEffect(new MobEffectInstance(ModEffects.PAINKILLER, ticks, 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, ticks, 0));
             }));
-    public static final DeferredHolder<Item, Item> ENERGY_DRINK = ITEMS.register("energy_drink", () -> new SupplyItem(new Item.Properties().stacksTo(16), 32, UseAnim.DRINK,
-            SoundEvents.GENERIC_DRINK, entity -> {
+    public static final DeferredHolder<Item, Item> ENERGY_DRINK = ITEMS.register("energy_drink",
+            () -> new SupplyItem(new Item.Properties().stacksTo(16), 32, UseAnim.DRINK, SoundEvents.GENERIC_DRINK, entity -> {
                 entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, StatusConfig.ENERGY_SECONDS.get() * 20, 0));
                 if (entity instanceof Player player) {
                     player.getFoodData().eat(1, 0.2F);
                 }
             }));
-    public static final DeferredHolder<Item, Item> IODINE_PILLS = ITEMS.register("iodine_pills", () -> new SupplyItem(new Item.Properties().stacksTo(8), 24, UseAnim.EAT,
-            SoundEvents.GENERIC_EAT, entity -> {
+    public static final DeferredHolder<Item, Item> IODINE_PILLS = ITEMS.register("iodine_pills",
+            () -> new SupplyItem(new Item.Properties().stacksTo(8), 24, UseAnim.EAT, SoundEvents.GENERIC_EAT, entity -> {
                 if (entity instanceof ServerPlayer player) {
                     RadiationEvents.treat(player);
                 }
@@ -168,7 +185,8 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, Item> PROFESSOR_SPAWN_EGG = egg("professor", ModEntities.PROFESSOR, 0xE8E6DE, 0x6A6E74);
 
-    public static final DeferredHolder<Item, Item> CAMERA_LINKER = ITEMS.register("camera_linker", () -> new CameraLinkerItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CAMERA_LINKER = ITEMS.register("camera_linker",
+            () -> new CameraLinkerItem(new Item.Properties().stacksTo(1)));
 
     private static final List<Supplier<? extends Block>> FUNCTIONAL = List.of(
             ModBlocks.HMG_TURRET, ModBlocks.AA_GUN, ModBlocks.MILITARY_WORKBENCH);

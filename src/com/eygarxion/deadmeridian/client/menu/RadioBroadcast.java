@@ -1,11 +1,11 @@
 package com.eygarxion.deadmeridian.client.menu;
 
+import com.eygarxion.deadmeridian.DeadMeridian;
+import com.eygarxion.deadmeridian.client.Voices;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.eygarxion.deadmeridian.DeadMeridian;
-import com.eygarxion.deadmeridian.client.Voices;
 import com.mojang.logging.LogUtils;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -20,12 +20,12 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.slf4j.Logger;
+
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 
 public final class RadioBroadcast {
     private static final int FIRST_DELAY = 140;

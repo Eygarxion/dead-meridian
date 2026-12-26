@@ -20,10 +20,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class Threat {
     private static final double NEAR = 128.0;
@@ -92,7 +92,8 @@ public final class Threat {
     }
 
     public static double obstacle(LivingEntity mob) {
-        return enabled() ? blend(ProgressionConfig.OBSTACLE_EARLY.get(), ProgressionConfig.OBSTACLE_LATE.get(), near(mob.level(), mob.position())) : 1.0;
+        return enabled() ? blend(ProgressionConfig.OBSTACLE_EARLY.get(), ProgressionConfig.OBSTACLE_LATE.get(), near(mob.level(), mob.position()))
+                : 1.0;
     }
 
     public static double wire(LivingEntity mob) {

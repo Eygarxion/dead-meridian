@@ -3,14 +3,16 @@ package com.eygarxion.deadmeridian.client.rig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 public final class Performance {
-    private static final String[] PARTS = {"hips", "spine", "chest", "head", "arm_l", "arm_r", "elbow_l", "elbow_r", "hand_l", "hand_r", "hip_l", "hip_r", "knee_l", "knee_r", "foot_l", "foot_r"};
+    private static final String[] PARTS = {"hips", "spine", "chest", "head", "arm_l", "arm_r", "elbow_l", "elbow_r", "hand_l", "hand_r", "hip_l",
+            "hip_r", "knee_l", "knee_r", "foot_l", "foot_r"};
 
     private static final float LOW = 6.0F;
 
@@ -31,7 +33,8 @@ public final class Performance {
     private float drawn = Float.NaN;
     public boolean inside;
 
-    public Performance(JsonObject script, Skeleton puppet, Skeleton body, float performerScale, float victimScale, float crown, float gap, float rise, float yaw, float[] boxes) {
+    public Performance(JsonObject script, Skeleton puppet, Skeleton body, float performerScale, float victimScale, float crown, float gap,
+            float rise, float yaw, float[] boxes) {
         this.script = script;
         performer = new Actor(puppet, Clip.act("performer", script.getAsJsonObject("performer"), puppet, false), performerScale);
         Clip part = Clip.act("victim", script.getAsJsonObject("victim"), body, true);
@@ -63,8 +66,9 @@ public final class Performance {
                 JsonArray at = grip.getAsJsonArray("at");
                 JsonArray span = grip.getAsJsonArray("span");
                 String limb = grip.get("hand").getAsString();
-                grips.add(new Actor.Grip(held, own, limb.startsWith("f"), limb.endsWith("r") ? 1 : 0, bone, at.get(0).getAsFloat(), at.get(1).getAsFloat(), at.get(2).getAsFloat(),
-                        span.get(0).getAsFloat(), span.get(1).getAsFloat(), grip.has("in") ? grip.get("in").getAsFloat() : 4.0F, grip.has("out") ? grip.get("out").getAsFloat() : 4.0F));
+                grips.add(new Actor.Grip(held, own, limb.startsWith("f"), limb.endsWith("r") ? 1 : 0, bone, at.get(0).getAsFloat(),
+                        at.get(1).getAsFloat(), at.get(2).getAsFloat(), span.get(0).getAsFloat(), span.get(1).getAsFloat(),
+                        grip.has("in") ? grip.get("in").getAsFloat() : 4.0F, grip.has("out") ? grip.get("out").getAsFloat() : 4.0F));
             }
         }
     }

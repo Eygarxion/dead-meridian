@@ -11,11 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-
 @Mixin(PlayerModel.class)
 public abstract class PlayerModelRideMixin {
     @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
-    private void deadmeridian$ride(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
+    private void deadmeridian$ride(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch,
+            CallbackInfo ci) {
         if (entity instanceof Player player) {
             MotorcycleRider.pose((PlayerModel<?>) (Object) this, player);
             WheelchairGrip.pose((PlayerModel<?>) (Object) this, player);

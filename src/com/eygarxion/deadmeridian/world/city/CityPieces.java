@@ -33,10 +33,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.AppendLoot;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 
 public final class CityPieces {
     private CityPieces() {
@@ -137,7 +137,8 @@ public final class CityPieces {
         }
 
         @Override
-        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
+        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box,
+                ChunkPos chunk, BlockPos pivot) {
             CityPainter.street(new LevelCanvas(level, box), context, street, near);
         }
     }
@@ -156,8 +157,9 @@ public final class CityPieces {
             super(ModStructures.CITY_SPAN.get(), tag);
             context = loadContext(tag);
             int[] a = tag.getIntArray("Area");
-            span = new CityPlan.Span(new CityPlan.Rect(a[0], a[1], a[2], a[3]), tag.getBoolean("AlongX"), CityPlan.SpanKind.values()[tag.getInt("Kind")],
-                    tag.getInt("Outward"), tag.getBoolean("Collapsed"), tag.getBoolean("Sign"), tag.getLong("Key"), tag.getBoolean("Boss"));
+            span = new CityPlan.Span(new CityPlan.Rect(a[0], a[1], a[2], a[3]), tag.getBoolean("AlongX"),
+                    CityPlan.SpanKind.values()[tag.getInt("Kind")], tag.getInt("Outward"), tag.getBoolean("Collapsed"), tag.getBoolean("Sign"),
+                    tag.getLong("Key"), tag.getBoolean("Boss"));
         }
 
         @Override
@@ -175,7 +177,8 @@ public final class CityPieces {
         }
 
         @Override
-        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
+        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box,
+                ChunkPos chunk, BlockPos pivot) {
             CityPainter.span(new LevelCanvas(level, box), context, span);
             if (span.boss()) {
                 CityPopulation.overpass(level, span.area(), context.deck(), box, random);
@@ -215,7 +218,8 @@ public final class CityPieces {
         }
 
         @Override
-        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
+        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box,
+                ChunkPos chunk, BlockPos pivot) {
             CityPainter.edge(new LevelCanvas(level, box), context, tile, near, trails);
         }
     }
@@ -223,7 +227,8 @@ public final class CityPieces {
     private static final RuleProcessor BARRELS = new RuleProcessor(Arrays.stream(Direction.values()).map(facing -> {
         BlockState barrel = Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, facing);
         return new ProcessorRule(new BlockStateMatchTest(barrel), AlwaysTrueTest.INSTANCE, PosAlwaysTrueTest.INSTANCE, barrel,
-                new AppendLoot(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("deadmeridian", "containers/storage_barrel"))));
+                new AppendLoot(ResourceKey.create(Registries.LOOT_TABLE,
+                        ResourceLocation.fromNamespaceAndPath("deadmeridian", "containers/storage_barrel"))));
     }).toList());
 
     public static final class Lot extends TemplateStructurePiece {
@@ -233,8 +238,8 @@ public final class CityPieces {
         private final boolean overpass;
 
         Lot(StructureTemplateManager templates, CityPlan.Lot lot, int ground, boolean overpass) {
-            super(ModStructures.CITY_LOT.get(), 0, templates, ResourceLocation.fromNamespaceAndPath("deadmeridian", lot.template()), "deadmeridian:" + lot.template(),
-                    settings(Rotation.values()[lot.rotation()]), position(templates, lot, ground));
+            super(ModStructures.CITY_LOT.get(), 0, templates, ResourceLocation.fromNamespaceAndPath("deadmeridian", lot.template()),
+                    "deadmeridian:" + lot.template(), settings(Rotation.values()[lot.rotation()]), position(templates, lot, ground));
             this.ground = ground;
             this.area = lot.area();
             this.zone = lot.zone();
@@ -274,7 +279,8 @@ public final class CityPieces {
 
         @Override
         protected ResourceLocation makeTemplateLocation() {
-            return templateName.contains(":") ? ResourceLocation.parse(templateName) : ResourceLocation.fromNamespaceAndPath("deadmeridian", templateName);
+            return templateName.contains(":") ? ResourceLocation.parse(templateName)
+                    : ResourceLocation.fromNamespaceAndPath("deadmeridian", templateName);
         }
 
         @Override
@@ -282,7 +288,8 @@ public final class CityPieces {
         }
 
         @Override
-        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
+        public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box,
+                ChunkPos chunk, BlockPos pivot) {
             LevelCanvas canvas = new LevelCanvas(level, box);
             for (int x = Math.max(area.x0(), box.minX()); x <= Math.min(area.x1(), box.maxX()); x++) {
                 for (int z = Math.max(area.z0(), box.minZ()); z <= Math.min(area.z1(), box.maxZ()); z++) {

@@ -20,20 +20,21 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import java.util.List;
 
+import java.util.List;
 
 public class ExtraLoot extends LootModifier {
     public static final MapCodec<ExtraLoot> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, ExtraLoot::new));
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> SERIALIZERS =
             DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, DeadMeridian.MOD_ID);
-    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<ExtraLoot>> EXTRA_LOOT = SERIALIZERS.register("extra_loot", () -> CODEC);
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<ExtraLoot>> EXTRA_LOOT = SERIALIZERS.register("extra_loot",
+            () -> CODEC);
 
     private static final float COIN_CHANCE = 0.18F;
     private static final float NOTE_CHANCE = 0.03F;
     private static final float SNACK_CHANCE = 0.3F;
-    private static final List<String> SNACK_PLACES = List.of("house", "city", "store", "market", "quarters", "kitchen", "food", "gas", "school", "apartment", "office",
-            "safe_zone", "camp", "supply", "diner", "cafe", "mall", "hospital", "prison", "military");
+    private static final List<String> SNACK_PLACES = List.of("house", "city", "store", "market", "quarters", "kitchen", "food", "gas", "school",
+            "apartment", "office", "safe_zone", "camp", "supply", "diner", "cafe", "mall", "hospital", "prison", "military");
 
     public ExtraLoot(LootItemCondition[] conditions) {
         super(conditions);
@@ -47,7 +48,8 @@ public class ExtraLoot extends LootModifier {
     static ObjectArrayList<ItemStack> reward(ObjectArrayList<ItemStack> loot, LootContext context) {
         ResourceLocation id = context.getQueriedLootTableId();
         String path = id.getPath();
-        if (id.getNamespace().equals(DeadMeridian.MOD_ID) && (path.startsWith("chests/") || path.startsWith("containers/")) && !path.contains("classified")) {
+        if (id.getNamespace().equals(DeadMeridian.MOD_ID) && (path.startsWith("chests/") || path.startsWith("containers/"))
+                && !path.contains("classified")) {
             RandomSource random = context.getRandom();
             if (random.nextFloat() < COIN_CHANCE) {
                 loot.add(new ItemStack(ModItems.COIN.get(), 1 + random.nextInt(3)));

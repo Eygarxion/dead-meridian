@@ -17,7 +17,6 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-
 public abstract class StoryBoss extends DeadMeridianZombie {
     public static final byte ACTION_NONE = 0;
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(StoryBoss.class, EntityDataSerializers.BYTE);

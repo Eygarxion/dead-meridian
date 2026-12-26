@@ -13,8 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class ProwlerHuntGoal extends Goal {
     private static final double ORBIT_RADIUS = 9.0;
@@ -263,7 +263,8 @@ public class ProwlerHuntGoal extends Goal {
         }
         double horizontal = horizontalDistance(prowler.position(), target.position());
         boolean perched = prowler.getY() - target.getY() > 2.0;
-        if (horizontal <= MAX_LEAP && horizontal > 1.0 && prowler.getSensing().hasLineOfSight(target) && arcClear(prowler.position(), predictLanding(prowler.position()))) {
+        if (horizontal <= MAX_LEAP && horizontal > 1.0 && prowler.getSensing().hasLineOfSight(target)
+                && arcClear(prowler.position(), predictLanding(prowler.position()))) {
             leap();
         } else if (perched && ambushTicks++ < AMBUSH_PATIENCE && horizontal < MAX_LEAP * 2.0) {
             prowler.setWatched(isBeingWatched());
@@ -294,7 +295,8 @@ public class ProwlerHuntGoal extends Goal {
         double vz = velocity.z;
         for (int t = 0; t < flight - 2; t++) {
             Vec3 next = pos.add(vx, vy, vz);
-            if (prowler.level().clip(new ClipContext(pos, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, prowler)).getType() != HitResult.Type.MISS) {
+            if (prowler.level().clip(new ClipContext(pos, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, prowler))
+                    .getType() != HitResult.Type.MISS) {
                 return false;
             }
             pos = next;
@@ -441,9 +443,11 @@ public class ProwlerHuntGoal extends Goal {
                     }
                     double fromProwler = prowler.position().distanceTo(Vec3.atBottomCenterOf(feet));
                     double rise = y - target.getY();
-                    double score = Math.min(rise, 6.0) * 1.5 - Math.max(0.0, rise - 6.0) - Math.abs(radius - 6.5) * 0.8 - fromProwler * 0.15 + wallBelow(level, feet) * 0.4;
+                    double score = Math.min(rise, 6.0) * 1.5 - Math.max(0.0, rise - 6.0) - Math.abs(radius - 6.5) * 0.8 - fromProwler * 0.15
+                            + wallBelow(level, feet) * 0.4;
                     Vec3 spot = Vec3.atBottomCenterOf(feet);
-                    if (fromProwler < 28.0 && score > bestScore && canSee(spot.add(0.0, 1.5, 0.0), target) && arcClear(spot, target.position().add(0.0, 0.25, 0.0))) {
+                    if (fromProwler < 28.0 && score > bestScore && canSee(spot.add(0.0, 1.5, 0.0), target)
+                            && arcClear(spot, target.position().add(0.0, 0.25, 0.0))) {
                         bestScore = score;
                         best = feet;
                     }

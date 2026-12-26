@@ -14,8 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import java.util.Locale;
 
+import java.util.Locale;
 
 public class MotionScanner implements LayeredDraw.Layer {
     private static final double RANGE = 20.0;

@@ -34,10 +34,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.lwjgl.glfw.GLFW;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-
 
 public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     private static final int W = 336;
@@ -390,8 +390,10 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             g.drawString(font, Component.translatable("gui.deadmeridian.workbench.remaining", String.format(Locale.ROOT, "%.1f", left / 20.0F)),
                     x, timeY, PLACE, false);
         } else if (recipe != null) {
-            g.drawString(font, Component.translatable("gui.deadmeridian.workbench.time", String.format(Locale.ROOT, "%.1f", Math.max(20, Math.round(recipe.ticks() * (1.0 - SkillEffects.value(minecraft.player, ModAttributes.CRAFT_SPEED)))) / 20.0F)),
-                    x, timeY, MUTED, false);
+            g.drawString(font, Component.translatable("gui.deadmeridian.workbench.time",
+                    String.format(Locale.ROOT, "%.1f", Math.max(20,
+                            Math.round(recipe.ticks() * (1.0 - SkillEffects.value(minecraft.player, ModAttributes.CRAFT_SPEED)))) / 20.0F)), x,
+                    timeY, MUTED, false);
         }
     }
 
@@ -450,14 +452,16 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             }
             Lighting.setupForEntityInInventory();
             ResourceLocation texture = armor.getArmorTexture(stack, minecraft.player, slot, null, false);
-            model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), LightTexture.FULL_BRIGHT,
+                    OverlayTexture.NO_OVERLAY, -1);
             buffers.endBatch();
         } else {
             pose.scale(40.0F, -40.0F, 40.0F);
             pose.mulPose(Axis.XP.rotationDegrees(pitch));
             pose.mulPose(Axis.YP.rotationDegrees(spin));
             Lighting.setupFor3DItems();
-            minecraft.getItemRenderer().renderStatic(stack, ItemDisplayContext.GUI, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, pose, buffers, minecraft.level, 0);
+            minecraft.getItemRenderer().renderStatic(stack, ItemDisplayContext.GUI, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, pose,
+                    buffers, minecraft.level, 0);
             buffers.endBatch();
         }
         Lighting.setupFor3DItems();
@@ -484,11 +488,13 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
         for (int i = 0; i < 2; i++) {
             if (overTab(mouseX, mouseY, i)) {
-                g.renderTooltip(font, Component.translatable(i == 0 ? "gui.deadmeridian.workbench.crafting" : "gui.deadmeridian.workbench.attach"), mouseX, mouseY);
+                g.renderTooltip(font, Component.translatable(i == 0 ? "gui.deadmeridian.workbench.crafting" : "gui.deadmeridian.workbench.attach"),
+                        mouseX, mouseY);
             }
         }
         int row = (mouseY - topPos - LIST_Y) / ROW_H;
-        if (mouseY >= topPos + LIST_Y && row < ROWS && scroll + row < shown.size() && inside(mouseX, mouseY, leftPos + LIST_X, topPos + LIST_Y, 18, ROWS * ROW_H)) {
+        if (mouseY >= topPos + LIST_Y && row < ROWS && scroll + row < shown.size()
+                && inside(mouseX, mouseY, leftPos + LIST_X, topPos + LIST_Y, 18, ROWS * ROW_H)) {
             g.renderTooltip(font, shown.get(scroll + row).value().result(), mouseX, mouseY);
         }
         WorkbenchRecipe recipe = selectedRecipe();
@@ -501,8 +507,8 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 List<Component> lines = new ArrayList<>();
                 lines.add(stack.getHoverName());
                 lines.add(Component.translatable("gui.deadmeridian.workbench.counts",
-                        WorkbenchRecipe.count(menu.input(), 0, menu.input().getContainerSize(), need), WorkbenchRecipe.count(inventory(), need), need.count())
-                        .withStyle(s -> s.withColor(MUTED)));
+                        WorkbenchRecipe.count(menu.input(), 0, menu.input().getContainerSize(), need), WorkbenchRecipe.count(inventory(), need),
+                        need.count()).withStyle(s -> s.withColor(MUTED)));
                 g.renderComponentTooltip(font, lines, mouseX, mouseY);
             }
         }

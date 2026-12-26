@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class BanditRenderer extends HumanoidMobRenderer<Bandit, BanditModel> {
     private static final ResourceLocation[] SKINS = new ResourceLocation[Bandit.OUTFITS];
 

@@ -13,9 +13,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacements;
+
 import java.util.List;
 import java.util.function.Supplier;
-
 
 public final class Hordes {
     private record Entry(int weight, Supplier<? extends EntityType<? extends Mob>> type) {
@@ -34,7 +34,8 @@ public final class Hordes {
     }
 
     public static int summon(ServerLevel level, LivingEntity target, int count, int minDistance, int maxDistance) {
-        int near = level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(48.0), m -> m.isAlive() && m.getType().is(ModTags.ZOMBIES)).size();
+        int near = level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(48.0), m -> m.isAlive() && m.getType().is(ModTags.ZOMBIES))
+                .size();
         if (Populations.zombiesLoaded() >= PopulationConfig.WORLD_CAP.get()) {
             return 0;
         }

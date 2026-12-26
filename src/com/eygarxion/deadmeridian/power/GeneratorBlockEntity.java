@@ -28,9 +28,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.HashSet;
 import java.util.Set;
-
 
 public class GeneratorBlockEntity extends BlockEntity implements MenuProvider {
     private static final double NOISE_RADIUS = 16.0;
@@ -106,7 +106,8 @@ public class GeneratorBlockEntity extends BlockEntity implements MenuProvider {
         if (enabled && burn <= 0 && !refuel()) {
             player.displayClientMessage(Component.translatable("message.deadmeridian.generator_no_fuel"), true);
         }
-        level.playSound(null, worldPosition, enabled ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7F, enabled ? 0.6F : 1.2F);
+        level.playSound(null, worldPosition, enabled ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7F,
+                enabled ? 0.6F : 1.2F);
         sync();
     }
 

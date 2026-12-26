@@ -33,10 +33,10 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-
 
 public class BearTrapBlock extends HorizontalDirectionalBlock implements Usable {
     public static final MapCodec<BearTrapBlock> CODEC = simpleCodec(BearTrapBlock::new);

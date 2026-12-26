@@ -57,10 +57,10 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.fml.ModList;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-
 
 public class Bandit extends Monster implements Gunner {
     public static final int OUTFITS = 6;
@@ -160,7 +160,8 @@ public class Bandit extends Monster implements Gunner {
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, Bandit.class).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::noticeable));
-        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Survivor.class, 10, true, false, s -> ((Survivor) s).free() && !RescueEvents.decoy((Survivor) s)));
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Survivor.class, 10, true, false,
+                s -> ((Survivor) s).free() && !RescueEvents.decoy((Survivor) s)));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false, mob -> mob.getType().is(ModTags.ZOMBIES)));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Soldier.class, 10, true, false, null));
     }

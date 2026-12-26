@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.item;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-
 public class CanOpenerItem extends Item {
     public CanOpenerItem(Properties properties) {
         super(properties);

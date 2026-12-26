@@ -14,8 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
-import java.util.List;
 
+import java.util.List;
 
 public class SecondChanceItem extends Item {
     public SecondChanceItem(Properties properties) {

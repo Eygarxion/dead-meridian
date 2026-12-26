@@ -10,7 +10,6 @@ import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 
-
 public class NightVisionView implements LayeredDraw.Layer {
     private static final ResourceLocation WHITE = DeadMeridian.id("textures/misc/white.png");
     private static final ResourceLocation VIGNETTE = DeadMeridian.id("textures/misc/nightvision_vignette.png");

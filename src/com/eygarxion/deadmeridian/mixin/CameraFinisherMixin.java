@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-
 @Mixin(value = Camera.class, priority = 2000)
 public abstract class CameraFinisherMixin {
     @Shadow
@@ -34,7 +33,8 @@ public abstract class CameraFinisherMixin {
     public abstract float getXRot();
 
     @Inject(method = "setup", at = @At("TAIL"))
-    private void deadmeridian$finisher(BlockGetter level, Entity entity, boolean detachedView, boolean mirrored, float partial, CallbackInfo callback) {
+    private void deadmeridian$finisher(BlockGetter level, Entity entity, boolean detachedView, boolean mirrored, float partial,
+            CallbackInfo callback) {
         float[] view = FinisherCamera.view(getPosition(), getYRot(), getXRot(), partial);
         if (view != null) {
             detached = true;

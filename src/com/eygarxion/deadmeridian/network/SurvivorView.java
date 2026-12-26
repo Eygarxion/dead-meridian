@@ -6,7 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-
 public record SurvivorView(int entity, String name, int trust, byte tier, int mode, String line) implements CustomPacketPayload {
     public static final Type<SurvivorView> TYPE = new Type<>(DeadMeridian.id("survivor_view"));
     public static final StreamCodec<ByteBuf, SurvivorView> STREAM_CODEC = StreamCodec.composite(

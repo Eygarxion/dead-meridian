@@ -11,11 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-
 @Mixin(PlayerRenderer.class)
 public abstract class PlayerRendererMixin {
     @Inject(method = "renderHand", at = @At("TAIL"))
-    private void deadmeridian$outfitSleeve(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, ModelPart arm, ModelPart sleeve, CallbackInfo ci) {
+    private void deadmeridian$outfitSleeve(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, ModelPart arm,
+            ModelPart sleeve, CallbackInfo ci) {
         FirstPersonArmor.render(pose, buffers, light, player, arm, arm == ((PlayerRenderer) (Object) this).getModel().rightArm);
     }
 }

@@ -48,7 +48,8 @@ public final class MeltdownRig extends Biped {
         float calm = 0.86F + 0.14F * sin(time * 1.8F);
         float lob = motion.weight("lob", partial) * Ease.window(motion.time("lob", partial), 2.0F, 12.0F, 15.0F, 24.0F);
         float at = motion.time("vent", partial);
-        float vent = motion.weight("vent", partial) * (Ease.window(at, 0.0F, 16.0F, 18.0F, 25.0F) * 1.1F - Ease.window(at, 20.0F, 26.0F, 30.0F, 34.0F) * 0.4F);
+        float vent = motion.weight("vent",
+                partial) * (Ease.window(at, 0.0F, 16.0F, 18.0F, 25.0F) * 1.1F - Ease.window(at, 20.0F, 26.0F, 30.0F, 34.0F) * 0.4F);
         return Math.max(0.0F, calm + 0.5F * lob + vent) * (1.0F - 0.8F * Ease.ramp(motion.time("death", partial), 8.0F, 40.0F));
     }
 }

@@ -9,12 +9,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-
 
 public final class CityCells {
     private static final int HEIGHT = 64;
@@ -37,8 +37,8 @@ public final class CityCells {
             if (Math.abs(center.getMiddleBlockX() - pos.getX()) > reach || Math.abs(center.getMiddleBlockZ() - pos.getZ()) > reach) {
                 continue;
             }
-            CityPlan plan = CityPlans.ready(level.getSeed(), center, level.getChunkSource().getGenerator(), level.getChunkSource().randomState(), level,
-                    city.biomes(), level.registryAccess());
+            CityPlan plan = CityPlans.ready(level.getSeed(), center, level.getChunkSource().getGenerator(), level.getChunkSource().randomState(),
+                    level, city.biomes(), level.registryAccess());
             if (plan == null || !plan.valid) {
                 continue;
             }
@@ -95,7 +95,8 @@ public final class CityCells {
             }
             BoundingBox box = new BoundingBox(a.x0(), plan.ground - 4, a.z0(), a.x1(), plan.ground + HEIGHT, a.z1());
             BlockPos campfire = camp ? new BlockPos(cx, plan.ground + 1, cz) : null;
-            cells.add(new Cell(hash ^ 0x4C4F54L, box, List.of(box), zombies, bandits, 1.0F, zombies + bandits, respawn, share, bias, campfire, false));
+            cells.add(new Cell(hash ^ 0x4C4F54L, box, List.of(box), zombies, bandits, 1.0F, zombies + bandits, respawn, share, bias, campfire,
+                    false));
         }
         for (CityPlan.Street street : plan.streets) {
             if (!street.node() || street.style() == CityPlan.Style.TRAIL || street.style() == CityPlan.Style.TRACK) {
@@ -109,7 +110,8 @@ public final class CityCells {
             int cx = (a.x0() + a.x1()) >> 1;
             int cz = (a.z0() + a.z1()) >> 1;
             int size = 3 + (int) Math.floorMod(hash >>> 32, 5L);
-            BoundingBox box = new BoundingBox(cx - HORDE_REACH, plan.ground - 2, cz - HORDE_REACH, cx + HORDE_REACH, plan.ground + 8, cz + HORDE_REACH);
+            BoundingBox box = new BoundingBox(cx - HORDE_REACH, plan.ground - 2, cz - HORDE_REACH, cx + HORDE_REACH, plan.ground + 8,
+                    cz + HORDE_REACH);
             cells.add(new Cell(hash ^ 0x484F5244L, box, List.of(box), size, 0, 1.0F, size, respawn, share, 8.0, null, false));
         }
         return cells;

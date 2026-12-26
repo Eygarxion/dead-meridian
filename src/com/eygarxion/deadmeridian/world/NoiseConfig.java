@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.world;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-
 public final class NoiseConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue GUNSHOT;
@@ -28,13 +27,15 @@ public final class NoiseConfig {
         VOICE = b.comment("Simple Voice Chat talking.").defineInRange("voice", 18.0, 0.0, 256.0);
         WHISPER = b.comment("Simple Voice Chat whispering.").defineInRange("whisper", 7.0, 0.0, 256.0);
         EXPLOSION = b.comment("Explosions (very high).").defineInRange("explosion", 48.0, 0.0, 256.0);
-        SCREAMER = b.comment("Screamer scream (very high). Its horde call is separate and has its own cooldown.").defineInRange("screamer", 40.0, 0.0, 256.0);
-        SPRINT = b.comment("Player sprinting on the ground (medium). Sneaking and walking make no noise for ordinary zombies; the Blind zombie hears steps itself.")
-                .defineInRange("sprint", 6.0, 0.0, 256.0);
+        SCREAMER = b.comment("Screamer scream (very high). Its horde call is separate and has its own cooldown.")
+                .defineInRange("screamer", 40.0, 0.0, 256.0);
+        SPRINT = b.comment("Player sprinting on the ground (medium). Sneaking and walking make no noise for ordinary zombies; the Blind zombie "
+                + "hears steps itself.").defineInRange("sprint", 6.0, 0.0, 256.0);
         BLOCK_BREAK = b.comment("Player breaking a block (medium).").defineInRange("block_break", 8.0, 0.0, 256.0);
         BLOCK_PLACE = b.comment("Player placing a block (low).").defineInRange("block_place", 4.0, 0.0, 256.0);
         MELEE = b.comment("Player melee hit (medium).").defineInRange("melee", 8.0, 0.0, 256.0);
-        PLAYER_COOLDOWN = b.comment("Ticks between two noises of the same kind from one player (stops one action counting twice).").defineInRange("player_cooldown_ticks", 10, 1, 200);
+        PLAYER_COOLDOWN = b.comment("Ticks between two noises of the same kind from one player (stops one action counting twice).")
+                .defineInRange("player_cooldown_ticks", 10, 1, 200);
         b.pop().push("blood");
         BLOOD_LIFETIME = b.comment("Ticks a blood drop stays followable.").defineInRange("lifetime_ticks", 2400, 20, 72000);
         BLOOD_DROPS = b.comment("Most blood drops kept per player.").defineInRange("max_drops", 48, 1, 1000);

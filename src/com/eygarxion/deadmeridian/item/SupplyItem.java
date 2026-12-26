@@ -16,9 +16,9 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+
 import java.util.List;
 import java.util.function.Consumer;
-
 
 public class SupplyItem extends Item {
     private final int duration;

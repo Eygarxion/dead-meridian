@@ -21,7 +21,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-
 public class BarbedWireBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<BarbedWireBlock> CODEC = simpleCodec(BarbedWireBlock::new);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 14, 16);

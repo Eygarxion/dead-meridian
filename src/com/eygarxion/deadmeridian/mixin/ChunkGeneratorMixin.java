@@ -22,8 +22,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import java.util.Set;
 
+import java.util.Set;
 
 @Mixin(ChunkGenerator.class)
 public abstract class ChunkGeneratorMixin {
@@ -34,10 +34,11 @@ public abstract class ChunkGeneratorMixin {
     }
 
     @Inject(method = "tryGenerateStructure", at = @At("HEAD"), cancellable = true)
-    private void deadmeridian$yieldToCities(StructureSet.StructureSelectionEntry entry, StructureManager structures, RegistryAccess registries, RandomState random,
-                                       StructureTemplateManager templates, long seed, ChunkAccess chunk, ChunkPos pos, SectionPos section,
-                                       CallbackInfoReturnable<Boolean> callback) {
-        if (entry.structure().is(ModTags.DISABLED_STRUCTURES) || foreign(entry) || CityPlans.shadows(entry.structure(), (ChunkGenerator) (Object) this, registries, random, seed, chunk, pos)) {
+    private void deadmeridian$yieldToCities(StructureSet.StructureSelectionEntry entry, StructureManager structures, RegistryAccess registries,
+            RandomState random, StructureTemplateManager templates, long seed, ChunkAccess chunk, ChunkPos pos, SectionPos section,
+            CallbackInfoReturnable<Boolean> callback) {
+        if (entry.structure().is(ModTags.DISABLED_STRUCTURES) || foreign(entry)
+                || CityPlans.shadows(entry.structure(), (ChunkGenerator) (Object) this, registries, random, seed, chunk, pos)) {
             callback.setReturnValue(false);
         }
     }
@@ -52,7 +53,8 @@ public abstract class ChunkGeneratorMixin {
         ChunkGenerator self = (ChunkGenerator) (Object) this;
         Pair<BlockPos, Holder<Structure>> found = StructureLocator.nearest(level, self, split.managed(), origin);
         if (!split.other().isEmpty()) {
-            Pair<BlockPos, Holder<Structure>> vanilla = self.findNearestMapStructure(level, HolderSet.direct(split.other()), origin, radius, skipKnown);
+            Pair<BlockPos, Holder<Structure>> vanilla = self.findNearestMapStructure(level, HolderSet.direct(split.other()), origin, radius,
+                    skipKnown);
             if (vanilla != null && (found == null || vanilla.getFirst().distSqr(origin) < found.getFirst().distSqr(origin))) {
                 found = vanilla;
             }

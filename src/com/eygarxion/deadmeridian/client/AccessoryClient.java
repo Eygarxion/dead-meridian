@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
-
 public final class AccessoryClient {
     public static int hiddenHead = -1;
     public static boolean hiddenBody;

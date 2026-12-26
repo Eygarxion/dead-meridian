@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-
 public class AircraftRenderer extends EntityRenderer<Aircraft> {
     private static final int FAINT = 0x46FFFFFF;
 

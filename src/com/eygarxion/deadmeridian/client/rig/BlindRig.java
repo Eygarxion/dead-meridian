@@ -33,7 +33,8 @@ public final class BlindRig extends Biped {
         float feel = TURN * phase * 0.5F;
         for (int s = 0; s < 2; s++) {
             float sweep = sin(TURN * phase + s * 2.2F);
-            pose.turn(arm[s], (-34.0F - 9.0F * cos(TURN * phase + s * 2.6F) - 14.0F * fast) * by, SIDES[s] * (4.0F + 9.0F * sweep) * by, SIDES[s] * (4.0F + 5.0F * sweep) * by);
+            pose.turn(arm[s], (-34.0F - 9.0F * cos(TURN * phase + s * 2.6F) - 14.0F * fast) * by, SIDES[s] * (4.0F + 9.0F * sweep) * by,
+                    SIDES[s] * (4.0F + 5.0F * sweep) * by);
             pose.turn(fore[s], (8.0F - 8.0F * sweep) * by, 0.0F, 0.0F);
             pose.turn(hand[s], (-26.0F + 12.0F * sin(TURN * phase * 2.0F + s * 1.9F)) * by, 0.0F, 0.0F);
         }

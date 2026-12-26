@@ -46,8 +46,8 @@ public class TunnelGoal extends Goal {
         }
         scanDelay = 10;
         LivingEntity target = mob.getTarget();
-        if (target == null || !target.isAlive() || !mob.getMainHandItem().is(ItemTags.PICKAXES) || mob.getY() >= CEILING || mob.distanceToSqr(target) > RANGE * RANGE
-                || !EventHooks.canEntityGrief(mob.level(), mob)) {
+        if (target == null || !target.isAlive() || !mob.getMainHandItem().is(ItemTags.PICKAXES) || mob.getY() >= CEILING
+                || mob.distanceToSqr(target) > RANGE * RANGE || !EventHooks.canEntityGrief(mob.level(), mob)) {
             stuck = 0;
             lastPos = null;
             return false;

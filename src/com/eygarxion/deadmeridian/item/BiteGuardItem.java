@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-
 public class BiteGuardItem extends AccessoryItem {
     public BiteGuardItem(Properties properties) {
         super(properties);

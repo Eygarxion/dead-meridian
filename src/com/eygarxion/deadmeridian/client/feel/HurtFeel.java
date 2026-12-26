@@ -29,12 +29,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
 
 @EventBusSubscriber(modid = Combat.MOD_ID, value = Dist.CLIENT)
 public final class HurtFeel {
@@ -205,7 +205,8 @@ public final class HurtFeel {
         boolean fall = source.is(DamageTypeTags.IS_FALL);
         boolean fire = source.is(DamageTypeTags.IS_FIRE);
         boolean melee = !bullet && !explosion && source.getDirectEntity() instanceof LivingEntity;
-        boolean claws = melee && !(source.getDirectEntity() instanceof Player) && ((LivingEntity) source.getDirectEntity()).getMainHandItem().isEmpty();
+        boolean claws = melee && !(source.getDirectEntity() instanceof Player)
+                && ((LivingEntity) source.getDirectEntity()).getMainHandItem().isEmpty();
         if (FeelConfig.on(FeelConfig.CAMERA)) {
             float k = strength * s;
             if (fall) {
@@ -359,7 +360,8 @@ public final class HurtFeel {
         }
         if (FeelConfig.on(FeelConfig.BREATHING) && danger > 0.3F && --breathTimer <= 0) {
             breathTimer = Math.round(Mth.lerp(danger, 46.0F, 28.0F));
-            play(breathIn ? "feel.breath_in" : "feel.breath_out", (0.2F + 0.35F * danger) * Math.max(0.6F, scale()), 0.95F + RANDOM.nextFloat() * 0.1F);
+            play(breathIn ? "feel.breath_in" : "feel.breath_out", (0.2F + 0.35F * danger) * Math.max(0.6F, scale()),
+                    0.95F + RANDOM.nextFloat() * 0.1F);
             breathIn = !breathIn;
         }
     }

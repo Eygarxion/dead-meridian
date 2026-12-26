@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-
 public class GeneratorMenu extends AbstractContainerMenu {
     public static final int FUEL_X = 44;
     public static final int FUEL_Y = 36;

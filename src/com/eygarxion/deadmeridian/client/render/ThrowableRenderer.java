@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.ItemDisplayContext;
 
-
 public class ThrowableRenderer<T extends ThrowableItemProjectile> extends EntityRenderer<T> {
     private final ItemRenderer itemRenderer;
 
@@ -38,7 +37,8 @@ public class ThrowableRenderer<T extends ThrowableItemProjectile> extends Entity
         } else {
             poseStack.mulPose(Axis.XP.rotationDegrees((entity.tickCount + partialTick) * 28.0F));
         }
-        itemRenderer.renderStatic(entity.getItem(), ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, poseStack, buffers, entity.level(), entity.getId());
+        itemRenderer.renderStatic(entity.getItem(), ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, poseStack, buffers, entity.level(),
+                entity.getId());
         poseStack.popPose();
         super.render(entity, yaw, partialTick, poseStack, buffers, light);
     }

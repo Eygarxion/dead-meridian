@@ -65,8 +65,10 @@ public final class Anim {
 
         public void legs(ModelPart right, ModelPart left) {
             float lift = Math.min(speed * 1.5F, 1.0F);
-            right.xRot += Mth.sin(step) * (1.0F / 6.0F + speed / 1.5F) + Mth.clamp(-Mth.cos(Mth.PI / 6.0F + step) / 3.0F * lift, 0.0F, Mth.PI / 6.0F) + 0.12F * speed;
-            left.xRot += -Mth.sin(step) * (1.0F / 6.0F + speed / 1.5F) + Mth.clamp(Mth.cos(Mth.PI / 6.0F + step) / 3.0F * lift, 0.0F, Mth.PI / 6.0F) + 0.12F * speed;
+            right.xRot += Mth.sin(step) * (1.0F / 6.0F + speed / 1.5F)
+                    + Mth.clamp(-Mth.cos(Mth.PI / 6.0F + step) / 3.0F * lift, 0.0F, Mth.PI / 6.0F) + 0.12F * speed;
+            left.xRot += -Mth.sin(step) * (1.0F / 6.0F + speed / 1.5F) + Mth.clamp(Mth.cos(Mth.PI / 6.0F + step) / 3.0F * lift, 0.0F, Mth.PI / 6.0F)
+                    + 0.12F * speed;
             right.yRot += 0.087F;
             left.yRot -= 0.087F;
             right.y += Mth.clamp(Mth.sin(Mth.HALF_PI + step) * 4.0F * speed, -4.0F, 0.0F) * 0.5F;

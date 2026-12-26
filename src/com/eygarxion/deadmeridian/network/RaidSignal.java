@@ -6,7 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-
 public record RaidSignal(byte phase) implements CustomPacketPayload {
     public static final byte START = 0;
     public static final byte END = 1;

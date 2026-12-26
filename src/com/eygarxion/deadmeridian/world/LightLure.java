@@ -14,8 +14,8 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import java.util.List;
 
+import java.util.List;
 
 public final class LightLure {
     private static final int INTERVAL = 60;

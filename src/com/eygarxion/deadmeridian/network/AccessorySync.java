@@ -11,9 +11,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public record AccessorySync(int entity, List<ItemStack> items) implements CustomPacketPayload {
     public static final Type<AccessorySync> TYPE = new Type<>(DeadMeridian.id("accessory_sync"));

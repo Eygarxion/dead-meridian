@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record ParkourAction(byte move, float speed) implements CustomPacketPayload {
     public static final Type<ParkourAction> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("deadmeridian", "parkour_action"));
     public static final StreamCodec<ByteBuf, ParkourAction> STREAM_CODEC = StreamCodec.composite(

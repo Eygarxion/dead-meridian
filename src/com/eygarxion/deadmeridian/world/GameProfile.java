@@ -3,8 +3,8 @@ package com.eygarxion.deadmeridian.world;
 import com.mojang.logging.LogUtils;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.slf4j.Logger;
-import java.util.Locale;
 
+import java.util.Locale;
 
 public final class GameProfile {
     public static final ModConfigSpec SPEC;
@@ -48,9 +48,11 @@ public final class GameProfile {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Difficulty profile: easy, normal, hard or custom. Normal is the designed experience and the default.",
-                "A profile never rewrites your other config files: it multiplies on top of them. Your own values in deadmeridian-*.toml stay as they are.",
+                "A profile never rewrites your other config files: it multiplies on top of them. Your own values in deadmeridian-*.toml stay as "
+                        + "they are.",
                 "Precedence: value from the topic file x profile multiplier. With 'custom' the multipliers below are used instead of a preset.",
-                "Takes effect on the next check (new mobs, next loot roll, next raid); mobs already alive keep the multiplier they got on spawn until reloaded.").push("profile");
+                "Takes effect on the next check (new mobs, next loot roll, next raid); mobs already alive keep the multiplier they got on spawn "
+                        + "until reloaded.").push("profile");
         PROFILE = b.define("profile", "normal", o -> o instanceof String s && parse(s) != null);
         b.push("custom");
         ZOMBIE_HEALTH = b.comment("Zombie and boss health multiplier (custom profile only).").defineInRange("zombie_health", 1.0, 0.1, 10.0);
@@ -59,12 +61,15 @@ public final class GameProfile {
         LOOT = b.comment("Structure loot keep chance multiplier (custom profile only).").defineInRange("loot", 1.0, 0.1, 5.0);
         INFECTION = b.comment("Infection chance multiplier (custom profile only).").defineInRange("infection", 1.0, 0.0, 5.0);
         RAIDS = b.comment("Raid size multiplier (custom profile only).").defineInRange("raids", 1.0, 0.1, 5.0);
-        b.pop(2).comment("Optional integrations. Each one only runs when the other mod is installed; set false to switch it off even when installed.").push("integrations");
+        b.pop(2).comment("Optional integrations. Each one only runs when the other mod is installed; set false to switch it off even when "
+                + "installed.").push("integrations");
         TACZ_NOISE = b.comment("TaCZ gunshots attract zombies (suppressors reduce it).").define("tacz_noise", true);
         TACZ_SKILLS = b.comment("Skill tree bonuses for TaCZ guns (damage, recoil, aim, mobility).").define("tacz_skills", true);
         TACZ_NPC_GUNS = b.comment("Soldiers, bandits, zombies and starter kits carry TaCZ guns.").define("tacz_npc_guns", true);
-        VOICE_CHAT = b.comment("Simple Voice Chat talking attracts zombies (only the fact that you speak is used, never the audio).").define("voice_chat", true);
-        FTB_TEAMS = b.comment("Story progress is shared inside an FTB team. Off or not installed: nearby players form the group.").define("ftb_teams", true);
+        VOICE_CHAT = b.comment("Simple Voice Chat talking attracts zombies (only the fact that you speak is used, never the audio).")
+                .define("voice_chat", true);
+        FTB_TEAMS = b.comment("Story progress is shared inside an FTB team. Off or not installed: nearby players form the group.")
+                .define("ftb_teams", true);
         b.pop();
         SPEC = b.build();
     }

@@ -21,7 +21,6 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import org.slf4j.Logger;
 
-
 public final class ProfessorZone {
     private ProfessorZone() {
     }
@@ -56,8 +55,8 @@ public final class ProfessorZone {
         saved.site = site(level, set, chunk);
         saved.setDirty();
         clear(saved.site);
-        LOGGER.info("[structures] Professor zone at {} {} ({}, {} ms)", saved.site.getX(), saved.site.getZ(), legacy ? "existing world" : "new search",
-                (System.nanoTime() - started) / 1_000_000);
+        LOGGER.info("[structures] Professor zone at {} {} ({}, {} ms)", saved.site.getX(), saved.site.getZ(),
+                legacy ? "existing world" : "new search", (System.nanoTime() - started) / 1_000_000);
     }
 
     private static void clear(BlockPos site) {

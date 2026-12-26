@@ -16,7 +16,6 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-
 public final class Fuel {
     public static final int FULL = 100;
     public static final int BUCKET = 6000;

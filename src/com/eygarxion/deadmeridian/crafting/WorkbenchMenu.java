@@ -13,8 +13,8 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import java.util.List;
 
+import java.util.List;
 
 public class WorkbenchMenu extends AbstractContainerMenu {
     public static final int CANCEL = 100000;

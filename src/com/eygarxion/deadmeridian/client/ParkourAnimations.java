@@ -5,8 +5,6 @@ import com.eygarxion.deadmeridian.network.ParkourAnim;
 import com.eygarxion.deadmeridian.parkour.Moves;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
@@ -19,6 +17,8 @@ import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import org.joml.Vector3f;
 
+import java.util.HashMap;
+import java.util.Map;
 
 public final class ParkourAnimations {
     private static final Map<Integer, Playing> PLAYING = new HashMap<>();

@@ -1,9 +1,9 @@
 package com.eygarxion.deadmeridian.client.menu;
 
+import com.eygarxion.deadmeridian.DeadMeridian;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.eygarxion.deadmeridian.DeadMeridian;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
@@ -20,6 +20,7 @@ import org.lwjgl.stb.STBImage;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 import org.slf4j.Logger;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -35,12 +36,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-
 public final class MenuFilm {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String ROOT = "textures/gui/menu/";
     private static final ResourceLocation PLATE = DeadMeridian.id("dynamic/menu_plate");
-    private static final ResourceLocation[] MIST = {DeadMeridian.id(ROOT + "mist0.png"), DeadMeridian.id(ROOT + "mist1.png"), DeadMeridian.id(ROOT + "mist2.png")};
+    private static final ResourceLocation[] MIST = {DeadMeridian.id(ROOT + "mist0.png"), DeadMeridian.id(ROOT + "mist1.png"),
+            DeadMeridian.id(ROOT + "mist2.png")};
     private static final ResourceLocation GLOW = DeadMeridian.id(ROOT + "lamp_glow.png");
     private static final int WIDTH = 1920;
     private static final int HEIGHT = 1080;
@@ -274,7 +275,8 @@ public final class MenuFilm {
                 float fps = root.get("fps").getAsFloat();
                 JsonArray lamp = root.getAsJsonArray("lamp");
                 JsonArray wet = root.getAsJsonArray("puddle");
-                int[] puddle = wet == null ? null : new int[]{wet.get(0).getAsInt(), wet.get(1).getAsInt(), wet.get(2).getAsInt(), wet.get(3).getAsInt()};
+                int[] puddle = wet == null ? null : new int[]{wet.get(0).getAsInt(), wet.get(1).getAsInt(), wet.get(2).getAsInt(),
+                        wet.get(3).getAsInt()};
                 long total = 0L;
                 for (var element : root.getAsJsonArray("layers")) {
                     JsonObject object = element.getAsJsonObject();

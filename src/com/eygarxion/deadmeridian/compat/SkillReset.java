@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.puffish.skillsmod.api.Category;
 import net.puffish.skillsmod.api.SkillsAPI;
 
-
 public final class SkillReset {
     public static final String MOD = "puffish_skills";
 

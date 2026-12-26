@@ -15,15 +15,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RenderLayer.class)
 public abstract class RenderLayerPoseMixin {
-    @Inject(method = "coloredCutoutModelCopyLayerRender", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V", shift = At.Shift.AFTER))
-    private static void deadmeridian$pose(EntityModel<?> parent, EntityModel<?> model, ResourceLocation texture, PoseStack stack, MultiBufferSource buffers, int light, LivingEntity entity,
-                                          float swing, float amount, float age, float yaw, float pitch, float partial, int color, CallbackInfo callback) {
+    @Inject(method = "coloredCutoutModelCopyLayerRender", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V", shift = At.Shift.AFTER))
+    private static void deadmeridian$pose(EntityModel<?> parent, EntityModel<?> model, ResourceLocation texture, PoseStack stack,
+            MultiBufferSource buffers, int light, LivingEntity entity, float swing, float amount, float age, float yaw, float pitch, float partial,
+            int color, CallbackInfo callback) {
         FinisherStage.pose(entity, model, partial);
     }
 
     @Inject(method = "coloredCutoutModelCopyLayerRender", at = @At("RETURN"))
-    private static void deadmeridian$rest(EntityModel<?> parent, EntityModel<?> model, ResourceLocation texture, PoseStack stack, MultiBufferSource buffers, int light, LivingEntity entity,
-                                          float swing, float amount, float age, float yaw, float pitch, float partial, int color, CallbackInfo callback) {
+    private static void deadmeridian$rest(EntityModel<?> parent, EntityModel<?> model, ResourceLocation texture, PoseStack stack,
+            MultiBufferSource buffers, int light, LivingEntity entity, float swing, float amount, float age, float yaw, float pitch, float partial,
+            int color, CallbackInfo callback) {
         Puppet.rest(model);
     }
 }

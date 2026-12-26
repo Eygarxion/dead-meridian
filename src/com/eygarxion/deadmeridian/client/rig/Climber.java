@@ -1,7 +1,8 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Map;
 import org.joml.Quaternionf;
+
+import java.util.Map;
 
 public abstract class Climber extends Biped {
     private static final int CLIMB = 7;

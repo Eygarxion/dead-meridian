@@ -2,9 +2,9 @@ package com.eygarxion.deadmeridian.entity.goal;
 
 import com.eygarxion.deadmeridian.entity.Bandit;
 import net.minecraft.world.entity.ai.goal.Goal;
+
 import java.util.Comparator;
 import java.util.EnumSet;
-
 
 public class BanditIdleGoal extends Goal {
     private final Bandit bandit;

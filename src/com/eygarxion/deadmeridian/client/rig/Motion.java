@@ -355,12 +355,14 @@ public final class Motion {
                 Foot other = feet[i ^ 1];
                 boolean free = other.swing == PLANTED || other.swing > 0.75F;
                 boolean due = moving && foot.ready && local >= grip;
-                if (!due && (moving ? off <= cycle * 0.62F + 3.0F : !free || stillTicks <= 2 || off <= 2.4F && Math.abs(wrap(foot.yaw - yaw)) <= 24.0F)) {
+                if (!due && (moving ? off <= cycle * 0.62F + 3.0F : !free || stillTicks <= 2
+                        || off <= 2.4F && Math.abs(wrap(foot.yaw - yaw)) <= 24.0F)) {
                     continue;
                 }
                 foot.ready = false;
                 foot.roll = due ? stride.roll * going : 10.0F;
-                foot.height = Ease.lerp(running, stride.walkLift, stride.runLift) * (moving ? 1.0F : 0.7F) * (i == 1 ? 1.0F - 0.75F * stride.drag : 1.0F);
+                foot.height = Ease.lerp(running, stride.walkLift, stride.runLift) * (moving ? 1.0F : 0.7F)
+                        * (i == 1 ? 1.0F - 0.75F * stride.drag : 1.0F);
                 foot.swing = due ? Math.max(0.001F, (local - grip) / (1.0F - grip)) : step;
                 foot.swingO = foot.swing - step;
                 target(foot, moving, hx, hz, length, unit, probe);

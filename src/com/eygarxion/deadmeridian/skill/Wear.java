@@ -7,8 +7,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import java.util.function.Consumer;
 
+import java.util.function.Consumer;
 
 public final class Wear {
     private static final ThreadLocal<Boolean> BUSY = ThreadLocal.withInitial(() -> false);

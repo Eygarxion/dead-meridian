@@ -15,11 +15,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Supplier;
-
 
 public final class ModArmor {
     public static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, DeadMeridian.MOD_ID);
@@ -29,12 +29,16 @@ public final class ModArmor {
     private static final Supplier<Ingredient> LEATHER = () -> Ingredient.of(Items.LEATHER);
     private static final Supplier<Ingredient> IRON = () -> Ingredient.of(Items.IRON_INGOT);
 
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> POLICE = material("police", 2, 5, 4, 1, 0.0F, 0.0F, 12, SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> FIREFIGHTER = material("firefighter", 2, 5, 4, 2, 0.0F, 0.0F, 12, SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> HAZMAT = material("hazmat", 2, 6, 5, 2, 0.5F, 0.0F, 12, SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MILITARY = material("military", 3, 8, 6, 3, 3.5F, 0.1F, 15, SoundEvents.ARMOR_EQUIP_IRON, IRON);
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> JUGGERNAUT = material("juggernaut", 4, 9, 7, 4, 5.0F, 0.175F, 8, SoundEvents.ARMOR_EQUIP_NETHERITE,
-            () -> Ingredient.of(ModItems.BALLISTIC_PLATE.get()));
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> POLICE = material("police", 2, 5, 4, 1, 0.0F, 0.0F, 12,
+            SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> FIREFIGHTER = material("firefighter", 2, 5, 4, 2, 0.0F, 0.0F, 12,
+            SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> HAZMAT = material("hazmat", 2, 6, 5, 2, 0.5F, 0.0F, 12,
+            SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MILITARY = material("military", 3, 8, 6, 3, 3.5F, 0.1F, 15,
+            SoundEvents.ARMOR_EQUIP_IRON, IRON);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> JUGGERNAUT = material("juggernaut", 4, 9, 7, 4, 5.0F, 0.175F, 8,
+            SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(ModItems.BALLISTIC_PLATE.get()));
 
     static {
         outfit("police", POLICE, 15);
@@ -53,7 +57,7 @@ public final class ModArmor {
     }
 
     private static DeferredHolder<ArmorMaterial, ArmorMaterial> material(String name, int helmet, int chest, int legs, int boots, float toughness,
-                                                                         float knockbackResistance, int enchantment, Holder<SoundEvent> sound, Supplier<Ingredient> repair) {
+            float knockbackResistance, int enchantment, Holder<SoundEvent> sound, Supplier<Ingredient> repair) {
         return MATERIALS.register(name, () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
             map.put(ArmorItem.Type.HELMET, helmet);
             map.put(ArmorItem.Type.CHESTPLATE, chest);

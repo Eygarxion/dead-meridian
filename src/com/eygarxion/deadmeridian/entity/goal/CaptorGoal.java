@@ -7,8 +7,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class CaptorGoal extends Goal {
     private final Bandit bandit;
@@ -71,7 +71,8 @@ public class CaptorGoal extends Goal {
         } else {
             bandit.getNavigation().stop();
         }
-        bandit.getLookControl().setLookAt(victim.getX(), victim.getEyeY() - (victim.captivePose() == Survivor.Act.DEFEND ? 0.0 : 0.6), victim.getZ(), 30.0F, 30.0F);
+        bandit.getLookControl().setLookAt(victim.getX(), victim.getEyeY() - (victim.captivePose() == Survivor.Act.DEFEND ? 0.0 : 0.6),
+                victim.getZ(), 30.0F, 30.0F);
         if (bandit.getNavigation().isDone()) {
             float yaw = (float) (Mth.atan2(victim.getZ() - bandit.getZ(), victim.getX() - bandit.getX()) * Mth.RAD_TO_DEG) - 90.0F;
             bandit.setYRot(Mth.approachDegrees(bandit.getYRot(), yaw, 10.0F));

@@ -4,7 +4,6 @@ import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing;
 import com.github.exopandora.shouldersurfing.api.client.Perspective;
 import net.minecraft.client.Minecraft;
 
-
 public final class ShoulderCamera {
     private ShoulderCamera() {
     }

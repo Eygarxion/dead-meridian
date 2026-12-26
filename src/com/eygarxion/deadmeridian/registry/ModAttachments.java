@@ -8,9 +8,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-
 public final class ModAttachments {
-    public static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, DeadMeridian.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
+            DeadMeridian.MOD_ID);
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<AccessorySlots>> ACCESSORIES = TYPES.register("accessories",
             () -> AttachmentType.serializable(holder -> new AccessorySlots(holder)).copyOnDeath().build());

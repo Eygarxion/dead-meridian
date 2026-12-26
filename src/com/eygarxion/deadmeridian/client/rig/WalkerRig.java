@@ -111,7 +111,8 @@ public final class WalkerRig extends Biped {
             float beat = time * 3.6F + s * 2.3F + motion.seed;
             float claw = sin(beat) + 0.5F * sin(beat * 1.9F);
             float up = s == bad ? 0.35F : 1.0F;
-            pose.turn(arm[s], (-76.0F - s * 8.0F + 5.0F * claw + 5.0F * sin(TURN * step + s * 3.0F)) * by * up, -SIDES[s] * (8.0F - 3.0F * claw) * by, SIDES[s] * 5.0F * by);
+            pose.turn(arm[s], (-76.0F - s * 8.0F + 5.0F * claw + 5.0F * sin(TURN * step + s * 3.0F)) * by * up,
+                    -SIDES[s] * (8.0F - 3.0F * claw) * by, SIDES[s] * 5.0F * by);
             pose.turn(fore[s], (-4.0F - 7.0F * claw) * by, 0.0F, 0.0F);
             pose.turn(hand[s], (-4.0F + 15.0F * sin(beat * 1.3F + 1.0F)) * by, 0.0F, SIDES[s] * 6.0F * claw * by);
             pose.turn(clav[s], 0.0F, -SIDES[s] * 8.0F * by * up, 0.0F);

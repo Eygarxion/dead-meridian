@@ -4,7 +4,6 @@ import com.eygarxion.deadmeridian.entity.Wheelchair;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.player.Player;
 
-
 public final class WheelchairGrip {
     private WheelchairGrip() {
     }

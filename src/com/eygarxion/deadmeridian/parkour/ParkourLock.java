@@ -2,8 +2,8 @@ package com.eygarxion.deadmeridian.parkour;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import java.util.function.Predicate;
 
+import java.util.function.Predicate;
 
 public final class ParkourLock {
     private static Predicate<Player> client = player -> false;

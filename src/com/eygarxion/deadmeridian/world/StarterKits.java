@@ -11,9 +11,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public final class StarterKits {
     public static final String[] NAMES = {"police", "survivor", "builder", "hunter", "medic", "technician"};

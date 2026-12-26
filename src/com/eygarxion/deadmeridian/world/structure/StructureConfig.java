@@ -7,11 +7,11 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.slf4j.Logger;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
 
 public final class StructureConfig {
     public static final ModConfigSpec SPEC;
@@ -41,27 +41,34 @@ public final class StructureConfig {
                 "Changes only affect chunks generated afterwards;",
                 "changing them in an existing world can leave visible seams between old and new terrain.").push("structures");
         DENSITY = b.comment("Global multiplier for how many structure candidates are accepted.").defineInRange("density", d.density(), 0.0, 4.0);
-        PADDING = b.comment("Extra blocks kept free around every structure footprint (terrain blending, decorations).").defineInRange("padding", d.padding(), 0, 64);
+        PADDING = b.comment("Extra blocks kept free around every structure footprint (terrain blending, decorations).")
+                .defineInRange("padding", d.padding(), 0, 64);
         b.push("categories");
         for (Category category : Category.values()) {
             if (category == Category.STORY || category == Category.SETTLEMENT) {
                 continue;
             }
             b.push(category.key());
-            CATEGORY_DENSITY.put(category, b.comment("Chance multiplier for this category.").defineInRange("density", d.densityOf(category), 0.0, 4.0));
-            CATEGORY_COST.put(category, b.comment("Default density budget cost of one structure of this category.").defineInRange("cost", category.cost, 0.0, 100.0));
+            CATEGORY_DENSITY.put(category,
+                    b.comment("Chance multiplier for this category.").defineInRange("density", d.densityOf(category), 0.0, 4.0));
+            CATEGORY_COST.put(category,
+                    b.comment("Default density budget cost of one structure of this category.").defineInRange("cost", category.cost, 0.0, 100.0));
             CATEGORY_SPACING.put(category, b.comment("Default minimum distance in blocks between two structures of the same family.")
                     .defineInRange("family_spacing", category.familySpacing, 0, 20000));
             b.pop();
         }
         b.pop();
         b.push("families");
-        FAMILY_WEIGHTS = b.comment("Weight multipliers per family, e.g. \"house=0.5\".").defineListAllowEmpty("weights", List.of(), () -> "", o -> o instanceof String);
-        FAMILY_SPACING = b.comment("Minimum same-family distance overrides in blocks, e.g. \"gas_station=900\".").defineListAllowEmpty("spacing", List.of(), () -> "", o -> o instanceof String);
-        FAMILY_SPACING_SCALE = b.comment("Multiplier applied to every same-family distance.").defineInRange("spacing_scale", d.familySpacingScale(), 0.0, 10.0);
+        FAMILY_WEIGHTS = b.comment("Weight multipliers per family, e.g. \"house=0.5\".")
+                .defineListAllowEmpty("weights", List.of(), () -> "", o -> o instanceof String);
+        FAMILY_SPACING = b.comment("Minimum same-family distance overrides in blocks, e.g. \"gas_station=900\".")
+                .defineListAllowEmpty("spacing", List.of(), () -> "", o -> o instanceof String);
+        FAMILY_SPACING_SCALE = b.comment("Multiplier applied to every same-family distance.")
+                .defineInRange("spacing_scale", d.familySpacingScale(), 0.0, 10.0);
         b.pop();
         b.push("regions");
-        REGION_SCALE = b.comment("Approximate size in blocks of wilderness, rural, normal and dense regions.").defineInRange("scale", d.regionScale(), 128, 20000);
+        REGION_SCALE = b.comment("Approximate size in blocks of wilderness, rural, normal and dense regions.")
+                .defineInRange("scale", d.regionScale(), 128, 20000);
         String[] names = {"wilderness", "rural", "normal", "dense"};
         for (int i = 0; i < 4; i++) {
             REGION_MULTIPLIERS[i] = b.comment("Density and budget multiplier in " + names[i] + " regions (blended smoothly between regions).")
@@ -70,8 +77,10 @@ public final class StructureConfig {
         b.pop();
         b.push("budget");
         BUDGET_RADIUS = b.comment("Radius in blocks in which structure costs are summed.").defineInRange("radius", d.budgetRadius(), 64, 4096);
-        BUDGET_LIMIT = b.comment("Total cost allowed inside the radius (multiplied by the region multiplier).").defineInRange("limit", d.budgetLimit(), 0.0, 1000.0);
-        MICRO_BUDGET = b.comment("Separate budget for micro sites (crash sites, camps); large structures do not use it up.").defineInRange("micro_limit", d.microBudget(), 0.0, 1000.0);
+        BUDGET_LIMIT = b.comment("Total cost allowed inside the radius (multiplied by the region multiplier).")
+                .defineInRange("limit", d.budgetLimit(), 0.0, 1000.0);
+        MICRO_BUDGET = b.comment("Separate budget for micro sites (crash sites, camps); large structures do not use it up.")
+                .defineInRange("micro_limit", d.microBudget(), 0.0, 1000.0);
         b.pop();
         b.push("proximity");
         PROXIMITY = b.comment("Minimum free gap in blocks between the edges of two categories, \"categoryA:categoryB=blocks\".",
@@ -113,7 +122,8 @@ public final class StructureConfig {
         if (regions[0] > regions[3]) {
             warnings.add("Wilderness multiplier is higher than dense: regions will feel inverted");
         }
-        current = new LayoutSettings(DENSITY.get(), density, cost, spacing, LayoutSettings.parseDoubles(FAMILY_WEIGHTS.get(), warnings, "family weight"),
+        current = new LayoutSettings(DENSITY.get(), density, cost, spacing,
+                LayoutSettings.parseDoubles(FAMILY_WEIGHTS.get(), warnings, "family weight"),
                 LayoutSettings.parseInts(FAMILY_SPACING.get(), warnings, "family spacing"), FAMILY_SPACING_SCALE.get(), PADDING.get(), d.slack(),
                 REGION_SCALE.get(), regions, BUDGET_RADIUS.get(), BUDGET_LIMIT.get(), MICRO_BUDGET.get(),
                 LayoutSettings.parseProximity(PROXIMITY.get(), warnings), CITY_DENSITY.get());

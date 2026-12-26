@@ -15,7 +15,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class AircraftCamera {
     private static boolean aboard;
@@ -29,7 +28,8 @@ public final class AircraftCamera {
     public static void onTick(ClientTickEvent.Pre event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        boolean riding = player != null && (player.getVehicle() instanceof Aircraft || player.getVehicle() instanceof Wheelchair || player.getVehicle() instanceof Motorcycle);
+        boolean riding = player != null && (player.getVehicle() instanceof Aircraft || player.getVehicle() instanceof Wheelchair
+                || player.getVehicle() instanceof Motorcycle);
         if (riding && !aboard) {
             aboard = true;
             chase = player.getVehicle() instanceof Motorcycle;

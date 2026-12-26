@@ -25,17 +25,18 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-
 public final class StructureGarrison {
-    private static final TagKey<Structure> INFESTED = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(DeadMeridian.MOD_ID, "infested"));
+    private static final TagKey<Structure> INFESTED = TagKey.create(Registries.STRUCTURE,
+            ResourceLocation.fromNamespaceAndPath(DeadMeridian.MOD_ID, "infested"));
     private static final int TRIGGER_REACH = 20;
 
-    private static final Map<String, Supplier<? extends EntityType<? extends Mob>>> BOSSES = Map.of("deadmeridian:nuclear/boss_hall", ModEntities.MELTDOWN,
-            "deadmeridian:burn_pit/main", ModEntities.ABOMINATION, "deadmeridian:fairground/bigtop", ModEntities.DRIFTER,
+    private static final Map<String, Supplier<? extends EntityType<? extends Mob>>> BOSSES = Map.of("deadmeridian:nuclear/boss_hall",
+            ModEntities.MELTDOWN, "deadmeridian:burn_pit/main", ModEntities.ABOMINATION, "deadmeridian:fairground/bigtop", ModEntities.DRIFTER,
             "deadmeridian:quarantine/arena", ModEntities.RUNAWAY, "deadmeridian:hatchery/arena", ModEntities.BROOD_MOTHER,
             "deadmeridian:blacksite/arena", ModEntities.SUBJECT_ZERO);
 
@@ -89,13 +90,15 @@ public final class StructureGarrison {
             BlockPos spot = null;
             for (int dy = 0; dy < box.getYSpan() - 1 && spot == null; dy++) {
                 BlockPos at = center.above(dy);
-                if (level.getBlockState(at).getCollisionShape(level, at).isEmpty() && level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()
+                if (level.getBlockState(at).getCollisionShape(level, at).isEmpty()
+                        && level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()
                         && level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) {
                     spot = at;
                 }
             }
             Mob mob = boss.get().create(level);
-            Vec3 stand = spot != null ? Vec3.atBottomCenterOf(spot) : Footing.find(level, boss.get(), center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 4);
+            Vec3 stand = spot != null ? Vec3.atBottomCenterOf(spot)
+                    : Footing.find(level, boss.get(), center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 4);
             if (mob == null || stand == null) {
                 return true;
             }
@@ -109,7 +112,8 @@ public final class StructureGarrison {
     }
 
     private static StructureStart nearbyStart(ServerLevel level, BlockPos origin) {
-        for (BlockPos pos : List.of(origin, origin.east(TRIGGER_REACH), origin.west(TRIGGER_REACH), origin.north(TRIGGER_REACH), origin.south(TRIGGER_REACH))) {
+        for (BlockPos pos : List.of(origin, origin.east(TRIGGER_REACH), origin.west(TRIGGER_REACH), origin.north(TRIGGER_REACH),
+                origin.south(TRIGGER_REACH))) {
             if (!level.isLoaded(pos)) {
                 continue;
             }

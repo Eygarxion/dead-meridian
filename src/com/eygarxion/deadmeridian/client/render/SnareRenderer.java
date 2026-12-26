@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-
 public class SnareRenderer extends RigRenderer<Snare> {
     private static final int SEGMENTS = 16;
 
@@ -53,7 +52,8 @@ public class SnareRenderer extends RigRenderer<Snare> {
             return;
         }
         Vector3f dir = new Vector3f((float) (span.x / length), (float) (span.y / length), (float) (span.z / length));
-        Vector3f side = new Vector3f(dir).cross(Math.abs(dir.y) > 0.95F ? new Vector3f(1.0F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.0F, 0.0F)).normalize();
+        Vector3f side = new Vector3f(dir).cross(Math.abs(dir.y) > 0.95F ? new Vector3f(1.0F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.0F, 0.0F))
+                .normalize();
         Vector3f up = new Vector3f(side).cross(dir).normalize();
         boolean taut = entity.tethered() != null;
         float wobble = (entity.tickCount + partialTick) * 0.7F;

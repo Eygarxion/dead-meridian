@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class WheelchairBlock extends SeatBlock {
     public WheelchairBlock(BlockBehaviour.Properties properties, double seatHeight, double[]... boxes) {
         super(properties, seatHeight, boxes);

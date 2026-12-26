@@ -14,7 +14,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-
 @EventBusSubscriber(modid = Combat.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class HurtOverlay {
     private static final ResourceLocation VIGNETTE = texture("vignette");
@@ -32,7 +31,8 @@ public final class HurtOverlay {
     @SubscribeEvent
     public static void onRegister(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ResourceLocation.fromNamespaceAndPath(Combat.MOD_ID, "hurt_feel"), HurtOverlay::screen);
-        event.registerAbove(VanillaGuiLayers.CROSSHAIR, ResourceLocation.fromNamespaceAndPath(Combat.MOD_ID, "hurt_direction"), HurtOverlay::direction);
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, ResourceLocation.fromNamespaceAndPath(Combat.MOD_ID, "hurt_direction"),
+                HurtOverlay::direction);
     }
 
     private static void screen(GuiGraphics graphics, DeltaTracker delta) {

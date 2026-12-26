@@ -19,9 +19,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public record WorkbenchRecipe(String group, List<SizedIngredient> ingredients, ItemStack result) implements Recipe<RecipeInput> {
     public static final MapCodec<WorkbenchRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -89,7 +89,8 @@ public record WorkbenchRecipe(String group, List<SizedIngredient> ingredients, I
     }
 
     public static int count(Inventory inventory, SizedIngredient need) {
-        return count(inventory, 0, inventory.items.size(), need) + count(inventory, inventory.getContainerSize() - 1, inventory.getContainerSize(), need);
+        return count(inventory, 0, inventory.items.size(), need) + count(inventory, inventory.getContainerSize() - 1, inventory.getContainerSize(),
+                need);
     }
 
     public boolean matches(Container input) {

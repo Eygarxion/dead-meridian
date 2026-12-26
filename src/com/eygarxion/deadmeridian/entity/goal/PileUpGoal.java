@@ -8,9 +8,9 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.EnumSet;
 import java.util.List;
-
 
 public class PileUpGoal extends Goal {
     private static final double MIN_RISE = 1.6;

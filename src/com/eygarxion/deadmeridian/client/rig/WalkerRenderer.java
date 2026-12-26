@@ -96,7 +96,8 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
             stack.mulPose(Axis.XP.rotationDegrees(-90.0F));
             stack.mulPose(Axis.YP.rotationDegrees(180.0F));
             stack.translate((left ? -1.0F : 1.0F) * PIXEL, 0.125F, -0.625F);
-            items.renderItem(mob, item, left ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, left, stack, buffers, light);
+            items.renderItem(mob, item, left ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, left, stack,
+                    buffers, light);
             stack.popPose();
         }
     }
@@ -117,7 +118,8 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
                 public ResourceLocation getTextureLocation(Zombie mob) {
                     return WalkerRenderer.this.getTextureLocation(mob);
                 }
-            }, new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE_INNER_ARMOR)), new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE_OUTER_ARMOR)), context.getModelManager());
+            }, new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE_INNER_ARMOR)),
+                    new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE_OUTER_ARMOR)), context.getModelManager());
         }
 
         @Override
@@ -130,7 +132,8 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
     private final class Worn extends HumanoidArmorLayer<Zombie, HumanoidModel<Zombie>, HumanoidModel<Zombie>> {
         private final Hung hung = new Hung();
 
-        private Worn(RenderLayerParent<Zombie, HumanoidModel<Zombie>> parent, HumanoidModel<Zombie> inner, HumanoidModel<Zombie> outer, ModelManager models) {
+        private Worn(RenderLayerParent<Zombie, HumanoidModel<Zombie>> parent, HumanoidModel<Zombie> inner, HumanoidModel<Zombie> outer,
+                ModelManager models) {
             super(parent, inner, outer, models);
         }
 

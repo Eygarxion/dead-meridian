@@ -9,7 +9,6 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-
 public final class StenchEvents {
     private static final double LURE_RANGE = 56.0;
     private static final int CROWD_LIMIT = 14;

@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 
-
 public final class GunNoise {
     private static final String SILENCE_MODIFIER = "silence";
 
@@ -25,7 +24,8 @@ public final class GunNoise {
     }
 
     private static void onShoot(GunShootEvent event) {
-        if (GameProfile.on(GameProfile.TACZ_NOISE) && event.getLogicalSide() == LogicalSide.SERVER && event.getShooter().level() instanceof ServerLevel level) {
+        if (GameProfile.on(GameProfile.TACZ_NOISE) && event.getLogicalSide() == LogicalSide.SERVER
+                && event.getShooter().level() instanceof ServerLevel level) {
             double radius = isSuppressed(event.getGunItemStack()) ? NoiseConfig.SUPPRESSED.get() : NoiseConfig.GUNSHOT.get();
             Noise.emit(level, event.getShooter().position(), radius, event.getShooter());
         }

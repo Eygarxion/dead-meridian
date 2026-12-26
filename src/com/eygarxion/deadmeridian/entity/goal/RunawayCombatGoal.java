@@ -15,8 +15,8 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class RunawayCombatGoal extends Goal {
     private static final double LEAP_MIN = 7.0;

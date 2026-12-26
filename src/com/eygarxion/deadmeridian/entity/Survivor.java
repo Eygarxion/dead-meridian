@@ -22,11 +22,6 @@ import com.eygarxion.deadmeridian.world.Belongings;
 import com.eygarxion.deadmeridian.world.Genders;
 import com.eygarxion.deadmeridian.world.RescueEvents;
 import com.eygarxion.deadmeridian.world.SafeZones;
-import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -99,6 +94,11 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 public class Survivor extends PathfinderMob implements Gunner, Merchant {
     public enum Act {NONE, COWER, SURRENDER, DEFEND, STRUGGLE, TIED, HURT, BEG}
@@ -266,7 +266,8 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, Player.class, Survivor.class, Soldier.class));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Bandit.class, 10, true, false, b -> armed() && free() && !(b instanceof Soldier)));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Bandit.class, 10, true, false,
+                b -> armed() && free() && !(b instanceof Soldier)));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false,
                 m -> m.getType().is(ModTags.ZOMBIES) && fighter() && free() && distanceToSqr(m) < 20.0 * 20.0));
     }
@@ -1122,7 +1123,8 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
                 if (threat == null || !threat.isAlive() || threat instanceof Player) {
                     threat = boss.getLastHurtMob();
                 }
-                if (threat != null && threat.isAlive() && !(threat instanceof Player) && !(threat instanceof Survivor) && distanceToSqr(threat) < 24.0 * 24.0) {
+                if (threat != null && threat.isAlive() && !(threat instanceof Player) && !(threat instanceof Survivor)
+                        && distanceToSqr(threat) < 24.0 * 24.0) {
                     setTarget(threat);
                 }
             }
@@ -1212,7 +1214,8 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
             speak("death", 1.3F);
             Player boss = leader();
             if (boss != null) {
-                boss.sendSystemMessage(Component.translatable("message.deadmeridian.survivor.died", getName()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+                boss.sendSystemMessage(Component.translatable("message.deadmeridian.survivor.died", getName())
+                        .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
             for (int i = 0; i < inventory.getContainerSize(); i++) {
                 ItemStack stack = inventory.removeItemNoUpdate(i);
@@ -1635,7 +1638,8 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         }
         Player giver = level().getPlayerByUUID(keepsakeFrom);
         if (giver != null) {
-            giver.sendSystemMessage(Component.translatable("message.deadmeridian.survivor.keepsake_kept", getName(), getOffhandItem().getHoverName()));
+            giver.sendSystemMessage(Component.translatable("message.deadmeridian.survivor.keepsake_kept", getName(),
+                    getOffhandItem().getHoverName()));
         }
     }
 }

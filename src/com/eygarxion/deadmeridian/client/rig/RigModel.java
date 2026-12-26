@@ -66,7 +66,8 @@ public class RigModel<T extends Zombie> extends EntityModel<T> {
     @Override
     public void setupAnim(T mob, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         partial = ageInTicks - mob.tickCount;
-        Memory memory = remembered(mob) instanceof Memory known && known.rig == rig ? known : new Memory(rig, rig.motion(mob.getId()), new int[]{mob.tickCount - 1, mob.hurtTime});
+        Memory memory = remembered(mob) instanceof Memory known && known.rig == rig ? known
+                : new Memory(rig, rig.motion(mob.getId()), new int[]{mob.tickCount - 1, mob.hurtTime});
         remember(mob, memory);
         motion = memory.motion;
         cue.drawnX = Mth.lerp(partial, mob.xo, mob.getX());

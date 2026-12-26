@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 public record LayoutSettings(double density, Map<Category, Double> categoryDensity, Map<Category, Double> categoryCost,
                              Map<Category, Integer> categorySpacing, Map<String, Double> familyWeights, Map<String, Integer> familySpacing,
                              double familySpacingScale, int padding, int slack, int regionScale, double[] regionMultipliers,

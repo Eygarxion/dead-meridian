@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 
-
 public class ConcreteBarrierBlock extends CoverBlock {
     public static final MapCodec<ConcreteBarrierBlock> CODEC = simpleCodec(ConcreteBarrierBlock::new);
 

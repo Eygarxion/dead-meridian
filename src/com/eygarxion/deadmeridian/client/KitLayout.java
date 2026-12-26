@@ -2,8 +2,8 @@ package com.eygarxion.deadmeridian.client;
 
 import java.util.function.IntUnaryOperator;
 
-
-record KitLayout(int width, int cards, int columns, int cardW, int cardH, int textLines, int perRow, int top, int viewTop, int viewBottom, int maxScroll) {
+record KitLayout(int width, int cards, int columns, int cardW, int cardH, int textLines, int perRow, int top, int viewTop, int viewBottom,
+        int maxScroll) {
     static final int GAP = 8;
     static final int SLOT = 24;
     private static final int BASE_W = 112;

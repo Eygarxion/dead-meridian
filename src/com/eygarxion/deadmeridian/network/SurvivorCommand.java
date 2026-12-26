@@ -9,7 +9,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record SurvivorCommand(int entity, byte action) implements CustomPacketPayload {
     public static final Type<SurvivorCommand> TYPE = new Type<>(DeadMeridian.id("survivor_command"));
     public static final StreamCodec<ByteBuf, SurvivorCommand> STREAM_CODEC = StreamCodec.composite(

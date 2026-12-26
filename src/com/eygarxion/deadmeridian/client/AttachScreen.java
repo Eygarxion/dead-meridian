@@ -1,7 +1,7 @@
 package com.eygarxion.deadmeridian.client;
 
-import com.eygarxion.deadmeridian.attach.AttachRegistry;
 import com.eygarxion.deadmeridian.attach.AttachMenu;
+import com.eygarxion.deadmeridian.attach.AttachRegistry;
 import com.eygarxion.deadmeridian.attach.Attachment;
 import com.eygarxion.deadmeridian.attach.Attachments;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,8 +12,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import java.util.Locale;
 
+import java.util.Locale;
 
 public class AttachScreen extends AbstractContainerScreen<AttachMenu> {
     private static final int W = 176;
@@ -74,7 +74,8 @@ public class AttachScreen extends AbstractContainerScreen<AttachMenu> {
         renderTooltip(g, mouseX, mouseY);
         for (int i = 0; i < 2; i++) {
             if (overTab(mouseX, mouseY, i)) {
-                g.renderTooltip(font, Component.translatable(i == 0 ? "gui.deadmeridian.workbench.crafting" : "gui.deadmeridian.workbench.attach"), mouseX, mouseY);
+                g.renderTooltip(font, Component.translatable(i == 0 ? "gui.deadmeridian.workbench.crafting" : "gui.deadmeridian.workbench.attach"),
+                        mouseX, mouseY);
             }
         }
     }
@@ -151,7 +152,8 @@ public class AttachScreen extends AbstractContainerScreen<AttachMenu> {
         } else {
             AttachMenu.Problem problem = menu.check();
             status = Component.translatable("gui.deadmeridian.attach.problem." + problem.name().toLowerCase(Locale.ROOT));
-            color = problem == AttachMenu.Problem.NONE ? GOOD : problem == AttachMenu.Problem.NO_TARGET || problem == AttachMenu.Problem.NOTHING ? MUTED : BAD;
+            color = problem == AttachMenu.Problem.NONE ? GOOD
+                    : problem == AttachMenu.Problem.NO_TARGET || problem == AttachMenu.Problem.NOTHING ? MUTED : BAD;
         }
         small(g, status, 8, 76, color);
     }

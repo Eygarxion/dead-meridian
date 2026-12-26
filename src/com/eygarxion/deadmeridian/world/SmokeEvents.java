@@ -6,7 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 
-
 public final class SmokeEvents {
     private SmokeEvents() {
     }

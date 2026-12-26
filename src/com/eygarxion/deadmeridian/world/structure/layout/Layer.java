@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.world.structure.layout;
 import java.util.List;
 import java.util.Random;
 
-
 public record Layer(String id, int spacing, int separation, int salt, List<Entry> entries) {
     public record Entry(String id, int weight, Profile profile, Object handle) {
     }

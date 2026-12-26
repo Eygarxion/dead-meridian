@@ -6,8 +6,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class SurvivorCaptiveGoal extends Goal {
     private final Survivor survivor;

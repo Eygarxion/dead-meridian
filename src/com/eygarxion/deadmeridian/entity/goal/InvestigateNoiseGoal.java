@@ -5,8 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class InvestigateNoiseGoal extends Goal {
     private final PathfinderMob mob;

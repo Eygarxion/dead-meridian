@@ -78,7 +78,8 @@ public final class SubjectZeroRig extends Biped {
         float time = motion.seed + (cue.age + partial) / 20.0F;
         for (int s = 0; s < 2; s++) {
             float drift = 14.0F * sin(time * 3.1F + s * 2.0F) * lift;
-            pose.hang(cuffs[s], ahead * 1.3F + 10.0F * step * SIDES[s] + 3.0F * sin(time * 1.7F + s) + drift, -side * 1.5F + SIDES[s] * 128.0F * lift, 0.9F);
+            pose.hang(cuffs[s], ahead * 1.3F + 10.0F * step * SIDES[s] + 3.0F * sin(time * 1.7F + s) + drift,
+                    -side * 1.5F + SIDES[s] * 128.0F * lift, 0.9F);
             pose.hang(irons[s], ahead + 14.0F * step * SIDES[s] + drift, -side + SIDES[s] * 96.0F * lift, 0.8F);
         }
         pose.hang(collar, ahead * 1.2F + 3.0F * sin(time * 1.3F) + 8.0F * step, -side * 1.4F + 100.0F * lift, 0.85F);

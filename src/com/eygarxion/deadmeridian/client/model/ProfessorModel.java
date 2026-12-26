@@ -5,7 +5,6 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-
 public class ProfessorModel extends HumanoidModel<Professor> {
     private final ModelPart rightForearm;
     private final ModelPart leftForearm;

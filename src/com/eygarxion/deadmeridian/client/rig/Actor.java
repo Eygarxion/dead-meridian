@@ -9,7 +9,8 @@ public final class Actor {
         float height(float x, float z);
     }
 
-    record Grip(boolean victim, boolean own, boolean foot, int side, int bone, float right, float up, float ahead, float from, float to, float in, float out) {
+    record Grip(boolean victim, boolean own, boolean foot, int side, int bone, float right, float up, float ahead, float from, float to, float in,
+            float out) {
         float weight(float time) {
             return Ease.window(time, from - in, from, to, to + out);
         }
@@ -62,7 +63,8 @@ public final class Actor {
         if (bones.find(upper + "_l") < 0 || bones.find(end + "_l") < 0) {
             return new Limb[0];
         }
-        return new Limb[]{new Limb(bones, upper + "_l", lower + "_l", end + "_l", knee), new Limb(bones, upper + "_r", lower + "_r", end + "_r", knee)};
+        return new Limb[]{new Limb(bones, upper + "_l", lower + "_l", end + "_l", knee),
+                new Limb(bones, upper + "_r", lower + "_r", end + "_r", knee)};
     }
 
     public Matrix4f base() {
@@ -77,7 +79,8 @@ public final class Actor {
         pose.reset();
         hold.open();
         clip.lay(pose, time, 1.0F, hold);
-        pose.turn(chest, -1.1F * (float) Math.sin(life * 0.13F) - 1.7F * heave * (float) Math.sin(life * 0.33F), 0.5F * (float) Math.sin(life * 0.07F), 0.0F);
+        pose.turn(chest, -1.1F * (float) Math.sin(life * 0.13F) - 1.7F * heave * (float) Math.sin(life * 0.33F),
+                0.5F * (float) Math.sin(life * 0.07F), 0.0F);
         pose.turn(head, 0.8F * (float) Math.sin(life * 0.09F + 1.0F), 0.7F * (float) Math.sin(life * 0.06F), 0.0F);
         pose.build();
         if (legs.length == 0) {
@@ -172,7 +175,8 @@ public final class Actor {
                 push *= side * Ease.ramp(most, 0.0F, 1.6F);
                 worst.sub(top);
                 moved.set(worst).add(skull.m00() * push, skull.m01() * push, skull.m02() * push);
-                pose.face(arm.upper, new Quaternionf().rotationTo(worst, moved).mul(pose.world(arm.upper).getNormalizedRotation(new Quaternionf())), 1.0F);
+                pose.face(arm.upper, new Quaternionf().rotationTo(worst, moved).mul(pose.world(arm.upper).getNormalizedRotation(new Quaternionf())),
+                        1.0F);
                 for (int i = arm.upper + 1; i < bones.size; i++) {
                     if (bones.under(i, arm.upper)) {
                         pose.place(i);

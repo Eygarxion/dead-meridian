@@ -5,8 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.PathType;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class SurvivorFollowGoal extends Goal {
     private static final double START = 6.0;

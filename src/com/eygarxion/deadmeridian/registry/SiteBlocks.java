@@ -13,11 +13,8 @@ import com.eygarxion.deadmeridian.block.WallPanelBlock;
 import com.eygarxion.deadmeridian.block.WallWritingBlock;
 import com.eygarxion.deadmeridian.item.VehicleItem;
 import net.minecraft.core.registries.Registries;
-
 import net.minecraft.sounds.SoundEvent;
-
 import net.minecraft.world.item.Item;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -27,10 +24,10 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-
 
 public final class SiteBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(SiteSetup.ID);
@@ -44,11 +41,13 @@ public final class SiteBlocks {
     public static final DeferredBlock<WallPanelBlock> SIGN_FUEL = panel("sign_fuel", MapColor.COLOR_RED, 1, 1, -15.5, 2, 14.5, 31.5, 14, 16);
     public static final DeferredBlock<WallPanelBlock> PRICE_BOARD = panel("price_board", MapColor.COLOR_BLACK, 2, 3, -31.5, 0.5, 15, 47.5, 47.5, 16);
 
-    public static final DeferredBlock<TransmitterBlock> EMERGENCY_TRANSMITTER = block("emergency_transmitter", () -> new TransmitterBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GREEN).strength(5.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
-            .lightLevel(state -> state.getValue(TransmitterBlock.USED) ? 7 : 0)));
-    public static final DeferredBlock<SupplyDropBlock> SUPPLY_DROP = block("supply_drop", () -> new SupplyDropBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GREEN).strength(2.0F, 1200.0F).sound(SoundType.WOOD).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<TransmitterBlock> EMERGENCY_TRANSMITTER = block("emergency_transmitter",
+            () -> new TransmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(5.0F, 1200.0F).sound(SoundType.METAL)
+                    .noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(TransmitterBlock.USED) ? 7 : 0)));
+    public static final DeferredBlock<SupplyDropBlock> SUPPLY_DROP = block("supply_drop",
+            () -> new SupplyDropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2.0F, 1200.0F).sound(SoundType.WOOD)
+                    .noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SupplyDropBlockEntity>> SUPPLY_DROP_ENTITY = ENTITIES.register("supply_drop",
             () -> BlockEntityType.Builder.of(SupplyDropBlockEntity::new, SUPPLY_DROP.get()).build(null));
 
@@ -64,13 +63,16 @@ public final class SiteBlocks {
             {-30, 0, 4, 40, 4, 28}}, new int[][]{
             {0, 0, 0}, {-2, 0, 0}, {-2, 0, 1}, {-1, 0, 0}, {-1, 0, 1}, {0, 0, 1}, {1, 0, 0}, {1, 0, 1}, {2, 0, 0}, {2, 0, 1}});
 
-    public static final DeferredBlock<DecorBlock> BROKEN_LCD_TV = block("broken_lcd_tv", () -> new DecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
-            .strength(1.0F).sound(SoundType.METAL).noOcclusion().noLootTable().lightLevel(state -> 4), true, new double[]{0, 0, 6, 16, 15.5, 11}));
-    public static final DeferredBlock<DecorBlock> SCHOOL_DESK = block("school_desk", () -> new DecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-            .strength(1.5F).sound(SoundType.WOOD).noOcclusion(), true, new double[]{1, 0, 1, 15, 12, 9}, new double[]{2, 0, 9.5, 14, 8, 15}, new double[]{2, 8, 14, 14, 15, 15.2}));
-    public static final DeferredBlock<MultiDecorBlock> BATHTUB = block("bathtub", () -> new MultiDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
-            .strength(2.0F).sound(SoundType.STONE).noOcclusion().pushReaction(PushReaction.BLOCK),
-            new Footprint(new double[][]{{1, 0, -15, 15, 11.6, 15}}, new int[]{0, 0, 0}, new int[]{0, 0, -1}), true));
+    public static final DeferredBlock<DecorBlock> BROKEN_LCD_TV = block("broken_lcd_tv",
+            () -> new DecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.0F).sound(SoundType.METAL).noOcclusion()
+                    .noLootTable().lightLevel(state -> 4), true, new double[]{0, 0, 6, 16, 15.5, 11}));
+    public static final DeferredBlock<DecorBlock> SCHOOL_DESK = block("school_desk",
+            () -> new DecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion(), true,
+                    new double[]{1, 0, 1, 15, 12, 9}, new double[]{2, 0, 9.5, 14, 8, 15}, new double[]{2, 8, 14, 14, 15, 15.2}));
+    public static final DeferredBlock<MultiDecorBlock> BATHTUB = block("bathtub",
+            () -> new MultiDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(2.0F).sound(SoundType.STONE).noOcclusion()
+                    .pushReaction(PushReaction.BLOCK), new Footprint(new double[][]{{1, 0, -15, 15, 11.6, 15}}, new int[]{0, 0, 0},
+                            new int[]{0, 0, -1}), true));
     public static final DeferredBlock<MultiDecorBlock> CORPSE_INMATE = corpse("corpse_inmate", new int[]{0, 1, 0}, 0, 0, 0, 16, 22.5, 16.5);
     public static final DeferredBlock<MultiDecorBlock> DEAD_PIG = corpse("dead_pig", new int[]{0, 0, -1}, 4, 0, -13, 19, 10, 12);
     public static final DeferredBlock<MultiDecorBlock> DEAD_FOX_TORN = corpse("dead_fox_torn", new int[]{0, 0, -1}, 3, 0, -11.5, 16, 7, 16);
@@ -85,7 +87,8 @@ public final class SiteBlocks {
 
     private static DeferredBlock<TallDecorBlock> pump(String name) {
         return block(name, () -> new TallDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F).sound(SoundType.METAL)
-                .noOcclusion().pushReaction(PushReaction.DESTROY), new double[]{1, 0, 2.5, 15, 1.6, 13.5}, new double[]{1.6, 1.6, 3.6, 14.4, 31, 12.4}));
+                .noOcclusion().pushReaction(PushReaction.DESTROY), new double[]{1, 0, 2.5, 15, 1.6, 13.5},
+                new double[]{1.6, 1.6, 3.6, 14.4, 31, 12.4}));
     }
 
     private static DeferredBlock<WallPanelBlock> panel(String name, MapColor color, int reach, int height, double... box) {
@@ -94,19 +97,20 @@ public final class SiteBlocks {
     }
 
     private static DeferredBlock<MultiDecorBlock> wreck(String name, double[][] boxes, int[][] cells) {
-        return block(name, () -> new MultiDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 8.0F).sound(SoundType.METAL)
-                .noOcclusion().pushReaction(PushReaction.BLOCK).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false),
-                new Footprint(boxes, cells), true));
+        return block(name, () -> new MultiDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 8.0F)
+                .sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK).isSuffocating((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos) -> false), new Footprint(boxes, cells), true));
     }
 
     private static DeferredBlock<MultiDecorBlock> corpse(String name, int[] other, double... box) {
-        return block(name, () -> new MultiDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.8F).sound(SoundType.MUD)
-                .noOcclusion().pushReaction(PushReaction.DESTROY), new Footprint(new double[][]{box}, new int[]{0, 0, 0}, other), false));
+        return block(name, () -> new MultiDecorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.8F)
+                .sound(SoundType.MUD).noOcclusion().pushReaction(PushReaction.DESTROY),
+                new Footprint(new double[][]{box}, new int[]{0, 0, 0}, other), false));
     }
 
     private static DeferredBlock<WallWritingBlock> writing(String name, String text) {
-        return block(name, () -> new WallWritingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).sound(SoundType.SLIME_BLOCK)
-                .noCollission().noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY), text));
+        return block(name, () -> new WallWritingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F)
+                .sound(SoundType.SLIME_BLOCK).noCollission().noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY), text));
     }
 
     private static DeferredBlock<VehicleBlock> vehicle(String name, VehicleType type) {

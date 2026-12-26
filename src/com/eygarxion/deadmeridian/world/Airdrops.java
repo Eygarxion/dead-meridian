@@ -37,6 +37,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -45,7 +46,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-
 
 public final class Airdrops {
     private static final String NAME = "deadmeridian_airdrops";
@@ -66,7 +66,8 @@ public final class Airdrops {
         Data data = data(level);
         int min = AirdropConfig.minTicks();
         int wait = min + level.random.nextInt(Math.max(1, AirdropConfig.maxTicks() - min + 1));
-        data.drops.add(new Drop(data.next++, station.immutable(), target(level, station), level.getGameTime(), level.getGameTime() + wait, false, caller.getUUID()));
+        data.drops.add(new Drop(data.next++, station.immutable(), target(level, station), level.getGameTime(), level.getGameTime() + wait, false,
+                caller.getUUID()));
         data.setDirty();
     }
 
@@ -136,7 +137,8 @@ public final class Airdrops {
             if (player == caller) {
                 player.sendSystemMessage(news.copy().withStyle(ChatFormatting.GOLD));
             } else if (within(player, drop.station, NEAR)) {
-                player.sendSystemMessage((caller == null ? news.copy() : Component.translatable("chat.type.text", caller.getDisplayName(), news)).withStyle(ChatFormatting.GOLD));
+                player.sendSystemMessage((caller == null ? news.copy() : Component.translatable("chat.type.text", caller.getDisplayName(), news))
+                        .withStyle(ChatFormatting.GOLD));
             }
         }
     }
@@ -157,7 +159,8 @@ public final class Airdrops {
                 return;
             }
             CompoundTag tag = new CompoundTag();
-            tag.put("block_state", NbtUtils.writeBlockState(SiteBlocks.SUPPLY_DROP.get().defaultBlockState().setValue(SupplyDropBlock.FALLING, true)));
+            tag.put("block_state", NbtUtils.writeBlockState(SiteBlocks.SUPPLY_DROP.get().defaultBlockState()
+                    .setValue(SupplyDropBlock.FALLING, true)));
             tag.putInt("teleport_duration", 2);
             tag.putFloat("view_range", 4.0F);
             display.load(tag);
@@ -181,7 +184,9 @@ public final class Airdrops {
             drop.target = nearby(level, drop.target);
         }
         BlockPos pos = drop.target;
-        level.setBlock(pos, SiteBlocks.SUPPLY_DROP.get().defaultBlockState().setValue(SupplyDropBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(level.random)), Block.UPDATE_ALL);
+        level.setBlock(pos,
+                SiteBlocks.SUPPLY_DROP.get().defaultBlockState().setValue(SupplyDropBlock.FACING,
+                        Direction.Plane.HORIZONTAL.getRandomDirection(level.random)), Block.UPDATE_ALL);
         if (level.getBlockEntity(pos) instanceof SupplyDropBlockEntity crate) {
             crate.setLootTable(SupplyDropBlockEntity.LOOT, level.random.nextLong());
             crate.setChanged();
@@ -243,7 +248,8 @@ public final class Airdrops {
         for (ServerPlayer player : level.players()) {
             if (within(player, drop.target, NEAR)) {
                 for (int i = 0; i < 3; i++) {
-                    level.sendParticles(player, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, drop.target.getX() + 0.5, drop.target.getY() + 1.0 + i * 5, drop.target.getZ() + 0.5, 1, 0.15, 0.4, 0.15, 0.02);
+                    level.sendParticles(player, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, drop.target.getX() + 0.5,
+                            drop.target.getY() + 1.0 + i * 5, drop.target.getZ() + 0.5, 1, 0.15, 0.4, 0.15, 0.02);
                 }
             }
         }
@@ -284,7 +290,8 @@ public final class Airdrops {
         for (int ring = 1; ring <= 24; ring++) {
             for (int i = 0; i < ring * 8; i++) {
                 double angle = i * Math.PI * 2.0 / (ring * 8);
-                BlockPos pos = surface(level, station.getX() + (int) (Math.cos(angle) * ring * 2), station.getZ() + (int) (Math.sin(angle) * ring * 2));
+                BlockPos pos = surface(level, station.getX() + (int) (Math.cos(angle) * ring * 2),
+                        station.getZ() + (int) (Math.sin(angle) * ring * 2));
                 if (pos.getY() <= station.getY() && suits(level, pos, 4)) {
                     return pos;
                 }
@@ -322,8 +329,9 @@ public final class Airdrops {
             return false;
         }
         BlockState floor = level.getBlockState(pos.below());
-        if (!floor.isFaceSturdy(level, pos.below(), Direction.UP) || floor.is(BlockTags.LEAVES) || floor.is(BlockTags.LOGS) || !floor.getFluidState().isEmpty()
-                || !level.getBlockState(pos).canBeReplaced() || !level.getFluidState(pos).isEmpty() || !level.getBlockState(pos.above()).canBeReplaced()) {
+        if (!floor.isFaceSturdy(level, pos.below(), Direction.UP) || floor.is(BlockTags.LEAVES) || floor.is(BlockTags.LOGS)
+                || !floor.getFluidState().isEmpty() || !level.getBlockState(pos).canBeReplaced() || !level.getFluidState(pos).isEmpty()
+                || !level.getBlockState(pos.above()).canBeReplaced()) {
             return false;
         }
         int open = 0;

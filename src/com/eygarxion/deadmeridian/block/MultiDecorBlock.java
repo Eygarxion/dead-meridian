@@ -21,8 +21,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import java.util.Map;
 
+import java.util.Map;
 
 public class MultiDecorBlock extends HorizontalDirectionalBlock implements Usable {
     private static final ThreadLocal<Footprint> PENDING = new ThreadLocal<>();

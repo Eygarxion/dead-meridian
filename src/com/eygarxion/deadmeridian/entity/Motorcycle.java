@@ -32,8 +32,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
-import java.util.function.Consumer;
 
+import java.util.function.Consumer;
 
 public class Motorcycle extends Entity implements HasCustomInventoryScreen {
     public static Consumer<Motorcycle> sound = bike -> {
@@ -326,7 +326,8 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
         wheel += (float) moved / WHEEL_RADIUS;
         steer = Mth.lerp(0.3F, steer, Mth.clamp(turn * 7.0F, -32.0F, 32.0F) * (1.0F - 0.6F * share));
         lean = Mth.lerp(0.2F, lean, Mth.clamp(-turn * 9.0F * share, -30.0F, 30.0F));
-        pitch = Mth.lerp(0.25F, pitch, onGround() ? Mth.clamp((float) (getY() - yo) * 26.0F, -16.0F, 16.0F) : Mth.clamp((float) (getY() - yo) * 18.0F, -24.0F, 12.0F));
+        pitch = Mth.lerp(0.25F, pitch,
+                onGround() ? Mth.clamp((float) (getY() - yo) * 26.0F, -16.0F, 16.0F) : Mth.clamp((float) (getY() - yo) * 18.0F, -24.0F, 12.0F));
         rise = Mth.lerp(wheelie() ? 0.16F : 0.28F, rise, wheelie() ? WHEELIE_ANGLE : 0.0F);
         rev = Mth.lerp(0.15F, rev, running ? 0.12F + 0.88F * share : 0.0F);
         sound.accept(this);
@@ -358,8 +359,10 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
             }
         }
         if (driver instanceof Player rider && tickCount % 20 == 0) {
-            String state = fuel() == 0 ? "message.deadmeridian.motorcycle.empty" : flooded() ? "message.deadmeridian.motorcycle.flooded" : "message.deadmeridian.aircraft.status";
-            rider.displayClientMessage(Component.translatable(state, (fuel() * 100 + TANK - 1) / TANK, Math.max(0, Math.round((HEALTH - entityData.get(DAMAGE)) * 100.0F / HEALTH))), true);
+            String state = fuel() == 0 ? "message.deadmeridian.motorcycle.empty" : flooded() ? "message.deadmeridian.motorcycle.flooded"
+                    : "message.deadmeridian.aircraft.status";
+            rider.displayClientMessage(Component.translatable(state, (fuel() * 100 + TANK - 1) / TANK,
+                    Math.max(0, Math.round((HEALTH - entityData.get(DAMAGE)) * 100.0F / HEALTH))), true);
         }
         for (Entity passenger : getPassengers()) {
             passenger.resetFallDistance();
@@ -373,7 +376,8 @@ public class Motorcycle extends Entity implements HasCustomInventoryScreen {
         Vec3 facing = Vec3.directionFromRotation(0.0F, getYRot());
         for (LivingEntity target : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.3, 0.0, 0.3).move(facing.scale(0.7)),
                 entity -> entity instanceof Enemy && entity.isAlive() && !hasPassenger(entity))) {
-            DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.FLY_INTO_WALL), this, rider);
+            DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.FLY_INTO_WALL), this, rider);
             if (target.hurt(source, (float) (moved * 13.0))) {
                 target.knockback(0.5 + moved, -facing.x, -facing.z);
                 wear(2.0F);

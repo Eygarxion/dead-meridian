@@ -8,8 +8,8 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
-import java.util.concurrent.CompletableFuture;
 
+import java.util.concurrent.CompletableFuture;
 
 final class MuffledSound implements SoundInstance {
     private final SoundInstance inner;

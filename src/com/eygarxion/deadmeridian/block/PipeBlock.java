@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-
 public class PipeBlock extends RotatedPillarBlock {
     private static final VoxelShape X = Block.box(0, 4, 4, 16, 12, 12);
     private static final VoxelShape Y = Block.box(4, 0, 4, 12, 16, 12);

@@ -21,9 +21,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.HashMap;
 import java.util.Map;
-
 
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class GogglesAnimation {
@@ -104,7 +104,8 @@ public final class GogglesAnimation {
         for (int i = 0; i < keys.length - 1; i++) {
             if (t <= keys[i + 1][0]) {
                 float f = smooth((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
-                return new float[]{Mth.lerp(f, keys[i][1], keys[i + 1][1]), Mth.lerp(f, keys[i][2], keys[i + 1][2]), Mth.lerp(f, keys[i][3], keys[i + 1][3])};
+                return new float[]{Mth.lerp(f, keys[i][1], keys[i + 1][1]), Mth.lerp(f, keys[i][2], keys[i + 1][2]),
+                        Mth.lerp(f, keys[i][3], keys[i + 1][3])};
             }
         }
         float[] last = keys[keys.length - 1];

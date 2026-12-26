@@ -1,9 +1,10 @@
 package com.eygarxion.deadmeridian.client;
 
 import com.mojang.logging.LogUtils;
-import java.util.function.Function;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.fml.ModList;
+
+import java.util.function.Function;
 
 final class PackModels {
     private static final String API = "traben.entity_model_features.EMFAnimationApi";

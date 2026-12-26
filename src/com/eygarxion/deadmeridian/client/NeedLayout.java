@@ -1,6 +1,5 @@
 package com.eygarxion.deadmeridian.client;
 
-
 record NeedLayout(int count, int nameLines) {
     private static final int LEFT = 126;
     private static final int LAST_ROW = 118;

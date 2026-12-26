@@ -11,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-
 public class MenuButton extends Button {
     private static final ResourceLocation NORMAL = DeadMeridian.id("menu/button");
     private static final ResourceLocation HOVER = DeadMeridian.id("menu/button_highlighted");
@@ -39,7 +38,8 @@ public class MenuButton extends Button {
         graphics.blitSprite(!this.active ? DISABLED : lit ? HOVER : NORMAL, this.getX(), this.getY(), this.getWidth(), this.getHeight());
         if (this.glow > 0.02F) {
             int a = (int) (this.glow * this.alpha * 70) << 24;
-            graphics.fillGradient(this.getX() + 2, this.getY() + 2, this.getX() + this.getWidth() - 2, this.getY() + this.getHeight() - 2, a | 0x6E0A0A, 0x00000000);
+            graphics.fillGradient(this.getX() + 2, this.getY() + 2, this.getX() + this.getWidth() - 2, this.getY() + this.getHeight() - 2,
+                    a | 0x6E0A0A, 0x00000000);
         }
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         Font font = minecraft.font;

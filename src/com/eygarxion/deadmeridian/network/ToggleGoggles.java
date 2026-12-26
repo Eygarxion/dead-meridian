@@ -15,7 +15,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record ToggleGoggles() implements CustomPacketPayload {
     public static final ToggleGoggles INSTANCE = new ToggleGoggles();
     public static final Type<ToggleGoggles> TYPE = new Type<>(DeadMeridian.id("toggle_goggles"));
@@ -37,7 +36,8 @@ public record ToggleGoggles() implements CustomPacketPayload {
                 slots.setStackInSlot(i, toggled);
                 player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.6F,
                         NightVisionGogglesItem.isDown(toggled) ? 1.4F : 1.1F);
-                player.displayClientMessage(Component.translatable(NightVisionGogglesItem.isDown(toggled) ? "message.deadmeridian.goggles.down" : "message.deadmeridian.goggles.up"), true);
+                player.displayClientMessage(Component.translatable(NightVisionGogglesItem.isDown(toggled) ? "message.deadmeridian.goggles.down"
+                        : "message.deadmeridian.goggles.up"), true);
                 return;
             }
         }

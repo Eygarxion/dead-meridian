@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
-
 public class SmokeGrenadeRenderer extends ThrowableRenderer<SmokeGrenade> {
     private static final ResourceLocation PUFF = DeadMeridian.id("textures/entity/smoke_puff.png");
     private static final int PUFFS = 190;

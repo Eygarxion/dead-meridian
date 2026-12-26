@@ -1,6 +1,5 @@
 package com.eygarxion.deadmeridian.finisher;
 
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -10,6 +9,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.List;
 
 record FinisherSpot(Vec3 stand, Vec3 body, Vec3 dir, float gap, double cost) {
     private static final int[] TURNS = {0, 12, -12, 25, -25, 40, -40, 58, -58, 78, -78};
@@ -68,7 +69,8 @@ record FinisherSpot(Vec3 stand, Vec3 body, Vec3 dir, float gap, double cost) {
         for (int i = 1; i <= 4; i++) {
             Vec3 at = from.lerp(to, i / 4.0);
             Vec3 ground = onFloor(player.level(), at, high);
-            if (ground.y < Math.min(from.y, to.y) - DROP || !player.level().noCollision(player, box(player, at.with(Direction.Axis.Y, Math.max(ground.y, i == 4 ? to.y : high))))) {
+            if (ground.y < Math.min(from.y, to.y) - DROP || !player.level()
+                    .noCollision(player, box(player, at.with(Direction.Axis.Y, Math.max(ground.y, i == 4 ? to.y : high))))) {
                 return false;
             }
         }

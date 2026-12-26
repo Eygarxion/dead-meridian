@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.feel;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-
 public final class FeelConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue INTENSITY;
@@ -42,8 +41,8 @@ public final class FeelConfig {
                 .define("bleeding_pulse", true);
         builder.pop();
         builder.push("zombies");
-        ZOMBIES = builder.comment("Plain zombies and husks bend at the knees and elbows and move like the special ones. A resource pack that brings its own zombie always goes first.")
-                .define("moving_bodies", true);
+        ZOMBIES = builder.comment("Plain zombies and husks bend at the knees and elbows and move like the special ones. A resource pack that "
+                + "brings its own zombie always goes first.").define("moving_bodies", true);
         builder.pop();
         SPEC = builder.build();
     }

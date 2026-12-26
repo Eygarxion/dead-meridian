@@ -4,10 +4,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-
 
 public class RaidData extends SavedData {
     private static final String NAME = "deadmeridian_raids";

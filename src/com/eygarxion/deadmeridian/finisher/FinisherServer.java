@@ -4,13 +4,6 @@ import com.eygarxion.deadmeridian.compat.Downed;
 import com.eygarxion.deadmeridian.network.FinisherCharge;
 import com.eygarxion.deadmeridian.network.FinisherStart;
 import com.eygarxion.deadmeridian.registry.ModTags;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -38,6 +31,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 public final class FinisherServer {
     private static final double FAR = 6.0;
@@ -134,7 +134,8 @@ public final class FinisherServer {
                     event(player, run, data.eventTypes[i]);
                 }
             }
-            for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16.0), m -> m != target && m.getTarget() == player)) {
+            for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16.0),
+                    m -> m != target && m.getTarget() == player)) {
                 mob.setTarget(null);
                 mob.getNavigation().stop();
             }
@@ -153,7 +154,8 @@ public final class FinisherServer {
         double y = target.getY() + target.getBbHeight() * 0.6;
         double z = target.getZ();
         switch (type) {
-            case FinisherClips.SWING -> level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7F, 0.75F);
+            case FinisherClips.SWING -> level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7F,
+                    0.75F);
             case FinisherClips.HIT -> {
                 level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.0F, 0.85F);
                 level.broadcastEntityEvent(target, (byte) 2);
@@ -163,15 +165,16 @@ public final class FinisherServer {
                 level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.6F);
                 level.playSound(null, target.blockPosition(), SoundEvents.GENERIC_SMALL_FALL, SoundSource.PLAYERS, 1.0F, 0.6F);
                 level.broadcastEntityEvent(target, (byte) 2);
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()), x, target.getY() + 0.2, z,
-                        12, 0.2, 0.05, 0.2, 0.1);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()), x, target.getY() + 0.2,
+                        z, 12, 0.2, 0.05, 0.2, 0.1);
             }
             case FinisherClips.THUD -> {
                 level.playSound(null, target.blockPosition(), SoundEvents.GENERIC_BIG_FALL, SoundSource.HOSTILE, 1.0F, 0.8F);
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(target.blockPosition().below())), x, target.getY() + 0.1, z,
-                        18, 0.5, 0.05, 0.5, 0.1);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(target.blockPosition().below())), x,
+                        target.getY() + 0.1, z, 18, 0.5, 0.05, 0.5, 0.1);
             }
-            case FinisherClips.GRAB -> level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
+            case FinisherClips.GRAB -> level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS,
+                    1.0F, 0.8F);
             case FinisherClips.CUT -> {
                 level.playSound(null, target.blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1.0F, 0.7F);
                 level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8F, 1.2F);
@@ -218,8 +221,8 @@ public final class FinisherServer {
                 return false;
             }
             decoy.level.playSound(null, BlockPos.containing(decoy.at), SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.2F, 1.0F);
-            decoy.level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.GLASS_BOTTLE)), decoy.at.x, decoy.at.y + 0.2, decoy.at.z,
-                    10, 0.2, 0.1, 0.2, 0.1);
+            decoy.level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.GLASS_BOTTLE)), decoy.at.x, decoy.at.y + 0.2,
+                    decoy.at.z, 10, 0.2, 0.1, 0.2, 0.1);
             return true;
         });
     }

@@ -21,7 +21,6 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-
 public class Prowler extends DeadMeridianZombie {
     public static final byte PHASE_IDLE = 0;
     public static final byte PHASE_STALK = 1;

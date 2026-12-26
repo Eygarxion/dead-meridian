@@ -22,9 +22,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.Comparator;
 import java.util.EnumSet;
-
 
 public class BulwarkCombatGoal extends Goal {
     private static final int PUNCH_TICKS = 18;

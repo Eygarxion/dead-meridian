@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
-
 final class LevelCanvas implements CityCanvas {
     private final WorldGenLevel level;
     private final BoundingBox box;

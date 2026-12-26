@@ -26,7 +26,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.joml.Vector3f;
 
-
 public class Meltdown extends DeadMeridianZombie {
     public static final byte ACTION_NONE = 0;
     public static final byte ACTION_LOB = 1;

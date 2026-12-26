@@ -27,9 +27,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class WorkbenchBlockEntity extends BlockEntity {
     public static final int INPUTS = 6;

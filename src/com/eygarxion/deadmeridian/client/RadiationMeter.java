@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
-
 public class RadiationMeter implements LayeredDraw.Layer {
     private static final int SEGMENTS = 12;
     private static float dose;

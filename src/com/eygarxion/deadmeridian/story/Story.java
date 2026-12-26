@@ -5,8 +5,8 @@ import com.eygarxion.deadmeridian.registry.ModAttachments;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import java.util.List;
 
+import java.util.List;
 
 public final class Story {
     public static final List<String> BOSSES = List.of("meltdown", "bulwark", "abomination", "drifter", "runaway", "brood_mother", "subject_zero");

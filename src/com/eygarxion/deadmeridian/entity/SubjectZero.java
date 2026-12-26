@@ -13,7 +13,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 
-
 public class SubjectZero extends StoryBoss {
     public static final byte ACTION_PULSE = 1;
     public static final byte ACTION_BLINK = 2;

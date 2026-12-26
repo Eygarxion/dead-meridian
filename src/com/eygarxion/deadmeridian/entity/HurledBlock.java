@@ -21,7 +21,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-
 public class HurledBlock extends ThrowableProjectile {
     private static final EntityDataAccessor<BlockState> BLOCK = SynchedEntityData.defineId(HurledBlock.class, EntityDataSerializers.BLOCK_STATE);
     private static final double GRAVITY = 0.05;

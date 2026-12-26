@@ -4,8 +4,8 @@ import com.eygarxion.deadmeridian.world.Stealth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class SenseHiddenPlayerGoal extends Goal {
     private static final double RANGE = 18.0;

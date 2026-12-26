@@ -3,6 +3,7 @@ package com.eygarxion.deadmeridian.entity;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.util.RandomSource;
+
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +11,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 
 public final class SurvivorLines {
     private static final Map<String, List<String>> CATEGORIES = new HashMap<>();

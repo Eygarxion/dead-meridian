@@ -13,8 +13,8 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class BroodMotherCombatGoal extends Goal {
     private static final double SPEED = 0.9;
@@ -149,7 +149,8 @@ public class BroodMotherCombatGoal extends Goal {
                 AcidSpit glob = new AcidSpit(boss.level(), boss);
                 Vec3 mouth = boss.getEyePosition().add(boss.getLookAngle().scale(1.2));
                 glob.setPos(mouth.x, mouth.y, mouth.z);
-                Vec3 aim = target.position().add((boss.getRandom().nextDouble() - 0.5) * i * 3.0, 0.5, (boss.getRandom().nextDouble() - 0.5) * i * 3.0);
+                Vec3 aim = target.position().add((boss.getRandom().nextDouble() - 0.5) * i * 3.0, 0.5,
+                        (boss.getRandom().nextDouble() - 0.5) * i * 3.0);
                 double dx = aim.x - mouth.x;
                 double dz = aim.z - mouth.z;
                 double flat = Math.sqrt(dx * dx + dz * dz);

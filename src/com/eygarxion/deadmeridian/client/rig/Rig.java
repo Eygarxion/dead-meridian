@@ -1,7 +1,8 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Map;
 import org.joml.Quaternionf;
+
+import java.util.Map;
 
 public abstract class Rig {
     protected static final float TURN = (float) (2.0 * Math.PI);

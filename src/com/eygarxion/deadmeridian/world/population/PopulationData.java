@@ -7,9 +7,9 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.saveddata.SavedData;
+
 import java.util.HashMap;
 import java.util.Map;
-
 
 public class PopulationData extends SavedData {
     private static final String NAME = "deadmeridian_population";

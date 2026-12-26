@@ -26,7 +26,6 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class MedicalAnimation {
     private static final float EASE_TICKS = 5.0F;
@@ -152,7 +151,8 @@ public final class MedicalAnimation {
             float phase = time * WRAP_RATE;
             Vector3f otherHand = new Vector3f(-f * 0.30F, -0.40F - drop, -1.05F);
             Vector3f wrist = new Vector3f(-f * 0.25F, -0.47F - drop, -0.98F);
-            Vector3f mainHand = new Vector3f(wrist).add(0.07F * Mth.cos(phase) * ease, 0.07F * Mth.sin(phase) * ease, 0.05F * Mth.cos(phase) * ease - 0.04F);
+            Vector3f mainHand = new Vector3f(wrist).add(0.07F * Mth.cos(phase) * ease, 0.07F * Mth.sin(phase) * ease,
+                    0.05F * Mth.cos(phase) * ease - 0.04F);
             arm(pose, buffers, light, player, -f, otherHand, new Vector3f(-f * 0.42F, -0.85F, -0.66F));
             arm(pose, buffers, light, player, f, mainHand, new Vector3f(f * 0.40F, -0.85F, -0.66F));
             item(pose, buffers, light, player, stack, mainHand, 0.45F, f * (35.0F + Mth.sin(phase) * 25.0F), 1.0F - p * 0.5F);
@@ -190,7 +190,8 @@ public final class MedicalAnimation {
         arm(pose, buffers, light, player, -f, otherHand, new Vector3f(-f * 0.42F, -0.85F, -0.66F));
         if (p > 0.27F && p < 0.40F) {
             float swallow = p > 0.37F ? 1.0F - (p - 0.37F) / 0.03F : 1.0F;
-            item(pose, buffers, light, player, new ItemStack(ModItems.PAINKILLERS.get()), new Vector3f(otherHand).add(f * 0.01F, 0.04F, 0.02F), 0.22F, 0.0F, swallow);
+            item(pose, buffers, light, player, new ItemStack(ModItems.PAINKILLERS.get()), new Vector3f(otherHand).add(f * 0.01F, 0.04F, 0.02F),
+                    0.22F, 0.0F, swallow);
         } else if (p > 0.60F && p < 0.92F) {
             ItemStack syringe = new ItemStack(ModItems.MERIDIAN_SERUM.get());
             syringe.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
@@ -202,7 +203,8 @@ public final class MedicalAnimation {
         }
     }
 
-    private static void arm(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float f, Vector3f hand, Vector3f shoulderGoal) {
+    private static void arm(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float f, Vector3f hand,
+            Vector3f shoulderGoal) {
         Vector3f baseShoulder = new Vector3f(f * SHOULDER.x, SHOULDER.y, SHOULDER.z);
         Vector3f baseHand = new Vector3f(f * HAND.x, HAND.y, HAND.z);
         Vector3f reach = new Vector3f(baseHand).sub(baseShoulder);
@@ -230,7 +232,8 @@ public final class MedicalAnimation {
         pose.popPose();
     }
 
-    private static void item(PoseStack pose, MultiBufferSource buffers, int light, Player player, ItemStack stack, Vector3f at, float size, float roll, float scale) {
+    private static void item(PoseStack pose, MultiBufferSource buffers, int light, Player player, ItemStack stack, Vector3f at, float size,
+            float roll, float scale) {
         if (scale <= 0.0F) {
             return;
         }

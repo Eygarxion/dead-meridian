@@ -20,9 +20,9 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.HashMap;
 import java.util.Map;
-
 
 public final class RadiationEvents {
     private static final int[] STAGES = {60, 105, 150, 270};
@@ -46,8 +46,10 @@ public final class RadiationEvents {
     }
 
     private static boolean inside(ServerLevel level, BlockPos pos, Structure structure) {
-        boolean buried = structure instanceof FlatJigsawStructure flat && flat.profile().filter(p -> p.boss().isEmpty() && p.surfaceExtent() < p.extent()).isPresent();
-        return (buried ? level.structureManager().getStructureWithPieceAt(pos, structure) : level.structureManager().getStructureAt(pos, structure)).isValid();
+        boolean buried = structure instanceof FlatJigsawStructure flat
+                && flat.profile().filter(p -> p.boss().isEmpty() && p.surfaceExtent() < p.extent()).isPresent();
+        return (buried ? level.structureManager().getStructureWithPieceAt(pos, structure) : level.structureManager().getStructureAt(pos, structure))
+                .isValid();
     }
 
     private static synchronized Map<Structure, Integer> structureTiers(Registry<Structure> structures) {

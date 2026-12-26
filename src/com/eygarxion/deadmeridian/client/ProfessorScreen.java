@@ -20,7 +20,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-
 public class ProfessorScreen extends Screen {
     private static final int PANEL_W = 260;
     private static final int PANEL_H = 150;
@@ -52,7 +51,8 @@ public class ProfessorScreen extends Screen {
         Entity speaker = minecraft.level.getEntity(speech.entity());
         if (speaker != null) {
             SoundEvent event = SoundEvent.createVariableRangeEvent(DeadMeridian.id("professor." + Voices.language() + "." + speech.key()));
-            minecraft.getSoundManager().play(new EntityBoundSoundInstance(event, SoundSource.NEUTRAL, 1.6F, 1.0F, speaker, speaker.getRandom().nextLong()));
+            minecraft.getSoundManager().play(new EntityBoundSoundInstance(event, SoundSource.NEUTRAL, 1.6F, 1.0F, speaker,
+                    speaker.getRandom().nextLong()));
         }
         minecraft.gui.getChat().addMessage(Component.translatable("entity.deadmeridian.professor").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(": ").withStyle(ChatFormatting.GOLD))
@@ -79,8 +79,9 @@ public class ProfessorScreen extends Screen {
                     continue;
                 }
                 int index = record;
-                Button button = Button.builder(recordName(record), b -> PacketDistributor.sendToServer(new ProfessorCommand(entity, (byte) (Professor.ACT_REPLAY + index))))
-                        .bounds(x + shown % 3 * (w + 4), top() + 42 + shown / 3 * 22, w, 20).build();
+                Button button = Button.builder(recordName(record),
+                        b -> PacketDistributor.sendToServer(new ProfessorCommand(entity, (byte) (Professor.ACT_REPLAY + index))))
+                                .bounds(x + shown % 3 * (w + 4), top() + 42 + shown / 3 * 22, w, 20).build();
                 button.active = !view.busy();
                 addRenderableWidget(button);
                 shown++;
@@ -144,12 +145,14 @@ public class ProfessorScreen extends Screen {
         graphics.fill(x, y, x + PANEL_W, y + PANEL_H, 0xE0121416);
         graphics.renderOutline(x, y, PANEL_W, PANEL_H, 0xFF8A7A50);
         graphics.drawCenteredString(font, title.copy().withStyle(ChatFormatting.GOLD), x + PANEL_W / 2, y + 10, 0xFFFFFF);
-        graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.subtitle"), x + PANEL_W / 2, y + (records ? 20 : 22), 0x9AA0A6);
+        graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.subtitle"), x + PANEL_W / 2, y + (records ? 20 : 22),
+                0x9AA0A6);
         if (records) {
             graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.records_title"), x + PANEL_W / 2, y + 30, 0xE0D8B0);
         } else {
             int delivered = Integer.bitCount(view.story() & Story.ALL_DNA);
-            graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.progress", delivered, Story.BOSSES.size()), x + PANEL_W / 2, y + 40, 0xE0D8B0);
+            graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.progress", delivered, Story.BOSSES.size()),
+                    x + PANEL_W / 2, y + 40, 0xE0D8B0);
             int slots = Story.BOSSES.size();
             int sx = x + (PANEL_W - slots * 22) / 2;
             for (int i = 0; i < slots; i++) {
@@ -168,7 +171,8 @@ public class ProfessorScreen extends Screen {
             }
         }
         if (view.busy()) {
-            graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.busy"), x + PANEL_W / 2, y + (records ? 118 : 82), 0xC08060);
+            graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.busy"), x + PANEL_W / 2, y + (records ? 118 : 82),
+                    0xC08060);
         } else if (!records && (view.story() & Story.OWED) != 0) {
             graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.professor.owed"), x + PANEL_W / 2, y + 82, 0xE0C060);
         }

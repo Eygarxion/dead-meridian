@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.attach;
 
 import java.util.Locale;
 
-
 public enum Attachment {
     HOOK_TEETH(true, true),
     THERMITE(true, true),

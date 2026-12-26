@@ -8,10 +8,10 @@ import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityParticlesMixin {
-    @WrapWithCondition(method = "tickEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
+    @WrapWithCondition(method = "tickEffects", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
     private boolean deadmeridian$clearView(Level level, ParticleOptions particle, double x, double y, double z, double dx, double dy, double dz) {
         return StatusParticles.shown((LivingEntity) (Object) this, particle);
     }

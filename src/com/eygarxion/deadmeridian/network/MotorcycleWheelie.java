@@ -8,7 +8,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record MotorcycleWheelie(boolean lifted) implements CustomPacketPayload {
     public static final Type<MotorcycleWheelie> TYPE = new Type<>(DeadMeridian.id("motorcycle_wheelie"));
     public static final StreamCodec<ByteBuf, MotorcycleWheelie> STREAM_CODEC = StreamCodec.composite(

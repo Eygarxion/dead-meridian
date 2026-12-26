@@ -9,7 +9,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record ProfessorCommand(int entity, byte action) implements CustomPacketPayload {
     public static final Type<ProfessorCommand> TYPE = new Type<>(DeadMeridian.id("professor_command"));
     public static final StreamCodec<ByteBuf, ProfessorCommand> STREAM_CODEC = StreamCodec.composite(

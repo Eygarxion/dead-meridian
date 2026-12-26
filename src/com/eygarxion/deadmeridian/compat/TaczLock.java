@@ -7,7 +7,6 @@ import com.tacz.guns.api.event.common.GunReloadEvent;
 import com.tacz.guns.api.event.common.GunShootEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-
 public final class TaczLock {
     private TaczLock() {
     }

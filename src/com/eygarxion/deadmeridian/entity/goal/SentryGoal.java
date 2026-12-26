@@ -4,8 +4,8 @@ import com.eygarxion.deadmeridian.entity.Soldier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class SentryGoal extends Goal {
     private static final double SLACK = 1.2;

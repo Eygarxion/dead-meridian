@@ -17,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 
-
 public class Swollen extends DeadMeridianZombie {
     public static final int BURST_DELAY = 14;
     private static final float BURST_POWER = 4.0F;

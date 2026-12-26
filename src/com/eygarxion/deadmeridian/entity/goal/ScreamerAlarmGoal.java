@@ -11,8 +11,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class ScreamerAlarmGoal extends Goal {
     private static final double SIGHT = 20.0;
@@ -135,7 +135,8 @@ public class ScreamerAlarmGoal extends Goal {
     }
 
     private boolean stillThere() {
-        return target != null && target.isAlive() && !(target instanceof Player player && (player.isCreative() || player.isSpectator())) && screamer.distanceToSqr(target) < GIVE_UP * GIVE_UP;
+        return target != null && target.isAlive() && !(target instanceof Player player && (player.isCreative() || player.isSpectator()))
+                && screamer.distanceToSqr(target) < GIVE_UP * GIVE_UP;
     }
 
     @Override

@@ -7,11 +7,6 @@ import com.eygarxion.deadmeridian.registry.ModItems;
 import com.eygarxion.deadmeridian.world.RaidManager;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.logging.LogUtils;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -30,6 +25,11 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Supplier;
 
 public final class StoryEvents {
     public static final int WAYPOINT_ID = -4242;
@@ -42,8 +42,8 @@ public final class StoryEvents {
     }
 
     private static Map<Supplier<? extends EntityType<?>>, String> bosses() {
-        return Map.of(ModEntities.MELTDOWN, "meltdown", ModEntities.BULWARK, "bulwark", ModEntities.ABOMINATION, "abomination", ModEntities.DRIFTER, "drifter",
-                ModEntities.RUNAWAY, "runaway", ModEntities.BROOD_MOTHER, "brood_mother", ModEntities.SUBJECT_ZERO, "subject_zero");
+        return Map.of(ModEntities.MELTDOWN, "meltdown", ModEntities.BULWARK, "bulwark", ModEntities.ABOMINATION, "abomination", ModEntities.DRIFTER,
+                "drifter", ModEntities.RUNAWAY, "runaway", ModEntities.BROOD_MOTHER, "brood_mother", ModEntities.SUBJECT_ZERO, "subject_zero");
     }
 
     @SubscribeEvent
@@ -61,7 +61,8 @@ public final class StoryEvents {
 
     public static void drop(LivingDropsEvent event, String boss) {
         var entity = event.getEntity();
-        ItemEntity item = new ItemEntity(entity.level(), entity.getX(), entity.getY() + 0.5, entity.getZ(), new ItemStack(ModItems.DNA.get(boss).get()));
+        ItemEntity item = new ItemEntity(entity.level(), entity.getX(), entity.getY() + 0.5, entity.getZ(),
+                new ItemStack(ModItems.DNA.get(boss).get()));
         item.setUnlimitedLifetime();
         item.setGlowingTag(true);
         event.getDrops().add(item);

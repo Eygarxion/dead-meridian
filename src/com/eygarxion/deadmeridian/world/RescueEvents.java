@@ -32,13 +32,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class RescueEvents {
     private static final int CHECK = 1200;
@@ -197,7 +197,8 @@ public final class RescueEvents {
             }
             double angle = random.nextDouble() * Math.PI * 2.0;
             double distance = role == Bandit.WATCH ? 10.0 : 2.5;
-            BlockPos at = ground(level, BlockPos.containing(pos.getX() + Math.cos(angle) * distance, pos.getY(), pos.getZ() + Math.sin(angle) * distance));
+            BlockPos at = ground(level, BlockPos.containing(pos.getX() + Math.cos(angle) * distance, pos.getY(),
+                    pos.getZ() + Math.sin(angle) * distance));
             bandit.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
             bandit.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
             if (chief == null) {
@@ -225,7 +226,8 @@ public final class RescueEvents {
         if (roll < 0.08F) {
             return Scenario.TRAP;
         }
-        Scenario[] pool = {Scenario.CORNERED, Scenario.ROBBERY, Scenario.CAPTIVE, Scenario.HARASS, Scenario.WOUNDED, Scenario.EXECUTION, Scenario.BAIT};
+        Scenario[] pool = {Scenario.CORNERED, Scenario.ROBBERY, Scenario.CAPTIVE, Scenario.HARASS, Scenario.WOUNDED, Scenario.EXECUTION,
+                Scenario.BAIT};
         return pool[random.nextInt(pool.length)];
     }
 
@@ -240,7 +242,8 @@ public final class RescueEvents {
         if (!(found instanceof Survivor victim) || !victim.isAlive()) {
             if (loaded || now - e.started > TIMEOUT) {
                 if (player != null) {
-                    player.sendSystemMessage(Component.translatable("message.deadmeridian.rescue.failed").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+                    player.sendSystemMessage(Component.translatable("message.deadmeridian.rescue.failed")
+                            .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
                 }
                 return true;
             }
@@ -253,7 +256,8 @@ public final class RescueEvents {
         double distance = player == null ? Double.MAX_VALUE : player.distanceTo(victim);
         if (now - e.started > LIMIT && !e.engaged && !captors.isEmpty()) {
             if (player != null) {
-                player.sendSystemMessage(Component.translatable("message.deadmeridian.rescue.too_late").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+                player.sendSystemMessage(Component.translatable("message.deadmeridian.rescue.too_late")
+                        .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
             }
             if (distance > 48.0) {
                 victim.discard();
@@ -346,7 +350,8 @@ public final class RescueEvents {
         Bandit chief = null;
         for (int i = 0; i < 3; i++) {
             double angle = player.getYRot() * Mth.DEG_TO_RAD + Math.PI + (random.nextDouble() - 0.5) * 2.0;
-            BlockPos at = ground(level, BlockPos.containing(player.getX() - Math.sin(angle) * 9.0, player.getY(), player.getZ() + Math.cos(angle) * 9.0));
+            BlockPos at = ground(level, BlockPos.containing(player.getX() - Math.sin(angle) * 9.0, player.getY(),
+                    player.getZ() + Math.cos(angle) * 9.0));
             Bandit bandit = ModEntities.BANDIT.get().create(level);
             if (bandit == null) {
                 continue;

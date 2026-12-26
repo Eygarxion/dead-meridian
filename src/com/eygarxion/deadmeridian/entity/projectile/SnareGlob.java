@@ -17,7 +17,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-
 public class SnareGlob extends ThrowableProjectile {
     public static final double GRAVITY = 0.02;
     public static final DustParticleOptions STRAND = new DustParticleOptions(new Vector3f(0.86F, 0.92F, 0.8F), 1.0F);

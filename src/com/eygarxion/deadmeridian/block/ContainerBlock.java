@@ -7,7 +7,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
-
 public class ContainerBlock extends Block {
     public enum Rail implements StringRepresentable {
         NONE("none"), TOP("top"), BOTTOM("bottom"), BOTH("both");

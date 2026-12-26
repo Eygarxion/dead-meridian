@@ -11,11 +11,6 @@ import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.registry.ModWeapons;
 import com.eygarxion.deadmeridian.world.GameProfile;
 import com.eygarxion.deadmeridian.world.SafeZones;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -54,6 +49,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.fml.ModList;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 public class Soldier extends Bandit {
     private static final double CHASE = 22.0;

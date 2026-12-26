@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
-
 public class NightVisionGogglesItem extends Item {
     private static final String DOWN = "Down";
 

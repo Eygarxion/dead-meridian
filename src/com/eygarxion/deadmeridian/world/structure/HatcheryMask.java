@@ -1,7 +1,5 @@
 package com.eygarxion.deadmeridian.world.structure;
 
-
-
 public final class HatcheryMask {
     public static final int CENTER = 107;
     public static final int REACH = 27;

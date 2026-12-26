@@ -6,8 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import java.util.function.Supplier;
 
+import java.util.function.Supplier;
 
 public enum RecipeCategory {
     ALL("all", () -> new ItemStack(Items.CRAFTING_TABLE)),

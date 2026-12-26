@@ -4,7 +4,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
-
 public interface Gunner {
     byte RECOIL_EVENT = 90;
 

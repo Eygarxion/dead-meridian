@@ -73,7 +73,9 @@ public final class CrawlerRig extends Rig {
         float phase = motion.phase(partial);
         pose.turn(waist, 0.0F, twist * 0.5F, 0.0F);
         for (int i = 0; i < 3; i++) {
-            pose.turn(tail[i], 0.0F, twist * 0.6F + 6.0F * sin(time * 0.9F - i * 0.7F) * (1.0F - 0.6F * going) - 8.0F * cos(TURN * phase - 1.1F - i * 0.8F) * going, -side * 0.4F);
+            pose.turn(tail[i], 0.0F,
+                    twist * 0.6F + 6.0F * sin(time * 0.9F - i * 0.7F) * (1.0F - 0.6F * going) - 8.0F * cos(TURN * phase - 1.1F - i * 0.8F) * going,
+                    -side * 0.4F);
         }
         float back = motion.flinch.at(partial);
         pose.turn(chest, -back * 0.7F, back * motion.flinchSide * 1.2F, back * motion.flinchSide * 0.8F);

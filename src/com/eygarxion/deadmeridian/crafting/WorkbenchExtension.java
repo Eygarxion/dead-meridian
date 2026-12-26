@@ -2,8 +2,8 @@ package com.eygarxion.deadmeridian.crafting;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import java.util.function.BiConsumer;
 
+import java.util.function.BiConsumer;
 
 public final class WorkbenchExtension {
     private static BiConsumer<ServerPlayer, BlockPos> attachments;

@@ -13,12 +13,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-
 public final class ModTags {
     public static final TagKey<EntityType<?>> ZOMBIES = TagKey.create(Registries.ENTITY_TYPE, DeadMeridian.id("zombies"));
     public static final TagKey<Structure> DISABLED_STRUCTURES = TagKey.create(Registries.STRUCTURE, DeadMeridian.id("disabled"));
     public static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, DeadMeridian.id("bosses"));
-    public static final TagKey<DamageType> GUN_BULLETS = TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("tacz", "bullets"));
+    public static final TagKey<DamageType> GUN_BULLETS = TagKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath("tacz", "bullets"));
     public static final TagKey<DamageType> CAUSES_BLEEDING = TagKey.create(Registries.DAMAGE_TYPE, DeadMeridian.id("causes_bleeding"));
     public static final TagKey<EntityType<?>> CLIMBERS = TagKey.create(Registries.ENTITY_TYPE, DeadMeridian.id("climbers"));
     public static final TagKey<EntityType<?>> HORDE = TagKey.create(Registries.ENTITY_TYPE, DeadMeridian.id("horde"));

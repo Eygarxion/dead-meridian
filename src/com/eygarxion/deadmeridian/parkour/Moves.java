@@ -5,7 +5,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 
-
 public final class Moves {
     public static final byte DASH_START = 1;
     public static final byte DASH_STOP = 2;

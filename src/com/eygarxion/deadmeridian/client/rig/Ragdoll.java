@@ -1,10 +1,11 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Arrays;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
+import java.util.Arrays;
 
 final class Ragdoll {
     static final int PELVIS = 0;
@@ -78,18 +79,21 @@ final class Ragdoll {
         float k = actor.unit();
         rods = new Rod[]{
                 rod(spot, PELVIS, SPINE, 1, 1, 1), rod(spot, SPINE, CHEST, 1, 1, 1), rod(spot, CHEST, HEAD, 1, 1, 1),
-                rod(spot, SPINE, ARM, 1, 1, 1), rod(spot, SPINE, ARM + 1, 1, 1, 1), rod(spot, CHEST, ARM, 1, 1, 1), rod(spot, CHEST, ARM + 1, 1, 1, 1), rod(spot, ARM, ARM + 1, 1, 1, 1),
-                rod(spot, PELVIS, HIP, 1, 1, 1), rod(spot, PELVIS, HIP + 1, 1, 1, 1), rod(spot, HIP, HIP + 1, 1, 1, 1), rod(spot, SPINE, HIP, 1, 1, 1), rod(spot, SPINE, HIP + 1, 1, 1, 1),
-                rod(spot, ARM, ELBOW, 1, 1, 1), rod(spot, ARM + 1, ELBOW + 1, 1, 1, 1), rod(spot, ELBOW, HAND, 1, 1, 1), rod(spot, ELBOW + 1, HAND + 1, 1, 1, 1),
-                rod(spot, HIP, KNEE, 1, 1, 1), rod(spot, HIP + 1, KNEE + 1, 1, 1, 1), rod(spot, KNEE, FOOT, 1, 1, 1), rod(spot, KNEE + 1, FOOT + 1, 1, 1, 1),
-                rod(spot, PELVIS, CHEST, 0.9F, 1.0F, 0.7F), rod(spot, HIP, ARM, 0.84F, 1.06F, 0.5F), rod(spot, HIP + 1, ARM + 1, 0.84F, 1.06F, 0.5F),
-                rod(spot, HIP, ARM + 1, 0.86F, 1.06F, 0.5F), rod(spot, HIP + 1, ARM, 0.86F, 1.06F, 0.5F),
-                rod(spot, HEAD, SPINE, 0.88F, 1.0F, 0.6F), rod(spot, HEAD, ARM, 0.78F, 1.25F, 0.5F), rod(spot, HEAD, ARM + 1, 0.78F, 1.25F, 0.5F),
-                gap(HIP, FOOT, 0.45F * actor.legs[0].reach * k), gap(HIP + 1, FOOT + 1, 0.45F * actor.legs[0].reach * k),
-                gap(ARM, HAND, 0.4F * actor.arms[0].reach * k), gap(ARM + 1, HAND + 1, 0.4F * actor.arms[0].reach * k),
-                gap(KNEE, KNEE + 1, 3.4F * k), gap(FOOT, FOOT + 1, 3.8F * k), gap(KNEE, CHEST, 7.0F * k), gap(KNEE + 1, CHEST, 7.0F * k),
-                gap(ELBOW, SPINE, 5.4F * k), gap(ELBOW + 1, SPINE, 5.4F * k), gap(HAND, SPINE, 5.0F * k), gap(HAND + 1, SPINE, 5.0F * k),
-                gap(HAND, PELVIS, 4.6F * k), gap(HAND + 1, PELVIS, 4.6F * k), gap(HAND, HEAD, 5.4F * k), gap(HAND + 1, HEAD, 5.4F * k)
+                rod(spot, SPINE, ARM, 1, 1, 1), rod(spot, SPINE, ARM + 1, 1, 1, 1), rod(spot, CHEST, ARM, 1, 1, 1),
+                rod(spot, CHEST, ARM + 1, 1, 1, 1), rod(spot, ARM, ARM + 1, 1, 1, 1), rod(spot, PELVIS, HIP, 1, 1, 1),
+                rod(spot, PELVIS, HIP + 1, 1, 1, 1), rod(spot, HIP, HIP + 1, 1, 1, 1), rod(spot, SPINE, HIP, 1, 1, 1),
+                rod(spot, SPINE, HIP + 1, 1, 1, 1), rod(spot, ARM, ELBOW, 1, 1, 1), rod(spot, ARM + 1, ELBOW + 1, 1, 1, 1),
+                rod(spot, ELBOW, HAND, 1, 1, 1), rod(spot, ELBOW + 1, HAND + 1, 1, 1, 1), rod(spot, HIP, KNEE, 1, 1, 1),
+                rod(spot, HIP + 1, KNEE + 1, 1, 1, 1), rod(spot, KNEE, FOOT, 1, 1, 1), rod(spot, KNEE + 1, FOOT + 1, 1, 1, 1),
+                rod(spot, PELVIS, CHEST, 0.9F, 1.0F, 0.7F), rod(spot, HIP, ARM, 0.84F, 1.06F, 0.5F),
+                rod(spot, HIP + 1, ARM + 1, 0.84F, 1.06F, 0.5F), rod(spot, HIP, ARM + 1, 0.86F, 1.06F, 0.5F),
+                rod(spot, HIP + 1, ARM, 0.86F, 1.06F, 0.5F), rod(spot, HEAD, SPINE, 0.88F, 1.0F, 0.6F), rod(spot, HEAD, ARM, 0.78F, 1.25F, 0.5F),
+                rod(spot, HEAD, ARM + 1, 0.78F, 1.25F, 0.5F), gap(HIP, FOOT, 0.45F * actor.legs[0].reach * k),
+                gap(HIP + 1, FOOT + 1, 0.45F * actor.legs[0].reach * k), gap(ARM, HAND, 0.4F * actor.arms[0].reach * k),
+                gap(ARM + 1, HAND + 1, 0.4F * actor.arms[0].reach * k), gap(KNEE, KNEE + 1, 3.4F * k), gap(FOOT, FOOT + 1, 3.8F * k),
+                gap(KNEE, CHEST, 7.0F * k), gap(KNEE + 1, CHEST, 7.0F * k), gap(ELBOW, SPINE, 5.4F * k), gap(ELBOW + 1, SPINE, 5.4F * k),
+                gap(HAND, SPINE, 5.0F * k), gap(HAND + 1, SPINE, 5.0F * k), gap(HAND, PELVIS, 4.6F * k), gap(HAND + 1, PELVIS, 4.6F * k),
+                gap(HAND, HEAD, 5.4F * k), gap(HAND + 1, HEAD, 5.4F * k)
         };
         begun = new float[rods.length];
     }
@@ -343,7 +347,8 @@ final class Ragdoll {
 
     private void pull(Rod rod, float begun) {
         float length = at[rod.a].distance(at[rod.b]);
-        float want = Ease.clamp(length, Ease.lerp(settled, Math.min(begun, rod.shortest), rod.shortest), begun > rod.longest ? Ease.lerp(settled, begun, rod.longest) : rod.longest);
+        float want = Ease.clamp(length, Ease.lerp(settled, Math.min(begun, rod.shortest), rod.shortest),
+                begun > rod.longest ? Ease.lerp(settled, begun, rod.longest) : rod.longest);
         if (want != length) {
             reach(rod.a, rod.b, want, rod.firm, rod.firm < 1.0F ? DULL : 0.0F);
         }

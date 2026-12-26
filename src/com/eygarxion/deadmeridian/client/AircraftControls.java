@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
-
 public final class AircraftControls {
     private AircraftControls() {
     }

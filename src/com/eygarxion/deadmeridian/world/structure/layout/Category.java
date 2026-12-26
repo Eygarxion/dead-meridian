@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.world.structure.layout;
 
 import java.util.Locale;
 
-
 public enum Category {
     MICRO(0, 1.0, 0.25, 0),
     SMALL(1, 1.0, 1.0, 400),

@@ -12,9 +12,9 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+
 import java.util.List;
 import java.util.function.BiConsumer;
-
 
 public class MonitorBlock extends ScreenBlock implements EntityBlock {
     public static BiConsumer<BlockPos, List<BlockPos>> viewer = (pos, cameras) -> {
@@ -30,7 +30,8 @@ public class MonitorBlock extends ScreenBlock implements EntityBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+            BlockHitResult hit) {
         if (stack.getItem() instanceof CameraLinkerItem) {
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }

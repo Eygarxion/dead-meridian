@@ -16,7 +16,6 @@ import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-
 public class Seat extends Entity {
     private static final double HIP_HEIGHT = 0.15;
     private static final float TURN_LIMIT = 100.0F;

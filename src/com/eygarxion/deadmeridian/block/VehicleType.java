@@ -4,10 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 
 public enum VehicleType {
     SEDAN(2, 2, 3, true, new double[][]{{2, 2, 0.5, 30, 13, 47.5}, {3, 13, 16, 29, 22, 42}}),

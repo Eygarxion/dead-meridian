@@ -12,7 +12,6 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
-
 public final class LootBudget extends SavedData {
     private static final String NAME = "deadmeridian_loot_budget";
     private final CompoundTag spent = new CompoundTag();
@@ -61,12 +60,14 @@ public final class LootBudget extends SavedData {
             return 0;
         }
         ServerLevel level = context.getLevel();
-        StructureStart start = level.structureManager().getStructureWithPieceAt(BlockPos.containing(origin), holder -> holder.value() instanceof FlatJigsawStructure);
+        StructureStart start = level.structureManager().getStructureWithPieceAt(BlockPos.containing(origin),
+                holder -> holder.value() instanceof FlatJigsawStructure);
         if (!start.isValid()) {
             return 0;
         }
         LootBudget data = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
-        String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()) + "@" + start.getChunkPos().toLong() + "#crates";
+        String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()) + "@" + start.getChunkPos()
+                .toLong() + "#crates";
         int count = data.spent.getInt(key) + 1;
         data.spent.putInt(key, count);
         data.setDirty();

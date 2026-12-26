@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-
 public class WallWritingRenderer implements BlockEntityRenderer<WallWritingBlockEntity> {
     private static final float HALF_WIDTH = 1.5F;
     private static final float HALF_HEIGHT = 0.75F;

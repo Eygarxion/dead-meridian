@@ -15,8 +15,8 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class DrifterCombatGoal extends Goal {
     private static final double GRAVITY = 0.08;
@@ -161,10 +161,12 @@ public class DrifterCombatGoal extends Goal {
         drifter.setDeltaMovement(dashDir.x * DASH_SPEED, drifter.getDeltaMovement().y, dashDir.z * DASH_SPEED);
         if (drifter.level() instanceof ServerLevel level && actionTicks % 2 == 0) {
             BlockPos under = drifter.blockPosition().below();
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(under)), drifter.getX(), drifter.getY() + 0.1, drifter.getZ(), 4, 0.3, 0.05, 0.3, 0.1);
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(under)), drifter.getX(), drifter.getY() + 0.1,
+                    drifter.getZ(), 4, 0.3, 0.05, 0.3, 0.1);
         }
         if (!hitThisAction) {
-            for (LivingEntity hit : drifter.level().getEntitiesOfClass(LivingEntity.class, drifter.getBoundingBox().inflate(0.6), e -> e != drifter && e.isAlive() && (e == target || e instanceof Player))) {
+            for (LivingEntity hit : drifter.level().getEntitiesOfClass(LivingEntity.class, drifter.getBoundingBox().inflate(0.6),
+                    e -> e != drifter && e.isAlive() && (e == target || e instanceof Player))) {
                 hit.hurt(drifter.damageSources().mobAttack(drifter), drifter.enraged() ? 12.0F : 9.0F);
                 hit.knockback(1.4, -dashDir.x, -dashDir.z);
                 hitThisAction = true;
@@ -218,7 +220,8 @@ public class DrifterCombatGoal extends Goal {
         if (motion.horizontalDistanceSqr() > 1.0E-4) {
             face(drifter.position().add(motion));
         }
-        if (leapToWall && airborne && !drifter.onGround() && actionTicks > 3 && (drifter.horizontalCollision || drifter.position().distanceToSqr(leapTo) < 1.5)) {
+        if (leapToWall && airborne && !drifter.onGround() && actionTicks > 3
+                && (drifter.horizontalCollision || drifter.position().distanceToSqr(leapTo) < 1.5)) {
             beginCling();
             return;
         }
@@ -317,7 +320,8 @@ public class DrifterCombatGoal extends Goal {
         drifter.playSound(ModSounds.DRIFTER_SCREAM.get(), 3.0F, 1.0F);
         if (drifter.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.SONIC_BOOM, drifter.getX(), drifter.getY() + 2.6, drifter.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-            for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, new AABB(drifter.blockPosition()).inflate(4.0), e -> e != drifter && e.isAlive() && !e.getType().is(ModTags.ZOMBIES))) {
+            for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, new AABB(drifter.blockPosition()).inflate(4.0),
+                    e -> e != drifter && e.isAlive() && !e.getType().is(ModTags.ZOMBIES))) {
                 near.hurt(drifter.damageSources().mobAttack(drifter), 6.0F);
                 Vec3 push = near.position().subtract(drifter.position()).multiply(1.0, 0.0, 1.0).normalize();
                 near.knockback(1.0, -push.x, -push.z);

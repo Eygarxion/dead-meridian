@@ -1,11 +1,10 @@
 package com.eygarxion.deadmeridian;
 
-import com.eygarxion.deadmeridian.compat.QuestBook;
-import com.eygarxion.deadmeridian.registry.SiteSetup;
 import com.eygarxion.deadmeridian.client.menu.MenuConfig;
 import com.eygarxion.deadmeridian.compat.BackpackCompat;
-import com.eygarxion.deadmeridian.compat.ReviveCompat;
 import com.eygarxion.deadmeridian.compat.GunNoise;
+import com.eygarxion.deadmeridian.compat.QuestBook;
+import com.eygarxion.deadmeridian.compat.ReviveCompat;
 import com.eygarxion.deadmeridian.entity.Aircraft;
 import com.eygarxion.deadmeridian.entity.BanditChatter;
 import com.eygarxion.deadmeridian.fuel.Fuel;
@@ -23,6 +22,7 @@ import com.eygarxion.deadmeridian.registry.ModRecipes;
 import com.eygarxion.deadmeridian.registry.ModSounds;
 import com.eygarxion.deadmeridian.registry.ModStructures;
 import com.eygarxion.deadmeridian.registry.ModWeapons;
+import com.eygarxion.deadmeridian.registry.SiteSetup;
 import com.eygarxion.deadmeridian.skill.Capstones;
 import com.eygarxion.deadmeridian.skill.ExtraLoot;
 import com.eygarxion.deadmeridian.skill.LootConfig;
@@ -85,7 +85,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
-
 
 @Mod(DeadMeridian.MOD_ID)
 public final class DeadMeridian {

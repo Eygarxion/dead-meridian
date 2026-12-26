@@ -1,16 +1,16 @@
 package com.eygarxion.deadmeridian.world;
 
 import com.eygarxion.deadmeridian.compat.ZombieGuns;
-import com.eygarxion.deadmeridian.entity.Bandit;
-import com.eygarxion.deadmeridian.entity.Prowler;
-import com.eygarxion.deadmeridian.entity.Screamer;
-import com.eygarxion.deadmeridian.entity.Soldier;
-import com.eygarxion.deadmeridian.entity.Survivor;
 import com.eygarxion.deadmeridian.entity.Abomination;
+import com.eygarxion.deadmeridian.entity.Bandit;
 import com.eygarxion.deadmeridian.entity.Bulwark;
 import com.eygarxion.deadmeridian.entity.Drifter;
 import com.eygarxion.deadmeridian.entity.Meltdown;
+import com.eygarxion.deadmeridian.entity.Prowler;
+import com.eygarxion.deadmeridian.entity.Screamer;
+import com.eygarxion.deadmeridian.entity.Soldier;
 import com.eygarxion.deadmeridian.entity.StoryBoss;
+import com.eygarxion.deadmeridian.entity.Survivor;
 import com.eygarxion.deadmeridian.entity.goal.BossBreachGoal;
 import com.eygarxion.deadmeridian.entity.goal.BreakObstacleGoal;
 import com.eygarxion.deadmeridian.entity.goal.FollowBloodGoal;
@@ -34,11 +34,11 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.horse.SkeletonHorse;
 import net.minecraft.world.entity.animal.horse.TraderLlama;
+import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.monster.Phantom;
-import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.Ravager;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -53,7 +53,6 @@ import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-
 
 public final class WorldRules {
     private static final String DIGGER = "deadmeridian_digger";
@@ -76,7 +75,8 @@ public final class WorldRules {
             event.getEntity().addTag(SKIP_DIG_ANIMATION);
         }
         if (type == MobSpawnType.NATURAL && event.getEntity().getType() == EntityType.DROWNED
-                && event.getLevel().getEntitiesOfClass(Drowned.class, event.getEntity().getBoundingBox().inflate(DROWNED_AREA)).size() > DROWNED_LIMIT) {
+                && event.getLevel().getEntitiesOfClass(Drowned.class, event.getEntity().getBoundingBox().inflate(DROWNED_AREA))
+                .size() > DROWNED_LIMIT) {
             event.setSpawnCancelled(true);
         }
     }
@@ -140,7 +140,8 @@ public final class WorldRules {
             return;
         }
         Entity entity = event.getEntity();
-        if (entity instanceof AbstractVillager || entity instanceof TraderLlama || entity instanceof IronGolem && !((IronGolem) entity).isPlayerCreated()) {
+        if (entity instanceof AbstractVillager || entity instanceof TraderLlama
+                || entity instanceof IronGolem && !((IronGolem) entity).isPlayerCreated()) {
             event.setCanceled(true);
             return;
         }
@@ -161,7 +162,8 @@ public final class WorldRules {
             zombie.setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
         }
         if (entity instanceof Zombie zombie && (zombie.getType() == EntityType.ZOMBIE || zombie.getType() == EntityType.HUSK)) {
-            if (!event.loadedFromDisk() && zombie.getY() < TunnelGoal.CEILING && zombie.getMainHandItem().isEmpty() && zombie.getRandom().nextFloat() < DIGGER_CHANCE) {
+            if (!event.loadedFromDisk() && zombie.getY() < TunnelGoal.CEILING && zombie.getMainHandItem().isEmpty()
+                    && zombie.getRandom().nextFloat() < DIGGER_CHANCE) {
                 boolean iron = zombie.getRandom().nextFloat() < 0.3F;
                 zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(iron ? Items.IRON_PICKAXE : Items.STONE_PICKAXE));
                 zombie.setDropChance(EquipmentSlot.MAINHAND, 0.08F);
@@ -202,7 +204,8 @@ public final class WorldRules {
             if (mob.getNavigation() instanceof GroundPathNavigation navigation && !(mob instanceof Prowler)) {
                 navigation.setCanOpenDoors(true);
                 mob.goalSelector.addGoal(1, new BreakObstacleGoal(mob));
-                if (mob instanceof Abomination || mob instanceof Bulwark || mob instanceof Drifter || mob instanceof Meltdown || mob instanceof StoryBoss) {
+                if (mob instanceof Abomination || mob instanceof Bulwark || mob instanceof Drifter || mob instanceof Meltdown
+                        || mob instanceof StoryBoss) {
                     mob.goalSelector.addGoal(1, new BossBreachGoal(mob));
                 }
             }

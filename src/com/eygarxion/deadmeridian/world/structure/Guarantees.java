@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import org.slf4j.Logger;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -31,7 +32,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
-
 
 public final class Guarantees {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -129,7 +129,8 @@ public final class Guarantees {
                 }
                 Layout.Site site = pick.site();
                 taken.add(site);
-                found.add(new Distribution.Guarantee(layout.layers().get(option.layer()).id(), site.cellX(), site.cellZ(), option.entry().id(), pick.ease()));
+                found.add(new Distribution.Guarantee(layout.layers().get(option.layer()).id(), site.cellX(), site.cellZ(), option.entry().id(),
+                        pick.ease()));
                 LOGGER.info("[structures] Guaranteed {} at {} {} (ease {})", option.entry().id(), site.x(), site.z(), pick.ease());
             }
         }
@@ -191,7 +192,8 @@ public final class Guarantees {
                 placement.move(seed, center);
                 CityPlans.force(seed, center);
                 if (CityPlans.get(seed, center, generator, random, level, city.biomes(), level.registryAccess()).valid) {
-                    LOGGER.info("[structures] Guaranteed city at {} {} (moved off the grid point)", center.getMiddleBlockX(), center.getMiddleBlockZ());
+                    LOGGER.info("[structures] Guaranteed city at {} {} (moved off the grid point)", center.getMiddleBlockX(),
+                            center.getMiddleBlockZ());
                     return center;
                 }
                 CityPlans.forget(seed, center);
@@ -204,7 +206,8 @@ public final class Guarantees {
                 placement.move(seed, center);
                 CityPlans.forceHard(seed, center);
                 if (CityPlans.get(seed, center, generator, random, level, city.biomes(), level.registryAccess()).valid) {
-                    LOGGER.info("[structures] Guaranteed city at {} {} (rough ground, terrain reshaped)", center.getMiddleBlockX(), center.getMiddleBlockZ());
+                    LOGGER.info("[structures] Guaranteed city at {} {} (rough ground, terrain reshaped)", center.getMiddleBlockX(),
+                            center.getMiddleBlockZ());
                     return center;
                 }
                 CityPlans.forget(seed, center);
@@ -257,8 +260,8 @@ public final class Guarantees {
         return best;
     }
 
-    private static Pick anchor(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Option option, List<Layout.Site> open,
-                               Structure structure) {
+    private static Pick anchor(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Option option,
+            List<Layout.Site> open, Structure structure) {
         FlatJigsawStructure.Ground ground = FlatJigsawStructure.terrain(level.registryAccess(), generator, random, seed, level, structure.biomes());
         int half = option.entry().profile().surfaceExtent();
         List<long[]> scored = new ArrayList<>(Crew.map(Math.min(open.size(), ANCHOR_POOL), i -> {
@@ -292,8 +295,8 @@ public final class Guarantees {
         return null;
     }
 
-    private static Pick first(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Structure structure, List<Pick> picks,
-                              boolean survey, int ceiling, AtomicInteger grounded) {
+    private static Pick first(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Structure structure,
+            List<Pick> picks, boolean survey, int ceiling, AtomicInteger grounded) {
         for (int from = 0; from < picks.size(); from += Crew.WIDTH) {
             List<Pick> group = picks.subList(from, Math.min(picks.size(), from + Crew.WIDTH));
             AtomicInteger best = new AtomicInteger(Integer.MAX_VALUE);
@@ -304,8 +307,9 @@ public final class Guarantees {
                 }
                 grounded.incrementAndGet();
                 layout.force(pick.site(), pick.ease());
-                Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(), random,
-                        level.getServer().getStructureManager(), seed, new ChunkPos(pick.site().x() >> 4, pick.site().z() >> 4), level, structure.biomes()::contains);
+                Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
+                        random, level.getServer().getStructureManager(), seed, new ChunkPos(pick.site().x() >> 4, pick.site().z() >> 4), level,
+                        structure.biomes()::contains);
                 if (structure.findValidGenerationPoint(context).filter(stub -> stub.position().getY() <= ceiling).isPresent()) {
                     best.accumulateAndGet(i, Math::min);
                 }
@@ -357,7 +361,8 @@ public final class Guarantees {
         sites.sort(Comparator.comparing((Layout.Site s) -> boss && Math.hypot(s.x(), s.z()) < SPAWN_CLEAR)
                 .thenComparingDouble(s -> Math.hypot(s.x() - targetX, s.z() - targetZ)));
         Structure structure = (Structure) option.entry().handle();
-        List<Boolean> suits = Crew.map(sites.size(), i -> taken.stream().noneMatch(other -> layout.clashes(sites.get(i), other)) && layout.biomeFits(sites.get(i)));
+        List<Boolean> suits = Crew.map(sites.size(),
+                i -> taken.stream().noneMatch(other -> layout.clashes(sites.get(i), other)) && layout.biomeFits(sites.get(i)));
         List<Layout.Site> open = new ArrayList<>();
         for (int i = 0; i < sites.size(); i++) {
             if (suits.get(i)) {
@@ -384,12 +389,13 @@ public final class Guarantees {
             LOGGER.info("[structures] {} found no fitting ground; placing it on the least rough site and reshaping the terrain", option.entry().id());
             return reshaped;
         }
-        LOGGER.warn("[structures] {}: {} cells, {} open, {} passed ground but failed generation", option.entry().id(), sites.size(), open.size(), grounded.get());
+        LOGGER.warn("[structures] {}: {} cells, {} open, {} passed ground but failed generation", option.entry().id(), sites.size(), open.size(),
+                grounded.get());
         return null;
     }
 
-    private static Pick reshape(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Option option, List<Layout.Site> sites,
-                                List<Layout.Site> taken, Structure structure, boolean boss) {
+    private static Pick reshape(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Option option,
+            List<Layout.Site> sites, List<Layout.Site> taken, Structure structure, boolean boss) {
         FlatJigsawStructure.Ground ground = FlatJigsawStructure.terrain(level.registryAccess(), generator, random, seed, level, structure.biomes());
         int half = option.entry().profile().surfaceExtent();
         int extent = option.entry().profile().extent();
@@ -442,7 +448,8 @@ public final class Guarantees {
             ListTag list = tag.getList("sites", Tag.TAG_COMPOUND);
             for (int i = 0; i < list.size(); i++) {
                 CompoundTag entry = list.getCompound(i);
-                saved.sites.add(new Distribution.Guarantee(Relocated.id(entry.getString("layer")), entry.getInt("x"), entry.getInt("z"), Relocated.id(entry.getString("structure")), entry.getInt("ease")));
+                saved.sites.add(new Distribution.Guarantee(Relocated.id(entry.getString("layer")), entry.getInt("x"), entry.getInt("z"),
+                        Relocated.id(entry.getString("structure")), entry.getInt("ease")));
             }
             return saved;
         }

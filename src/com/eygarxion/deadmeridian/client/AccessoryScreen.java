@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-
 public class AccessoryScreen extends AbstractContainerScreen<AccessoryMenu> {
     private static final ResourceLocation BACKGROUND = DeadMeridian.id("textures/gui/accessories.png");
     private static final ResourceLocation PANEL = DeadMeridian.id("textures/gui/accessory_panel.png");
@@ -47,8 +46,8 @@ public class AccessoryScreen extends AbstractContainerScreen<AccessoryMenu> {
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         graphics.blit(PANEL, leftPos + AccessoryMenu.PANEL_X, topPos, 0, 0, 26, 12 + AccessorySlots.SIZE * 18, 32, 128);
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 75, topPos + 78, 30, 0.0625F, this.mouseX, this.mouseY,
-                minecraft.player);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 75, topPos + 78, 30, 0.0625F, this.mouseX,
+                this.mouseY, minecraft.player);
     }
 
     @Override

@@ -6,7 +6,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 
-
 public class StenchEffect extends MobEffect {
     public StenchEffect() {
         super(MobEffectCategory.HARMFUL, 0x6E7F2E);

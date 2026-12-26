@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ProfessorRenderer extends HumanoidMobRenderer<Professor, ProfessorModel> {
     private static final ResourceLocation SKIN = DeadMeridian.id("textures/entity/professor.png");
 

@@ -73,7 +73,8 @@ public final class Capstones {
 
     @SubscribeEvent
     public static void onChangeTarget(LivingChangeTargetEvent event) {
-        if (!(event.getNewAboutToBeSetTarget() instanceof Player player) || !Stealth.low(player) || !event.getEntity().getType().is(ModTags.ZOMBIES)) {
+        if (!(event.getNewAboutToBeSetTarget() instanceof Player player) || !Stealth.low(player)
+                || !event.getEntity().getType().is(ModTags.ZOMBIES)) {
             return;
         }
         if (SkillEffects.value(player, ModAttributes.GHOST) > 0.0 && event.getEntity().distanceToSqr(player) > GHOST_RANGE * GHOST_RANGE) {

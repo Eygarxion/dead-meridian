@@ -17,11 +17,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.items.SlotItemHandler;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class ZoneLaw {
     private static final double WITNESS_RANGE = 28.0;
@@ -127,9 +127,10 @@ public final class ZoneLaw {
         if (zone != null && last != zone) {
             boolean hostile = zone.hostile.contains(player.getUUID());
             player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
-            player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("title.deadmeridian.zone").withStyle(hostile ? ChatFormatting.RED : ChatFormatting.GOLD)));
-            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable(hostile ? "title.deadmeridian.zone.hostile" : "title.deadmeridian.zone.rules")
-                    .withStyle(ChatFormatting.GRAY)));
+            player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("title.deadmeridian.zone")
+                    .withStyle(hostile ? ChatFormatting.RED : ChatFormatting.GOLD)));
+            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable(hostile ? "title.deadmeridian.zone.hostile"
+                    : "title.deadmeridian.zone.rules").withStyle(ChatFormatting.GRAY)));
         }
     }
 

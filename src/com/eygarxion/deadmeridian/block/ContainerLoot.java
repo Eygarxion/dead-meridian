@@ -6,8 +6,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
-import java.util.Map;
 
+import java.util.Map;
 
 public final class ContainerLoot {
     private static final Map<String, String> SHARED = Map.ofEntries(

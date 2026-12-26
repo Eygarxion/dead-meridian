@@ -2,11 +2,11 @@ package com.eygarxion.deadmeridian.world.raid;
 
 import com.eygarxion.deadmeridian.world.GameProfile;
 import net.neoforged.neoforge.common.ModConfigSpec;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 
 public final class RaidConfig {
     public static final List<String> SPECIAL_TYPES = List.of("runner", "crawler", "blind", "spitter", "swollen", "prowler", "snare", "screamer");
@@ -62,57 +62,82 @@ public final class RaidConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Horde and boss raids.",
-                "Raids run on a timer of played time, at any hour of the day; sleeping does not move it. When it ends every eligible player group gets a raid; safe zones postpone it.").push("raids");
+                "Raids run on a timer of played time, at any hour of the day; sleeping does not move it. When it ends every eligible player group "
+                        + "gets a raid; safe zones postpone it.").push("raids");
         ENABLED = b.comment("Turns raids on or off.").define("enabled", true);
-        START_TIME = b.comment("World time (as in /time query, ticks since day 0) before which no raid happens.").defineInRange("start_time", 50000, 0, 100000000);
-        FIRST_MIN = b.comment("Shortest wait in real minutes of play between start_time and the first raid.").defineInRange("first_min_minutes", 30, 0, 100000);
-        FIRST_MAX = b.comment("Longest wait in real minutes of play between start_time and the first raid.").defineInRange("first_max_minutes", 60, 0, 100000);
-        INTERVAL_MIN = b.comment("Shortest real minutes of play between two raids. Sleeping does not shorten it.").defineInRange("interval_min_minutes", 120, 1, 100000);
+        START_TIME = b.comment("World time (as in /time query, ticks since day 0) before which no raid happens.")
+                .defineInRange("start_time", 50000, 0, 100000000);
+        FIRST_MIN = b.comment("Shortest wait in real minutes of play between start_time and the first raid.")
+                .defineInRange("first_min_minutes", 30, 0, 100000);
+        FIRST_MAX = b.comment("Longest wait in real minutes of play between start_time and the first raid.")
+                .defineInRange("first_max_minutes", 60, 0, 100000);
+        INTERVAL_MIN = b.comment("Shortest real minutes of play between two raids. Sleeping does not shorten it.")
+                .defineInRange("interval_min_minutes", 120, 1, 100000);
         INTERVAL_MAX = b.comment("Longest real minutes of play between two raids.").defineInRange("interval_max_minutes", 180, 1, 100000);
-        DIMENSIONS = b.comment("Dimensions in which raids happen.").defineListAllowEmpty("dimensions", List.of("minecraft:overworld"), () -> "minecraft:overworld", o -> o instanceof String);
+        DIMENSIONS = b.comment("Dimensions in which raids happen.").defineListAllowEmpty("dimensions", List.of("minecraft:overworld"),
+                () -> "minecraft:overworld", o -> o instanceof String);
         b.comment("Tier table. Column i applies from night tier_from[i] until the next tier starts; the last column has no upper limit.",
                 "Lists must all have the same length, otherwise the built-in table is used.").push("tiers");
         TIER_FROM = intList(b, "tier_from", "First night of each tier.", DEFAULT_TIERS.stream().map(RaidRules.Tier::from).toList(), 1, 100000);
-        SMALL_SHARE = doubleList(b, "small_share", "Relative weight of a small horde once a raid happens.", DEFAULT_TIERS.stream().map(RaidRules.Tier::small).toList(), 0.0, 1000.0);
-        BIG_SHARE = doubleList(b, "big_share", "Relative weight of a big horde once a raid happens.", DEFAULT_TIERS.stream().map(RaidRules.Tier::big).toList(), 0.0, 1000.0);
-        BOSS_SHARE = doubleList(b, "boss_share", "Relative weight of a boss raid once a raid happens.", DEFAULT_TIERS.stream().map(RaidRules.Tier::boss).toList(), 0.0, 1000.0);
-        SMALL_MIN = intList(b, "small_min", "Smallest total zombie count of a small horde (one player).", DEFAULT_TIERS.stream().map(RaidRules.Tier::smallMin).toList(), 1, 1000);
-        SMALL_MAX = intList(b, "small_max", "Largest total zombie count of a small horde (one player).", DEFAULT_TIERS.stream().map(RaidRules.Tier::smallMax).toList(), 1, 1000);
-        BIG_MIN = intList(b, "big_min", "Smallest total zombie count of a big horde (one player).", DEFAULT_TIERS.stream().map(RaidRules.Tier::bigMin).toList(), 1, 1000);
-        BIG_MAX = intList(b, "big_max", "Largest total zombie count of a big horde (one player).", DEFAULT_TIERS.stream().map(RaidRules.Tier::bigMax).toList(), 1, 1000);
-        SPECIALS = doubleList(b, "specials", "Share of raid zombies that are special zombies (0-1).", DEFAULT_TIERS.stream().map(RaidRules.Tier::specials).toList(), 0.0, 1.0);
-        HEALTH = doubleList(b, "health_bonus", "Extra health of raid zombies (0.3 = +30%), on top of the day scaling.", DEFAULT_TIERS.stream().map(RaidRules.Tier::health).toList(), 0.0, 10.0);
-        DAMAGE = doubleList(b, "damage_bonus", "Extra melee damage of raid zombies (0.3 = +30%), on top of the day scaling.", DEFAULT_TIERS.stream().map(RaidRules.Tier::damage).toList(), 0.0, 10.0);
+        SMALL_SHARE = doubleList(b, "small_share", "Relative weight of a small horde once a raid happens.",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::small).toList(), 0.0, 1000.0);
+        BIG_SHARE = doubleList(b, "big_share", "Relative weight of a big horde once a raid happens.",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::big).toList(), 0.0, 1000.0);
+        BOSS_SHARE = doubleList(b, "boss_share", "Relative weight of a boss raid once a raid happens.",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::boss).toList(), 0.0, 1000.0);
+        SMALL_MIN = intList(b, "small_min", "Smallest total zombie count of a small horde (one player).",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::smallMin).toList(), 1, 1000);
+        SMALL_MAX = intList(b, "small_max", "Largest total zombie count of a small horde (one player).",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::smallMax).toList(), 1, 1000);
+        BIG_MIN = intList(b, "big_min", "Smallest total zombie count of a big horde (one player).",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::bigMin).toList(), 1, 1000);
+        BIG_MAX = intList(b, "big_max", "Largest total zombie count of a big horde (one player).",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::bigMax).toList(), 1, 1000);
+        SPECIALS = doubleList(b, "specials", "Share of raid zombies that are special zombies (0-1).",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::specials).toList(), 0.0, 1.0);
+        HEALTH = doubleList(b, "health_bonus", "Extra health of raid zombies (0.3 = +30%), on top of the day scaling.",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::health).toList(), 0.0, 10.0);
+        DAMAGE = doubleList(b, "damage_bonus", "Extra melee damage of raid zombies (0.3 = +30%), on top of the day scaling.",
+                DEFAULT_TIERS.stream().map(RaidRules.Tier::damage).toList(), 0.0, 10.0);
         b.pop();
-        SPECIAL_WEIGHTS = b.comment("Weights of special zombie types, in this order: " + String.join(", ", SPECIAL_TYPES) + ". Turned never joins raids.")
-                .defineList("special_weights", List.of(30, 30, 14, 14, 14, 6, 6, 2), () -> 0, o -> o instanceof Number n && n.intValue() >= 0 && n.intValue() <= 1000);
+        SPECIAL_WEIGHTS = b.comment("Weights of special zombie types, in this order: " + String.join(", ", SPECIAL_TYPES)
+                + ". Turned never joins raids.").defineList("special_weights", List.of(30, 30, 14, 14, 14, 6, 6, 2), () -> 0,
+                        o -> o instanceof Number n && n.intValue() >= 0 && n.intValue() <= 1000);
         b.push("bosses");
         BOSS_POOL = b.comment("Bosses a boss raid may bring (one per raid). Only these may be used: " + String.join(", ", RAID_BOSSES)
-                + ". Brood Mother and Subject Zero belong to their own regions and are ignored here.").defineListAllowEmpty("pool", RAID_BOSSES, () -> "bulwark", o -> o instanceof String);
+                + ". Brood Mother and Subject Zero belong to their own regions and are ignored here.")
+                .defineListAllowEmpty("pool", RAID_BOSSES, () -> "bulwark", o -> o instanceof String);
         BOSS_HEALTH = b.comment("Health of a raid boss compared to the story boss.").defineInRange("health", 0.5, 0.05, 1.0);
-        BOSS_DAMAGE = b.comment("Damage of a raid boss compared to the story boss. Raid bosses never drop DNA and never count for the story.").defineInRange("damage", 0.6, 0.05, 1.0);
+        BOSS_DAMAGE = b.comment("Damage of a raid boss compared to the story boss. Raid bosses never drop DNA and never count for the story.")
+                .defineInRange("damage", 0.6, 0.05, 1.0);
         b.pop();
         b.push("players");
         GROUP_DISTANCE = b.comment("Players closer than this (blocks, chained) share one raid.").defineInRange("group_distance", 128, 16, 2048);
-        GROUP_SCALE = doubleList(b, "group_scale", "Zombie count multiplier for a group of 1, 2, 3 ... players; the last value is used for larger groups.",
+        GROUP_SCALE = doubleList(b, "group_scale",
+                "Zombie count multiplier for a group of 1, 2, 3 ... players; the last value is used for larger groups.",
                 List.of(1.0, 1.35, 1.65, 1.9, 2.1, 2.25, 2.4, 2.5), 0.1, 10.0);
         b.pop();
         b.push("limits");
-        ACTIVE_CAP = b.comment("Raid zombies of one raid alive at once (before the group multiplier); the rest arrive as these die.").defineInRange("active_cap", 30, 1, 500);
+        ACTIVE_CAP = b.comment("Raid zombies of one raid alive at once (before the group multiplier); the rest arrive as these die.")
+                .defineInRange("active_cap", 30, 1, 500);
         MAX_RAIDS = b.comment("Raids that may run at the same time in one dimension.").defineInRange("max_raids", 4, 1, 64);
         PULSE_TICKS = b.comment("Ticks between two arrivals of a raid.").defineInRange("pulse_ticks", 160, 20, 6000);
         PULSE_SIZE = b.comment("Zombies arriving at most per arrival.").defineInRange("pulse_size", 10, 1, 200);
-        SAFE_ZONE_MARGIN = b.comment("Raid zombies never appear within this many blocks of a protected safe zone; players inside one are not raided.").defineInRange("safe_zone_margin", 24, 0, 256);
+        SAFE_ZONE_MARGIN = b.comment("Raid zombies never appear within this many blocks of a protected safe zone; players inside one are not "
+                + "raided.").defineInRange("safe_zone_margin", 24, 0, 256);
         b.pop();
         b.pop();
         SPEC = b.build();
     }
 
-    private static ModConfigSpec.ConfigValue<List<? extends Integer>> intList(ModConfigSpec.Builder b, String key, String comment, List<Integer> def, int min, int max) {
-        return b.comment(comment).defineList(key, def, () -> min, o -> o instanceof Number n && n.doubleValue() == Math.rint(n.doubleValue()) && n.intValue() >= min && n.intValue() <= max);
+    private static ModConfigSpec.ConfigValue<List<? extends Integer>> intList(ModConfigSpec.Builder b, String key, String comment,
+            List<Integer> def, int min, int max) {
+        return b.comment(comment).defineList(key, def, () -> min,
+                o -> o instanceof Number n && n.doubleValue() == Math.rint(n.doubleValue()) && n.intValue() >= min && n.intValue() <= max);
     }
 
-    private static ModConfigSpec.ConfigValue<List<? extends Double>> doubleList(ModConfigSpec.Builder b, String key, String comment, List<Double> def, double min, double max) {
+    private static ModConfigSpec.ConfigValue<List<? extends Double>> doubleList(ModConfigSpec.Builder b, String key, String comment,
+            List<Double> def, double min, double max) {
         return b.comment(comment).defineList(key, def, () -> min, o -> o instanceof Number n && n.doubleValue() >= min && n.doubleValue() <= max);
     }
 

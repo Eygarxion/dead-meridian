@@ -15,7 +15,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
 
-
 public abstract class DeadMeridianZombie extends Zombie {
     public Object motion;
     public int strikes;

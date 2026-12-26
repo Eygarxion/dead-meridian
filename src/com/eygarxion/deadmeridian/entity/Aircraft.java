@@ -27,9 +27,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
+
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-
 
 public class Aircraft extends Entity implements HasCustomInventoryScreen {
     public static Supplier<float[]> controls = () -> new float[3];
@@ -224,7 +224,8 @@ public class Aircraft extends Entity implements HasCustomInventoryScreen {
             sound.accept(this);
             if (running && tickCount % 3 == 0) {
                 Vec3 exhaust = Vec3.directionFromRotation(0.0F, getYRot()).scale(kind == Kind.HUEY ? -2.1 : -1.9);
-                level().addParticle(ParticleTypes.SMOKE, getX() + exhaust.x, getY() + (kind == Kind.HUEY ? 3.2 : 0.85), getZ() + exhaust.z, 0.0, 0.04, 0.0);
+                level().addParticle(ParticleTypes.SMOKE, getX() + exhaust.x, getY() + (kind == Kind.HUEY ? 3.2 : 0.85), getZ() + exhaust.z, 0.0,
+                        0.04, 0.0);
             }
         }
     }

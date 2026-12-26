@@ -13,7 +13,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 
-
 public class InfectionOverlay implements LayeredDraw.Layer {
     private static final ResourceLocation VEINS = DeadMeridian.id("textures/misc/infection_veins.png");
 

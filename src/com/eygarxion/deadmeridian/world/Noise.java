@@ -10,9 +10,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.Map;
 import java.util.WeakHashMap;
-
 
 public final class Noise {
     private static final Map<Mob, Vec3> HEARD = new WeakHashMap<>();

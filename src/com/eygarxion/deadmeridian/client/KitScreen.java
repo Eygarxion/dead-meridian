@@ -11,9 +11,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class KitScreen extends Screen {
     private final List<List<ItemStack>> kits = new ArrayList<>();
@@ -82,7 +82,8 @@ public class KitScreen extends Screen {
             }
             graphics.fill(x, y, x + cardW, y + cardH, over ? 0xE0262018 : 0xD8141210);
             graphics.renderOutline(x, y, cardW, cardH, over ? 0xFFD8B070 : 0xFF6E5A3A);
-            graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.kit." + StarterKits.NAMES[i]), x + cardW / 2, y + 8, over ? 0xFFFFE0A0 : 0xFFF0E6D0);
+            graphics.drawCenteredString(font, Component.translatable("gui.deadmeridian.kit." + StarterKits.NAMES[i]), x + cardW / 2, y + 8,
+                    over ? 0xFFFFE0A0 : 0xFFF0E6D0);
             List<FormattedCharSequence> lines = description(i, cardW - 12);
             for (int l = 0; l < lines.size(); l++) {
                 graphics.drawString(font, lines.get(l), x + 6, y + 22 + l * 10, 0xFFA89C88, false);

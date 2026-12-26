@@ -11,10 +11,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-
 
 public final class MusicSites {
     private static final TagKey<Structure> SITES = TagKey.create(Registries.STRUCTURE, DeadMeridian.id("music_sites"));

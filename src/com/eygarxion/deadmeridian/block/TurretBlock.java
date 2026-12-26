@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.fml.ModList;
-import java.util.List;
 
+import java.util.List;
 
 public class TurretBlock extends SeatBlock implements EntityBlock {
     private final TurretBlockEntity.Kind kind;
@@ -75,7 +75,8 @@ public class TurretBlock extends SeatBlock implements EntityBlock {
         super.appendHoverText(stack, context, tooltip, flag);
         boolean aa = this == ModBlocks.AA_GUN.get();
         tooltip.add(Component.translatable("tooltip.deadmeridian.turret.ammo").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.literal(" - ").append(Component.translatable(aa ? "item.deadmeridian.aa_shell" : "item.deadmeridian.hmg_belt")).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(" - ").append(Component.translatable(aa ? "item.deadmeridian.aa_shell" : "item.deadmeridian.hmg_belt"))
+                .withStyle(ChatFormatting.GOLD));
         if (!aa && ModList.get().isLoaded("tacz")) {
             tooltip.add(Component.literal(" - ").append(Component.translatable("tooltip.deadmeridian.turret.tacz")).withStyle(ChatFormatting.GOLD));
         }

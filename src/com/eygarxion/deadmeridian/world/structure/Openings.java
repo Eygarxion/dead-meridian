@@ -19,13 +19,13 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-
 
 public final class Openings {
     private static final String KEY = "seal";
@@ -65,7 +65,8 @@ public final class Openings {
             if (!(piece instanceof PoolElementStructurePiece pool)) {
                 continue;
             }
-            for (StructureTemplate.StructureBlockInfo info : pool.getElement().getShuffledJigsawBlocks(templates, pool.getPosition(), pool.getRotation(), random)) {
+            for (StructureTemplate.StructureBlockInfo info : pool.getElement()
+                    .getShuffledJigsawBlocks(templates, pool.getPosition(), pool.getRotation(), random)) {
                 Direction front = JigsawBlock.getFrontFacing(info.state());
                 if (front.getAxis().isVertical()) {
                     continue;

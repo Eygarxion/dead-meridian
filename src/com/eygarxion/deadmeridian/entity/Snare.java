@@ -27,7 +27,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-
 public class Snare extends DeadMeridianZombie {
     public static final byte STATE_IDLE = 0;
     public static final byte STATE_AIM = 1;

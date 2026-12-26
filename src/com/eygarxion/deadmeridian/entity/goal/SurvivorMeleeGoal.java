@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.entity.goal;
 import com.eygarxion.deadmeridian.entity.Survivor;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 
-
 public class SurvivorMeleeGoal extends MeleeAttackGoal {
     private final Survivor survivor;
 

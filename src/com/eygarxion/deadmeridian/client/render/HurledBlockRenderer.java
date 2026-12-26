@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
-
 public class HurledBlockRenderer extends EntityRenderer<HurledBlock> {
     private final BlockRenderDispatcher blocks;
 

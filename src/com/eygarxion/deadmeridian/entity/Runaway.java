@@ -17,7 +17,6 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 
-
 public class Runaway extends StoryBoss {
     public static final byte ACTION_CROUCH = 1;
     public static final byte ACTION_LEAP = 2;

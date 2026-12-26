@@ -18,9 +18,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class ClassifiedFileItem extends Item {
     public static final int PAGES = 8;
@@ -58,14 +58,18 @@ public class ClassifiedFileItem extends Item {
         BlockPos pos = ProfessorZone.locate(player.server);
         MutableComponent last = Component.translatable("book.deadmeridian.classified.last").append("\n\n");
         if (pos != null) {
-            last.append(Component.literal("X: " + pos.getX() + "\nZ: " + pos.getZ()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)).append("\n\n");
-            last.append(Component.translatable("book.deadmeridian.classified.mark").withStyle(style -> style.withColor(ChatFormatting.BLUE).withUnderlined(true)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/dmwaypoint professor"))
-                    .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("book.deadmeridian.classified.mark_hover")))));
+            last.append(Component.literal("X: " + pos.getX() + "\nZ: " + pos.getZ()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD))
+                    .append("\n\n");
+            last.append(Component.translatable("book.deadmeridian.classified.mark")
+                    .withStyle(style -> style.withColor(ChatFormatting.BLUE).withUnderlined(true)
+                            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/dmwaypoint professor"))
+                            .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
+                                    Component.translatable("book.deadmeridian.classified.mark_hover")))));
         }
         pages.add(Filterable.passThrough(last));
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("CLASSIFIED"), "Prof. Dr. H. Aydemir", 0, pages, true));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("CLASSIFIED"), "Prof. Dr. H. Aydemir", 0, pages,
+                true));
         book.set(DataComponents.ITEM_NAME, Component.translatable("item.deadmeridian.classified_file"));
         return book;
     }

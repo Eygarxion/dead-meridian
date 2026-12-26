@@ -12,7 +12,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-
 public final class AccessoryEvents {
     private AccessoryEvents() {
     }

@@ -4,11 +4,11 @@ import com.eygarxion.deadmeridian.entity.Bandit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
-
 
 public class BanditCampGoal extends Goal {
     private static final double RING = 2.3;

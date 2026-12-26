@@ -11,12 +11,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-
 
 public final class StructureLocator {
     private static final int MAX_BLOCKS = 24000;
@@ -45,7 +45,8 @@ public final class StructureLocator {
         return new Split(managed, other);
     }
 
-    public static Pair<BlockPos, Holder<Structure>> nearest(ServerLevel level, ChunkGenerator generator, List<Holder<Structure>> wanted, BlockPos origin) {
+    public static Pair<BlockPos, Holder<Structure>> nearest(ServerLevel level, ChunkGenerator generator, List<Holder<Structure>> wanted,
+            BlockPos origin) {
         RandomState random = level.getChunkSource().randomState();
         long seed = level.getSeed();
         Layout layout = Distribution.layout(level.registryAccess(), generator, random, seed);
@@ -54,7 +55,8 @@ public final class StructureLocator {
         Layout.Site pinned = null;
         for (Layout.Site site : layout.guaranteed()) {
             if (holders.containsKey(site.entry().handle()) && (pinned == null
-                    || Math.hypot(site.x() - origin.getX(), site.z() - origin.getZ()) < Math.hypot(pinned.x() - origin.getX(), pinned.z() - origin.getZ()))) {
+                    || Math.hypot(site.x() - origin.getX(), site.z() - origin.getZ()) < Math.hypot(pinned.x() - origin.getX(),
+                            pinned.z() - origin.getZ()))) {
                 pinned = site;
             }
         }
@@ -84,7 +86,8 @@ public final class StructureLocator {
                             continue;
                         }
                         Layout.Site raw = layout.raw(i, centerX + dx, centerZ + dz);
-                        if (raw == null || !holders.containsKey(raw.entry().handle()) || layout.verdict(i, centerX + dx, centerZ + dz) != Layout.Verdict.PLANNED) {
+                        if (raw == null || !holders.containsKey(raw.entry().handle())
+                                || layout.verdict(i, centerX + dx, centerZ + dz) != Layout.Verdict.PLANNED) {
                             continue;
                         }
                         double distance = Math.hypot(raw.x() - origin.getX(), raw.z() - origin.getZ());
@@ -105,7 +108,8 @@ public final class StructureLocator {
         return hits.isEmpty() ? null : Pair.of(new BlockPos(hits.get(0).site().x(), 0, hits.get(0).site().z()), hits.get(0).holder());
     }
 
-    private static boolean real(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout.Site site, Holder<Structure> holder) {
+    private static boolean real(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout.Site site,
+            Holder<Structure> holder) {
         Structure structure = holder.value();
         ChunkPos chunk = new ChunkPos(site.x() >> 4, site.z() >> 4);
         Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(), random,

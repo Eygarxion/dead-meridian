@@ -6,10 +6,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
 
 public final class PlayerVoices {
     private static final long COOLDOWN = 600L;
@@ -40,11 +40,13 @@ public final class PlayerVoices {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0 || player.isCreative() || player.isSpectator() || !player.isAlive()) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0 || player.isCreative() || player.isSpectator()
+                || !player.isAlive()) {
             return;
         }
         long now = player.serverLevel().getGameTime();
-        if (player.getHealth() <= player.getMaxHealth() * 0.25F && now - LOW.getOrDefault(player.getUUID(), -LOW_HEALTH_COOLDOWN) > LOW_HEALTH_COOLDOWN) {
+        if (player.getHealth() <= player.getMaxHealth() * 0.25F && now
+                - LOW.getOrDefault(player.getUUID(), -LOW_HEALTH_COOLDOWN) > LOW_HEALTH_COOLDOWN) {
             LOW.put(player.getUUID(), now);
             say(player, "low_health");
         }

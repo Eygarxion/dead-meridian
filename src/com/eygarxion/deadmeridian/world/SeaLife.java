@@ -9,7 +9,6 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 
-
 public final class SeaLife {
     private SeaLife() {
     }
@@ -56,7 +55,8 @@ public final class SeaLife {
         }
         ServerLevel level = event.getLevel().getLevel();
         int nearby = level.getEntitiesOfClass(Mob.class, new AABB(mob.blockPosition()).inflate(radius, 24.0, radius),
-                other -> other != mob && other.isAlive() && (big ? other.getType() == mob.getType() : other.getType().getCategory() == category)).size();
+                other -> other != mob && other.isAlive() && (big ? other.getType() == mob.getType() : other.getType().getCategory() == category))
+                        .size();
         if (nearby >= cap) {
             event.setSpawnCancelled(true);
         }

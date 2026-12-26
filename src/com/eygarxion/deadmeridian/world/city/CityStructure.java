@@ -9,9 +9,9 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+
 import java.util.List;
 import java.util.Optional;
-
 
 public class CityStructure extends Structure {
     public static final MapCodec<CityStructure> CODEC = simpleCodec(CityStructure::new);
@@ -43,7 +43,8 @@ public class CityStructure extends Structure {
         if (center == null) {
             return Optional.empty();
         }
-        CityPlan plan = CityPlans.get(context.seed(), center, context.chunkGenerator(), context.randomState(), context.heightAccessor(), biomes(), context.registryAccess());
+        CityPlan plan = CityPlans.get(context.seed(), center, context.chunkGenerator(), context.randomState(), context.heightAccessor(), biomes(),
+                context.registryAccess());
         if (!plan.valid) {
             return Optional.empty();
         }

@@ -27,7 +27,6 @@ import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-
 public final class AttachmentEffects {
     private static final ResourceLocation HEAVY = ResourceLocation.fromNamespaceAndPath(Combat.MOD_ID, "heavy_head");
     private static final ResourceLocation PLATE = ResourceLocation.fromNamespaceAndPath(Combat.MOD_ID, "extra_plate");
@@ -53,13 +52,16 @@ public final class AttachmentEffects {
                     base += entry.modifier().amount();
                 }
             }
-            event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(HEAVY, base * 0.2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+            event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(HEAVY, base * 0.2, AttributeModifier.Operation.ADD_VALUE),
+                    EquipmentSlotGroup.MAINHAND);
         } else if (stack.getItem() instanceof ArmorItem armor) {
             EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(armor.getEquipmentSlot());
             if (upgrade == Attachment.EXTRA_PLATE) {
-                event.addModifier(Attributes.ARMOR, new AttributeModifier(PLATE.withSuffix("_" + armor.getType().getName()), 1.5, AttributeModifier.Operation.ADD_VALUE), group);
+                event.addModifier(Attributes.ARMOR, new AttributeModifier(PLATE.withSuffix("_" + armor.getType().getName()), 1.5,
+                        AttributeModifier.Operation.ADD_VALUE), group);
             } else if (upgrade == Attachment.HARDENED_SHELL) {
-                event.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(SHELL.withSuffix("_" + armor.getType().getName()), 1.5, AttributeModifier.Operation.ADD_VALUE), group);
+                event.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(SHELL.withSuffix("_" + armor.getType().getName()), 1.5,
+                        AttributeModifier.Operation.ADD_VALUE), group);
             }
         }
     }
@@ -81,7 +83,8 @@ public final class AttachmentEffects {
                 event.getContainer().addModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> reduction * 0.6F);
             }
         }
-        if (event.getEntity() instanceof Player victim && source.getEntity() instanceof LivingEntity enemy && source.getDirectEntity() == enemy && enemy != victim) {
+        if (event.getEntity() instanceof Player victim && source.getEntity() instanceof LivingEntity enemy && source.getDirectEntity() == enemy
+                && enemy != victim) {
             armorEffects(victim, enemy);
         }
     }

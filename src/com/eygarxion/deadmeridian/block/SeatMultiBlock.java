@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class SeatMultiBlock extends MultiDecorBlock {
     private final double height;
     private final double back;
@@ -39,7 +38,8 @@ public class SeatMultiBlock extends MultiDecorBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         int part = state.getValue(footprint.part);
-        if (!seatable(part) || player.isPassenger() || player.isSecondaryUseActive() || !level.getEntitiesOfClass(Seat.class, new AABB(pos).inflate(0.0, 1.0, 0.0)).isEmpty()) {
+        if (!seatable(part) || player.isPassenger() || player.isSecondaryUseActive()
+                || !level.getEntitiesOfClass(Seat.class, new AABB(pos).inflate(0.0, 1.0, 0.0)).isEmpty()) {
             return super.useWithoutItem(state, level, pos, player, hit);
         }
         if (!level.isClientSide) {

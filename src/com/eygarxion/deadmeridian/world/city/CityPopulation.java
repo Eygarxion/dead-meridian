@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.event.EventHooks;
+
 import java.util.List;
 import java.util.function.Supplier;
-
 
 final class CityPopulation {
 
@@ -60,8 +60,8 @@ final class CityPopulation {
         }
         Mob boss = null;
         for (int attempt = 0; attempt < 8 && boss == null; attempt++) {
-            BlockPos spot = spot(level, Math.max(box.minX(), cx - 4), Math.min(box.maxX(), cx + 4), Math.max(box.minZ(), cz - 4), Math.min(box.maxZ(), cz + 4),
-                    ground, ground + 6, random, true);
+            BlockPos spot = spot(level, Math.max(box.minX(), cx - 4), Math.min(box.maxX(), cx + 4), Math.max(box.minZ(), cz - 4),
+                    Math.min(box.maxZ(), cz + 4), ground, ground + 6, random, true);
             if (spot != null) {
                 boss = spawn(level, ModEntities.BULWARK.get(), spot, random);
             }

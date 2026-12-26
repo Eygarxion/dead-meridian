@@ -1,7 +1,7 @@
 package com.eygarxion.deadmeridian.item;
 
-import com.google.common.base.Suppliers;
 import com.eygarxion.deadmeridian.DeadMeridian;
+import com.google.common.base.Suppliers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -14,9 +14,9 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+
 import java.util.List;
 import java.util.function.Supplier;
-
 
 public class JuggernautArmorItem extends OutfitArmorItem {
     public static final String SET = "juggernaut";

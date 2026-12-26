@@ -1,7 +1,5 @@
 package com.eygarxion.deadmeridian.world.structure.layout;
 
-
-
 public final class RegionField {
     private final long seed;
     private final int scale;

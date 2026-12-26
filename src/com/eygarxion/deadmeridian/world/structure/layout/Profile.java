@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.world.structure.layout;
 
 import java.util.List;
 
-
 public record Profile(String family, Category category, String rarity, int extent, int surface, double cost, int familySpacing, String terrain,
                       List<Region> regions, String loot, int radiation, boolean story, String boss, int variants, List<String> exempt) {
     public static final List<String> TERRAINS = List.of("flat", "normal", "rolling", "any");

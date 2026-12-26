@@ -10,7 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-
 public class MotorcycleItem extends Item {
     public MotorcycleItem(Item.Properties properties) {
         super(properties);

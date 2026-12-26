@@ -28,6 +28,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import org.slf4j.Logger;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -36,7 +37,6 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-
 
 public final class Distribution {
     public static final Codec<Profile> PROFILE_CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -91,7 +91,8 @@ public final class Distribution {
     public static Holder<Biome> surfaceBiome(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights, int x, int z) {
         int top = TerrainCache.top(generator, x, z, heights, random);
         if (top > generator.getSeaLevel() + 8) {
-            Holder<Biome> biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(top - 2), QuartPos.fromBlock(z), random.sampler());
+            Holder<Biome> biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(top - 2),
+                    QuartPos.fromBlock(z), random.sampler());
             if (!underground(biome)) {
                 return biome;
             }
@@ -101,9 +102,11 @@ public final class Distribution {
 
     public static Holder<Biome> surfaceBiome(ChunkGenerator generator, RandomState random, int x, int z) {
         int y = generator.getSeaLevel() + 8;
-        Holder<Biome> biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), random.sampler());
+        Holder<Biome> biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z),
+                random.sampler());
         for (int lift = 64; lift <= 192 && underground(biome); lift += 64) {
-            biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y + lift), QuartPos.fromBlock(z), random.sampler());
+            biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y + lift), QuartPos.fromBlock(z),
+                    random.sampler());
         }
         return biome;
     }
@@ -159,9 +162,11 @@ public final class Distribution {
     public static boolean fits(Admission admission, BoundingBox box) {
         Layout.Site site = admission.site();
         int half = admission.layout().half(site) - admission.layout().settings().padding();
-        boolean inside = box.minX() >= site.x() - half && box.maxX() <= site.x() + half && box.minZ() >= site.z() - half && box.maxZ() <= site.z() + half;
+        boolean inside = box.minX() >= site.x() - half && box.maxX() <= site.x() + half && box.minZ() >= site.z() - half
+                && box.maxZ() <= site.z() + half;
         if (!inside && WARNED.add(site.entry().id())) {
-            LOGGER.warn("[structures] {} is larger than its distribution extent {}; raise \"extent\" in its structure file", site.entry().id(), site.profile().extent());
+            LOGGER.warn("[structures] {} is larger than its distribution extent {}; raise \"extent\" in its structure file", site.entry().id(),
+                    site.profile().extent());
         }
         return inside;
     }

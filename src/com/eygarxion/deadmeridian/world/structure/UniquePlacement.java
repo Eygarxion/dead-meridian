@@ -25,11 +25,11 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import org.slf4j.Logger;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-
 
 public class UniquePlacement extends RandomSpreadStructurePlacement {
     public static final MapCodec<UniquePlacement> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -53,7 +53,8 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
     private static final int SURFACE = 72;
     private static final TagKey<Biome> AVOID = TagKey.create(Registries.BIOME, DeadMeridian.id("professor_zone_avoid"));
     private static final TagKey<Biome> DISCOURAGED = TagKey.create(Registries.BIOME, DeadMeridian.id("professor_zone_discouraged"));
-    private static final int[][] PROBES = {{0, 0}, {-56, -56}, {56, -56}, {-56, 56}, {56, 56}, {0, -56}, {0, 56}, {-56, 0}, {56, 0}, {-28, -28}, {28, 28}, {-28, 28}, {28, -28}};
+    private static final int[][] PROBES = {{0, 0}, {-56, -56}, {56, -56}, {-56, 56}, {56, 56}, {0, -56}, {0, 56}, {-56, 0}, {56, 0}, {-28, -28},
+            {28, 28}, {-28, 28}, {28, -28}};
 
     private final int minDistance;
     private final int maxDistance;
@@ -88,7 +89,8 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
             return known;
         }
         LOGGER.warn("[structures] Professor zone searched before the level was prepared; ground checks skipped");
-        return targets.computeIfAbsent(state.getLevelSeed(), s -> search(s, state.randomState(), ((StructureStateAccessor) state).deadmeridian$biomeSource(), null));
+        return targets.computeIfAbsent(state.getLevelSeed(), s -> search(s, state.randomState(),
+                ((StructureStateAccessor) state).deadmeridian$biomeSource(), null));
     }
 
     public ChunkPos target(long seed, ChunkGenerator generator, RandomState random) {
@@ -139,8 +141,9 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
 
     private ChunkPos search(long seed, RandomState state, BiomeSource biomes, ChunkGenerator generator) {
         LevelHeightAccessor heights = generator == null ? null : LevelHeightAccessor.create(generator.getMinY(), generator.getGenDepth());
-        int[][] rings = {{minDistance, maxDistance}, {maxDistance, maxDistance + RING_WIDTH}, {maxDistance + RING_WIDTH, maxDistance + 2 * RING_WIDTH},
-                {maxDistance + 2 * RING_WIDTH, maxDistance + 3 * RING_WIDTH}, {NEAR_SPAWN, minDistance}};
+        int[][] rings = {{minDistance, maxDistance}, {maxDistance, maxDistance + RING_WIDTH},
+                {maxDistance + RING_WIDTH, maxDistance + 2 * RING_WIDTH}, {maxDistance + 2 * RING_WIDTH, maxDistance + 3 * RING_WIDTH},
+                {NEAR_SPAWN, minDistance}};
         for (int[] limits : STRICTNESS) {
             for (int[] ring : rings) {
                 ChunkPos found = searchRing(seed, ring[0], ring[1], state, biomes, generator, heights, limits[0], limits[1]);
@@ -153,8 +156,8 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
         return new ChunkPos(0, 0);
     }
 
-    private ChunkPos searchRing(long seed, int inner, int outer, RandomState state, BiomeSource biomes, ChunkGenerator generator, LevelHeightAccessor heights,
-                                int rise, int wet) {
+    private ChunkPos searchRing(long seed, int inner, int outer, RandomState state, BiomeSource biomes, ChunkGenerator generator,
+            LevelHeightAccessor heights, int rise, int wet) {
         RandomSource random = RandomSource.create(seed ^ (long) salt() * 341873128712L ^ (long) inner * 0x9E3779B97F4A7C15L);
         ChunkPos best = null;
         int bestScore = BLOCKED;
@@ -226,7 +229,8 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
         int score = calm(sampler, x, z) ? 0 : 3;
         for (int dx = -REACH; dx <= REACH; dx += STEP) {
             for (int dz = -REACH; dz <= REACH; dz += STEP) {
-                Holder<Biome> biome = biomes.getNoiseBiome(QuartPos.fromBlock(x + dx), QuartPos.fromBlock(SURFACE), QuartPos.fromBlock(z + dz), sampler);
+                Holder<Biome> biome = biomes.getNoiseBiome(QuartPos.fromBlock(x + dx), QuartPos.fromBlock(SURFACE), QuartPos.fromBlock(z + dz),
+                        sampler);
                 if (biome.is(AVOID)) {
                     score += BLOCKED;
                 } else if (biome.is(DISCOURAGED)) {

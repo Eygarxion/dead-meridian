@@ -9,7 +9,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
-
 public final class SiteSetup {
     public static final String ID = DeadMeridian.MOD_ID;
 

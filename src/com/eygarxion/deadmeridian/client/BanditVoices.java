@@ -11,7 +11,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 
-
 public final class BanditVoices {
     private BanditVoices() {
     }
@@ -27,13 +26,13 @@ public final class BanditVoices {
         }
         boolean soldier = entity instanceof Soldier;
         boolean pain = speech.key().startsWith("pain");
-        String path = (soldier && !pain ? "soldier." : "bandit.") + language(minecraft) + ".v" + (soldier && pain ? speech.voice() + 3 : speech.voice()) + "." + speech.key();
+        String path = (soldier && !pain ? "soldier." : "bandit.") + language(minecraft) + ".v"
+                + (soldier && pain ? speech.voice() + 3 : speech.voice()) + "." + speech.key();
         SoundSource source = soldier ? SoundSource.NEUTRAL : SoundSource.HOSTILE;
         SoundEvent event = SoundEvent.createVariableRangeEvent(DeadMeridian.id(path));
         long seed = entity.getRandom().nextLong();
-        minecraft.getSoundManager().play(pain
-                ? new SimpleSoundInstance(event, source, speech.volume(), 1.0F, RandomSource.create(seed), entity.getX(), entity.getEyeY(), entity.getZ())
-                : new EntityBoundSoundInstance(event, source, speech.volume(), 1.0F, entity, seed));
+        minecraft.getSoundManager().play(pain ? new SimpleSoundInstance(event, source, speech.volume(), 1.0F, RandomSource.create(seed),
+                entity.getX(), entity.getEyeY(), entity.getZ()) : new EntityBoundSoundInstance(event, source, speech.volume(), 1.0F, entity, seed));
     }
 
     private static String language(Minecraft minecraft) {

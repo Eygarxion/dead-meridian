@@ -23,7 +23,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-
 @EventBusSubscriber(modid = Combat.MOD_ID, value = Dist.CLIENT)
 public final class ParkourClient {
     private static final double DRAIN = 1.0 / 600.0;

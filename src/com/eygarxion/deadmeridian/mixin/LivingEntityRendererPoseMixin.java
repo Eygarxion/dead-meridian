@@ -24,15 +24,18 @@ public abstract class LivingEntityRendererPoseMixin {
     protected EntityModel<?> model;
 
     @Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V", shift = At.Shift.AFTER))
-    private void deadmeridian$pose(LivingEntity entity, float yaw, float partial, PoseStack stack, MultiBufferSource buffers, int light, CallbackInfo callback) {
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V",
+                    shift = At.Shift.AFTER))
+    private void deadmeridian$pose(LivingEntity entity, float yaw, float partial, PoseStack stack, MultiBufferSource buffers, int light,
+            CallbackInfo callback) {
         FinisherStage.pose(entity, model, partial);
     }
 
     @WrapOperation(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/RenderLayer;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V"))
-    private void deadmeridian$carry(RenderLayer<?, ?> layer, PoseStack stack, MultiBufferSource buffers, int light, Entity entity, float swing, float amount, float partial,
-                                    float age, float yaw, float pitch, Operation<Void> draw) {
+            at = @At(value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/entity/layers/RenderLayer;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V"))
+    private void deadmeridian$carry(RenderLayer<?, ?> layer, PoseStack stack, MultiBufferSource buffers, int light, Entity entity, float swing,
+            float amount, float partial, float age, float yaw, float pitch, Operation<Void> draw) {
         if (layer instanceof CustomHeadLayer<?, ?> && entity.getId() == AccessoryClient.hiddenHead) {
             return;
         }

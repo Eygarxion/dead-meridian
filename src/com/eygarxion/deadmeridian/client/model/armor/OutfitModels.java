@@ -1,11 +1,12 @@
 package com.eygarxion.deadmeridian.client.model.armor;
 
 import com.eygarxion.deadmeridian.client.rig.RigMesh;
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EquipmentSlot;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public final class OutfitModels {
     private static final String[] SETS = {"hazmat", "police", "firefighter", "desert", "forest", "night", "juggernaut"};

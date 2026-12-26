@@ -8,7 +8,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-
 public class WallPanelBlock extends MultiDecorBlock {
     public WallPanelBlock(Properties properties, Footprint footprint) {
         super(properties, footprint, false);
@@ -30,7 +29,8 @@ public class WallPanelBlock extends MultiDecorBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos,
+            BlockPos neighborPos) {
         Direction facing = state.getValue(FACING);
         if (direction == facing.getOpposite() && !supported(level, pos, facing)) {
             return Blocks.AIR.defaultBlockState();

@@ -15,9 +15,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+
 import java.util.List;
 import java.util.function.BiFunction;
-
 
 public class ThrowableItem extends Item {
     private final BiFunction<Level, LivingEntity, ThrowableItemProjectile> factory;
@@ -32,7 +32,8 @@ public class ThrowableItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WITCH_THROW, SoundSource.PLAYERS, 0.6F, 0.7F + level.getRandom().nextFloat() * 0.2F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WITCH_THROW, SoundSource.PLAYERS, 0.6F,
+                0.7F + level.getRandom().nextFloat() * 0.2F);
         if (!level.isClientSide()) {
             ThrowableItemProjectile projectile = factory.apply(level, player);
             projectile.setItem(stack.copyWithCount(1));

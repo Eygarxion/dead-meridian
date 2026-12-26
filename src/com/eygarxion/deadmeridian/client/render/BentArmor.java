@@ -11,7 +11,6 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.renderer.RenderType;
 import org.joml.Quaternionf;
 
-
 final class BentArmor extends Model {
     private final ClipConsumer clip = new ClipConsumer();
     private final Quaternionf bend = new Quaternionf();

@@ -13,15 +13,17 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-
 public final class Clearings {
     private static final List<BoundingBox> BOXES = new CopyOnWriteArrayList<>();
 
-    private static final Set<String> SITES = Set.of("aid_point", "car_crash", "cargo_spot", "evac_point", "gas_station", "heli_crash", "hospital", "house", "military_base", "plane_crash", "prison", "radio_tower", "research_facility", "road_works", "safe_zone_desert", "safe_zone_plains", "school", "scrapyard", "small_camp", "small_shelter", "truck_crash", "waste_depot");
+    private static final Set<String> SITES = Set.of("aid_point", "car_crash", "cargo_spot", "evac_point", "gas_station", "heli_crash", "hospital",
+            "house", "military_base", "plane_crash", "prison", "radio_tower", "research_facility", "road_works", "safe_zone_desert",
+            "safe_zone_plains", "school", "scrapyard", "small_camp", "small_shelter", "truck_crash", "waste_depot");
     private static final int EDGE = 2;
     private static final int BURIED_EDGE = 6;
 
@@ -59,8 +61,9 @@ public final class Clearings {
             for (StructurePiece piece : start.getPieces()) {
                 BoundingBox box = piece.getBoundingBox();
                 int edge = deep ? BURIED_EDGE : EDGE;
-                if (pos.getX() >= box.minX() - edge && pos.getX() <= box.maxX() + edge && pos.getZ() >= box.minZ() - edge && pos.getZ() <= box.maxZ() + edge
-                        && (deep ? pos.getY() >= box.minY() - BURIED_EDGE && pos.getY() <= box.maxY() + BURIED_EDGE : pos.getY() >= box.minY() - 8)) {
+                if (pos.getX() >= box.minX() - edge && pos.getX() <= box.maxX() + edge && pos.getZ() >= box.minZ() - edge
+                        && pos.getZ() <= box.maxZ() + edge && (deep
+                                ? pos.getY() >= box.minY() - BURIED_EDGE && pos.getY() <= box.maxY() + BURIED_EDGE : pos.getY() >= box.minY() - 8)) {
                     return true;
                 }
             }

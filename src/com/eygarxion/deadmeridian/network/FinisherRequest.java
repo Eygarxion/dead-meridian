@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record FinisherRequest(int target) implements CustomPacketPayload {
     public static final Type<FinisherRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("deadmeridian", "finisher_request"));
     public static final StreamCodec<ByteBuf, FinisherRequest> STREAM_CODEC = ByteBufCodecs.VAR_INT.map(FinisherRequest::new, FinisherRequest::target);

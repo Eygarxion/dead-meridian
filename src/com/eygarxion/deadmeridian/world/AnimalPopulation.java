@@ -21,7 +21,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-
 public final class AnimalPopulation {
     private static final int INTERVAL = 400;
     private static final int TARGET = 18;
@@ -68,9 +67,11 @@ public final class AnimalPopulation {
         }
         int size = data.minCount + random.nextInt(Math.max(1, data.maxCount - data.minCount + 1));
         for (int i = 0; i < Math.max(1, size); i++) {
-            BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ground.offset(random.nextInt(7) - 3, 0, random.nextInt(7) - 3));
+            BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    ground.offset(random.nextInt(7) - 3, 0, random.nextInt(7) - 3));
             EntityType<?> type = data.type;
-            if (!SpawnPlacements.isSpawnPositionOk(type, level, at) || !SpawnPlacements.checkSpawnRules(type, level, MobSpawnType.NATURAL, at, random)) {
+            if (!SpawnPlacements.isSpawnPositionOk(type, level, at)
+                    || !SpawnPlacements.checkSpawnRules(type, level, MobSpawnType.NATURAL, at, random)) {
                 continue;
             }
             Entity entity = type.create(level);

@@ -17,8 +17,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import java.util.List;
 
+import java.util.List;
 
 public class CameraLinkerItem extends Item {
     public static final double MAX_RANGE = 48.0;
@@ -104,7 +104,8 @@ public class CameraLinkerItem extends Item {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (tag.contains(CAMERA)) {
             BlockPos pos = BlockPos.of(tag.getLong(CAMERA));
-            tooltip.add(Component.translatable("tooltip.deadmeridian.camera_linker.stored", pos.getX(), pos.getY(), pos.getZ()).withStyle(ChatFormatting.GREEN));
+            tooltip.add(Component.translatable("tooltip.deadmeridian.camera_linker.stored", pos.getX(), pos.getY(), pos.getZ())
+                    .withStyle(ChatFormatting.GREEN));
         }
     }
 }

@@ -6,7 +6,6 @@ import com.eygarxion.deadmeridian.entity.Soldier;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class SoldierRenderer extends BanditRenderer {
     private static final ResourceLocation[] SKINS = {
             DeadMeridian.id("textures/entity/soldier/soldier_desert.png"),

@@ -14,7 +14,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-
 public abstract class BouncingThrowable extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Boolean> RESTING = SynchedEntityData.defineId(BouncingThrowable.class, EntityDataSerializers.BOOLEAN);
 

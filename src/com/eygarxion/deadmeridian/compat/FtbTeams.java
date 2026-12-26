@@ -3,10 +3,10 @@ package com.eygarxion.deadmeridian.compat;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.api.Team;
 import net.minecraft.server.level.ServerPlayer;
+
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
-
 
 public final class FtbTeams {
     private FtbTeams() {

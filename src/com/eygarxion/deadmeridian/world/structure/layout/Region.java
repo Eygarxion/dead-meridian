@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.world.structure.layout;
 
 import java.util.Locale;
 
-
 public enum Region {
     WILDERNESS, RURAL, NORMAL, DENSE;
 

@@ -3,6 +3,7 @@ package com.eygarxion.deadmeridian.client.rig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -150,7 +151,8 @@ public final class Clip {
                 case '@' -> SHIFT;
                 case '#' -> SCALE;
                 case '!' -> REACH;
-                default -> bone.equals("feet") ? FEET : bone.equals("hands") ? HANDS : bone.startsWith("plant") ? PLANT : bone.equals("gaze") ? GAZE : TURN;
+                default -> bone.equals("feet") ? FEET : bone.equals("hands") ? HANDS : bone.startsWith("plant") ? PLANT : bone.equals("gaze") ? GAZE
+                        : TURN;
             };
             String of = kind == SHIFT || kind == SCALE || kind == REACH ? bone.substring(0, bone.length() - 1) : bone;
             int index = switch (kind) {

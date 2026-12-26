@@ -16,7 +16,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import team.creative.playerrevive.api.IBleeding;
 import team.creative.playerrevive.server.PlayerReviveServer;
 
-
 public final class ReviveCompat {
     private static final double CALM_RADIUS = 48.0;
     private static final int SWEEP = 5;

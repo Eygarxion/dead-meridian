@@ -36,7 +36,8 @@ public final class Walkers {
     }
 
     static boolean takes(Zombie mob, LivingEntityRenderer<?, ?> usual) {
-        return renderer != null && usual != renderer && ours(mob) && usual.getModel() instanceof ZombieModel<?> model && plain(model) && FeelConfig.on(FeelConfig.ZOMBIES);
+        return renderer != null && usual != renderer && ours(mob) && usual.getModel() instanceof ZombieModel<?> model && plain(model)
+                && FeelConfig.on(FeelConfig.ZOMBIES);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

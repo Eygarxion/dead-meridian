@@ -18,10 +18,10 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
+
 import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Supplier;
-
 
 public class SubjectZeroCombatGoal extends Goal {
     private static final DustParticleOptions PSY = new DustParticleOptions(new Vector3f(0.35F, 0.8F, 1.0F), 1.6F);
@@ -127,10 +127,12 @@ public class SubjectZeroCombatGoal extends Goal {
         if (ticks == 16 && boss.level() instanceof ServerLevel level) {
             for (int i = 0; i < 48; i++) {
                 double angle = i * Math.PI * 2.0 / 48.0;
-                level.sendParticles(PSY, boss.getX() + Math.cos(angle) * 3.0, boss.getY() + 1.2, boss.getZ() + Math.sin(angle) * 3.0, 2, 0.3, 0.3, 0.3, 0.0);
+                level.sendParticles(PSY, boss.getX() + Math.cos(angle) * 3.0, boss.getY() + 1.2, boss.getZ() + Math.sin(angle) * 3.0, 2, 0.3, 0.3,
+                        0.3, 0.0);
             }
             level.sendParticles(ParticleTypes.SONIC_BOOM, boss.getX(), boss.getY() + 1.6, boss.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-            for (Player player : level.getEntitiesOfClass(Player.class, boss.getBoundingBox().inflate(12.0), p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
+            for (Player player : level.getEntitiesOfClass(Player.class, boss.getBoundingBox().inflate(12.0),
+                    p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
                 player.hurt(boss.damageSources().indirectMagic(boss, boss), boss.enraged() ? 8.0F : 6.0F);
                 player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0, false, false));
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0, false, false));
@@ -138,7 +140,8 @@ public class SubjectZeroCombatGoal extends Goal {
                 player.push(push.x * 1.1, 0.35, push.z * 1.1);
                 player.hurtMarked = true;
             }
-            for (Mob mob : level.getEntitiesOfClass(Mob.class, boss.getBoundingBox().inflate(40.0), m -> m != boss && m.getType().is(ModTags.ZOMBIES))) {
+            for (Mob mob : level.getEntitiesOfClass(Mob.class, boss.getBoundingBox().inflate(40.0),
+                    m -> m != boss && m.getType().is(ModTags.ZOMBIES))) {
                 if (target != null) {
                     mob.setTarget(target);
                 }
@@ -170,7 +173,8 @@ public class SubjectZeroCombatGoal extends Goal {
     private void laugh() {
         ticks++;
         if (ticks == 20 && boss.level() instanceof ServerLevel level) {
-            List<Supplier<? extends EntityType<? extends Mob>>> pool = List.of(ModEntities.RUNNER, ModEntities.PROWLER, ModEntities.SWOLLEN, ModEntities.BLIND, ModEntities.TURNED);
+            List<Supplier<? extends EntityType<? extends Mob>>> pool = List.of(ModEntities.RUNNER, ModEntities.PROWLER, ModEntities.SWOLLEN,
+                    ModEntities.BLIND, ModEntities.TURNED);
             for (int i = 0; i < 6; i++) {
                 Mob mob = pool.get(boss.getRandom().nextInt(pool.size())).get().create(level);
                 if (mob == null) {

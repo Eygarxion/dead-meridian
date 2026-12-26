@@ -28,8 +28,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import java.util.Optional;
 
+import java.util.Optional;
 
 public class Abomination extends DeadMeridianZombie {
     public static final byte ACTION_NONE = 0;
@@ -40,7 +40,8 @@ public class Abomination extends DeadMeridianZombie {
     public static final byte ACTION_QUAKE = 5;
 
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(Abomination.class, EntityDataSerializers.BYTE);
-    private static final EntityDataAccessor<Optional<BlockState>> HELD_BLOCK = SynchedEntityData.defineId(Abomination.class, EntityDataSerializers.OPTIONAL_BLOCK_STATE);
+    private static final EntityDataAccessor<Optional<BlockState>> HELD_BLOCK = SynchedEntityData.defineId(Abomination.class,
+            EntityDataSerializers.OPTIONAL_BLOCK_STATE);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.deadmeridian.abomination"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -63,7 +64,8 @@ public class Abomination extends DeadMeridianZombie {
                 .add(Attributes.STEP_HEIGHT, 1.5);
     }
 
-    public static boolean checkSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+    public static boolean checkSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos,
+            RandomSource random) {
         return Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random) && level.canSeeSky(pos) && random.nextInt(3) == 0;
     }
 

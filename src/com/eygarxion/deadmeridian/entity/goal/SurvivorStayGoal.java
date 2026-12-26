@@ -3,8 +3,8 @@ package com.eygarxion.deadmeridian.entity.goal;
 import com.eygarxion.deadmeridian.entity.Survivor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class SurvivorStayGoal extends Goal {
     private final Survivor survivor;

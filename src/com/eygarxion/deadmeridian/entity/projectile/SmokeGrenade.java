@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-
 public class SmokeGrenade extends BouncingThrowable {
     public static final int DURATION = 420;
     public static final float MAX_RADIUS = 6.0F;

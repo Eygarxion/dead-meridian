@@ -45,6 +45,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -54,7 +55,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
-
 
 public final class RaidManager {
     public static final String TAG = "deadmeridian_raider";
@@ -196,7 +196,8 @@ public final class RaidManager {
                 continue;
             }
             String line = data.bossNext(RaidRules.bossEvery(night(level))) ? "boss" : String.valueOf(level.getRandom().nextInt(3));
-            player.sendSystemMessage(Component.translatable("message.deadmeridian.radio.raid." + line, Math.max(1, seconds)).withStyle(ChatFormatting.DARK_GREEN));
+            player.sendSystemMessage(Component.translatable("message.deadmeridian.radio.raid." + line, Math.max(1, seconds))
+                    .withStyle(ChatFormatting.DARK_GREEN));
             level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 0.8F, 0.7F);
             level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.4F, 1.8F);
         }
@@ -270,7 +271,8 @@ public final class RaidManager {
             raid.members.add(player.getUUID());
             BY_PLAYER.put(player.getUUID(), raid);
             PlayerVoices.sayLater(player, "horde", 60);
-            player.sendSystemMessage(Component.translatable("message.deadmeridian.raid.start." + line).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            player.sendSystemMessage(Component.translatable("message.deadmeridian.raid.start." + line)
+                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         }
     }
 
@@ -362,14 +364,16 @@ public final class RaidManager {
                 for (UUID id : raid.members) {
                     ServerPlayer member = level.getServer().getPlayerList().getPlayer(id);
                     if (member != null) {
-                        member.sendSystemMessage(Component.translatable("message.deadmeridian.raid.boss").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+                        member.sendSystemMessage(Component.translatable("message.deadmeridian.raid.boss")
+                                .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
                     }
                 }
             }
         }
         int room = Math.min(raid.activeCap - raid.alive(), Math.min(RaidConfig.PULSE_SIZE.get(), raid.plan.total() - raid.spawned));
         int worldRoom = PopulationConfig.WORLD_CAP.get() - Populations.zombiesLoaded();
-        int crowd = level.getEntitiesOfClass(Mob.class, anchor.getBoundingBox().inflate(CROWD_RADIUS), m -> m.isAlive() && m.getType().is(ModTags.ZOMBIES)).size();
+        int crowd = level.getEntitiesOfClass(Mob.class, anchor.getBoundingBox().inflate(CROWD_RADIUS),
+                m -> m.isAlive() && m.getType().is(ModTags.ZOMBIES)).size();
         room = Math.min(room, Math.min(worldRoom, PopulationConfig.PLAYER_CAP.get() - crowd));
         Map<String, Integer> weights = RaidConfig.specialWeights();
         int total = weights.values().stream().mapToInt(Integer::intValue).sum();

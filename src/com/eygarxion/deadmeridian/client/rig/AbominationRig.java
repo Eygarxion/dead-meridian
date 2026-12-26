@@ -1,8 +1,9 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Map;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
+import java.util.Map;
 
 public final class AbominationRig extends Biped {
     private final int belly = bone("belly");
@@ -49,11 +50,14 @@ public final class AbominationRig extends Biped {
         for (int i = 0; i < 5; i++) {
             float t = time * gone + i * 1.7F;
             float wild = 1.0F + roar * 0.8F;
-            pose.turn(heads[i], (3.0F * sin(t * 1.1F) + 1.4F * sin(t * 2.7F)) * wild + bounce * 1.2F - ahead * 0.4F + bite * 16.0F - roar * 14.0F - hurt * 2.0F,
+            pose.turn(heads[i],
+                    (3.0F * sin(t * 1.1F) + 1.4F * sin(t * 2.7F)) * wild + bounce * 1.2F - ahead * 0.4F + bite * 16.0F - roar * 14.0F - hurt * 2.0F,
                     7.0F * sin(t * 0.6F) * wild + side * 0.3F, 3.0F * sin(t * 0.8F) - side * 0.5F);
             if (i < 4) {
                 float chew = Math.max(0.0F, sin(time * 15.0F + i * 2.1F));
-                pose.turn(jaws[i], 4.0F + 5.0F * sin(t * 2.1F) + bounce + roar * (26.0F + 5.0F * sin(time * 48.0F + i)) + bite * (chew * 34.0F - 8.0F) + Math.abs(hurt) * 5.0F, 0.0F, 0.0F);
+                pose.turn(jaws[i],
+                        4.0F + 5.0F * sin(t * 2.1F) + bounce + roar * (26.0F + 5.0F * sin(time * 48.0F + i)) + bite * (chew * 34.0F - 8.0F)
+                                + Math.abs(hurt) * 5.0F, 0.0F, 0.0F);
             }
             pose.turn(grabs[i][0], 5.0F * sin(t * 0.9F) * wild + ahead * 0.8F, 3.0F * sin(t * 0.7F), 4.0F * sin(t * 0.8F) * wild - side * 0.9F);
             pose.turn(grabs[i][1], (6.0F * sin(t * 1.1F) - 5.0F * going) * wild + ahead * 0.6F, 0.0F, 4.0F * sin(t));

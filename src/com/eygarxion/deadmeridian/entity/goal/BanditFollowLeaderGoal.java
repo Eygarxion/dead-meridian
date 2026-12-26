@@ -2,8 +2,8 @@ package com.eygarxion.deadmeridian.entity.goal;
 
 import com.eygarxion.deadmeridian.entity.Bandit;
 import net.minecraft.world.entity.ai.goal.Goal;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class BanditFollowLeaderGoal extends Goal {
     private final Bandit bandit;

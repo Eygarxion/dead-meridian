@@ -16,8 +16,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import java.util.List;
 
+import java.util.List;
 
 public class FuelCanItem extends Item {
     private final boolean filled;
@@ -48,7 +48,8 @@ public class FuelCanItem extends Item {
         BlockPos base = FuelReserves.base(pos, state);
         int stored = pump ? FuelReserves.left(server, base) : ((VehicleBlock) state.getBlock()).fuel(level, pos, state);
         if (stored <= 0) {
-            player.displayClientMessage(Component.translatable(pump ? "message.deadmeridian.fuel.pump_empty" : "message.deadmeridian.fuel.wreck_empty"), true);
+            player.displayClientMessage(Component.translatable(pump ? "message.deadmeridian.fuel.pump_empty"
+                    : "message.deadmeridian.fuel.wreck_empty"), true);
             return InteractionResult.CONSUME;
         }
         int moved = Math.min(stored, Fuel.FULL - held);

@@ -21,9 +21,9 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.Map;
 import java.util.WeakHashMap;
-
 
 public class BlindZombie extends DeadMeridianZombie implements Noise.Listener {
     private static final double SPRINT_RANGE = 36.0;

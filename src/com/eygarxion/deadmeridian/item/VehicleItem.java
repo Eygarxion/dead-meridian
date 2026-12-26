@@ -15,7 +15,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-
 public class VehicleItem extends BlockItem {
     public VehicleItem(VehicleBlock block, Properties properties) {
         super(block, properties);

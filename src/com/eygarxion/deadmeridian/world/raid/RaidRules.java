@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 
-
 public final class RaidRules {
     public enum Kind { SMALL, BIG, BOSS }
 

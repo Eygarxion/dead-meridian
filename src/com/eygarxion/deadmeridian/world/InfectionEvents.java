@@ -13,12 +13,6 @@ import com.eygarxion.deadmeridian.registry.ModSounds;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.skill.SkillEffects;
 import com.eygarxion.deadmeridian.story.Story;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.WeakHashMap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,6 +37,12 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
 
 public final class InfectionEvents {
     private static final Map<ServerPlayer, Float> LAST_EXHAUSTION = new WeakHashMap<>();

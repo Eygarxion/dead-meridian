@@ -5,7 +5,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-
 public final class OutfitPerks {
     private OutfitPerks() {
     }

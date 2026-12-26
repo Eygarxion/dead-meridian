@@ -11,7 +11,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-
 public final class ZombieGuns {
     private static final ResourceLocation RIFLE = ResourceLocation.fromNamespaceAndPath("tacz", "m4a1");
 

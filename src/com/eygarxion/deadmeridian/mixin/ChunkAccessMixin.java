@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-
 @Mixin(ChunkAccess.class)
 public abstract class ChunkAccessMixin {
     @Inject(method = "setBlockEntityNbt", at = @At("HEAD"), cancellable = true)
@@ -22,7 +21,8 @@ public abstract class ChunkAccessMixin {
         }
         BlockPos pos = BlockEntity.getPosFromTag(tag);
         BlockState state = ((ChunkAccess) (Object) this).getBlockState(pos);
-        if (state.getBlock() instanceof EntityBlock block && state.getBlock().getClass().getName().startsWith(DeadMeridian.class.getPackageName()) && block.newBlockEntity(pos, state) == null) {
+        if (state.getBlock() instanceof EntityBlock block && state.getBlock().getClass().getName().startsWith(DeadMeridian.class.getPackageName())
+                && block.newBlockEntity(pos, state) == null) {
             callback.cancel();
         }
     }

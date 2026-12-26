@@ -16,7 +16,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-
 public class BroodMother extends StoryBoss {
     public static final byte ACTION_BIRTH = 1;
     public static final byte ACTION_SPIT = 2;

@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.entity;
 
 import java.util.Map;
 
-
 public final class ProfessorLines {
     public static final Map<String, Integer> DURATION = Map.ofEntries(
             Map.entry("abomination0", 205),

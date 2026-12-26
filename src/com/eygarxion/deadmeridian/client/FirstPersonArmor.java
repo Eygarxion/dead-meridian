@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
-
 public final class FirstPersonArmor {
     private static final float LAYER_SCALE = 1.0F - 1.0F / 4096.0F;
 
@@ -34,8 +33,8 @@ public final class FirstPersonArmor {
         arm.copyFrom(bodyArm);
         arm.visible = true;
         lift(pose);
-        armor.piece(arm, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(item.getArmorTexture(chest, player, EquipmentSlot.CHEST, null, false))),
-                light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        armor.piece(arm, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(item.getArmorTexture(chest, player, EquipmentSlot.CHEST, null,
+                false))), light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
         pose.popPose();
     }
 }

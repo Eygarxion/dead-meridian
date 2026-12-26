@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class SurvivorRenderer extends HumanoidMobRenderer<Survivor, SurvivorModel> {
     private static final ResourceLocation[] SKINS = new ResourceLocation[Survivor.LOOKS];
     private static final ResourceLocation[] MALE_SKINS = new ResourceLocation[Survivor.MALE_LOOKS];

@@ -20,7 +20,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-
 public class RadSludge extends ThrowableProjectile {
     public static final double GRAVITY = 0.05;
 
@@ -63,7 +62,8 @@ public class RadSludge extends ThrowableProjectile {
             Vec3 at = result.getLocation();
             server.playSound(null, at.x, at.y, at.z, ModSounds.ACID_SPLASH.get(), SoundSource.HOSTILE, 1.4F, 0.7F);
             server.sendParticles(Meltdown.GLOW, at.x, at.y + 0.3, at.z, 50, 1.0, 0.3, 1.0, 0.0);
-            for (LivingEntity hit : server.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(2.5), e -> e != getOwner() && e.isAlive())) {
+            for (LivingEntity hit : server.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(2.5),
+                    e -> e != getOwner() && e.isAlive())) {
                 hit.hurt(damageSources().mobProjectile(this, getOwner() instanceof LivingEntity living ? living : null), 6.0F);
                 if (hit instanceof ServerPlayer player) {
                     RadiationEvents.irradiate(player, 15);

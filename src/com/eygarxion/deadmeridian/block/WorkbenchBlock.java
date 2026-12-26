@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class WorkbenchBlock extends DecorBlock implements EntityBlock, Usable {
     public WorkbenchBlock(Properties properties, double[]... boxes) {
         super(properties, true, boxes);

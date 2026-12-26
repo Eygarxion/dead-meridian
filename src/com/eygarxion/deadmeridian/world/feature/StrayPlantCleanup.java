@@ -13,7 +13,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-
 public class StrayPlantCleanup extends Feature<NoneFeatureConfiguration> {
     private static final int DEPTH = 28;
 
@@ -36,7 +35,8 @@ public class StrayPlantCleanup extends Feature<NoneFeatureConfiguration> {
                 for (int y = Math.max(level.getMinBuildHeight(), top - DEPTH); y <= top; y++) {
                     pos.set(x, y, z);
                     BlockState state = level.getBlockState(pos);
-                    if (state.getBlock() instanceof BushBlock && !(state.getBlock() instanceof CropBlock) && state.getFluidState().isEmpty() && !state.canSurvive(level, pos)) {
+                    if (state.getBlock() instanceof BushBlock && !(state.getBlock() instanceof CropBlock) && state.getFluidState().isEmpty()
+                            && !state.canSurvive(level, pos)) {
                         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
                         changed = true;
                     }

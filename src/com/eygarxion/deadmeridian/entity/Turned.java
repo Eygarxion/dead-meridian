@@ -14,14 +14,15 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-
 public class Turned extends DeadMeridianZombie {
-    private static final EntityDataAccessor<Optional<UUID>> PROFILE_ID = SynchedEntityData.defineId(Turned.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> PROFILE_ID = SynchedEntityData.defineId(Turned.class,
+            EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<String> PROFILE_NAME = SynchedEntityData.defineId(Turned.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<ItemStack> BACK = SynchedEntityData.defineId(Turned.class, EntityDataSerializers.ITEM_STACK);
 

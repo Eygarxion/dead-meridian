@@ -15,7 +15,6 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-
 public class Crawler extends DeadMeridianZombie {
     public Crawler(EntityType<? extends Crawler> type, Level level) {
         super(type, level);

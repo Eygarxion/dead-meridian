@@ -20,9 +20,9 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+
 import java.util.List;
 import java.util.Map;
-
 
 public final class ZombieOutfits {
     private record Outfit(String name, float chance) {

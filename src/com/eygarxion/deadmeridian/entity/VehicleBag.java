@@ -16,7 +16,6 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
-
 final class VehicleBag extends SimpleContainer implements Belongings {
     private final Entity owner;
     private final String title;

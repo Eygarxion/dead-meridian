@@ -20,7 +20,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-
 public class AcidSpit extends ThrowableProjectile {
     public static final DustParticleOptions DROP = new DustParticleOptions(new Vector3f(0.62F, 0.92F, 0.22F), 1.3F);
     private static final float DAMAGE = 4.0F;

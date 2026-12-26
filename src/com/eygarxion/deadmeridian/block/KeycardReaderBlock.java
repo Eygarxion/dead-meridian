@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class KeycardReaderBlock extends WallDecalBlock implements Usable {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final int PULSE = 40;
@@ -38,7 +37,8 @@ public class KeycardReaderBlock extends WallDecalBlock implements Usable {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+            BlockHitResult hit) {
         if (!stack.is(ModItems.KEYCARD.get())) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

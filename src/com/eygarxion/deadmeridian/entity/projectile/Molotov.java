@@ -19,7 +19,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
-
 public class Molotov extends ThrowableItemProjectile {
     private static final double RADIUS = 2.6;
 

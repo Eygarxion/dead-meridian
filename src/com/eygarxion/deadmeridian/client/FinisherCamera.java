@@ -1,7 +1,6 @@
 package com.eygarxion.deadmeridian.client;
 
 import com.eygarxion.deadmeridian.client.rig.Performance;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,6 +11,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
+import java.util.List;
+
 public final class FinisherCamera {
     private static final float IN = 7.0F;
     private static final float OUT = 9.0F;
@@ -20,8 +21,8 @@ public final class FinisherCamera {
     private static final double FACE = 0.66;
     private static final double TIGHT = 1.5;
     private static final double CRAMPED = 1.3;
-    private static final float[][] VIEWS = {{66.0F, -13.0F, 1.0F}, {40.0F, -14.0F, 0.84F}, {62.0F, -40.0F, 0.72F},
-            {22.0F, -22.0F, 0.76F}, {22.0F, -12.0F, 0.7F}, {30.0F, -44.0F, 0.66F}, {7.0F, -42.0F, 0.72F}, {7.0F, -24.0F, 0.68F}, {7.0F, -11.0F, 0.62F}};
+    private static final float[][] VIEWS = {{66.0F, -13.0F, 1.0F}, {40.0F, -14.0F, 0.84F}, {62.0F, -40.0F, 0.72F}, {22.0F, -22.0F, 0.76F},
+            {22.0F, -12.0F, 0.7F}, {30.0F, -44.0F, 0.66F}, {7.0F, -42.0F, 0.72F}, {7.0F, -24.0F, 0.68F}, {7.0F, -11.0F, 0.62F}};
 
     private static FinisherStage.Show show;
     private static boolean eyes;
@@ -85,7 +86,8 @@ public final class FinisherCamera {
         return best[1];
     }
 
-    private static void weigh(Player player, List<LivingEntity> crowd, double wide, float turn, float lift, double worth, float from, float to, double[] best) {
+    private static void weigh(Player player, List<LivingEntity> crowd, double wide, float turn, float lift, double worth, float from, float to,
+            double[] best) {
         double free = Math.min(open(player, focus, way(turn, lift, from), wide), open(player, focus, way(turn, lift, to), wide));
         worth *= free * clear(crowd, turn, lift, from, to, free);
         if (worth > best[0]) {
@@ -124,7 +126,8 @@ public final class FinisherCamera {
         }
         Vec3 way = eye.subtract(focus);
         double length = way.length();
-        return length > 0.5 && at.distanceTo(focus) > 0.9 && between(at.subtract(focus), way.scale(1.0 / length), length, mob.getBbWidth() * 0.5 + 0.35);
+        return length > 0.5 && at.distanceTo(focus) > 0.9 && between(at.subtract(focus), way.scale(1.0 / length), length,
+                mob.getBbWidth() * 0.5 + 0.35);
     }
 
     static boolean behind() {
@@ -265,7 +268,8 @@ public final class FinisherCamera {
         for (int i = 0; i < 8; i++) {
             Vec3 off = new Vec3((i & 1) * 2 - 1, (i >> 1 & 1) * 2 - 1, (i >> 2 & 1) * 2 - 1).scale(SKIN);
             Vec3 start = from.add(off.scale(0.6));
-            HitResult hit = player.level().clip(new ClipContext(start, from.add(way.scale(wide)).add(off), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
+            HitResult hit = player.level().clip(new ClipContext(start, from.add(way.scale(wide)).add(off), ClipContext.Block.VISUAL,
+                    ClipContext.Fluid.NONE, player));
             if (hit.getType() != HitResult.Type.MISS) {
                 least = Math.min(least, hit.getLocation().distanceTo(start) - 0.08);
             }

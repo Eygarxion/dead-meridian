@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
 
-
 public final class CityPlan {
     public static final int PITCH = 49;
     public static final int LOT = 36;
@@ -226,7 +225,8 @@ public final class CityPlan {
                 int bx = centerX + i * PITCH;
                 int bz = centerZ + j * PITCH;
                 double angle = Math.atan2(bz - centerZ, bx - centerX);
-                double reach = radius * (1 + wave[0] * Math.cos(angle + phase[0]) + wave[1] * Math.cos(2 * angle + phase[1]) + wave[2] * Math.cos(3 * angle + phase[2]));
+                double reach = radius * (1 + wave[0] * Math.cos(angle + phase[0]) + wave[1] * Math.cos(2 * angle + phase[1]) + wave[2]
+                        * Math.cos(3 * angle + phase[2]));
                 double d = Math.sqrt((double) (bx - centerX) * (bx - centerX) + (double) (bz - centerZ) * (bz - centerZ)) / reach;
                 if (d > 1.0 || d > 0.82 && rng.nextInt(100) < 35) {
                     continue;
@@ -242,7 +242,8 @@ public final class CityPlan {
                 int high = Integer.MIN_VALUE;
                 boolean dry = true;
                 int off = 0;
-                for (int a = Math.max(0, (x0 - centerX + SPREAD + SAMPLE - 1) / SAMPLE); a < count && centerX - SPREAD + a * SAMPLE <= x1 && dry; a++) {
+                for (int a = Math.max(0, (x0 - centerX + SPREAD + SAMPLE - 1) / SAMPLE); a < count && centerX - SPREAD + a * SAMPLE <= x1
+                        && dry; a++) {
                     for (int b = Math.max(0, (z0 - centerZ + SPREAD + SAMPLE - 1) / SAMPLE); b < count && centerZ - SPREAD + b * SAMPLE <= z1; b++) {
                         int h = heights[a * count + b];
                         if (wet[a * count + b]) {
@@ -479,7 +480,8 @@ public final class CityPlan {
             }
             for (int col = west; col <= east; col++) {
                 alongX.put(key(0, col), Style.HIGHWAY);
-                spans.add(new Span(segmentX(0, col), true, SpanKind.DECK, 0, col == collapse, col == west || col == east, mix(seed, col, 7, 0), col == boss));
+                spans.add(new Span(segmentX(0, col), true, SpanKind.DECK, 0, col == collapse, col == west || col == east, mix(seed, col, 7, 0),
+                        col == boss));
             }
             for (int line = west; line <= east + 1; line++) {
                 spans.add(new Span(node(line, 0), true, SpanKind.NODE, 0, false, false, mix(seed, line, 8, 0), false));
@@ -657,6 +659,7 @@ public final class CityPlan {
 
     @Override
     public String toString() {
-        return valid ? "CityPlan[" + centerX + "," + centerZ + " lots=" + lots.size() + " streets=" + streets.size() + " spans=" + spans.size() + "]" : "CityPlan[invalid]";
+        return valid ? "CityPlan[" + centerX + "," + centerZ + " lots=" + lots.size() + " streets=" + streets.size() + " spans=" + spans.size()
+                + "]" : "CityPlan[invalid]";
     }
 }

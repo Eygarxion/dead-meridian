@@ -3,12 +3,13 @@ package com.eygarxion.deadmeridian.client.rig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 public final class Skeleton {
     public interface Pixels {
@@ -87,7 +88,8 @@ public final class Skeleton {
         }
     }
 
-    private static void cube(JsonObject cube, float[] at, int bone, float width, float height, Pixels pixels, List<float[]> faces, List<Integer> marks) {
+    private static void cube(JsonObject cube, float[] at, int bone, float width, float height, Pixels pixels, List<float[]> faces,
+            List<Integer> marks) {
         float[] origin = floats(cube.getAsJsonArray("origin"));
         float[] extent = floats(cube.getAsJsonArray("size"));
         float grow = cube.has("inflate") ? cube.get("inflate").getAsFloat() : 0.0F;

@@ -12,9 +12,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 
-
 public class Runner extends DeadMeridianZombie {
-    private static final AttributeModifier SPRINT = new AttributeModifier(DeadMeridian.id("runner_sprint"), 0.16, AttributeModifier.Operation.ADD_VALUE);
+    private static final AttributeModifier SPRINT = new AttributeModifier(DeadMeridian.id("runner_sprint"), 0.16,
+            AttributeModifier.Operation.ADD_VALUE);
 
     public Runner(EntityType<? extends Runner> type, Level level) {
         super(type, level);

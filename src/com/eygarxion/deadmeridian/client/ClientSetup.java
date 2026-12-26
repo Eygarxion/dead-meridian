@@ -49,7 +49,6 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
     private ClientSetup() {
@@ -106,21 +105,27 @@ public final class ClientSetup {
         }));
         event.registerEntityRenderer(ModEntities.RUNNER.get(), context -> new RigRenderer<>(context, "runner", 0.5F, (mob, cue) -> {
         }));
-        event.registerEntityRenderer(ModEntities.BLIND.get(), context -> new RigRenderer<>(context, "blind", 0.5F, (mob, cue) -> cue.flag = mob.isListening()));
+        event.registerEntityRenderer(ModEntities.BLIND.get(),
+                context -> new RigRenderer<>(context, "blind", 0.5F, (mob, cue) -> cue.flag = mob.isListening()));
         event.registerEntityRenderer(ModEntities.CRAWLER.get(), context -> new RigRenderer<>(context, "crawler", 0.5F, (mob, cue) -> {
         }));
-        event.registerEntityRenderer(ModEntities.SPITTER.get(), context -> new RigRenderer<>(context, "spitter", 0.5F, (mob, cue) -> cue.action = mob.getState()));
+        event.registerEntityRenderer(ModEntities.SPITTER.get(),
+                context -> new RigRenderer<>(context, "spitter", 0.5F, (mob, cue) -> cue.action = mob.getState()));
         event.registerEntityRenderer(ModEntities.ACID_SPIT.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SNARE.get(), SnareRenderer::new);
         event.registerEntityRenderer(ModEntities.SNARE_GLOB.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.DRIFTER.get(), context -> new RigRenderer<>(context, "drifter", 0.95F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.DRIFTER.get(),
+                context -> new RigRenderer<>(context, "drifter", 0.95F, (mob, cue) -> cue.action = mob.getAction()));
         event.registerEntityRenderer(ModEntities.RUNAWAY.get(), context -> new RigRenderer<>(context, "runaway", 1.0F, (mob, cue) -> {
             cue.action = mob.getAction();
             cue.flag = mob.climbing() && !mob.onGround();
         }));
-        event.registerEntityRenderer(ModEntities.BROOD_MOTHER.get(), context -> new RigRenderer<>(context, "brood_mother", 2.0F, (mob, cue) -> cue.action = mob.getAction()));
-        event.registerEntityRenderer(ModEntities.SUBJECT_ZERO.get(), context -> new RigRenderer<>(context, "subject_zero", 0.9F, (mob, cue) -> cue.action = mob.getAction()));
-        event.registerEntityRenderer(ModEntities.MELTDOWN.get(), context -> new RigRenderer<>(context, "meltdown", 1.4F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.BROOD_MOTHER.get(),
+                context -> new RigRenderer<>(context, "brood_mother", 2.0F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.SUBJECT_ZERO.get(),
+                context -> new RigRenderer<>(context, "subject_zero", 0.9F, (mob, cue) -> cue.action = mob.getAction()));
+        event.registerEntityRenderer(ModEntities.MELTDOWN.get(),
+                context -> new RigRenderer<>(context, "meltdown", 1.4F, (mob, cue) -> cue.action = mob.getAction()));
         event.registerEntityRenderer(ModEntities.RAD_SLUDGE.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.TURNED.get(), TurnedRenderer::new);
         event.registerEntityRenderer(ModEntities.HURLED_BLOCK.get(), HurledBlockRenderer::new);

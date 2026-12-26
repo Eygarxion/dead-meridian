@@ -16,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-
 public class DecorStorage extends RandomizableContainerBlockEntity {
     private final int rows;
     private NonNullList<ItemStack> items;

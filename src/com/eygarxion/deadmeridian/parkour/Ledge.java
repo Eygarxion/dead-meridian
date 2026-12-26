@@ -10,7 +10,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-
 public final class Ledge {
     private static final double MIN_LEDGE = 1.9;
     private static final double[] REACH = {0.0, 0.7, 1.15};

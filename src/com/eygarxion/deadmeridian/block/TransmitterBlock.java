@@ -30,8 +30,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import java.util.Map;
 
+import java.util.Map;
 
 public class TransmitterBlock extends HorizontalDirectionalBlock implements Usable {
     public static final BooleanProperty USED = BooleanProperty.create("used");
@@ -123,7 +123,8 @@ public class TransmitterBlock extends HorizontalDirectionalBlock implements Usab
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!state.getValue(USED) && random.nextInt(6) == 0) {
-            level.addParticle(ParticleTypes.ELECTRIC_SPARK, pos.getX() + random.nextDouble(), pos.getY() + 0.3 + random.nextDouble() * 0.8, pos.getZ() + random.nextDouble(), 0.0, 0.05, 0.0);
+            level.addParticle(ParticleTypes.ELECTRIC_SPARK, pos.getX() + random.nextDouble(), pos.getY() + 0.3 + random.nextDouble() * 0.8,
+                    pos.getZ() + random.nextDouble(), 0.0, 0.05, 0.0);
         }
     }
 }

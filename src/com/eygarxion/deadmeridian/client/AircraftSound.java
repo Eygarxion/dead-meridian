@@ -6,9 +6,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
+
 import java.util.Map;
 import java.util.WeakHashMap;
-
 
 public final class AircraftSound extends AbstractTickableSoundInstance {
     private static final Map<Aircraft, AircraftSound> PLAYING = new WeakHashMap<>();

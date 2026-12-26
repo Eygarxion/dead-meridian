@@ -9,8 +9,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
-import java.util.EnumSet;
 
+import java.util.EnumSet;
 
 public class ThrowMolotovGoal extends Goal {
     private static final int WINDUP = 14;

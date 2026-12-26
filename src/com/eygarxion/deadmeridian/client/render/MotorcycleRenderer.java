@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-
 public class MotorcycleRenderer extends EntityRenderer<Motorcycle> {
     private static final ResourceLocation TEXTURE = DeadMeridian.id("textures/entity/motorcycle.png");
     private final RigMesh mesh;

@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TridentItem;
-import java.util.Set;
 
+import java.util.Set;
 
 public final class Finishers {
     public static final int KILLS = 5;
@@ -85,7 +85,8 @@ public final class Finishers {
     }
 
     public static boolean free(Player player) {
-        return !player.isPassenger() && !player.isSleeping() && !player.isSwimming() && !player.isVisuallyCrawling() && !player.isFallFlying() && !player.isInWater();
+        return !player.isPassenger() && !player.isSleeping() && !player.isSwimming() && !player.isVisuallyCrawling() && !player.isFallFlying()
+                && !player.isInWater();
     }
 
     public static boolean level(Player player, LivingEntity target) {

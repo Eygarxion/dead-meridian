@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
-
 public final class Layout {
     public enum Verdict { PLANNED, DENSITY, REGION, BIOME, OVERLAP, FAMILY, PROXIMITY, BUDGET, TERRAIN }
 

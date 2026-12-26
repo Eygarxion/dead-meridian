@@ -9,10 +9,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-
 
 public class Grenade extends BouncingThrowable {
     private static final int FUSE = 70;
@@ -41,7 +41,8 @@ public class Grenade extends BouncingThrowable {
 
     private void detonate() {
         Vec3 center = position().add(0.0, 0.2, 0.0);
-        level().explode(this, damageSources().explosion(this, getOwner()), null, center.x, center.y, center.z, POWER, false, Level.ExplosionInteraction.NONE);
+        level().explode(this, damageSources().explosion(this, getOwner()), null, center.x, center.y, center.z, POWER, false,
+                Level.ExplosionInteraction.NONE);
         breakNearbyBlocks(center);
         discard();
     }

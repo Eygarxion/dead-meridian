@@ -57,8 +57,8 @@ public class AfloatStructure extends Structure implements Distributed {
     private final Optional<Block> pillar;
     private final Optional<Profile> profile;
 
-    public AfloatStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int draft, int clearance, int minDepth, Optional<Block> pillar,
-                           Optional<Profile> profile) {
+    public AfloatStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int draft, int clearance, int minDepth,
+            Optional<Block> pillar, Optional<Profile> profile) {
         super(settings);
         this.startPool = startPool;
         this.draft = draft;
@@ -79,7 +79,8 @@ public class AfloatStructure extends Structure implements Distributed {
     }
 
     @Override
-    public boolean siteFits(RegistryAccess registries, ChunkGenerator generator, RandomState random, long seed, LevelHeightAccessor heights, int x, int z) {
+    public boolean siteFits(RegistryAccess registries, ChunkGenerator generator, RandomState random, long seed, LevelHeightAccessor heights, int x,
+            int z) {
         return water(generator, random, heights, x, z, holder -> biomes().contains(holder));
     }
 
@@ -97,8 +98,8 @@ public class AfloatStructure extends Structure implements Distributed {
         if (!water(generator, context.randomState(), context.heightAccessor(), x, z, context.validBiome())) {
             return Optional.empty();
         }
-        Optional<GenerationStub> stub = JigsawPlacement.addPieces(context, startPool, Optional.empty(), 1, new BlockPos(x, sea, z), false, Optional.empty(),
-                128, PoolAliasLookup.EMPTY, JigsawStructure.DEFAULT_DIMENSION_PADDING, LiquidSettings.IGNORE_WATERLOGGING);
+        Optional<GenerationStub> stub = JigsawPlacement.addPieces(context, startPool, Optional.empty(), 1, new BlockPos(x, sea, z), false,
+                Optional.empty(), 128, PoolAliasLookup.EMPTY, JigsawStructure.DEFAULT_DIMENSION_PADDING, LiquidSettings.IGNORE_WATERLOGGING);
         if (stub.isEmpty()) {
             return Optional.empty();
         }
@@ -124,8 +125,9 @@ public class AfloatStructure extends Structure implements Distributed {
             for (int dz = -clearance; dz <= clearance; dz += step) {
                 int px = x + dx;
                 int pz = z + dz;
-                if (!biome.test(generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(px), QuartPos.fromBlock(sea), QuartPos.fromBlock(pz), random.sampler()))
-                        || generator.getFirstOccupiedHeight(px, pz, Heightmap.Types.OCEAN_FLOOR_WG, heights, random) > sea - 1 - minDepth) {
+                if (!biome.test(generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(px), QuartPos.fromBlock(sea), QuartPos.fromBlock(pz),
+                        random.sampler())) || generator.getFirstOccupiedHeight(px, pz, Heightmap.Types.OCEAN_FLOOR_WG, heights, random) > sea - 1
+                                - minDepth) {
                     return false;
                 }
             }
@@ -134,7 +136,8 @@ public class AfloatStructure extends Structure implements Distributed {
     }
 
     @Override
-    public void afterPlace(WorldGenLevel level, StructureManager manager, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, PiecesContainer pieces) {
+    public void afterPlace(WorldGenLevel level, StructureManager manager, ChunkGenerator generator, RandomSource random, BoundingBox box,
+            ChunkPos chunk, PiecesContainer pieces) {
         if (pillar.isEmpty()) {
             return;
         }

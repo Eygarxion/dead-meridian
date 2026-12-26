@@ -5,13 +5,13 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLPaths;
 import org.slf4j.Logger;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.stream.Stream;
-
 
 public final class QuestBook {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -42,7 +42,9 @@ public final class QuestBook {
                 Files.createDirectories(destination.getParent());
                 Files.copy(file, destination, StandardCopyOption.REPLACE_EXISTING);
             }
-            Files.writeString(target.resolve(MARKER), ModList.get().getModContainerById(DeadMeridian.MOD_ID).map(mod -> mod.getModInfo().getVersion().toString()).orElse("") + " " + variant);
+            Files.writeString(target.resolve(MARKER),
+                    ModList.get().getModContainerById(DeadMeridian.MOD_ID).map(mod -> mod.getModInfo().getVersion().toString())
+                            .orElse("") + " " + variant);
             LOGGER.info("Installed the Dead Meridian quest book ({} files, {}) into {}", files.size(), variant, target);
         } catch (IOException | RuntimeException e) {
             LOGGER.warn("Could not install the Dead Meridian quest book into {}", target, e);

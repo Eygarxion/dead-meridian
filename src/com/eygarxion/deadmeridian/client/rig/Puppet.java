@@ -1,8 +1,6 @@
 package com.eygarxion.deadmeridian.client.rig;
 
 import com.eygarxion.deadmeridian.client.render.Bend;
-import java.util.IdentityHashMap;
-import java.util.Map;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -12,6 +10,9 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
+import java.util.IdentityHashMap;
+import java.util.Map;
 
 public final class Puppet {
     private static final float NECK = 24.016F;

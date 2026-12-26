@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
-
 public class SeatBlock extends DecorBlock implements Usable {
     private final double height;
     private final double back;

@@ -5,10 +5,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.ModConfigSpec;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 
 public final class AirdropConfig {
     public static final ModConfigSpec SPEC;
@@ -22,7 +22,8 @@ public final class AirdropConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Relief package called from the emergency transmitter of a radio tower.").push("airdrop");
         PARTS = b.comment("Items used up to repair the transmitter, \"item=count\".")
-                .defineListAllowEmpty("repair_parts", List.of("deadmeridian:military_radio=1", "minecraft:redstone=6", "minecraft:copper_ingot=4"), () -> "", o -> o instanceof String);
+                .defineListAllowEmpty("repair_parts", List.of("deadmeridian:military_radio=1", "minecraft:redstone=6", "minecraft:copper_ingot=4"),
+                        () -> "", o -> o instanceof String);
         MIN_SECONDS = b.comment("Shortest wait in seconds before the package lands.").defineInRange("min_seconds", 60, 15, 3600);
         MAX_SECONDS = b.comment("Longest wait in seconds before the package lands.").defineInRange("max_seconds", 120, 15, 3600);
         MIN_DISTANCE = b.comment("Closest the package lands to the transmitter, in blocks.").defineInRange("min_distance", 400, 32, 4000);

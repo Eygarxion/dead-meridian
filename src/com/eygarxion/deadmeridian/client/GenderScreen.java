@@ -9,7 +9,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-
 public class GenderScreen extends Screen {
     private final int current;
 
@@ -26,8 +25,10 @@ public class GenderScreen extends Screen {
     protected void init() {
         int cx = width / 2;
         int y = height / 2;
-        addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.gender.female"), b -> choose(0)).bounds(cx - 104, y, 100, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.gender.male"), b -> choose(1)).bounds(cx + 4, y, 100, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.gender.female"), b -> choose(0)).bounds(cx - 104, y, 100, 20)
+                .build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.gender.male"), b -> choose(1)).bounds(cx + 4, y, 100, 20)
+                .build());
     }
 
     private void choose(int gender) {

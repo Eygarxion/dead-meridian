@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
-
 public class SpikedBarrelBlock extends CoverBlock {
     public static final MapCodec<SpikedBarrelBlock> CODEC = simpleCodec(SpikedBarrelBlock::new);
     private static final float DAMAGE = 18.0F;

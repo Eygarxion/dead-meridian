@@ -1,7 +1,8 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Map;
 import org.joml.Quaternionf;
+
+import java.util.Map;
 
 public final class RunawayRig extends Climber {
     private static final int LEAP = 2;

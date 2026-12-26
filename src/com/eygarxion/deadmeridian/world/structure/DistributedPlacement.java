@@ -11,8 +11,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
-import java.util.Optional;
 
+import java.util.Optional;
 
 public class DistributedPlacement extends RandomSpreadStructurePlacement {
     public static final MapCodec<DistributedPlacement> CODEC = RecordCodecBuilder.<DistributedPlacement>mapCodec(instance -> instance.group(

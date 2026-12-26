@@ -9,8 +9,8 @@ import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import java.util.List;
 
+import java.util.List;
 
 public final class ModAttributes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, DeadMeridian.MOD_ID);
@@ -59,10 +59,10 @@ public final class ModAttributes {
     }
 
     public static void attach(EntityAttributeModificationEvent event) {
-        for (Holder<Attribute> attribute : List.<Holder<Attribute>>of(HUNGER_RATE, LOOT_CHANCE, GUN_DAMAGE, HEADSHOT, RECOIL, AIM_TIME, SPREAD, GUN_MOBILITY,
-                INFECTION_CHANCE, ZOMBIE_DAMAGE, REGENERATION, BLEED_THRESHOLD, RADIATION_INTAKE, STEP_NOISE, SPRINT_HUNGER, REPAIR_COST, DURABILITY_SAVING,
-                WEAPON_CARE, ARMOR_CARE, MOVE_BONUS, CRAFT_SPEED, MEDICAL_SPEED, MEDICAL_POTENCY, MELEE_DAMAGE, ZOMBIE_SLAYER,
-                FUEL_ECONOMY, BLOODLUST, LAST_STAND, STEADY_AIM, GHOST)) {
+        for (Holder<Attribute> attribute : List.<Holder<Attribute>>of(HUNGER_RATE, LOOT_CHANCE, GUN_DAMAGE, HEADSHOT, RECOIL, AIM_TIME, SPREAD,
+                GUN_MOBILITY, INFECTION_CHANCE, ZOMBIE_DAMAGE, REGENERATION, BLEED_THRESHOLD, RADIATION_INTAKE, STEP_NOISE, SPRINT_HUNGER,
+                REPAIR_COST, DURABILITY_SAVING, WEAPON_CARE, ARMOR_CARE, MOVE_BONUS, CRAFT_SPEED, MEDICAL_SPEED, MEDICAL_POTENCY, MELEE_DAMAGE,
+                ZOMBIE_SLAYER, FUEL_ECONOMY, BLOODLUST, LAST_STAND, STEADY_AIM, GHOST)) {
             event.add(EntityType.PLAYER, attribute);
         }
     }

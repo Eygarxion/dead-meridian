@@ -4,11 +4,6 @@ import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.registry.ModEntities;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.world.population.PopulationConfig;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -28,6 +23,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
 
 public final class ZombieSpawner {
     private static final int FULL_SHARE_PLAYERS = 4;
@@ -97,7 +97,8 @@ public final class ZombieSpawner {
             int nearby = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(56.0, 32.0, 56.0),
                     m -> m.isAlive() && m.getType().is(ModTags.ZOMBIES)).size();
             int missing = (crowded ? Math.round(localCap * (night ? CITY_CROWD : CITY_CROWD_DAY)) : localCap) - nearby;
-            if (missing > 0 && (night || level.getRandom().nextFloat() < PopulationConfig.DAY_CHANCE.get()) && (!warming || level.getRandom().nextBoolean())) {
+            if (missing > 0 && (night || level.getRandom().nextFloat() < PopulationConfig.DAY_CHANCE.get())
+                    && (!warming || level.getRandom().nextBoolean())) {
                 spawnAround(level, player, !warming && night && missing > 4 ? (crowded ? 3 : 2) : 1, night);
             }
         }

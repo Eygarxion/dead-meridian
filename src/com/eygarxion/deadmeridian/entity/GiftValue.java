@@ -16,7 +16,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.fml.ModList;
 
-
 public final class GiftValue {
     private static final boolean TACZ = ModList.get().isLoaded("tacz");
 
@@ -62,7 +61,8 @@ public final class GiftValue {
     }
 
     private static boolean throwable(ItemStack stack) {
-        return stack.is(ModWeapons.GRENADE.get()) || stack.is(ModWeapons.PIPE_BOMB.get()) || stack.is(ModWeapons.MOLOTOV.get()) || stack.is(ModWeapons.SMOKE_GRENADE.get());
+        return stack.is(ModWeapons.GRENADE.get()) || stack.is(ModWeapons.PIPE_BOMB.get()) || stack.is(ModWeapons.MOLOTOV.get())
+                || stack.is(ModWeapons.SMOKE_GRENADE.get());
     }
 
     public static int of(ItemStack stack, int trust) {

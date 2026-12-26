@@ -13,8 +13,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import java.util.List;
 
+import java.util.List;
 
 public final class ZombieDrops {
     private record Drop(Item item, int min, int max) {
@@ -56,7 +56,8 @@ public final class ZombieDrops {
             if (looting > 0) {
                 count += random.nextInt(looting + 1);
             }
-            event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY() + 0.5, entity.getZ(), new ItemStack(drop.item(), count)));
+            event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY() + 0.5, entity.getZ(),
+                    new ItemStack(drop.item(), count)));
         }
     }
 

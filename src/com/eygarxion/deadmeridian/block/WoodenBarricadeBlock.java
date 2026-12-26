@@ -23,10 +23,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
 
 public class WoodenBarricadeBlock extends DirectionalBlock {
     public static final MapCodec<WoodenBarricadeBlock> CODEC = simpleCodec(WoodenBarricadeBlock::new);
@@ -82,7 +82,8 @@ public class WoodenBarricadeBlock extends DirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos,
+            BlockPos neighborPos) {
         if (direction == state.getValue(FACING).getOpposite() && !canSurvive(state, level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }

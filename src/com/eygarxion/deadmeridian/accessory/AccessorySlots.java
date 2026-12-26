@@ -10,12 +10,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.items.ItemStackHandler;
+
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class AccessorySlots extends ItemStackHandler {
-    public static final List<TagKey<Item>> SLOTS = List.of(ModTags.ACCESSORY_EYES, ModTags.ACCESSORY_DEVICE, ModTags.ACCESSORY_BACK, ModTags.ACCESSORY_ARM);
+    public static final List<TagKey<Item>> SLOTS = List.of(ModTags.ACCESSORY_EYES, ModTags.ACCESSORY_DEVICE, ModTags.ACCESSORY_BACK,
+            ModTags.ACCESSORY_ARM);
     public static final int BACK = 2;
     public static final int ARM = 3;
     public static final int SIZE = SLOTS.size();

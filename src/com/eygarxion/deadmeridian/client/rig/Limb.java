@@ -1,10 +1,11 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Arrays;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
+import java.util.Arrays;
 
 public final class Limb {
     public final int upper;

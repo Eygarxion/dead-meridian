@@ -1,7 +1,8 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import java.util.Map;
 import org.joml.Vector3f;
+
+import java.util.Map;
 
 public final class SnareRig extends Climber {
     private static final int AIM = 1;
@@ -47,7 +48,8 @@ public final class SnareRig extends Climber {
         pose.turn(upperNeck, 3.0F * sin(time * 1.1F - 1.0F) * still + bounce * 0.8F, 6.0F * sin(time * 0.7F - 1.0F) * still, -side * 0.5F);
         for (int i = 0; i < 3; i++) {
             float lag = i * 0.7F;
-            pose.turn(tongue[i], (3.0F + 4.0F * i) * sin(time * 1.6F - lag) + ahead * (0.7F + 0.5F * i) + bounce * 1.5F, 0.0F, (3.0F + 3.0F * i) * sin(time * 1.1F - lag) - side * (0.8F + 0.6F * i));
+            pose.turn(tongue[i], (3.0F + 4.0F * i) * sin(time * 1.6F - lag) + ahead * (0.7F + 0.5F * i) + bounce * 1.5F, 0.0F,
+                    (3.0F + 3.0F * i) * sin(time * 1.1F - lag) - side * (0.8F + 0.6F * i));
         }
         float aim = motion.weight("aim", partial) * Ease.ramp(motion.time("aim", partial), 4.0F, 17.0F);
         float pull = motion.weight("pull", partial);

@@ -20,7 +20,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-
 public final class BroodEggs {
     public static final int REACH = 5;
     public static final int HEIGHT = 2;
@@ -61,7 +60,8 @@ public final class BroodEggs {
         BlockState egg = level.getBlockState(pos);
         level.setBlockAndUpdate(pos, ModBlocks.HATCHED_BROOD_EGG.get().defaultBlockState()
                 .setValue(HorizontalDirectionalBlock.FACING, egg.getValue(HorizontalDirectionalBlock.FACING)));
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, egg), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 30, 0.3, 0.4, 0.3, 0.1);
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, egg), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 30, 0.3, 0.4,
+                0.3, 0.1);
         level.playSound(null, pos, ModSounds.BROOD_MOTHER_BIRTH.get(), SoundSource.HOSTILE, 0.9F, 1.3F + level.getRandom().nextFloat() * 0.3F);
         int count = 1 + (level.getRandom().nextFloat() < 0.35F ? 1 : 0);
         for (int i = 0; i < count; i++) {

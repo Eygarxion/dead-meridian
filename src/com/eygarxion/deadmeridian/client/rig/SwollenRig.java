@@ -39,7 +39,8 @@ public final class SwollenRig extends Biped {
         float fill = Ease.ramp(motion.time("burst", partial), 0.0F, 13.0F) * motion.weight("burst", partial);
         float gas = 0.018F * sin(time * 1.8F) + 0.006F * sin(time * 7.0F);
         float boil = fill * 0.05F * sin(time * 52.0F);
-        pose.scale(belly, 1.0F + gas + bounce * 0.012F + fill * 0.52F + boil, 1.0F + gas - bounce * 0.018F + fill * 0.34F - boil, 1.0F + gas + bounce * 0.014F + fill * 0.62F + boil);
+        pose.scale(belly, 1.0F + gas + bounce * 0.012F + fill * 0.52F + boil, 1.0F + gas - bounce * 0.018F + fill * 0.34F - boil,
+                1.0F + gas + bounce * 0.014F + fill * 0.62F + boil);
         pose.shift(belly, side * 0.05F, -bounce * 0.07F - fill * 0.8F, -fill * 0.6F);
         pose.turn(belly, ahead * 0.35F, 0.0F, -side * 0.8F);
         pose.turn(chest, -4.0F * hiccup, 0.0F, 0.0F);

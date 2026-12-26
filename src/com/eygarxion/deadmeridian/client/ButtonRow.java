@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client;
 
 import java.util.Arrays;
 
-
 final class ButtonRow {
     private static final int PADDING = 8;
 

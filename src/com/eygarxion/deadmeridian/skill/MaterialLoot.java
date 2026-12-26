@@ -9,15 +9,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
-import java.util.List;
 
+import java.util.List;
 
 public final class MaterialLoot {
     private static final List<String> SKIPPED = List.of("classified", "boss_arena", "nuclear_rare", "research_rare", "hospital_rare");
     private static final List<String> FOOD_ONLY = List.of("fridge", "stove", "kitchen", "vending", "mailbox");
-    private static final List<String> ARMED = List.of("military", "police", "prison", "armory", "ammo_crate", "gas_station", "radio", "safe_zone_supply");
-    private static final List<String> WORKSHOP = List.of("scrapyard", "work_truck", "storage_barrel", "trunk", "gas_station", "waste", "military", "car", "nuclear_storage");
-    private static final List<String> VALUABLES = List.of("city_store", "house", "filing_cabinet", "luggage", "wardrobe", "safe_zone_house", "classified", "city");
+    private static final List<String> ARMED = List.of("military", "police", "prison", "armory", "ammo_crate", "gas_station", "radio",
+            "safe_zone_supply");
+    private static final List<String> WORKSHOP = List.of("scrapyard", "work_truck", "storage_barrel", "trunk", "gas_station", "waste", "military",
+            "car", "nuclear_storage");
+    private static final List<String> VALUABLES = List.of("city_store", "house", "filing_cabinet", "luggage", "wardrobe", "safe_zone_house",
+            "classified", "city");
 
     private MaterialLoot() {
     }

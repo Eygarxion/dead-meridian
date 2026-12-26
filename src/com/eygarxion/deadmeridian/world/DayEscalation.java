@@ -25,7 +25,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-
 public final class DayEscalation {
     private static final int STEP = 10;
     private static final long DUSK = 13000L;
@@ -96,8 +95,8 @@ public final class DayEscalation {
         int day = day(level);
         int full = PopulationConfig.FULL_DAY.get();
         if (day > 0 && day % STEP == 0 && day <= full) {
-            Component message = Component.translatable(day < full ? "message.deadmeridian.escalation" : "message.deadmeridian.escalation.max", day + 1)
-                    .withStyle(ChatFormatting.DARK_RED);
+            Component message = Component.translatable(day < full ? "message.deadmeridian.escalation" : "message.deadmeridian.escalation.max",
+                    day + 1).withStyle(ChatFormatting.DARK_RED);
             level.players().forEach(player -> player.sendSystemMessage(message));
         }
     }

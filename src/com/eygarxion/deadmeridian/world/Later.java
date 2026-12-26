@@ -4,9 +4,9 @@ import net.minecraft.server.MinecraftServer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 public final class Later {
     private record Task(int due, Runnable action) {

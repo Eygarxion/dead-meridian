@@ -10,10 +10,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record GenderChoice(byte gender) implements CustomPacketPayload {
     public static final Type<GenderChoice> TYPE = new Type<>(DeadMeridian.id("gender_choice"));
-    public static final StreamCodec<ByteBuf, GenderChoice> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BYTE, GenderChoice::gender, GenderChoice::new);
+    public static final StreamCodec<ByteBuf, GenderChoice> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BYTE, GenderChoice::gender,
+            GenderChoice::new);
 
     @Override
     public Type<GenderChoice> type() {

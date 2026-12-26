@@ -18,8 +18,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
-import java.util.List;
 
+import java.util.List;
 
 public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
     public static final ModelResourceLocation HMG = ModelResourceLocation.standalone(DeadMeridian.id("block/hmg_turret_gun"));
@@ -32,7 +32,8 @@ public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
     public void render(TurretBlockEntity turret, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         boolean aa = turret.kind() == TurretBlockEntity.Kind.AA;
         BakedModel model = Minecraft.getInstance().getModelManager().getModel(aa ? AA : HMG);
-        Direction facing = turret.getBlockState().hasProperty(DecorBlock.FACING) ? turret.getBlockState().getValue(DecorBlock.FACING) : Direction.NORTH;
+        Direction facing = turret.getBlockState().hasProperty(DecorBlock.FACING) ? turret.getBlockState().getValue(DecorBlock.FACING)
+                : Direction.NORTH;
         float base = facing.toYRot();
         float yaw = 0.0F;
         float pitch = aa ? -18.0F : 0.0F;

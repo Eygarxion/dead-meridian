@@ -10,7 +10,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
-
 public record Attachments(String effect, String upgrade) {
     public static final Attachments EMPTY = new Attachments("", "");
     public static final Codec<Attachments> CODEC = RecordCodecBuilder.create(instance -> instance.group(

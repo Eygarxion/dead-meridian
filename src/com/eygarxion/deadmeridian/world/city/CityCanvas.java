@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.world.city;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
-
 public interface CityCanvas {
     boolean writable(int x, int z);
 

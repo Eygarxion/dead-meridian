@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-
 public class SurvivorScreen extends Screen {
     private static final int PANEL_W = 300;
     private static final int PANEL_H = 190;
@@ -73,7 +72,8 @@ public class SurvivorScreen extends Screen {
         Button order = add(x, y + 44, w, following ? "stay" : "follow", following ? Survivor.ACT_STAY : Survivor.ACT_FOLLOW, true);
         fit(order, add(x + w + 4, y + 44, w, "wander", Survivor.ACT_WANDER, following || staying));
         Button inventory = add(x, y + 66, w, "inventory", Survivor.ACT_INVENTORY, adult && (flags & Survivor.FLAG_SPOUSE) != 0);
-        fit(inventory, addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.survivor.close"), b -> onClose()).bounds(x + w + 4, y + 66, w, 20).build()));
+        fit(inventory, addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.survivor.close"), b -> onClose())
+                .bounds(x + w + 4, y + 66, w, 20).build()));
         keepsake = null;
         Button last = adult ? add(x, y + 88, w, "trade", Survivor.ACT_TRADE, true) : add(x, y + 88, w, "hug", Survivor.ACT_HUG, true);
         if (!adult && (flags & Survivor.FLAG_KEEPSAKE) == 0) {
@@ -81,7 +81,8 @@ public class SurvivorScreen extends Screen {
             fit(last, keepsake);
         }
         if ((flags & Survivor.FLAG_SPOUSE) != 0) {
-            fit(last, add(x + w + 4, y + 88, w, (flags & Survivor.FLAG_EXPECTING) != 0 ? "expecting" : "baby", Survivor.ACT_BABY, (flags & Survivor.FLAG_EXPECTING) == 0));
+            fit(last, add(x + w + 4, y + 88, w, (flags & Survivor.FLAG_EXPECTING) != 0 ? "expecting" : "baby", Survivor.ACT_BABY,
+                    (flags & Survivor.FLAG_EXPECTING) == 0));
         } else if ((flags & Survivor.FLAG_ROMANCE) != 0 && tier >= 4) {
             propose = add(x + w + 4, y + 88, w, "propose", Survivor.ACT_PROPOSE, true);
             fit(last, propose);
@@ -147,12 +148,14 @@ public class SurvivorScreen extends Screen {
         graphics.fill(x + 6, y + 6, x + 104, y + PANEL_H - 6, 0x80000000);
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level != null && minecraft.level.getEntity(entity) instanceof Survivor survivor) {
-            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 8, y + 10, x + 102, y + PANEL_H - 10, 58, 0.0625F, mouseX, mouseY, survivor);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 8, y + 10, x + 102, y + PANEL_H - 10, 58, 0.0625F, mouseX, mouseY,
+                    survivor);
         }
         graphics.drawString(font, title, x + 112, y + 10, 0xFFF0E6D0, true);
         boolean married = ((view.mode() >> 2) & Survivor.FLAG_SPOUSE) != 0;
         boolean childView = ((view.mode() >> 2) & Survivor.FLAG_CHILD) != 0;
-        Component tierName = Component.translatable(childView ? "gui.deadmeridian.survivor.tier.child." + view.tier() : married ? "gui.deadmeridian.survivor.tier.spouse" : "gui.deadmeridian.survivor.tier." + view.tier());
+        Component tierName = Component.translatable(childView ? "gui.deadmeridian.survivor.tier.child." + view.tier()
+                : married ? "gui.deadmeridian.survivor.tier.spouse" : "gui.deadmeridian.survivor.tier." + view.tier());
         graphics.drawString(font, tierName, x + PANEL_W - 10 - font.width(tierName), y + 10, tierColor(view.tier()), true);
         Component mood = Component.translatable("gui.deadmeridian.survivor.personality." + ((view.mode() >> 2) >> Survivor.PERSONALITY_SHIFT & 3));
         graphics.drawString(font, mood, x + 112, y + 21, 0xFF9A8F7A, false);
@@ -167,7 +170,8 @@ public class SurvivorScreen extends Screen {
             graphics.fill(tx, barY - 1, tx + 1, barY + 7, 0xFF8A7A60);
         }
         if (!view.line().isEmpty()) {
-            Component line = Component.literal("“").append(Component.translatable(view.line().contains(".") ? view.line() : "survivor.line." + view.line())).append("”");
+            Component line = Component.literal("“").append(Component.translatable(view.line().contains(".") ? view.line()
+                    : "survivor.line." + view.line())).append("”");
             graphics.drawWordWrap(font, line, x + 112, y + 43, PANEL_W - 122, 0xFFD8CCB0);
         }
     }

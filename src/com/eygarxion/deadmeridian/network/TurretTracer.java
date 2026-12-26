@@ -11,7 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-
 public record TurretTracer(Vec3 from, Vec3 to, boolean heavy) implements CustomPacketPayload {
     public static final Type<TurretTracer> TYPE = new Type<>(DeadMeridian.id("turret_tracer"));
     private static final StreamCodec<ByteBuf, Vec3> VEC = StreamCodec.composite(

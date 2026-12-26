@@ -1,10 +1,10 @@
 package com.eygarxion.deadmeridian.client;
 
 import com.eygarxion.deadmeridian.Combat;
+import com.eygarxion.deadmeridian.compat.Downed;
 import com.eygarxion.deadmeridian.network.LeanInput;
 import com.eygarxion.deadmeridian.network.LeanSync;
 import com.eygarxion.deadmeridian.parkour.Lean;
-import com.eygarxion.deadmeridian.compat.Downed;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -215,7 +215,8 @@ public final class LeanClient {
         float hip = model.rightLeg.y;
         float cos = Mth.cos(angle);
         float sin = Mth.sin(angle);
-        for (ModelPart part : new ModelPart[]{model.head, model.hat, model.body, model.jacket, model.rightArm, model.leftArm, model.rightSleeve, model.leftSleeve}) {
+        for (ModelPart part : new ModelPart[]{model.head, model.hat, model.body, model.jacket, model.rightArm, model.leftArm, model.rightSleeve,
+                model.leftSleeve}) {
             float dx = part.x;
             float dy = part.y - hip;
             part.x = cos * dx - sin * dy;

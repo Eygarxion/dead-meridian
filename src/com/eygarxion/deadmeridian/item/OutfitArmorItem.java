@@ -12,8 +12,8 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import java.util.List;
 
+import java.util.List;
 
 public class OutfitArmorItem extends ArmorItem {
     private final String outfit;

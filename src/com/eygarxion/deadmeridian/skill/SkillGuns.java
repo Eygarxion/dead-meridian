@@ -21,10 +21,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import java.lang.reflect.Field;
 import java.util.EnumMap;
 import java.util.Map;
-
 
 public final class SkillGuns {
     private static final ResourceLocation MOBILITY = DeadMeridian.id("gun_mobility");
