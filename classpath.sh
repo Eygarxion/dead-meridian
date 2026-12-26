@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")"
 : "${LIBS:?set LIBS to the libraries folder of a NeoForge installation}"
 : "${MODS:?set MODS to a folder with the jars of the optional mods}"
 mkdir -p build

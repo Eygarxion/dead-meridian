@@ -17,7 +17,7 @@
 - Devices on your chest sit on top of the outfit, not inside a pouch.
 
 **Finishers**
-- The same 20 finishers, animated from scratch. Elbows, knees and waists bend, hands hold on to what they grab, feet stay where they are put down, and the blade lands where the blood is.
+- The same 20 finishers, animated from scratch. Elbows, knees and waists bend, hands hold on to what they grab, and the blade lands where the blood is.
 - What you finish off really falls. It crumples, slides down the wall behind it and lies on the stairs it fell on. It used to tip over like a board, hang above the ground or sink into it.
 - In first person you see your own arms and weapon do the work. In third person the camera finds a free view of the two of you, in a corridor or in the middle of a horde too.
 - You step into place on your own, and the finisher turns to where there is room for it. It works the same with outfits, armor, shields, elytra and any melee weapon.
@@ -27,6 +27,7 @@
 **Title screen**
 - Same street, same scene, filmed again. The lookout wears the night outfit of the game and has a lot more to do: he leans out, watches the Bulwark, pulls back and signals to you.
 - The Bulwark is the new one. The street is wet, and the flickering lamp shows in it.
+- He is on the mod's icon now, too.
 
 **Fixed**
 - The Prowler's leap never looked right because the game kept turning it back towards its old path: it slid along while crouching and flew sideways or backwards. It faces you now, crouches on the spot and comes straight at you. The Runaway and the Snare had the same problem.

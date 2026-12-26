@@ -9,13 +9,14 @@ Download it on CurseForge: https://www.curseforge.com/minecraft/mc-mods/dead-mer
 What changed in each version: [CHANGELOG.md](CHANGELOG.md)
 
 ## Features
-- Special zombies with their own models, sounds and behavior; they react to noise, light and blood, break doors and climb on each other
+- 15 special zombies, each with its own model, sounds and behavior. They react to noise, light and blood, break doors and climb on each other
 - 7 bosses, each in its own location
 - Ruined cities, hospitals, prisons, military bases, research facilities, ships and oil rigs
 - Zombie raids that can hit at any hour, infection, bleeding and radiation
 - Survivors, bandits and soldiers with full English and Turkish voice acting
 - A story built around the 7 bosses and the Professor
 - Melee weapons, grenades, armor sets and a military workbench
+- 20 finishers for zombies that are one hit away from death (G by default)
 - Drivable vehicles that run on fuel: a motorcycle, a gyrocopter and a scrap Huey helicopter
 - Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests, PlayerRevive, Sophisticated Backpacks and JEI
 
@@ -36,13 +37,15 @@ When a new world is created, the mod looks for suitable places for the boss area
 Open an issue on this repository, or leave a comment on the CurseForge page. Please include your `logs/latest.log` and the list of mods you use.
 
 ## Building
-The mod is built without Gradle. `build.sh` compiles `src/` with `javac` against a classpath listed in `build/cp.txt` (Minecraft 1.21.1, NeoForge 21.1.x and the optional mods' jars), and packs `res/` into `build/deadmeridian-<version>.jar`. `tools/build/make_cp.sh` writes that classpath from a NeoForge installation.
+There is no Gradle in this project. `classpath.sh` writes the jars of a NeoForge 21.1.x installation and of the optional mods into `build/cp.txt`. `build.sh` compiles `src/` against them and packs everything into `build/deadmeridian-<version>.jar`.
 
-`tools/` holds the Python scripts used to generate structures, textures, models, sounds and data. They are not part of the mod jar.
+```
+LIBS=<NeoForge>/libraries MODS=<optional mods> ./classpath.sh
+./build.sh
+```
 
 ## Credits
-
-Made with support from Claude (Anthropic).
+Made with support from AI.
 
 ## License
 All Rights Reserved. See [LICENSE](LICENSE).
