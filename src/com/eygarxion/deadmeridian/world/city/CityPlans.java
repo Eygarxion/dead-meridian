@@ -93,7 +93,7 @@ public final class CityPlans {
         private final LevelHeightAccessor heights;
         private final Map<Long, Integer> known = new ConcurrentHashMap<>();
         private final int loaded;
-        private int bias;
+        private final int bias;
 
         Sampler(long seed, ChunkPos center, ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
             this.seed = seed;

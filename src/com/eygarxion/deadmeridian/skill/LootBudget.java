@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.skill;
 
 import com.eygarxion.deadmeridian.world.structure.FlatJigsawStructure;
+import com.eygarxion.deadmeridian.world.structure.layout.Profile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -47,7 +48,7 @@ public final class LootBudget extends SavedData {
         if (!start.isValid() || !(start.getStructure() instanceof FlatJigsawStructure flat)) {
             return null;
         }
-        int tier = flat.profile().map(p -> p.radiation()).orElse(0);
+        int tier = flat.profile().map(Profile::radiation).orElse(0);
         double budget = flat.lootBudget() * (1 + LootConfig.RADIATION_BONUS.get() * tier);
         String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(flat) + "@" + start.getChunkPos().toLong();
         LootBudget data = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);

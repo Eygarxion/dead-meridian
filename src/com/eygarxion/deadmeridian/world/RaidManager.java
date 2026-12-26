@@ -175,19 +175,19 @@ public final class RaidManager {
             tier = RaidConfig.tiers().get(0);
         }
         boolean boss = data.bossDue(RaidRules.bossEvery(night));
-        StringBuilder result = new StringBuilder("day " + night + ":");
+        StringBuilder summary = new StringBuilder("day ").append(night).append(':');
         for (List<ServerPlayer> group : groups) {
             if (RAIDS.stream().filter(r -> r.level == level).count() >= RaidConfig.MAX_RAIDS.get()) {
-                result.append(" [limit]");
+                summary.append(" [limit]");
                 continue;
             }
             RaidRules.Kind kind = boss ? RaidRules.Kind.BOSS : RaidRules.pick(tier, random.nextDouble() * (1.0 - tier.share(RaidRules.Kind.BOSS)));
             RaidRules.Plan plan = RaidRules.plan(tier, night, kind, group.size(), RaidConfig.groupScale(), random::nextDouble);
             begin(level, group, plan);
-            result.append(" [").append(kind.name().toLowerCase(Locale.ROOT)).append(' ').append(plan.total()).append(']');
+            summary.append(" [").append(kind.name().toLowerCase(Locale.ROOT)).append(' ').append(plan.total()).append(']');
         }
         data.schedule(now + interval(random, night));
-        LOGGER.info("Dead Meridian raid {}", result);
+        LOGGER.info("Dead Meridian raid {}", summary);
     }
 
     private static void radio(ServerLevel level, RaidData data, int seconds) {

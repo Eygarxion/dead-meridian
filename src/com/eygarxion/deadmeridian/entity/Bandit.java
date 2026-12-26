@@ -315,18 +315,22 @@ public class Bandit extends Monster implements Gunner {
         return (entityData.get(STATE) & AIMING) != 0;
     }
 
+    @Override
     public void setSitting(boolean value) {
         flag(SITTING, value);
     }
 
+    @Override
     public void setTalking(boolean value) {
         flag(TALKING, value);
     }
 
+    @Override
     public void setAiming(boolean value) {
         flag(AIMING, value);
     }
 
+    @Override
     public void setKneeling(boolean value) {
         Pose pose = value ? Pose.CROUCHING : Pose.STANDING;
         if (getPose() != pose) {
@@ -342,6 +346,7 @@ public class Bandit extends Monster implements Gunner {
         }
     }
 
+    @Override
     public boolean armed() {
         return tacz() && style() >= PISTOL && BanditGuns.holding(this);
     }

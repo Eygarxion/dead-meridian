@@ -29,6 +29,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -109,7 +110,7 @@ public final class MilitaryEvents {
                 }
                 for (StructureStart start : level.structureManager().startsForStructure(new ChunkPos(pos),
                         structure -> registry.wrapAsHolder(structure).is(SAFE_ZONE))) {
-                    BoundingBox box = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(piece -> piece.getBoundingBox()).toList())
+                    BoundingBox box = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(StructurePiece::getBoundingBox).toList())
                             .orElse(start.getBoundingBox());
                     int offset = start.getStructure() instanceof FlatJigsawStructure flat ? flat.floorOffset() : 1;
                     BlockPos center = new BlockPos(box.getCenter().getX(), box.minY() + 2 - offset, box.getCenter().getZ());

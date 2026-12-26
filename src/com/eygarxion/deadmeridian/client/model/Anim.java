@@ -57,8 +57,8 @@ public final class Anim {
             float idle = Mth.sin(breath - Mth.PI / 3.0F) / 20.0F;
             right.xRot += swing - reach * speed + idle;
             left.xRot += -Mth.sin(step) / 6.0F * speed + Mth.sin(Mth.PI / 4.0F + step * 2.0F) / 6.0F * speed - reach * speed + idle;
-            right.yRot += (-0.087F + 0.44F * speed) + Mth.sin(Mth.HALF_PI + breath) / 20.0F;
-            left.yRot -= (-0.087F + 0.44F * speed) + Mth.sin(Mth.HALF_PI + breath) / 20.0F;
+            right.yRot += -0.087F + 0.44F * speed + Mth.sin(Mth.HALF_PI + breath) / 20.0F;
+            left.yRot -= -0.087F + 0.44F * speed + Mth.sin(Mth.HALF_PI + breath) / 20.0F;
             right.zRot += 0.035F;
             left.zRot -= 0.035F;
         }

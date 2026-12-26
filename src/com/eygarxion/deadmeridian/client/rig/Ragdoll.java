@@ -75,7 +75,7 @@ final class Ragdoll {
         Pose still = new Pose(actor.bones);
         still.build();
         read(still, spot);
-        girth(still, spot);
+        girth(still);
         float k = actor.unit();
         rods = new Rod[]{
                 rod(spot, PELVIS, SPINE, 1, 1, 1), rod(spot, SPINE, CHEST, 1, 1, 1), rod(spot, CHEST, HEAD, 1, 1, 1),
@@ -135,7 +135,7 @@ final class Ragdoll {
         world.transformPosition(into);
     }
 
-    private void girth(Pose still, Vector3f[] spot) {
+    private void girth(Pose still) {
         float k = actor.unit();
         Skeleton bones = actor.bones;
         float[] deep = {2.0F, 2.0F, 2.0F};

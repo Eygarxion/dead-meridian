@@ -7,7 +7,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.resources.sounds.TickableSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -84,7 +86,7 @@ public final class HurtFeel {
     }
 
     private static ResourceKey<DamageType> key(String namespace, String path) {
-        return ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(namespace, path));
+        return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(namespace, path));
     }
 
     static float scale() {
@@ -416,7 +418,7 @@ public final class HurtFeel {
     public static void onSound(PlaySoundEvent event) {
         SoundInstance sound = event.getSound();
         float m = muffle();
-        if (sound == null || m <= 0.02F || sound instanceof net.minecraft.client.resources.sounds.TickableSoundInstance
+        if (sound == null || m <= 0.02F || sound instanceof TickableSoundInstance
                 || sound.getSource() == SoundSource.MUSIC || sound.getSource() == SoundSource.MASTER
                 || Combat.MOD_ID.equals(sound.getLocation().getNamespace()) && sound.getLocation().getPath().startsWith("feel.")) {
             return;

@@ -94,15 +94,12 @@ public final class CityPainter {
     }
 
     public static void street(CityCanvas c, CityPlan.Context plan, CityPlan.Street street, List<CityPlan.Rect> near) {
-        switch (street.style()) {
-            case TRAIL, TRACK -> trail(c, plan, street, near);
-            default -> {
-                if (street.node()) {
-                    node(c, plan, street);
-                } else {
-                    segment(c, plan, street);
-                }
-            }
+        if (street.style() == CityPlan.Style.TRAIL || street.style() == CityPlan.Style.TRACK) {
+            trail(c, plan, street, near);
+        } else if (street.node()) {
+            node(c, plan, street);
+        } else {
+            segment(c, plan, street);
         }
     }
 

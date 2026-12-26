@@ -33,19 +33,12 @@ public final class GunNoise {
 
     private static boolean isSuppressed(ItemStack stack) {
         IGun gun = IGun.getIGunOrNull(stack);
-        if (gun == null) {
-            return false;
-        }
-        return hasSilencer(gun.getAttachmentId(stack, AttachmentType.MUZZLE))
-                || hasSilencer(gun.getBuiltInAttachmentId(stack, AttachmentType.MUZZLE));
+        return gun != null && (hasSilencer(gun.getAttachmentId(stack, AttachmentType.MUZZLE))
+                || hasSilencer(gun.getBuiltInAttachmentId(stack, AttachmentType.MUZZLE)));
     }
 
     private static boolean hasSilencer(ResourceLocation id) {
-        if (id == null) {
-            return false;
-        }
-        return TimelessAPI.getCommonAttachmentIndex(id)
-                .map(index -> index.getData().getModifier().containsKey(SILENCE_MODIFIER))
-                .orElse(false);
+        return id != null && TimelessAPI.getCommonAttachmentIndex(id)
+                .map(index -> index.getData().getModifier().containsKey(SILENCE_MODIFIER)).orElse(false);
     }
 }

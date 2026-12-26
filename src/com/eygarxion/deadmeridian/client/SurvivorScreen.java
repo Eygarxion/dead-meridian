@@ -157,7 +157,7 @@ public class SurvivorScreen extends Screen {
         Component tierName = Component.translatable(childView ? "gui.deadmeridian.survivor.tier.child." + view.tier()
                 : married ? "gui.deadmeridian.survivor.tier.spouse" : "gui.deadmeridian.survivor.tier." + view.tier());
         graphics.drawString(font, tierName, x + PANEL_W - 10 - font.width(tierName), y + 10, tierColor(view.tier()), true);
-        Component mood = Component.translatable("gui.deadmeridian.survivor.personality." + ((view.mode() >> 2) >> Survivor.PERSONALITY_SHIFT & 3));
+        Component mood = Component.translatable("gui.deadmeridian.survivor.personality." + (view.mode() >> 2 + Survivor.PERSONALITY_SHIFT & 3));
         graphics.drawString(font, mood, x + 112, y + 21, 0xFF9A8F7A, false);
         int barX = x + 112;
         int barY = y + 33;

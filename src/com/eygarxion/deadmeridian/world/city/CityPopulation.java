@@ -158,7 +158,7 @@ final class CityPopulation {
     }
 
     static long hash(long seed, CityPlan.Rect area) {
-        long h = seed ^ (long) area.x0() * 0x9E3779B97F4A7C15L ^ (long) area.z0() * 0xC2B2AE3D27D4EB4FL;
+        long h = seed ^ area.x0() * 0x9E3779B97F4A7C15L ^ area.z0() * 0xC2B2AE3D27D4EB4FL;
         h ^= h >>> 33;
         h *= 0xFF51AFD7ED558CCDL;
         h ^= h >>> 33;

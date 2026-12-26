@@ -113,7 +113,7 @@ public final class GiftValue {
             return (int) Math.round(15 + damage(stack) * 5 + Math.min(40, stack.getMaxDamage() / 40)) + rare;
         }
         if (stack.getItem() instanceof ArmorItem armor) {
-            return (int) Math.round(12 + armor.getDefense() * 6 + armor.getToughness() * 8) + rare;
+            return Math.round(12 + armor.getDefense() * 6 + armor.getToughness() * 8) + rare;
         }
         if (stack.is(Items.NETHERITE_INGOT) || stack.is(Items.NETHERITE_SCRAP)) {
             return 70;

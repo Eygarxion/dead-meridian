@@ -257,7 +257,7 @@ public final class Motion {
             floor = ny;
         }
         sink = (float) (floor - ny) / unit;
-        walk(stride, unit, moved, turn, carried, probe);
+        walk(stride, unit, moved, carried, probe);
         swing(turn, dy);
         runs.values().forEach(Run::tick);
     }
@@ -309,7 +309,7 @@ public final class Motion {
         return z + (-sin * foot.homeX - cos * Ease.lerp(going, foot.homeZ, foot.walkZ)) * unit;
     }
 
-    private void walk(Stride stride, float unit, float moved, float turn, boolean carried, Ground probe) {
+    private void walk(Stride stride, float unit, float moved, boolean carried, Ground probe) {
         cycleO = cycle;
         float leaping = (float) Math.sqrt(Math.max(1.0F, speed / stride.runAt));
         cycle = Ease.lerp(running, stride.walk * (0.5F + 0.5F * Math.min(1.0F, speed / stride.walkAt)), stride.run * leaping);
@@ -320,7 +320,6 @@ public final class Motion {
             double back0 = (feet[0].x - x) * vx + (feet[0].z - z) * vz;
             double back1 = (feet[1].x - x) * vx + (feet[1].z - z) * vz;
             phase = fract(grip - 0.02F - (back0 <= back1 ? 0.0F : 0.5F));
-            advance = 0.0F;
         }
         stillTicks = moving ? 0 : stillTicks + 1;
         advance = moving ? Math.min(moved / (cycle * unit), 0.3F) : 0.0F;
@@ -397,7 +396,7 @@ public final class Motion {
             springs[AHEAD][i].tick(ahead * 26.0F);
             springs[SIDE][i].push(across);
             springs[SIDE][i].tick(side * 20.0F + (float) Math.cos(beat) * 3.0F * going);
-            springs[UP][i].push((float) Ease.clamp((float) dy, -0.6F, 0.6F) * -3.0F);
+            springs[UP][i].push(Ease.clamp((float) dy, -0.6F, 0.6F) * -3.0F);
             springs[UP][i].tick((float) Math.cos(beat * 2.0F) * 2.2F * going);
             springs[TWIST][i].carry(-Ease.clamp(turn, -20.0F, 20.0F) * 0.6F);
             springs[TWIST][i].tick(0.0F);

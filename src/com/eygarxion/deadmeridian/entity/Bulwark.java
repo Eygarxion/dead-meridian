@@ -180,10 +180,7 @@ public class Bulwark extends DeadMeridianZombie {
 
     private boolean inFront(Vec3 toward) {
         Vec3 flat = new Vec3(toward.x, 0.0, toward.z);
-        if (flat.lengthSqr() < 1.0E-6) {
-            return false;
-        }
-        return Vec3.directionFromRotation(0.0F, yBodyRot).dot(flat.normalize()) > FRONT;
+        return flat.lengthSqr() >= 1.0E-6 && Vec3.directionFromRotation(0.0F, yBodyRot).dot(flat.normalize()) > FRONT;
     }
 
     private boolean covers(double height) {

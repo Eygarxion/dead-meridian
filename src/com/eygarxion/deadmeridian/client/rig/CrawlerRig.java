@@ -4,7 +4,6 @@ import java.util.Map;
 
 public final class CrawlerRig extends Rig {
     private static final int LEFT = 0;
-    private static final int RIGHT = 1;
 
     private final int root = bone("root");
     private final int chest = bone("chest");
@@ -14,7 +13,6 @@ public final class CrawlerRig extends Rig {
     private final int jaw = bone("jaw");
     private final int[] tail = {bone("tail1"), bone("tail2"), bone("tail3")};
     private final int[] clav = {bone("clav_l"), bone("clav_r")};
-    private final int[] hand = {bone("hand_l"), bone("hand_r")};
 
     CrawlerRig(Skeleton bones, Map<String, Clip> clips) {
         super(bones, clips, 0.9F);

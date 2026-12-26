@@ -6,7 +6,6 @@ import java.util.Map;
 
 public final class SnareRig extends Climber {
     private static final int AIM = 1;
-    private static final int PULL = 2;
     private static final int OUT = 0;
 
     private final int upperNeck = bone("neck2");

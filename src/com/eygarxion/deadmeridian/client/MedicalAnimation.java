@@ -11,6 +11,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -164,7 +165,7 @@ public final class MedicalAnimation {
                 float size = 0.18F + 0.17F * smooth((p - 0.2F) / 0.6F);
                 pose.scale(size, size, size);
                 mc.getItemRenderer().renderStatic(player, stack, ItemDisplayContext.NONE, false, pose, buffers, player.level(), light,
-                        net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
+                        OverlayTexture.NO_OVERLAY, 0);
                 pose.popPose();
             }
             return;
@@ -244,7 +245,7 @@ public final class MedicalAnimation {
         float s = size * scale;
         pose.scale(s, s, s);
         Minecraft.getInstance().getItemRenderer().renderStatic(player, stack, ItemDisplayContext.NONE, false, pose, buffers, player.level(), light,
-                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
+                OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }
 }

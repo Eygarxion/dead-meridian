@@ -102,7 +102,7 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
     }
 
     public ChunkPos legacyTarget(long seed, Climate.Sampler sampler) {
-        RandomSource random = RandomSource.create(seed ^ (long) salt() * 341873128712L);
+        RandomSource random = RandomSource.create(seed ^ salt() * 341873128712L);
         ChunkPos first = null;
         for (int i = 0; i < ATTEMPTS; i++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
@@ -133,7 +133,7 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
     }
 
     private ChunkPos fallback(long seed) {
-        RandomSource random = RandomSource.create(seed ^ (long) salt() * 341873128712L);
+        RandomSource random = RandomSource.create(seed ^ salt() * 341873128712L);
         double angle = random.nextDouble() * Math.PI * 2.0;
         double distance = minDistance + random.nextDouble() * (maxDistance - minDistance);
         return new ChunkPos((int) Math.floor(Math.cos(angle) * distance) >> 4, (int) Math.floor(Math.sin(angle) * distance) >> 4);
@@ -158,7 +158,7 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
 
     private ChunkPos searchRing(long seed, int inner, int outer, RandomState state, BiomeSource biomes, ChunkGenerator generator,
             LevelHeightAccessor heights, int rise, int wet) {
-        RandomSource random = RandomSource.create(seed ^ (long) salt() * 341873128712L ^ (long) inner * 0x9E3779B97F4A7C15L);
+        RandomSource random = RandomSource.create(seed ^ salt() * 341873128712L ^ inner * 0x9E3779B97F4A7C15L);
         ChunkPos best = null;
         int bestScore = BLOCKED;
         for (int done = 0; done < ATTEMPTS; done += BATCH) {

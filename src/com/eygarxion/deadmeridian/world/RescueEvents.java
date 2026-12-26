@@ -152,13 +152,9 @@ public final class RescueEvents {
     }
 
     private static boolean eligible(ServerPlayer player) {
-        if (player.isCreative() || player.isSpectator() || !player.isAlive() || RaidManager.active(player)) {
-            return false;
-        }
-        if (EVENTS.values().stream().anyMatch(e -> player.getUUID().equals(e.player))) {
-            return false;
-        }
-        return player.getY() > player.level().getSeaLevel() - 12;
+        return !player.isCreative() && !player.isSpectator() && player.isAlive() && !RaidManager.active(player)
+                && EVENTS.values().stream().noneMatch(e -> player.getUUID().equals(e.player))
+                && player.getY() > player.level().getSeaLevel() - 12;
     }
 
     private static boolean start(ServerPlayer player) {
