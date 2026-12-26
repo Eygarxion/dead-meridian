@@ -1,6 +1,6 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-import com.eygarxion.deadmeridian.client.FinisherClient;
+import com.eygarxion.deadmeridian.client.FinisherStage;
 import com.eygarxion.deadmeridian.entity.DeadMeridianZombie;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -76,7 +76,7 @@ public class RigModel<T extends Zombie> extends EntityModel<T> {
         cue.lookYaw = Mth.wrapDegrees(netHeadYaw);
         cue.lookPitch = headPitch;
         cue.size = mob.getScale();
-        cue.tipped = FinisherClient.tipped(mob, partial);
+        cue.tipped = FinisherStage.tipped(mob, partial);
         int behind = mob.tickCount - memory.ticks[0];
         if (behind != 0) {
             memory.ticks[0] = mob.tickCount;
@@ -94,6 +94,13 @@ public class RigModel<T extends Zombie> extends EntityModel<T> {
         cue.age = mob.tickCount;
         pale = mob.deathTime > HURT && corpseTicks(mob) > 2 * HURT;
         rig.frame(motion, cue, partial);
+        if (cue.tipped > 0.0F) {
+            FinisherStage.Show show = FinisherStage.ofVictim(mob);
+            if (show != null && show.performance.victim.bones == rig.bones) {
+                show.performance.frame(show.time(partial));
+                rig.pose.mix(show.performance.victim.pose, show.shift(mob, false, partial), cue.tipped);
+            }
+        }
     }
 
     private void read(T mob, Memory memory) {

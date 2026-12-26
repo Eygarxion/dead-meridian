@@ -21,6 +21,7 @@ import com.eygarxion.deadmeridian.parkour.ParkourServer;
 import com.eygarxion.deadmeridian.crafting.WorkbenchExtension;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -44,6 +45,7 @@ public final class Combat {
             container.registerConfig(ModConfig.Type.CLIENT, FeelConfig.SPEC, "deadmeridian-effects-client.toml");
         }
         modBus.addListener(Combat::network);
+        Attributes.ATTACK_DAMAGE.value().setSyncable(true);
         AttachRegistry.register(modBus);
         NeoForge.EVENT_BUS.register(ParkourServer.class);
         NeoForge.EVENT_BUS.register(Lean.class);
@@ -59,7 +61,7 @@ public final class Combat {
     }
 
     private static void network(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToServer(ParkourAction.TYPE, ParkourAction.STREAM_CODEC, ParkourAction::handle);
         registrar.playToServer(LeanInput.TYPE, LeanInput.STREAM_CODEC, LeanInput::handle);
         registrar.playToClient(LeanSync.TYPE, LeanSync.STREAM_CODEC,

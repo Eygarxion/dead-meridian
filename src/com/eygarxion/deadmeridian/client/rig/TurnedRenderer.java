@@ -37,9 +37,13 @@ public final class TurnedRenderer extends MobRenderer<Turned, RigModel<Turned>> 
         });
     }
 
+    RigModel<Turned> body(Turned mob) {
+        return TurnedSkins.get(mob).model() == PlayerSkin.Model.SLIM ? slim : wide;
+    }
+
     @Override
     public void render(Turned mob, float yaw, float partial, PoseStack stack, MultiBufferSource buffers, int light) {
-        model = TurnedSkins.get(mob).model() == PlayerSkin.Model.SLIM ? slim : wide;
+        model = body(mob);
         super.render(mob, yaw, partial, stack, buffers, light);
     }
 

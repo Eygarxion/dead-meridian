@@ -1,5 +1,6 @@
 package com.eygarxion.deadmeridian.client.model.armor;
 
+import com.eygarxion.deadmeridian.client.render.Bend;
 import com.eygarxion.deadmeridian.client.rig.RigMesh;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -84,6 +85,15 @@ public final class OutfitModel extends HumanoidModel<LivingEntity> {
         if (bone < 0 || !part.visible) {
             return;
         }
+        Bend bend = Bend.of(part);
+        if (bend == null) {
+            piece(part, bone, pose, out, light, overlay, color);
+        } else {
+            bend.draw(part, pose, out, (inner, cut) -> piece(part, bone, inner, cut, light, overlay, color));
+        }
+    }
+
+    private void piece(ModelPart part, int bone, PoseStack pose, VertexConsumer out, int light, int overlay, int color) {
         pose.pushPose();
         part.translateAndRotate(pose);
         mesh.part(pose, bone, out, light, overlay, color);

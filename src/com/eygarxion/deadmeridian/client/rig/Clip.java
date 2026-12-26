@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,15 +16,26 @@ public final class Clip {
     static final int REACH = 3;
     static final int FEET = 4;
     static final int HANDS = 5;
+    static final int PLANT = 6;
+    static final int GAZE = 7;
+    private static final String[] ENDS = {"hand_l", "hand_r", "foot_l", "foot_r"};
 
     static final class Hold {
         float feet;
         float hands;
-        final float[] reach = new float[6];
+        final float[] reach = new float[3 * ENDS.length];
+        final float[] plant = new float[2];
+        float gaze;
 
         void reset(float feet) {
             this.feet = feet;
             hands = 0.0F;
+        }
+
+        void open() {
+            Arrays.fill(reach, 0.0F);
+            Arrays.fill(plant, 1.0F);
+            gaze = 0.0F;
         }
     }
 
@@ -34,10 +46,12 @@ public final class Clip {
         final float[] values;
         final float[] slopes;
         final byte[] ease;
+        final float late;
 
-        Track(int bone, int kind, List<float[]> keys) {
+        Track(int bone, int kind, float late, List<float[]> keys) {
             this.bone = bone;
             this.kind = kind;
+            this.late = late;
             int count = keys.size();
             times = new float[count];
             values = new float[count * 3];
@@ -99,7 +113,7 @@ public final class Clip {
     final boolean added;
     final Track[] tracks;
 
-    private Clip(String name, JsonObject json, Skeleton rig) {
+    private Clip(String name, JsonObject json, Skeleton rig, boolean shared, boolean slack) {
         this.name = name;
         length = json.get("length").getAsFloat();
         in = number(json, "in", 2.0F);
@@ -136,18 +150,26 @@ public final class Clip {
                 case '@' -> SHIFT;
                 case '#' -> SCALE;
                 case '!' -> REACH;
-                default -> bone.equals("feet") ? FEET : bone.equals("hands") ? HANDS : TURN;
+                default -> bone.equals("feet") ? FEET : bone.equals("hands") ? HANDS : bone.startsWith("plant") ? PLANT : bone.equals("gaze") ? GAZE : TURN;
             };
-            int index = kind == REACH ? bone.equals("hand_r!") ? 1 : 0
-                    : kind == FEET || kind == HANDS ? 0 : rig.find(kind == TURN ? bone : bone.substring(0, bone.length() - 1));
+            String of = kind == SHIFT || kind == SCALE || kind == REACH ? bone.substring(0, bone.length() - 1) : bone;
+            int index = switch (kind) {
+                case REACH -> List.of(ENDS).indexOf(of);
+                case PLANT -> bone.equals("plant_r") ? 1 : 0;
+                case FEET, HANDS, GAZE -> 0;
+                default -> rig.find(of);
+            };
             if (index < 0) {
+                if (shared) {
+                    return;
+                }
                 throw new IllegalArgumentException("clip " + name + " moves an unknown bone: " + bone);
             }
-            if (keys.get(0)[0] > 0.0F && kind != REACH) {
-                float rest = kind == SCALE || kind == FEET ? 1.0F : 0.0F;
+            if (keys.get(0)[0] > 0.0F && (kind != REACH || index > 1)) {
+                float rest = kind == SCALE || kind == FEET || kind == PLANT ? 1.0F : 0.0F;
                 keys.add(0, new float[]{0.0F, rest, rest, rest, 0.0F});
             }
-            found.add(new Track(index, kind, keys));
+            found.add(new Track(index, kind, slack && kind == TURN ? late(of) : 0.0F, keys));
         });
         tracks = found.toArray(new Track[0]);
     }
@@ -176,9 +198,22 @@ public final class Clip {
     public static Map<String, Clip> read(JsonObject file, Skeleton rig) {
         Map<String, Clip> clips = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> entry : file.entrySet()) {
-            clips.put(entry.getKey(), new Clip(entry.getKey(), entry.getValue().getAsJsonObject(), rig));
+            clips.put(entry.getKey(), new Clip(entry.getKey(), entry.getValue().getAsJsonObject(), rig, false, false));
         }
         return clips;
+    }
+
+    static Clip act(String name, JsonObject part, Skeleton rig, boolean slack) {
+        return new Clip(name, part, rig, true, slack);
+    }
+
+    private static float late(String bone) {
+        return switch (bone.charAt(bone.length() - 2) == '_' ? bone.substring(0, bone.length() - 2) : bone) {
+            case "neck", "arm" -> 0.7F;
+            case "head", "fore" -> 1.4F;
+            case "jaw", "hand" -> 2.2F;
+            default -> 0.0F;
+        };
     }
 
     void lay(Pose pose, float time, float weight, Hold hold) {
@@ -186,13 +221,15 @@ public final class Clip {
             time += length;
         }
         for (Track track : tracks) {
-            float x = track.at(time, 0);
-            float y = track.at(time, 1);
-            float z = track.at(time, 2);
+            float x = track.at(time - track.late, 0);
+            float y = track.at(time - track.late, 1);
+            float z = track.at(time - track.late, 2);
             if (track.kind >= REACH) {
                 switch (track.kind) {
                     case FEET -> hold.feet += (x - hold.feet) * weight;
                     case HANDS -> hold.hands += (x - hold.hands) * weight;
+                    case PLANT -> hold.plant[track.bone] = x;
+                    case GAZE -> hold.gaze = x;
                     default -> {
                         hold.reach[track.bone * 3] = x;
                         hold.reach[track.bone * 3 + 1] = y;

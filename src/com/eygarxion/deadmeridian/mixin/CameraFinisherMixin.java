@@ -1,6 +1,6 @@
 package com.eygarxion.deadmeridian.mixin;
 
-import com.eygarxion.deadmeridian.client.FinisherClient;
+import com.eygarxion.deadmeridian.client.FinisherCamera;
 import com.eygarxion.deadmeridian.client.LeanClient;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +35,7 @@ public abstract class CameraFinisherMixin {
 
     @Inject(method = "setup", at = @At("TAIL"))
     private void deadmeridian$finisher(BlockGetter level, Entity entity, boolean detachedView, boolean mirrored, float partial, CallbackInfo callback) {
-        float[] view = FinisherClient.camera(getPosition(), getYRot(), getXRot(), partial);
+        float[] view = FinisherCamera.view(getPosition(), getYRot(), getXRot(), partial);
         if (view != null) {
             detached = true;
             setRotation(view[3], view[4]);

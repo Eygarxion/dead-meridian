@@ -44,7 +44,7 @@ final class RigLoader {
         }
     }
 
-    private static Skeleton bones(ResourceManager manager, String name, NativeImage base, NativeImage glow) {
+    static Skeleton bones(ResourceManager manager, String name, NativeImage base, NativeImage glow) {
         return open(manager, DeadMeridian.id("rigs/" + name + ".geo.json"), in -> new Skeleton(json(in), new Skeleton.Pixels() {
             @Override
             public boolean holes(float u0, float v0, float u1, float v1) {

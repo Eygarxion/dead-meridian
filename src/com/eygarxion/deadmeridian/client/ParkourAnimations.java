@@ -1,7 +1,6 @@
 package com.eygarxion.deadmeridian.client;
 
 import com.eygarxion.deadmeridian.Combat;
-import com.eygarxion.deadmeridian.finisher.FinisherClips;
 import com.eygarxion.deadmeridian.network.ParkourAnim;
 import com.eygarxion.deadmeridian.parkour.Moves;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -24,7 +23,7 @@ import org.joml.Vector3f;
 public final class ParkourAnimations {
     private static final Map<Integer, Playing> PLAYING = new HashMap<>();
 
-    public record Playing(byte move, boolean dash, float speed, float start, byte variant) {
+    public record Playing(byte move, boolean dash, float speed, float start) {
     }
 
     private ParkourAnimations() {
@@ -38,22 +37,6 @@ public final class ParkourAnimations {
         Entity entity = mc.level.getEntity(payload.entity());
         if (entity instanceof AbstractClientPlayer player && player != mc.player) {
             play(player, payload.move(), payload.speed());
-        }
-    }
-
-    public static void finisher(Player player, byte clip) {
-        Playing old = PLAYING.get(player.getId());
-        PLAYING.put(player.getId(), new Playing(Moves.FINISH, old != null && old.dash, 1.0F, player.tickCount, clip));
-    }
-
-    public static void endFinisher(Player player) {
-        Playing old = PLAYING.get(player.getId());
-        if (old != null && old.move == Moves.FINISH) {
-            if (old.dash) {
-                PLAYING.put(player.getId(), new Playing((byte) 0, true, old.speed, old.start, (byte) 0));
-            } else {
-                PLAYING.remove(player.getId());
-            }
         }
     }
 
@@ -85,7 +68,7 @@ public final class ParkourAnimations {
         if (move == Moves.END && old != null && old.move == 0 && !old.dash) {
             dash = false;
         }
-        Playing next = new Playing(current, dash, speed, move == Moves.DASH_START || move == Moves.DASH_STOP ? (old == null ? now : old.start) : now, (byte) 0);
+        Playing next = new Playing(current, dash, speed, move == Moves.DASH_START || move == Moves.DASH_STOP ? (old == null ? now : old.start) : now);
         if (current == 0 && !dash) {
             PLAYING.remove(player.getId());
         } else {
@@ -140,21 +123,10 @@ public final class ParkourAnimations {
                 }
                 case Moves.HANG -> {
                 }
-                case Moves.FINISH -> {
-                    FinisherClips.Clip clip = FinisherClips.get(playing.variant);
-                    float[] body = clip.player(age);
-                    float weight = Mth.clamp(Math.min(age / 3.0F, (clip.length - age) / 5.0F), 0.0F, 1.0F);
-                    Vector3f forward = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw));
-                    Vector3f right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
-                    float ahead = body[FinisherClips.P_FWD] * weight;
-                    float aside = body[FinisherClips.P_SIDE] * weight;
-                    pose.translate(forward.x * ahead + right.x * aside, -body[FinisherClips.P_DOWN] * weight, forward.z * ahead + right.z * aside);
-                    pivot(pose, new Vector3f(forward.z, 0, -forward.x), 0.0F, body[FinisherClips.P_LEAN] * weight);
-                    pose.mulPose(Axis.YP.rotationDegrees(body[FinisherClips.P_YAW] * weight));
-                }
                 default -> {
                     if (playing.dash) {
-                        pivot(pose, axis, 0.0F, -9.0F);
+                        FinisherStage.Show show = FinisherStage.ofPerformer(player);
+                        pivot(pose, axis, 0.0F, -9.0F * (show == null ? 1.0F : 1.0F - show.weight(true, event.getPartialTick())));
                     }
                 }
             }

@@ -30,6 +30,13 @@ public abstract class HumanoidArmorLayerMixin {
         }
     }
 
+    @Inject(method = "setPartVisibility", at = @At("TAIL"))
+    private void deadmeridian$hiddenBody(HumanoidModel<?> model, EquipmentSlot slot, CallbackInfo ci) {
+        if (AccessoryClient.hiddenBody && slot != EquipmentSlot.HEAD) {
+            model.body.visible = false;
+        }
+    }
+
     @Inject(method = "renderModel(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/model/Model;ILnet/minecraft/resources/ResourceLocation;)V",
             at = @At("HEAD"), cancellable = true)
     private void deadmeridian$solidOutfit(PoseStack pose, MultiBufferSource buffers, int light, Model model, int color, ResourceLocation texture, CallbackInfo ci) {

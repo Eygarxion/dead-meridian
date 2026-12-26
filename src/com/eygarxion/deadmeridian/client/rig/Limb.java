@@ -158,6 +158,26 @@ public final class Limb {
         }
     }
 
+    void trace(Pose pose, Vector3f from, Vector3f mid, Vector3f to, Vector3f axis) {
+        joint.set(mid).sub(from);
+        tip.set(to).sub(mid);
+        frame(joint, axis, frame);
+        frame.mul(upperFrame, turned);
+        place(pose, upper, turned.getNormalizedRotation(wanted), 1.0F);
+        frame(tip, axis, frame);
+        frame.mul(lowerFrame, turned);
+        place(pose, lower, turned.getNormalizedRotation(wanted), 1.0F);
+        pose.place(end);
+        for (int follower : followers) {
+            pose.place(follower);
+        }
+    }
+
+    Vector3f axis(Pose pose, Vector3f into) {
+        upperFrame.getRow(1, into);
+        return pose.world(upper).transformDirection(into).normalize();
+    }
+
     private void elbow(Matrix4f chest) {
         float x = chest.m00() * line.x + chest.m01() * line.y + chest.m02() * line.z;
         float y = chest.m10() * line.x + chest.m11() * line.y + chest.m12() * line.z;

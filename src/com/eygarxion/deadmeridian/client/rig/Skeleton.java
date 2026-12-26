@@ -123,12 +123,14 @@ public final class Skeleton {
             JsonObject face = uv.getAsJsonObject(SIDES[side]);
             float[] from = floats(face.getAsJsonArray("uv"));
             float[] span = floats(face.getAsJsonArray("uv_size"));
+            float sink = face.has("sink") ? face.get("sink").getAsFloat() : 0.0F;
             float[] us = {from[0], from[0] + span[0], from[0] + span[0], from[0]};
             float[] vs = {from[1], from[1], from[1] + span[1], from[1] + span[1]};
             float[] quad = new float[QUAD];
             Vector3f point = new Vector3f();
             for (int k = 0; k < 4; k++) {
                 point.set(corners[side][k * 3], corners[side][k * 3 + 1], corners[side][k * 3 + 2]);
+                point.sub(corners[side][12] * sink, corners[side][13] * sink, corners[side][14] * sink);
                 if (turn != null) {
                     turn.transformPosition(point);
                 }

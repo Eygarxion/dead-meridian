@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.render;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;
-import org.joml.Vector4f;
 
 public final class ClipConsumer implements VertexConsumer {
     private static final int X = 0;
@@ -19,20 +18,28 @@ public final class ClipConsumer implements VertexConsumer {
     private final float[][] quad = new float[4][SIZE];
     private final float[][] polygon = new float[8][SIZE];
     private final Matrix4f inverse = new Matrix4f();
-    private final Vector4f local = new Vector4f();
     private VertexConsumer out;
-    private float plane;
-    private boolean upper;
+    private float a;
+    private float b;
+    private float c;
+    private float d;
     private int count;
     private int color;
     private int overlay;
     private int light;
 
     public ClipConsumer begin(VertexConsumer out, Matrix4f pose, float plane, boolean upper) {
-        this.out = out;
-        this.plane = plane;
-        this.upper = upper;
         inverse.set(pose).invert();
+        float way = upper ? -1.0F : 1.0F;
+        return begin(out, way * inverse.m01(), way * inverse.m11(), way * inverse.m21(), way * (inverse.m31() - plane));
+    }
+
+    public ClipConsumer begin(VertexConsumer out, float a, float b, float c, float d) {
+        this.out = out;
+        this.a = a;
+        this.b = b;
+        this.c = c;
+        this.d = d;
         count = 0;
         return this;
     }
@@ -96,8 +103,7 @@ public final class ClipConsumer implements VertexConsumer {
         vertex[NX] = nx;
         vertex[NY] = ny;
         vertex[NZ] = nz;
-        inverse.transform(local.set(x, y, z, 1.0F));
-        vertex[SIDE] = upper ? plane - local.y : local.y - plane;
+        vertex[SIDE] = a * x + b * y + c * z + d;
         if (++count == 4) {
             count = 0;
             clip();

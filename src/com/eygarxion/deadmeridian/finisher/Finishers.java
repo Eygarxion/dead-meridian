@@ -84,7 +84,15 @@ public final class Finishers {
         return target.getBoundingBox().distanceToSqr(player.getEyePosition()) <= reach * reach;
     }
 
+    public static boolean free(Player player) {
+        return !player.isPassenger() && !player.isSleeping() && !player.isSwimming() && !player.isVisuallyCrawling() && !player.isFallFlying() && !player.isInWater();
+    }
+
+    public static boolean level(Player player, LivingEntity target) {
+        return Math.abs(player.getY() - target.getY()) < 1.3;
+    }
+
     public static boolean usable(Player player, LivingEntity target) {
-        return eligible(target) && reachable(player, target) && lethal(player, target);
+        return free(player) && eligible(target) && reachable(player, target) && level(player, target) && lethal(player, target);
     }
 }

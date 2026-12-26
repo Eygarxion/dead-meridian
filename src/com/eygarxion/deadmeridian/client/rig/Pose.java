@@ -3,6 +3,7 @@ package com.eygarxion.deadmeridian.client.rig;
 import java.util.Arrays;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 public final class Pose {
     final Skeleton rig;
@@ -98,6 +99,28 @@ public final class Pose {
         Skeleton.rotate(matrix, rig.rest[k] + turn[k], rig.rest[k + 1] + turn[k + 1], rig.rest[k + 2] + turn[k + 2]);
         if (scale[k] != 1.0F || scale[k + 1] != 1.0F || scale[k + 2] != 1.0F) {
             matrix.scale(scale[k], scale[k + 1], scale[k + 2]);
+        }
+    }
+
+    void mix(Pose other, Matrix4f shift, float weight) {
+        Matrix4f goal = new Matrix4f();
+        Quaternionf from = new Quaternionf();
+        Quaternionf to = new Quaternionf();
+        Vector3f size = new Vector3f();
+        Vector3f sizeGoal = new Vector3f();
+        for (int i = 0; i < world.length; i++) {
+            Matrix4f now = world[i];
+            shift.mul(other.world[i], goal);
+            if (weight >= 1.0F) {
+                now.set(goal);
+                continue;
+            }
+            now.getNormalizedRotation(from).slerp(goal.getNormalizedRotation(to), weight);
+            now.getScale(size).lerp(goal.getScale(sizeGoal), weight);
+            float x = Ease.lerp(weight, now.m30(), goal.m30());
+            float y = Ease.lerp(weight, now.m31(), goal.m31());
+            float z = Ease.lerp(weight, now.m32(), goal.m32());
+            now.translationRotateScale(x, y, z, from.x, from.y, from.z, from.w, size.x, size.y, size.z);
         }
     }
 

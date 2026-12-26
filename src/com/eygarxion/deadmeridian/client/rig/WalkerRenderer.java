@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
     private static final ResourceLocation ZOMBIE = ResourceLocation.withDefaultNamespace("textures/entity/zombie/zombie.png");
     private static final ResourceLocation HUSK = ResourceLocation.withDefaultNamespace("textures/entity/zombie/husk.png");
-    private static final float HUSK_SIZE = 1.0625F;
+    static final float HUSK_SIZE = 1.0625F;
     private static final float PIXEL = 1.0F / 16.0F;
     private static final float TALL = 24.0F;
 

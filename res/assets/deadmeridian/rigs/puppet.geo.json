@@ -1,0 +1,113 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.puppet",
+        "texture_width": 64,
+        "texture_height": 64
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "hips",
+          "parent": "root",
+          "pivot": [0, 12, 0]
+        },
+        {
+          "name": "waist",
+          "parent": "hips",
+          "pivot": [0, 16, 0]
+        },
+        {
+          "name": "chest",
+          "parent": "waist",
+          "pivot": [0, 16, 0]
+        },
+        {
+          "name": "neck",
+          "parent": "chest",
+          "pivot": [0, 24, 0]
+        },
+        {
+          "name": "head",
+          "parent": "neck",
+          "pivot": [0, 24, 0]
+        },
+        {
+          "name": "clav_l",
+          "parent": "chest",
+          "pivot": [1.5, 22, 0]
+        },
+        {
+          "name": "arm_l",
+          "parent": "clav_l",
+          "pivot": [5, 22, 0]
+        },
+        {
+          "name": "fore_l",
+          "parent": "arm_l",
+          "pivot": [6, 18, 0]
+        },
+        {
+          "name": "hand_l",
+          "parent": "fore_l",
+          "pivot": [6, 13, 0]
+        },
+        {
+          "name": "clav_r",
+          "parent": "chest",
+          "pivot": [-1.5, 22, 0]
+        },
+        {
+          "name": "arm_r",
+          "parent": "clav_r",
+          "pivot": [-5, 22, 0]
+        },
+        {
+          "name": "fore_r",
+          "parent": "arm_r",
+          "pivot": [-6, 18, 0]
+        },
+        {
+          "name": "hand_r",
+          "parent": "fore_r",
+          "pivot": [-6, 13, 0]
+        },
+        {
+          "name": "leg_l",
+          "parent": "hips",
+          "pivot": [2, 12, 0]
+        },
+        {
+          "name": "shin_l",
+          "parent": "leg_l",
+          "pivot": [2, 6, 0]
+        },
+        {
+          "name": "foot_l",
+          "parent": "shin_l",
+          "pivot": [2, 0, 0]
+        },
+        {
+          "name": "leg_r",
+          "parent": "hips",
+          "pivot": [-2, 12, 0]
+        },
+        {
+          "name": "shin_r",
+          "parent": "leg_r",
+          "pivot": [-2, 6, 0]
+        },
+        {
+          "name": "foot_r",
+          "parent": "shin_r",
+          "pivot": [-2, 0, 0]
+        }
+      ]
+    }
+  ]
+}

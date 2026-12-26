@@ -3,6 +3,7 @@ package com.eygarxion.deadmeridian.client;
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.accessory.AccessorySlots;
 import com.eygarxion.deadmeridian.client.model.armor.OutfitModels;
+import com.eygarxion.deadmeridian.client.render.Bend;
 import com.eygarxion.deadmeridian.item.JuggernautArmorItem;
 import com.eygarxion.deadmeridian.item.NightVisionGogglesItem;
 import com.eygarxion.deadmeridian.item.OutfitArmorItem;
@@ -51,15 +52,15 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         }
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         ItemStack geiger = slots.find(ModItems.GEIGER_COUNTER.get());
-        if (!geiger.isEmpty()) {
+        if (!geiger.isEmpty() && !AccessoryClient.hiddenBody) {
             draw(pose, buffers, light, geiger, getParentModel().body, GEIGER, 2.2F, 3.4F, front(chest, 1.2F, 3.2F, 1.0F, 5.0F));
         }
         ItemStack sensor = slots.find(ModItems.MOTION_SENSOR.get());
-        if (!sensor.isEmpty()) {
+        if (!sensor.isEmpty() && !AccessoryClient.hiddenBody) {
             draw(pose, buffers, light, sensor, getParentModel().body, SENSOR, 2.0F, 3.6F, front(chest, 1.0F, 3.0F, 1.0F, 5.0F));
         }
         ItemStack radio = slots.find(ModItems.MILITARY_RADIO.get());
-        if (!radio.isEmpty()) {
+        if (!radio.isEmpty() && !AccessoryClient.hiddenBody) {
             draw(pose, buffers, light, radio, getParentModel().body, RADIO, 2.5F, 8.4F, front(chest, 1.4F, 3.6F, 6.0F, 11.0F));
         }
         ItemStack guard = slots.getStackInSlot(AccessorySlots.ARM);
@@ -88,6 +89,7 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         Minecraft minecraft = Minecraft.getInstance();
         pose.pushPose();
         part.translateAndRotate(pose);
+        Bend.follow(part, pose, y);
         pose.translate(x / 16.0F, y / 16.0F, z / 16.0F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F));
         pose.scale(width, -1.0F, -depth);

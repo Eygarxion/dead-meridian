@@ -6,6 +6,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ZombieModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -27,12 +28,20 @@ public final class Walkers {
 
     public static void load(EntityRendererProvider.Context context) {
         renderer = new WalkerRenderer(context);
+        Casting.load(context.getResourceManager());
+    }
+
+    static Rig rig() {
+        return renderer.getModel().rig;
+    }
+
+    static boolean takes(Zombie mob, LivingEntityRenderer<?, ?> usual) {
+        return renderer != null && usual != renderer && ours(mob) && usual.getModel() instanceof ZombieModel<?> model && plain(model) && FeelConfig.on(FeelConfig.ZOMBIES);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRender(RenderLivingEvent.Pre<?, ?> event) {
-        if (renderer == null || event.getRenderer() == renderer || !(event.getEntity() instanceof Zombie mob) || !ours(mob)
-                || !(event.getRenderer().getModel() instanceof ZombieModel<?> model) || !plain(model) || !FeelConfig.on(FeelConfig.ZOMBIES)) {
+        if (!(event.getEntity() instanceof Zombie mob) || !takes(mob, event.getRenderer())) {
             return;
         }
         event.setCanceled(true);

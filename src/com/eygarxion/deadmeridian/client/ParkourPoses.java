@@ -1,6 +1,5 @@
 package com.eygarxion.deadmeridian.client;
 
-import com.eygarxion.deadmeridian.finisher.FinisherClips;
 import com.eygarxion.deadmeridian.parkour.Moves;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -93,10 +92,6 @@ public final class ParkourPoses {
         if (playing == null) {
             return;
         }
-        if (playing.move() == Moves.FINISH) {
-            finisher(model, FinisherClips.get(playing.variant()), age - playing.start());
-            return;
-        }
         Clip clip = clip(playing.move());
         if (clip == null) {
             return;
@@ -110,24 +105,6 @@ public final class ParkourPoses {
         set(model.leftLeg, v[LL], model.leftLeg.yRot, v[LL + 1], blend);
         set(model.body, v[BODY], v[BODY + 1], v[BODY + 2], blend);
         model.head.xRot += v[HEAD] * blend;
-        model.hat.copyFrom(model.head);
-        model.leftSleeve.copyFrom(model.leftArm);
-        model.rightSleeve.copyFrom(model.rightArm);
-        model.leftPants.copyFrom(model.leftLeg);
-        model.rightPants.copyFrom(model.rightLeg);
-        model.jacket.copyFrom(model.body);
-    }
-
-    private static void finisher(PlayerModel<?> model, FinisherClips.Clip clip, float time) {
-        float[] v = clip.player(time);
-        float blend = Mth.clamp(Math.min(time / 3.0F, (clip.length - time) / 5.0F), 0.0F, 1.0F);
-        float rad = Mth.DEG_TO_RAD;
-        set(model.rightArm, v[FinisherClips.P_RAP] * rad, v[FinisherClips.P_RAY] * rad, v[FinisherClips.P_RAR] * rad, blend);
-        set(model.leftArm, v[FinisherClips.P_LAP] * rad, v[FinisherClips.P_LAY] * rad, v[FinisherClips.P_LAR] * rad, blend);
-        set(model.rightLeg, v[FinisherClips.P_RLP] * rad, 0.0F, v[FinisherClips.P_RLR] * rad, blend);
-        set(model.leftLeg, v[FinisherClips.P_LLP] * rad, 0.0F, v[FinisherClips.P_LLR] * rad, blend);
-        set(model.body, v[FinisherClips.P_BP] * rad, v[FinisherClips.P_BY] * rad, v[FinisherClips.P_BR] * rad, blend);
-        set(model.head, v[FinisherClips.P_HP] * rad, v[FinisherClips.P_HY] * rad, 0.0F, blend);
         model.hat.copyFrom(model.head);
         model.leftSleeve.copyFrom(model.leftArm);
         model.rightSleeve.copyFrom(model.rightArm);

@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,8 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -31,18 +28,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.ExplosionKnockbackEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 
 public final class FinisherServer {
+    private static final double FAR = 6.0;
+    private static final double FAIR = 0.9;
     private static final Map<UUID, Run> RUNS = new HashMap<>();
     private static final Set<Integer> VICTIMS = new HashSet<>();
     private static final List<Decoy> DECOYS = new ArrayList<>();
@@ -66,35 +65,42 @@ public final class FinisherServer {
             return;
         }
         byte[] options = Finishers.options(target);
-        byte clip = options[player.getRandom().nextInt(options.length)];
-        FinisherClips.Clip data = FinisherClips.get(clip);
-        Vec3 from = player.position();
-        Vec3 dir = target.position().subtract(from).multiply(1.0, 0.0, 1.0);
-        dir = dir.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, player.getYRot()) : dir.normalize();
-        double gap = data.gap;
-        Vec3 spot = from.add(dir.scale(gap));
-        if (!player.level().noCollision(target, target.getDimensions(target.getPose()).makeBoundingBox(spot))) {
-            spot = target.position();
+        int first = player.getRandom().nextInt(options.length);
+        byte clip = options[first];
+        FinisherSpot spot = FinisherSpot.find(player, target, FinisherClips.get(clip));
+        for (int i = 1; i < options.length && spot.cost() > FAIR; i++) {
+            byte other = options[(first + i) % options.length];
+            FinisherSpot found = FinisherSpot.find(player, target, FinisherClips.get(other));
+            if (found.cost() < spot.cost() - 0.2) {
+                spot = found;
+                clip = other;
+            }
         }
-        float yaw = (float) (Mth.atan2(dir.z, dir.x) * Mth.RAD_TO_DEG) - 90.0F;
+        begin(player, target, clip, spot);
+    }
+
+    private static void begin(ServerPlayer player, LivingEntity target, byte clip, FinisherSpot spot) {
+        float yaw = spot.yaw();
         player.setYRot(yaw);
         player.setYHeadRot(yaw);
         player.yBodyRot = yaw;
         boolean hadAi = target instanceof Mob mob && !mob.isNoAi();
+        target.stopRiding();
         if (target instanceof Mob mob) {
             mob.setNoAi(true);
             mob.setTarget(null);
         }
-        target.moveTo(spot.x, spot.y, spot.z, yaw + 180.0F, 0.0F);
+        target.moveTo(spot.body().x, spot.body().y, spot.body().z, yaw + 180.0F, 0.0F);
         target.setYHeadRot(yaw + 180.0F);
         target.yBodyRot = yaw + 180.0F;
         target.setDeltaMovement(Vec3.ZERO);
-        RUNS.put(player.getUUID(), new Run(target, clip, spot, dir, hadAi));
+        RUNS.put(player.getUUID(), new Run(target, clip, spot, hadAi));
         VICTIMS.add(target.getId());
         for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32.0), m -> m.getTarget() == player)) {
             mob.setTarget(null);
         }
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new FinisherStart(player.getId(), target.getId(), clip, (byte) 0));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new FinisherStart(player.getId(), target.getId(), clip,
+                spot.stand().x, spot.stand().y, spot.stand().z, yaw, spot.gap(), spot.rise()));
     }
 
     @SubscribeEvent
@@ -109,19 +115,22 @@ public final class FinisherServer {
         run.ticks++;
         LivingEntity target = run.target;
         FinisherClips.Clip data = run.data();
-        boolean lost = target.isRemoved() || target.level() != player.level() || !player.isAlive();
+        boolean gone = target.isRemoved() || target.level() != player.level();
+        boolean lost = gone && !run.struck || !player.isAlive() || player.position().distanceToSqr(run.spot.stand()) > FAR * FAR;
         if (!lost) {
-            float[] pose = data.victim(run.ticks);
-            Vec3 side = new Vec3(-run.dir.z, 0.0, run.dir.x);
-            Vec3 at = run.spot.add(run.dir.scale(pose[FinisherClips.V_BACK])).add(side.scale(pose[FinisherClips.V_SIDE]));
-            double ground = groundBelow(target, at);
-            target.moveTo(at.x, ground + Math.max(0.0F, pose[FinisherClips.V_UP]), at.z, target.getYRot(), 0.0F);
-            target.setDeltaMovement(Vec3.ZERO);
-            if (!target.isAlive()) {
-                target.deathTime = Math.min(target.deathTime, 1);
+            if (!gone) {
+                if (!run.struck) {
+                    Vec3 at = run.spot.body().add(run.path(data.victim(run.ticks)));
+                    Vec3 ground = FinisherSpot.onFloor(target.level(), at, run.spot.body().y);
+                    target.moveTo(ground.x, ground.y, ground.z, run.spot.yaw() + 180.0F, 0.0F);
+                }
+                target.setDeltaMovement(Vec3.ZERO);
+                if (!target.isAlive() && !run.burst) {
+                    target.deathTime = Math.min(target.deathTime, 1);
+                }
             }
             for (int i = 0; i < data.eventTicks.length; i++) {
-                if (data.eventTicks[i] == run.ticks) {
+                if (data.eventTicks[i] + 1 == run.ticks) {
                     event(player, run, data.eventTypes[i]);
                 }
             }
@@ -133,18 +142,6 @@ public final class FinisherServer {
         if (lost || run.ticks >= data.length) {
             finish(player, run);
         }
-    }
-
-    private static double groundBelow(LivingEntity target, Vec3 at) {
-        BlockPos pos = BlockPos.containing(at.x, Math.floor(target.getY() + 0.5), at.z);
-        for (int i = 0; i < 4 && target.level().getBlockState(pos.below()).getCollisionShape(target.level(), pos.below()).isEmpty(); i++) {
-            pos = pos.below();
-        }
-        for (int i = 0; i < 3 && !target.level().getBlockState(pos).getCollisionShape(target.level(), pos).isEmpty(); i++) {
-            pos = pos.above();
-        }
-        VoxelShape floor = target.level().getBlockState(pos.below()).getCollisionShape(target.level(), pos.below());
-        return floor.isEmpty() ? pos.getY() : pos.getY() - 1 + floor.max(Direction.Axis.Y);
     }
 
     private static void event(ServerPlayer player, Run run, byte type) {
@@ -185,6 +182,10 @@ public final class FinisherServer {
                 level.broadcastEntityEvent(target, (byte) 2);
             }
             case FinisherClips.THROW -> throwDecoy(level, player, run);
+            case FinisherClips.BURST -> {
+                run.burst = true;
+                target.deathTime = Math.max(target.deathTime, 1);
+            }
             case FinisherClips.KILL -> {
                 if (!run.struck) {
                     run.struck = true;
@@ -197,15 +198,16 @@ public final class FinisherServer {
     }
 
     private static void throwDecoy(ServerLevel level, ServerPlayer player, Run run) {
-        Vec3 side = new Vec3(run.dir.z, 0.0, -run.dir.x);
-        Vec3 hand = player.getEyePosition().add(run.dir.scale(0.25)).add(side.scale(0.35)).add(0.0, -0.35, 0.0);
+        Vec3 dir = run.spot.dir();
+        Vec3 side = new Vec3(dir.z, 0.0, -dir.x);
+        Vec3 hand = player.getEyePosition().add(dir.scale(0.25)).add(side.scale(0.35)).add(0.0, -0.35, 0.0);
         ItemEntity bottle = new ItemEntity(level, hand.x, hand.y, hand.z, new ItemStack(Items.GLASS_BOTTLE));
-        bottle.setDeltaMovement(side.scale(0.55).add(run.dir.scale(0.25)).add(0.0, 0.32, 0.0));
+        bottle.setDeltaMovement(side.scale(0.55).add(dir.scale(0.25)).add(0.0, 0.32, 0.0));
         bottle.makeFakeItem();
         bottle.lifespan = 30;
         level.addFreshEntity(bottle);
         level.playSound(null, player.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 1.0F, 0.6F);
-        Vec3 landing = player.position().add(side.scale(6.0)).add(run.dir.scale(2.0));
+        Vec3 landing = player.position().add(side.scale(6.0)).add(dir.scale(2.0));
         DECOYS.add(new Decoy(level, landing, level.getGameTime() + 14));
     }
 
@@ -232,7 +234,6 @@ public final class FinisherServer {
         if (!weapon.isEmpty()) {
             weapon.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         }
-        player.swing(InteractionHand.MAIN_HAND, true);
         player.getPersistentData().putInt(Finishers.NEED, Finishers.KILLS);
         sync(player);
         if (player.level() instanceof ServerLevel level) {
@@ -246,9 +247,6 @@ public final class FinisherServer {
     private static void finish(ServerPlayer player, Run run) {
         RUNS.remove(player.getUUID());
         VICTIMS.remove(run.target.getId());
-        if (run.struck && !run.target.isAlive() && !run.target.isRemoved()) {
-            run.target.deathTime = 19;
-        }
         if (!run.struck && run.target instanceof Mob mob && run.hadAi) {
             mob.setNoAi(false);
         }
@@ -261,6 +259,13 @@ public final class FinisherServer {
         }
         if (VICTIMS.contains(event.getEntity().getId()) && !(event.getSource().getEntity() instanceof Player)) {
             event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBlast(ExplosionKnockbackEvent event) {
+        if (event.getAffectedEntity() instanceof Player player && active(player)) {
+            event.setKnockbackVelocity(Vec3.ZERO);
         }
     }
 
@@ -329,22 +334,26 @@ public final class FinisherServer {
     private static final class Run {
         final LivingEntity target;
         final byte clip;
-        final Vec3 spot;
-        final Vec3 dir;
+        final FinisherSpot spot;
         final boolean hadAi;
         int ticks;
         boolean struck;
+        boolean burst;
 
-        Run(LivingEntity target, byte clip, Vec3 spot, Vec3 dir, boolean hadAi) {
+        Run(LivingEntity target, byte clip, FinisherSpot spot, boolean hadAi) {
             this.target = target;
             this.clip = clip;
             this.spot = spot;
-            this.dir = dir;
             this.hadAi = hadAi;
         }
 
         FinisherClips.Clip data() {
             return FinisherClips.get(clip);
+        }
+
+        Vec3 path(float[] step) {
+            Vec3 dir = spot.dir();
+            return new Vec3(dir.z * step[0] - dir.x * step[1], 0.0, -dir.x * step[0] - dir.z * step[1]);
         }
     }
 }

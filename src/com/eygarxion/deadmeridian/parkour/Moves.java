@@ -14,7 +14,6 @@ public final class Moves {
     public static final byte CLIMB = 5;
     public static final byte SLIDE = 6;
     public static final byte END = 7;
-    public static final byte FINISH = 8;
 
     public static final ResourceLocation DASH_SPEED = ResourceLocation.fromNamespaceAndPath("deadmeridian", "dash");
     private static final ResourceLocation SPRINT = ResourceLocation.withDefaultNamespace("sprinting");
@@ -24,7 +23,7 @@ public final class Moves {
     }
 
     public static boolean locks(byte move) {
-        return move == VAULT || move == HANG || move == CLIMB || move == FINISH;
+        return move == VAULT || move == HANG || move == CLIMB;
     }
 
     public static double ratio(Player player) {

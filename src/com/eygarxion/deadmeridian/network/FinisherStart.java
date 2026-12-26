@@ -1,20 +1,29 @@
 package com.eygarxion.deadmeridian.network;
 
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
+import com.eygarxion.deadmeridian.DeadMeridian;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
 
+public record FinisherStart(int player, int target, byte clip, double x, double y, double z, float yaw, float gap, float rise) implements CustomPacketPayload {
+    public static final Type<FinisherStart> TYPE = new Type<>(DeadMeridian.id("finisher_start"));
+    public static final StreamCodec<FriendlyByteBuf, FinisherStart> STREAM_CODEC = CustomPacketPayload.codec(FinisherStart::write, FinisherStart::new);
 
-public record FinisherStart(int player, int target, byte clip, byte reaction) implements CustomPacketPayload {
-    public static final Type<FinisherStart> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("deadmeridian", "finisher_start"));
-    public static final StreamCodec<ByteBuf, FinisherStart> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, FinisherStart::player,
-            ByteBufCodecs.VAR_INT, FinisherStart::target,
-            ByteBufCodecs.BYTE, FinisherStart::clip,
-            ByteBufCodecs.BYTE, FinisherStart::reaction,
-            FinisherStart::new);
+    private FinisherStart(FriendlyByteBuf in) {
+        this(in.readVarInt(), in.readVarInt(), in.readByte(), in.readDouble(), in.readDouble(), in.readDouble(), in.readFloat(), in.readFloat(), in.readFloat());
+    }
+
+    private void write(FriendlyByteBuf out) {
+        out.writeVarInt(player);
+        out.writeVarInt(target);
+        out.writeByte(clip);
+        out.writeDouble(x);
+        out.writeDouble(y);
+        out.writeDouble(z);
+        out.writeFloat(yaw);
+        out.writeFloat(gap);
+        out.writeFloat(rise);
+    }
 
     @Override
     public Type<FinisherStart> type() {

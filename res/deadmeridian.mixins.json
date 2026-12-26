@@ -33,6 +33,11 @@
     "LivingEntityParticlesMixin",
     "PlayerModelParkourMixin",
     "CameraFinisherMixin",
+    "LivingEntityRendererPoseMixin",
+    "RenderLayerPoseMixin",
+    "ShoulderSurfingMixin",
+    "ModelPartBendMixin",
+    "HumanoidModelHandMixin",
     "ExplosionFeelMixin"
   ]
 }
