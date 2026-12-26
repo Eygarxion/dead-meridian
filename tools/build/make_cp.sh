@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")/../.."
-LIBS="${LIBS:-/mnt/user-data/uploads/libraries}"
-MODS="${MODS:-/mnt/user-data/uploads/Dead Meridian Gelistirme/mods}"
+: "${LIBS:?set LIBS to the libraries folder of a NeoForge installation}"
+: "${MODS:?set MODS to a folder with the jars of the optional mods}"
 mkdir -p build
 {
   find "$LIBS" -name 'neoforge-*-client.jar'

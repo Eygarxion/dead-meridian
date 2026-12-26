@@ -7,10 +7,11 @@ from collections import deque
 
 sys.path.insert(0, os.path.dirname(__file__))
 import lib
+import kit
 from kit import BUILDINGS_DATA, footprint, turn
 
 M = 'deadmeridian:'
-PREV = '/tmp/dm/prev/sea'
+PREV = os.path.join(kit.ROOT, 'build/preview/sea')
 STEP = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0)}
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 FAMILY_SPACING = {'life_raft': 160, 'fishing_boat': 240, 'speedboat': 240, 'sailboat': 240, 'cargo_ship': 1500, 'oil_rig': 1200}
@@ -177,6 +178,7 @@ class Sea(lib.Struct):
                                 'family_spacing': FAMILY_SPACING[self.name], 'terrain': 'any', 'exempt': ['budget', 'guarantee']}
         dump(os.path.join(BUILDINGS_DATA, 'worldgen/structure', self.name + '.json'), body)
         zoom = max(9, min(60, 1250 // max(self.size[0], self.size[2])))
+        os.makedirs(PREV, exist_ok=True)
         self.render(os.path.join(PREV, self.name + '_a.png'), yaw=-35, pitch=32, scale=zoom, size=(1500, 1000))
         self.render(os.path.join(PREV, self.name + '_b.png'), yaw=145, pitch=32, scale=zoom, size=(1500, 1000))
         for i, y in enumerate(cut or ()):

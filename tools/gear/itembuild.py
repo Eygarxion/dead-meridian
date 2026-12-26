@@ -11,7 +11,7 @@ import mats as M
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 MODEL_DIR = os.path.join(ROOT, 'res/assets/deadmeridian/models/item')
 TEX_DIR = os.path.join(ROOT, 'res/assets/deadmeridian/textures/item/weapon')
-PREV_DIR = '/tmp/dm/prev'
+PREV_DIR = os.path.join(ROOT, 'build/preview')
 
 DENSITY = 2
 TP_SCALE = 0.52

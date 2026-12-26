@@ -10,8 +10,11 @@ from bandit_chunks import chunks, d
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'res')
 SOUNDS = os.path.join(ROOT, 'assets', 'deadmeridian', 'sounds', 'bandit')
-CLEAN = '/tmp/dm/snd/el.py'
 TAG = re.compile(r'\[[^\]]*\]\s*')
+
+
+def encode(data, path):
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', '-', '-ac', '1', '-c:a', 'libvorbis', '-q:a', '6', path], input=data, check=True)
 
 
 def keys():
@@ -32,7 +35,8 @@ def assign(folder, lang, voice, prefix, since):
     out = os.path.join(SOUNDS, lang, 'v%d' % voice)
     os.makedirs(out, exist_ok=True)
     for key, f in zip(want, files):
-        subprocess.run(['python3', CLEAN, os.path.join(folder, f), os.path.join(out, key + '.ogg')], check=True, capture_output=True)
+        with open(os.path.join(folder, f), 'rb') as mp3:
+            encode(mp3.read(), os.path.join(out, key + '.ogg'))
 
 
 def unbundle(mp3, index, lang, voice):
@@ -43,12 +47,10 @@ def unbundle(mp3, index, lang, voice):
         raise SystemExit('bundle mismatch: %d entries, %d bytes vs %d' % (len(entries), len(data), sum(e['size'] for e in entries)))
     out = os.path.join(SOUNDS, lang, 'v%d' % voice)
     os.makedirs(out, exist_ok=True)
-    tmp = '/tmp/bandit_part.mp3'
     pos = 0
     for key, e in zip(want, entries):
-        open(tmp, 'wb').write(data[pos:pos + e['size']])
+        encode(data[pos:pos + e['size']], os.path.join(out, key + '.ogg'))
         pos += e['size']
-        subprocess.run(['python3', CLEAN, tmp, os.path.join(out, key + '.ogg')], check=True, capture_output=True)
 
 
 def duration(path):
@@ -99,23 +101,3 @@ if __name__ == '__main__':
         assign(sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5], sys.argv[6])
     else:
         build()
-
-
-def level_voice(folder, target=-18.0):
-    import numpy as np
-    files = sorted(f for f in os.listdir(folder) if f.endswith('.ogg'))
-    data = {}
-    for f in files:
-        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(folder, f), '-f', 'f32le', '-ac', '1', '-'], capture_output=True).stdout, dtype=np.float32)
-        data[f] = (20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9), float(np.max(np.abs(x))))
-    median = float(np.median([v[0] for v in data.values()]))
-    gain = target - median
-    if abs(gain) < 0.5:
-        return 0.0
-    for f, (_, peak) in data.items():
-        g = min(gain, 20 * np.log10(0.97 / max(peak, 1e-6)))
-        path = os.path.join(folder, f)
-        tmp = path + '.tmp.ogg'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', path, '-af', 'volume=%.2fdB' % g, '-c:a', 'libvorbis', '-q:a', '6', tmp], check=True)
-        os.replace(tmp, path)
-    return gain

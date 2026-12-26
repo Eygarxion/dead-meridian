@@ -12,7 +12,6 @@ from kit import HORIZ, STEP
 FULL = 36
 CARS = ['sedan_blue', 'sedan_burnt', 'sedan_crashed', 'taxi', 'hatchback_stripped', 'hatchback_overgrown', 'suv_black', 'suv_black_burnt',
         'offroad_tan', 'police_car', 'sedan_blue', 'hatchback_stripped']
-STAINED = ['red_stained_glass_pane', 'blue_stained_glass_pane', 'yellow_stained_glass_pane', 'purple_stained_glass_pane']
 
 
 def lot(name, height, seed, kind='sidewalk'):
@@ -385,101 +384,4 @@ def gazebo(p, x, z):
                 p.slab(x + dx, 5, z + dz, 'spruce_slab')
 
 
-def church():
-    p = lot('church', 40, 9407)
-    pave(p, 0, 0, 8, FULL - 1, 'grass')
-    nave = Box(10, 4, 25, 26, 0, 1, h=9)
-
-    def face(u, w, dy, k, side):
-        if u in (0, w - 1):
-            return 'stone_bricks'
-        if side in ('east', 'west') and u % 4 == 2 and 2 <= dy <= 6:
-            return p.R.choice(STAINED)
-        if side == 'north' and abs(u - w // 2) <= 1 and 2 <= dy <= 7:
-            return p.R.choice(STAINED)
-        return 'mossy_stone_bricks' if p.chance(0.12) else 'stone_bricks'
-    shell(p, nave, face, 'stone_bricks', 'polished_andesite', roof='stone_bricks')
-    for i in range(9):
-        yy = nave.top + i
-        for z in range(nave.z0 - 1, nave.z1 + 2):
-            p.stairs(nave.x0 - 1 + i, yy, z, 'east', block='deepslate_tile_stairs')
-            p.stairs(nave.x1 + 1 - i, yy, z, 'west', block='deepslate_tile_stairs')
-        for x in range(nave.x0 + i, nave.x1 - i + 1):
-            for z in (nave.z0, nave.z1):
-                p.set(x, yy, z, 'stone_bricks')
-    tower = Box(15, 25, 20, 31, 0, 1, h=26)
-    belfry = range(20, 23)
-    for y in range(1, tower.top + 1):
-        for x in range(tower.x0, tower.x1 + 1):
-            for z in range(tower.z0, tower.z1 + 1):
-                edge = x in (tower.x0, tower.x1) or z in (tower.z0, tower.z1)
-                arch = y in belfry and (tower.x0 < x < tower.x1 or tower.z0 < z < tower.z1)
-                if edge:
-                    p.set(x, y, z, None if arch else 'stone_bricks')
-                elif y in (4, 8, 12, 16):
-                    p.set(x, y, z, 'spruce_planks')
-                elif y in (19, tower.top):
-                    p.set(x, y, z, 'polished_andesite')
-                else:
-                    p.set(x, y, z, None)
-    p.set(17, 20, 28, 'bell', attachment='floor', facing='north', powered='false')
-    for i in range(6):
-        y = tower.top + 1 + i
-        for x in range(tower.x0 + i // 2, tower.x1 - i // 2 + 1):
-            for z in range(tower.z0 + i // 2, tower.z1 - i // 2 + 1):
-                if x in (tower.x0 + i // 2, tower.x1 - i // 2) or z in (tower.z0 + i // 2, tower.z1 - i // 2):
-                    p.set(x, y, z, 'deepslate_tiles')
-    p.set(17, tower.top + 7, 28, 'lightning_rod', facing='up', powered='false', waterlogged='false')
-    for x in (17, 18):
-        for y in (1, 2, 3):
-            p.set(x, y, tower.z1, None)
-            p.set(x, y, tower.z0, None)
-            p.set(x, y, nave.z1, None)
-    for y in range(1, 20):
-        p.set(tower.x0 + 1, y, tower.z0 + 1, 'ladder', facing='east', waterlogged='false')
-    y = 1
-    for z in range(8, 23, 2):
-        for x in list(range(11, 16)) + list(range(20, 25)):
-            p.place('wooden_bench', x, y, z, 'north')
-    for x in range(16, 20):
-        p.set(x, y, 6, 'quartz_block')
-    for x in (16, 19):
-        p.set(x, y + 1, 6, 'candle', candles='3', lit='false', waterlogged='false')
-    for x in (17, 18):
-        for z in range(7, 26):
-            p.put(x, y, z, 'red_carpet')
-    for x, z in ((14, 10), (21, 10), (14, 18), (21, 18)):
-        for yy in (7, 8):
-            p.set(x, yy, z, 'chain', axis='y', waterlogged='false')
-        p.set(x, 6, z, 'lantern', hanging='true', waterlogged='false')
-    graveyard(p)
-    for x, z in ((30, 3), (31, 32)):
-        tree(p, x, z, 6, dead=True)
-    remains(p, 10, 4, 25, 26, corpses=4, blood=4, papers=3)
-    for z in range(4, 26, 3):
-        if p.chance(0.5):
-            p.place('body_bag', 27, 1, z, 'south')
-    age(p, nave, glass=0.3)
-    tufts(p, 0.4)
-    return p
-
-
-def graveyard(p):
-    for x in range(1, 8, 3):
-        for z in range(3, FULL - 3, 4):
-            if p.chance(0.85):
-                p.set(x, 1, z, p.R.choice(['stone_brick_wall', 'cobblestone_wall', 'mossy_cobblestone_wall']))
-                for dz in (1, 2):
-                    ground(p, x, 0, z + dz, 'coarse_dirt' if p.chance(0.7) else 'podzol')
-    for z in range(FULL):
-        if p.chance(0.8):
-            p.set(0, 1, z, 'iron_bars')
-        if p.chance(0.8) and z not in (15, 16):
-            p.set(9, 1, z, 'iron_bars')
-
-
-MID_FULL = [apartment_block, apartment_courtyard, police_station, supermarket, parking_lot, park, church]
-
-
-import city_church
-MID_FULL[MID_FULL.index(church)] = city_church.church
+MID_FULL = [apartment_block, apartment_courtyard, police_station, supermarket, parking_lot, park]

@@ -95,7 +95,7 @@ MODELS = {'plane_wreck': (plane, (7, 3, 8), (4, 0, 2), [(64, 3, 2, 80, 19, 18), 
 
 def run(name):
     fn, size, origin, shape = MODELS[name]
-    V.ASSETS = '/tmp/plane_assets'
+    V.ASSETS = os.path.join(ROOT, 'build/plane')
     elements, faces, tex = bake(name, fn())
     cells = split(elements, size)
     icon(name, texel_quads(faces), size)

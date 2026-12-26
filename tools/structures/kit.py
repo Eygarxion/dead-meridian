@@ -30,7 +30,7 @@ STORY = ('nuclear', 'city', 'burn_pit', 'fairground', 'quarantine_outpost', 'hat
 
 def root(name):
     return DATA if name.split('/')[0].startswith(STORY) else BUILDINGS_DATA
-PREV = '/tmp/dm/prev/structures'
+PREV = os.path.join(ROOT, 'build/preview/structures')
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 STEP = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0)}
 CW = {'north': 'east', 'east': 'south', 'south': 'west', 'west': 'north'}

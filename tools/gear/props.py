@@ -10,7 +10,7 @@ from itembuild import ROOT, build, fit, solve_translation, all_vertices
 from weapons import rod
 
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')
-PREV = '/tmp/dm/prev'
+PREV = os.path.join(ROOT, 'build/preview')
 
 
 def throwable_display(boxes, tp_scale=0.4, fp_scale=0.34, gui_rot=(18, -32, 0), ground=0.24):
@@ -140,6 +140,7 @@ def preview(name, faces, model):
     for k, t in enumerate(tiles):
         sheet.paste(t, (k * 260, 0))
     sheet.paste(gui, (790, 60))
+    os.makedirs(PREV, exist_ok=True)
     sheet.save(os.path.join(PREV, 'prop_' + name + '.png'))
 
 

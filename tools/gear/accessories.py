@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import decor as D
 import mats as M
-from blocks import ASSETS
+from blocks import ASSETS, PREV
 from core import Box, rasterize, rx, ry, texel_quads
 
 DARK = (44, 47, 52)
@@ -155,4 +155,5 @@ if __name__ == '__main__':
         tall.paste(panel.crop((0, 43, 32, 66)), (0, 61))
         tall.save(path)
     sheet.paste(Image.open(path).resize((128, 512), 0).crop((0, 0, 110, 350)), (850, 760))
-    sheet.save('/tmp/acc.png')
+    os.makedirs(PREV, exist_ok=True)
+    sheet.save(os.path.join(PREV, 'accessories.png'))

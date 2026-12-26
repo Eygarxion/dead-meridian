@@ -11,7 +11,7 @@ from itembuild import ROOT, build
 
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')
 DATA = os.path.join(ROOT, 'res/data')
-PREV = '/tmp/dm/prev'
+PREV = os.path.join(ROOT, 'build/preview')
 C = M.C
 
 
@@ -288,6 +288,7 @@ def preview(name, faces):
     sheet = Image.new('RGB', (910, 300), (30, 32, 36))
     for k, t in enumerate(tiles):
         sheet.paste(t, (k * 305, 0))
+    os.makedirs(PREV, exist_ok=True)
     sheet.save(os.path.join(PREV, 'block_' + name + '.png'))
 
 

@@ -1,4 +1,8 @@
-import numpy as np, subprocess, sys, os
+import os
+import subprocess
+import sys
+
+import numpy as np
 from scipy.signal import butter, sosfilt
 
 SR = 44100
@@ -24,11 +28,8 @@ def hp(x, f, order=2):
 
 def save(name, x, peak=0.9):
     x = x / (np.abs(x).max() + 1e-9) * peak
-    raw = f"/tmp/{name}.f32"
-    x.astype(np.float32).tofile(raw)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw,
-                    "-c:a", "libvorbis", "-q:a", "6", os.path.join(OUT, name + ".ogg")], check=True)
-    os.remove(raw)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    "-c:a", "libvorbis", "-q:a", "6", os.path.join(OUT, name + ".ogg")], input=x.astype(np.float32).tobytes(), check=True)
 
 
 def whiz(seed, length):

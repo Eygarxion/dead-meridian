@@ -7,10 +7,10 @@ from PIL import Image
 
 import mats as M
 from core import Box, blit, build_faces, fbm3, paint_faces, rand2, rasterize, rx, ry, texel_quads
-from blocks import ASSETS, write
+from blocks import ASSETS, ROOT, write
 
 C = M.C
-PREV = '/tmp/dm/prev/vehicles'
+PREV = os.path.join(ROOT, 'build/preview/vehicles')
 
 GLYPHS = {
     'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],

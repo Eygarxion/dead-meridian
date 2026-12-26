@@ -5,6 +5,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import city_church
 import city_core
 import city_full
 import city_mid
@@ -12,8 +13,8 @@ import city_outer
 from city_lib import write_loot
 from kit import ROOT
 
-BUILDERS = (city_core.PLAZA + city_core.CORE + city_full.MID_FULL + city_mid.MID_HALF + city_mid.MID_QUAD + city_outer.OUTER_QUAD
-            + city_outer.OUTER_FULL)
+BUILDERS = (city_core.PLAZA + city_core.CORE + city_full.MID_FULL + [city_church.church] + city_mid.MID_HALF + city_mid.MID_QUAD
+            + city_outer.OUTER_QUAD + city_outer.OUTER_FULL)
 SIZES = {'plaza': (36, 36), 'core': (36, 36), 'outer_full': (36, 36), 'half': (18, 36), 'quad': (18, 18)}
 
 

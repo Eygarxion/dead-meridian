@@ -242,4 +242,5 @@ if __name__ == '__main__':
         comp.paste(im.crop((0, 16, 120, 22)), (BX, BY))
         comp = comp.resize((FW * 3, FH * 3), Image.NEAREST)
         s.paste(comp, (0, i * 40 + 2), comp)
-    s.save('/tmp/bossbars.png')
+    os.makedirs('build/preview', exist_ok=True)
+    s.save('build/preview/bossbars.png')

@@ -3,9 +3,10 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from city_full import FULL, STAINED, lot, remains
+from city_full import FULL, lot, remains
 from city_lib import CITY_LOOT, ground, interior_decay, rubble_heap, shatter, tree, tufts, vines
 
+STAINED = ['red_stained_glass_pane', 'blue_stained_glass_pane', 'yellow_stained_glass_pane', 'purple_stained_glass_pane']
 WALL = 'stone_bricks'
 TRIM = 'polished_andesite'
 ROOF = 'deepslate_tile_stairs'
@@ -30,7 +31,7 @@ def brick(p, salt=0):
 
 def lancet(p, x, z, along_x, y0=3, y1=8):
     for y in range(y0, y1 + 1):
-        p.set(x, y, z, p.R.choice(STAINED) if y < y1 else p.R.choice(STAINED))
+        p.set(x, y, z, p.R.choice(STAINED))
     for side in (-1, 1):
         sx, sz = (x + side, z) if along_x else (x, z + side)
         for y in range(y0, y1 - 1):
@@ -353,10 +354,3 @@ def church():
     vines(p, 0.03, longest=6)
     tufts(p, 0.35)
     return p
-
-
-if __name__ == '__main__':
-    p = church()
-    print(p.write(preview=False))
-    p.render('/tmp/dm/prev/structures/church_new_a.png', yaw=-35, pitch=22, scale=13, size=(1500, 1300))
-    p.render('/tmp/dm/prev/structures/church_new_b.png', yaw=145, pitch=22, scale=13, size=(1500, 1300))
