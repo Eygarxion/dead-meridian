@@ -1353,27 +1353,8 @@ def assemble():
         ox, oz = OFFSETS[key]
         for piece in pieces:
             land |= {(x + ox, z + oz) for x, z in piece.land}
-    reach, pad = 27, 28
-    dist = {c: 0 for c in land}
-    edge = list(land)
-    for d in range(1, reach + 1):
-        nxt = []
-        for x, z in edge:
-            for dx in (-1, 0, 1):
-                for dz in (-1, 0, 1):
-                    c = (x + dx, z + dz)
-                    if c not in dist:
-                        dist[c] = d
-                        nxt.append(c)
-        edge = nxt
-    rows = [''.join(chr(48 + min(reach, dist.get((x, z), reach))) for x in range(-pad, SIZE + pad)) for z in range(-pad, SIZE + pad)]
-    java = os.path.join(DATA, '..', '..', '..', 'src/com/eygarxion/deadmeridian/world/structure/HatcheryMask.java')
-    with open(java, 'w') as f:
-        f.write('package com.eygarxion.deadmeridian.world.structure;\n\npublic final class HatcheryMask {\n    public static final int CENTER = %d;\n    public static final int REACH = %d;\n    private static final int PAD = %d;\n'
-                '    private static final String[] ROWS = {\n%s\n    };\n\n    private HatcheryMask() {\n    }\n\n    public static int distance(int x, int z) {\n'
-                '        int row = z + PAD;\n        int column = x + PAD;\n        if (row < 0 || row >= ROWS.length || column < 0 || column >= ROWS[row].length()) {\n'
-                '            return Integer.MAX_VALUE;\n        }\n        int d = ROWS[row].charAt(column) - \'0\';\n        return d >= REACH ? Integer.MAX_VALUE : d;\n    }\n}\n'
-                % (MID, reach, pad, ',\n'.join('            "%s"' % r for r in rows)))
+    with open(os.path.join(DATA, 'hatchery', 'footprint.txt'), 'w') as f:
+        f.writelines(''.join('#' if (x, z) in land else '.' for x in range(SIZE)) + '\n' for z in range(SIZE))
     print('active eggs per variant:', [sum(built[k][min(v, len(built[k]) - 1)].active for k in built) for v in range(VARIANTS)])
     return built
 
