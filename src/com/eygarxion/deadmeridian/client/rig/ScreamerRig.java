@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** A child that has been crying for a very long time. */
 public final class ScreamerRig extends Biped {
     private static final int WIPE = 0;
 
@@ -45,7 +44,6 @@ public final class ScreamerRig extends Biped {
     @Override
     protected void live(Motion motion, Cue cue, float partial, float time) {
         super.live(motion, cue, partial, time);
-        // sobs come in fits, with a pause to breathe in between
         float fit = Ease.clamp(sin(time * 1.4F) * 2.0F, 0.0F, 1.0F);
         float sob = Math.max(0.0F, sin(time * 17.0F)) * fit;
         pose.shift(chest, 0.0F, 0.14F * sob, 0.0F);
@@ -82,7 +80,6 @@ public final class ScreamerRig extends Biped {
         }
         float ahead = motion.spring(Motion.AHEAD, Motion.SOFT, partial);
         float bounce = motion.spring(Motion.UP, Motion.MIDDLE, partial);
-        // hair falls straight down, so it leaves the neck when the head goes back
         float back = pose.turn[head * 3] + pose.turn[neck * 3] + pose.turn[chest * 3];
         pose.turn(hair, Ease.clamp(-back * 0.75F, -8.0F, 46.0F) + ahead * 0.8F + bounce * 1.4F + 2.0F * sin(time * 1.6F), 0.0F, -motion.spring(Motion.SIDE, Motion.SOFT, partial) * 0.8F);
     }

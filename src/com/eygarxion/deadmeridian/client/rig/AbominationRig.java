@@ -4,7 +4,6 @@ import java.util.Map;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/** Many corpses in one skin. Only the big arms and one head listen to it, the others do what they like. */
 public final class AbominationRig extends Biped {
     private final int belly = bone("belly");
     private final int[] heads = {bone("head2"), bone("head3"), bone("head4"), bone("head5"), bone("head6")};
@@ -63,7 +62,6 @@ public final class AbominationRig extends Biped {
         if (bite > 0.0F) {
             pose.turn(jaw, bite * (Math.max(0.0F, sin(time * 15.0F + 4.0F)) * 30.0F - 6.0F), 0.0F, 0.0F);
             pose.turn(head, bite * 6.0F * sin(time * 7.5F), 0.0F, bite * 7.0F * sin(time * 6.1F));
-            // the small arms at the front tear at whatever the big ones hold
             for (int i = 3; i < 5; i++) {
                 pose.turn(grabs[i][0], -52.0F * bite, 0.0F, 0.0F);
                 pose.turn(grabs[i][1], (-18.0F + 24.0F * sin(time * 13.0F + i * 2.0F)) * bite, 0.0F, 0.0F);
@@ -77,13 +75,11 @@ public final class AbominationRig extends Biped {
         pose.scale(belly, full, 1.0F - bounce * 0.004F, full);
     }
 
-    /** Between the hands, where a torn out block is carried. In model space. */
     public Vector3f load(Vector3f into) {
         pose.world(hand[LEFT]).getTranslation(into);
         return into.add(pose.world(hand[RIGHT]).getTranslation(other)).mul(0.5F);
     }
 
-    /** The way the chest leans, which the block follows. */
     public Quaternionf tilt(Quaternionf into) {
         return pose.world(chest).getNormalizedRotation(into);
     }

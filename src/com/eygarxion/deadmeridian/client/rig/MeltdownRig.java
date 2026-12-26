@@ -43,7 +43,6 @@ public final class MeltdownRig extends Biped {
         }
     }
 
-    /** The waste under the skin breathes, flares before a throw, blazes when it vents and is spent for a while after that. */
     @Override
     public float glow(Motion motion, Cue cue, float partial, float time) {
         float calm = 0.86F + 0.14F * sin(time * 1.8F);

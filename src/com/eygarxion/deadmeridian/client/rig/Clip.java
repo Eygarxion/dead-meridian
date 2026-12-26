@@ -8,11 +8,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * A keyframed movement. Time runs in ticks. Each key names the bones it moves: "arm_r" is a turn in degrees, "hips@" a shift
- * (right, up, ahead) in model units, "belly#" a size. "hand_r!" is a point in model space the hand reaches for as far as "hands" is
- * above zero, and "feet" says how firmly the feet are held to the ground. "arm_*" writes both sides at once, given for the right one.
- */
 public final class Clip {
     static final int TURN = 0;
     static final int SHIFT = 1;
@@ -21,7 +16,6 @@ public final class Clip {
     static final int FEET = 4;
     static final int HANDS = 5;
 
-    /** What a clip decides besides the bones. */
     static final class Hold {
         float feet;
         float hands;
@@ -33,7 +27,6 @@ public final class Clip {
         }
     }
 
-    /** The keys of one bone. Between keys the value runs through a monotone cubic, so it neither stops at a key nor overshoots it. */
     static final class Track {
         final int bone;
         final int kind;
@@ -126,7 +119,6 @@ public final class Clip {
                 }
                 float[] value = value(entry.getValue());
                 if (bone.contains("*")) {
-                    // turns to the side and shifts to the right change sign on the other side, sizes do not
                     boolean shift = bone.endsWith("@") || bone.endsWith("!");
                     float side = bone.endsWith("#") ? 1.0F : -1.0F;
                     write(byBone, bone.replace('*', 'r'), time, ease, value[0], value[1], value[2]);
@@ -151,7 +143,6 @@ public final class Clip {
             if (index < 0) {
                 throw new IllegalArgumentException("clip " + name + " moves an unknown bone: " + bone);
             }
-            // a point to reach for has no resting value, the hand goes straight to the first one
             if (keys.get(0)[0] > 0.0F && kind != REACH) {
                 float rest = kind == SCALE || kind == FEET ? 1.0F : 0.0F;
                 keys.add(0, new float[]{0.0F, rest, rest, rest, 0.0F});
@@ -190,7 +181,6 @@ public final class Clip {
         return clips;
     }
 
-    /** Lays the clip over what is already there. A bone the clip moves lets go of its walk and its breath while the clip runs. */
     void lay(Pose pose, float time, float weight, Hold hold) {
         if (loop && time < 0.0F) {
             time += length;

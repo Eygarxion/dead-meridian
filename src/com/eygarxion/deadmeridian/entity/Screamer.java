@@ -49,7 +49,6 @@ public class Screamer extends DeadMeridianZombie {
         builder.define(CRIES, (byte) 0);
     }
 
-    /** Counts the screams, so that the client knows when a new one begins. */
     public int cries() {
         return entityData.get(CRIES);
     }

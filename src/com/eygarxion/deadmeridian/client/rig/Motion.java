@@ -3,14 +3,11 @@ package com.eygarxion.deadmeridian.client.rig;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** What the body of one mob remembers from tick to tick: where its feet stand, how its loose parts swing, which movements are running. */
 public final class Motion {
-    /** Height of the floor near a point. */
     public interface Ground {
         double height(double x, double y, double z);
     }
 
-    /** One clip on its way through. */
     static final class Run {
         final Clip clip;
         boolean on;
@@ -41,11 +38,9 @@ public final class Motion {
         }
     }
 
-    /** A foot on the ground stays where it is in the world until its turn to step comes. */
     static final class Foot {
         final float homeX;
         final float homeZ;
-        /** A mob may stand with one foot ahead, but it walks with both the same. */
         final float walkZ;
         double x;
         double y;
@@ -58,7 +53,6 @@ public final class Motion {
         double txO;
         double tyO;
         double tzO;
-        /** From 0 when it leaves the ground to 1 when it is back, or {@link #PLANTED}. */
         float swing = PLANTED;
         float swingO = PLANTED;
         float roll;
@@ -87,7 +81,6 @@ public final class Motion {
     final Spring flinch = new Spring(2.4F, 0.42F);
     final Spring thud = new Spring(1.9F, 0.55F);
     final Map<String, Run> runs = new LinkedHashMap<>();
-    /** Free for the rig that owns the mob, moved by {@link #ease}. */
     final float[] extra = new float[8];
     final float[] extraO = new float[8];
     int flinchSide = 1;
@@ -145,8 +138,6 @@ public final class Motion {
         phase = seed % 1.0F;
     }
 
-    // ---- movements
-
     public void play(String clip) {
         Run run = runs.get(clip);
         if (run == null) {
@@ -164,7 +155,6 @@ public final class Motion {
         }
     }
 
-    /** Keeps a clip running for as long as the reason for it holds. */
     public void hold(String clip, boolean wanted) {
         Run run = runs.get(clip);
         if (!wanted) {
@@ -174,7 +164,6 @@ public final class Motion {
         }
     }
 
-    /** Follows the action of a mob: a change ends the old clip and starts the one that belongs to the new action. An empty name stands for none. */
     boolean act(int now, String... clips) {
         if (now == action) {
             return false;
@@ -201,7 +190,6 @@ public final class Motion {
         return run == null ? 0.0F : Ease.lerp(partial, run.timeO, run.time);
     }
 
-    /** Moves one of the free values towards a goal by at most the given step. */
     void ease(int slot, float goal, float up, float down) {
         float value = extra[slot];
         extra[slot] = value < goal ? Math.min(goal, value + up) : Math.max(goal, value - down);
@@ -210,8 +198,6 @@ public final class Motion {
     float extra(int slot, float partial) {
         return Ease.lerp(partial, extraO[slot], extra[slot]);
     }
-
-    // ---- the body
 
     void begin() {
         System.arraycopy(extra, 0, extraO, 0, extra.length);
@@ -299,7 +285,6 @@ public final class Motion {
         runs.values().forEach(Run::tick);
     }
 
-    /** Puts both feet under the body at once. */
     private void home(float unit, Ground probe) {
         for (Foot foot : feet) {
             foot.x = homeX(foot, unit);
@@ -326,14 +311,12 @@ public final class Motion {
 
     private void walk(Stride stride, float unit, float moved, float turn, boolean carried, Ground probe) {
         cycleO = cycle;
-        // past its running speed a mob does not step faster but flies further
         float leaping = (float) Math.sqrt(Math.max(1.0F, speed / stride.runAt));
         cycle = Ease.lerp(running, stride.walk * (0.5F + 0.5F * Math.min(1.0F, speed / stride.walkAt)), stride.run * leaping);
         gripO = grip;
         grip = Ease.lerp(running, stride.walkGrip, stride.runGrip / leaping);
         boolean moving = speed > 0.012F;
         if (moving && stillTicks > 3) {
-            // the foot that is further behind goes first
             double back0 = (feet[0].x - x) * vx + (feet[0].z - z) * vz;
             double back1 = (feet[1].x - x) * vx + (feet[1].z - z) * vz;
             phase = fract(grip - 0.02F - (back0 <= back1 ? 0.0F : 0.5F));
@@ -378,7 +361,6 @@ public final class Motion {
                 foot.ready = false;
                 foot.roll = due ? stride.roll * going : 10.0F;
                 foot.height = Ease.lerp(running, stride.walkLift, stride.runLift) * (moving ? 1.0F : 0.7F) * (i == 1 ? 1.0F - 0.75F * stride.drag : 1.0F);
-                // it left somewhere between the last tick and this one, at a run that matters
                 foot.swing = due ? Math.max(0.001F, (local - grip) / (1.0F - grip)) : step;
                 foot.swingO = foot.swing - step;
                 target(foot, moving, hx, hz, length, unit, probe);
@@ -392,12 +374,10 @@ public final class Motion {
         }
     }
 
-    /** Where a foot in the air will come down. */
     private void target(Foot foot, boolean moving, double hx, double hz, double length, float unit, Ground probe) {
         foot.tx = hx;
         foot.tz = hz;
         if (moving) {
-            // the ground the body still covers before that, and half of what it covers after
             double lead = ((1.0F - foot.swing) * (1.0F - grip) + grip * 0.5F) * cycle * unit;
             foot.tx += vx / length * lead;
             foot.tz += vz / length * lead;
@@ -424,24 +404,18 @@ public final class Motion {
         thud.tick(0.0F);
     }
 
-    // ---- what a frame wants to know
-
-    /** Where in the cycle of two steps the body is, 0 when the left foot touches down. */
     public float phase(float partial) {
         return fract(phase - advance * (1.0F - partial) + 1.0F);
     }
 
-    /** Where a foot is in its own cycle, 0 when it touches down. */
     float local(Stride stride, int foot, float partial) {
         return fract(phase(partial) + 1.0F - stride.beat(foot, running(partial)));
     }
 
-    /** Ground covered by two steps at this speed, in model units. */
     float cycle(float partial) {
         return Ease.lerp(partial, cycleO, cycle);
     }
 
-    /** Share of the cycle a foot is on the ground. */
     float grip(float partial) {
         return Ease.lerp(partial, gripO, grip);
     }
@@ -474,12 +448,10 @@ public final class Motion {
         return Ease.lerp(partial, turnRateO, turnRate);
     }
 
-    /** Speed upwards in blocks per tick. */
     public float rising() {
         return fall;
     }
 
-    /** How far the drawn body is behind the real one after a step up or down, in model units. */
     float sink(float partial) {
         return Ease.lerp(partial, sinkO, sink);
     }

@@ -177,7 +177,6 @@ public final class MenuFilm {
         int size = film.lampSize;
         graphics.setColor(1.0F, 1.0F, 1.0F, Mth.clamp(level, 0.0F, 1.0F));
         graphics.blit(GLOW, film.lampX - size / 2, film.lampY - size / 2, size, size, 0.0F, 0.0F, 128, 128, 128, 128);
-        // the wet street flickers with it
         int[] puddle = film.puddle;
         if (puddle != null) {
             graphics.setColor(1.0F, 1.0F, 1.0F, Mth.clamp(level * 0.7F, 0.0F, 1.0F));

@@ -10,12 +10,7 @@ import java.util.Map;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-/**
- * Bones and quads of one model, read from a bedrock geometry file. Lengths are model units, 16 to a block.
- * Model space looks down -z with x to the mob's right, so the x axis of the file is turned around on the way in.
- */
 public final class Skeleton {
-    /** Asks the texture about the pixels under a face: does it have holes, does it glow. */
     public interface Pixels {
         boolean holes(float u0, float v0, float u1, float v1);
 
@@ -33,7 +28,6 @@ public final class Skeleton {
     final String[] names;
     final int[] parents;
     final float[] pivots;
-    /** Where the joints are before anything moves. */
     private final float[] joints;
     final float[] rest;
     final float[][] quads;
@@ -158,14 +152,12 @@ public final class Skeleton {
             marks.add((small ? SMALL : 0) | (glows ? GLOWS : 0));
         }
         if (holes) {
-            // the inside of a torn cube shows, so none of its faces may be skipped
             for (int f = first; f < marks.size(); f++) {
                 marks.set(f, marks.get(f) | HOLES);
             }
         }
     }
 
-    /** Turns by file angles, in degrees: z, then y, then x, with x and y running the other way than in java. */
     static Matrix4f rotate(Matrix4f matrix, float x, float y, float z) {
         return matrix.rotateZYX((float) Math.toRadians(z), (float) Math.toRadians(-y), (float) Math.toRadians(-x));
     }
@@ -182,7 +174,6 @@ public final class Skeleton {
         return joints[bone * 3 + axis];
     }
 
-    /** The index of a bone, or -1 when this model has none of that name. */
     public int find(String name) {
         return byName.getOrDefault(name, -1);
     }

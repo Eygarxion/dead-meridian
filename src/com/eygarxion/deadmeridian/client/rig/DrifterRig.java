@@ -28,7 +28,6 @@ public final class DrifterRig extends Biped {
         float at = motion.time("flurry", 1.0F);
         motion.hold("claws", action == FLURRY && at > 5.0F && at < 31.0F);
         motion.hold("death", cue.dead);
-        // now and then the head snaps to the side as if something had called it
         float t = cue.age + motion.seed * 40.0F;
         motion.ease(TWITCH, action == 0 && (int) (t / 5.0F) * 7919 % 23 == 0 ? 1.0F : 0.0F, 1.0F, 0.3F);
     }
@@ -36,7 +35,6 @@ public final class DrifterRig extends Biped {
     @Override
     protected void arms(Motion motion, float slow, float fast, float phase, float twice) {
         super.arms(motion, slow, fast, phase, twice);
-        // at a run the long arms are thrown back and only trail behind
         both(arm, 52.0F * fast, 0.0F, 20.0F * fast);
         both(fore, 8.0F * fast, 0.0F, 0.0F);
         both(hand, -18.0F * fast, 0.0F, 0.0F);

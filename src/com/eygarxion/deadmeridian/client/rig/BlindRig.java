@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** Finds its way by ear, with its hands out in front. */
 public final class BlindRig extends Biped {
     private final int growth = bone("growth");
     private final int frontGown = bone("gown_f");
@@ -46,7 +45,6 @@ public final class BlindRig extends Biped {
         super.finish(motion, cue, partial, time);
         float listen = motion.weight("listen", partial);
         if (listen > 0.0F) {
-            // turns one ear and then the other
             float ear = Ease.clamp(sin(time * 3.6F) * 2.2F, -1.0F, 1.0F);
             pose.turn(head, 0.0F, 17.0F * ear * listen, -15.0F * ear * listen);
             pose.turn(neck, 0.0F, 7.0F * ear * listen, -5.0F * ear * listen);

@@ -17,7 +17,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** Wears the skin of the player it was, with rot painted over it. */
 public final class TurnedRenderer extends MobRenderer<Turned, RigModel<Turned>> {
     private static final ResourceLocation DECAY = DeadMeridian.id("textures/entity/turned_decay.png");
     private static final int ROT_TINT = 0xFF9DC48A;
@@ -74,7 +73,6 @@ public final class TurnedRenderer extends MobRenderer<Turned, RigModel<Turned>> 
         }
     }
 
-    /** The backpack it still carries. */
     private final class Back extends RenderLayer<Turned, RigModel<Turned>> {
         private final ItemRenderer items;
 

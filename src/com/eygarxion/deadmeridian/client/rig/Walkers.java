@@ -18,7 +18,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
-/** Draws the common zombie with a {@link WalkerRig}, but only where nobody else has plans for it. */
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class Walkers {
     private static WalkerRenderer renderer;
@@ -30,7 +29,6 @@ public final class Walkers {
         renderer = new WalkerRenderer(context);
     }
 
-    /** First of all listeners: whoever listens to this event as well hears it again for our renderer, with the end that belongs to it. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRender(RenderLivingEvent.Pre<?, ?> event) {
         if (renderer == null || event.getRenderer() == renderer || !(event.getEntity() instanceof Zombie mob) || !ours(mob)
@@ -42,7 +40,6 @@ public final class Walkers {
         renderer.render(mob, mob.getViewYRot(partial), partial, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
     }
 
-    /** The young are built differently, and a gun wants to be held the way its own mod says. */
     private static boolean ours(Zombie mob) {
         if (mob.getType() != EntityType.ZOMBIE && mob.getType() != EntityType.HUSK || mob.isBaby() || mob.isPassenger() || mob.isInvisible()) {
             return false;
@@ -52,7 +49,6 @@ public final class Walkers {
                 && !BuiltInRegistries.ITEM.getKey(mob.getMainHandItem().getItem()).getNamespace().equals("tacz");
     }
 
-    /** Packs that model or animate the zombie put parts of their own into its model. */
     private static boolean plain(HumanoidModel<?> model) {
         for (ModelPart part : new ModelPart[]{model.head, model.body, model.leftArm, model.rightLeg}) {
             if (part.getClass() != ModelPart.class) {

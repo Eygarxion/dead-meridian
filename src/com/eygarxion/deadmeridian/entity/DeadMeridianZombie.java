@@ -17,9 +17,7 @@ import net.minecraft.world.level.pathfinder.PathType;
 
 
 public abstract class DeadMeridianZombie extends Zombie {
-    /** Kept by the client: what the body of this mob remembers of its last ticks. */
     public Object motion;
-    /** Blows struck so far, as far as the client has seen them. */
     public int strikes;
 
     protected DeadMeridianZombie(EntityType<? extends Zombie> type, Level level) {
@@ -91,7 +89,6 @@ public abstract class DeadMeridianZombie extends Zombie {
         }
     }
 
-    /** Whether the mob is doing something it has to face its target for. */
     protected boolean focused() {
         return false;
     }
@@ -101,7 +98,6 @@ public abstract class DeadMeridianZombie extends Zombie {
         return new CombatBodyControl(this);
     }
 
-    /** Ticks the body stays after death. A boss needs longer to fall than the second vanilla grants. */
     public int corpseTicks() {
         return 20;
     }

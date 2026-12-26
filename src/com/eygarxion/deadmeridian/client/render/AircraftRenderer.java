@@ -17,7 +17,6 @@ import net.minecraft.util.Mth;
 
 
 public class AircraftRenderer extends EntityRenderer<Aircraft> {
-    /** Glass seen by the pilot: some dirt, but nothing in the way. */
     private static final int FAINT = 0x46FFFFFF;
 
     private final RigMesh mesh;
@@ -47,14 +46,12 @@ public class AircraftRenderer extends EntityRenderer<Aircraft> {
         Pose turns = mesh.loosen();
         turns.turn(rotor, 0.0F, Mth.wrapDegrees(spin), 0.0F);
         float fast = Mth.wrapDegrees(spin * 2.2F);
-        // the gyrocopter is pushed from behind, the tail rotor of the other one sits on its side
         boolean pusher = aircraft.kind == Aircraft.Kind.GYROCOPTER;
         turns.turn(tail, pusher ? 0.0F : fast, 0.0F, pusher ? fast : 0.0F);
         mesh.set();
         mesh.draw(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light, OverlayTexture.NO_OVERLAY, glass);
         Minecraft minecraft = Minecraft.getInstance();
         boolean inside = minecraft.options.getCameraType().isFirstPerson() && aircraft.hasPassenger(minecraft.getCameraEntity());
-        // this type leaves the depth alone, otherwise whoever sits behind the glass would be gone
         mesh.part(pose, glass, buffers.getBuffer(RenderType.entityNoOutline(texture)), light, OverlayTexture.NO_OVERLAY, inside ? FAINT : 0xFFFFFFFF);
         pose.popPose();
         super.render(aircraft, entityYaw, partialTick, pose, buffers, light);

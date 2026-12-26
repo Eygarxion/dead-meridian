@@ -1,6 +1,5 @@
 package com.eygarxion.deadmeridian.client.rig;
 
-/** Shapes for the way between two values, all from 0 to 1. */
 public final class Ease {
     private static final String[] NAMES = {"", "in", "out", "both", "line", "snap", "back"};
 
@@ -32,7 +31,6 @@ public final class Ease {
         return u * u * (3.0F - 2.0F * u);
     }
 
-    /** 0 before the first time, 1 after the second, smooth between them. */
     public static float ramp(float value, float from, float to) {
         if (value <= from) {
             return 0.0F;
@@ -40,7 +38,6 @@ public final class Ease {
         return value >= to ? 1.0F : smooth((value - from) / (to - from));
     }
 
-    /** Up between the first two times, down again between the last two. */
     public static float window(float value, float from, float full, float fade, float to) {
         return ramp(value, from, full) * (1.0F - ramp(value, fade, to));
     }

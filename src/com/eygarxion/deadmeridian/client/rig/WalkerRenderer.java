@@ -27,7 +27,6 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** The zombie and the husk of the game on bones of our own. Texture, armour and whatever they hold stay what they are. */
 final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
     private static final ResourceLocation ZOMBIE = ResourceLocation.withDefaultNamespace("textures/entity/zombie/zombie.png");
     private static final ResourceLocation HUSK = ResourceLocation.withDefaultNamespace("textures/entity/zombie/husk.png");
@@ -63,7 +62,6 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
         return 0.0F;
     }
 
-    /** The stack is where a part of a vanilla model starts from, only that the bone has already moved. */
     private void enter(PoseStack stack, int bone) {
         Skeleton bones = model.rig.bones;
         model.follow(stack, bone);
@@ -103,7 +101,6 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
         }
     }
 
-    /** Lets the game choose and colour the armour, then hangs the pieces on the bones. */
     private final class Armor extends RenderLayer<Zombie, WalkerModel> {
         private final Worn worn;
 
@@ -145,14 +142,11 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
         }
     }
 
-    /** An armour model cut where the zombie has joints. */
     private final class Hung extends Model {
-        /** Joints counted from the top of the limb, and the bones above and below them. */
         private static final float[] ARM = {4.0F};
         private static final float[] LEG = {6.0F, 10.0F};
         private static final float[] BODY = {6.0F};
         private static final float[] WHOLE = {};
-        /** Both sides of a cut reach a little over it, or a bent back shows the shirt through the slit. */
         private static final float LAP = 1.0F;
 
         private final ClipConsumer over = new ClipConsumer();

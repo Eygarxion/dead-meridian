@@ -6,15 +6,12 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/** Two bones that can be made to reach for a point: a leg for the ground, an arm for a wall or a throat. A leg gives back the resting pose exactly when its foot is at home. */
 public final class Limb {
     public final int upper;
     public final int lower;
     public final int end;
-    /** Where the ankle or wrist rests, in model space. */
     public final Vector3f home;
     final float reach;
-    /** Height of the hip over the ankle at rest. */
     final float tall;
     final boolean knee;
     private final int root;
@@ -98,7 +95,6 @@ public final class Limb {
         into.set(ax, ay, az, hx, hy, hz, ay * hz - az * hy, az * hx - ax * hz, ax * hy - ay * hx);
     }
 
-    /** How far the hips have to come down before this limb can touch the point, zero when it already does. */
     float shortfall(Pose pose, float x, float y, float z) {
         hip(pose, from);
         float flat = (from.x - x) * (from.x - x) + (from.z - z) * (from.z - z);
@@ -107,7 +103,6 @@ public final class Limb {
         return from.y - (y + (float) Math.sqrt(Math.max(under, length * length * 0.09F)));
     }
 
-    /** How far the hips sink while a foot is this far in front of them or behind them. */
     float dip(float flat) {
         float length = reach * 0.98F;
         return Math.max(0.0F, tall - (float) Math.sqrt(Math.max(length * length - flat * flat, length * length * 0.16F)));
@@ -119,10 +114,6 @@ public final class Limb {
         pose.world(root).transformPosition(into);
     }
 
-    /**
-     * Puts the end of the limb on the point. {@code turn} is applied on top of the way the foot or hand rests in the world, without
-     * it the hand just follows the forearm. A weight below one mixes with the pose the bones already have.
-     */
     void solve(Pose pose, float x, float y, float z, Quaternionf turn, float weight) {
         if (weight <= 0.0F) {
             return;
@@ -167,7 +158,6 @@ public final class Limb {
         }
     }
 
-    /** An elbow points back while the arm hangs, down when it reaches ahead and to the front when it is raised, and always a little out. */
     private void elbow(Matrix4f chest) {
         float x = chest.m00() * line.x + chest.m01() * line.y + chest.m02() * line.z;
         float y = chest.m10() * line.x + chest.m11() * line.y + chest.m12() * line.z;

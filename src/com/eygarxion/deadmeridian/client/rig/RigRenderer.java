@@ -34,13 +34,11 @@ public class RigRenderer<T extends DeadMeridianZombie> extends MobRenderer<T, Ri
         stack.scale(scale, scale, scale);
     }
 
-    /** A dying mob falls by itself, the game does not have to tip it over. */
     @Override
     protected float getFlipDegrees(T mob) {
         return 0.0F;
     }
 
-    /** Arms and heads reach out of the box the mob is hit in. */
     @Override
     public boolean shouldRender(T mob, Frustum frustum, double x, double y, double z) {
         return super.shouldRender(mob, frustum, x, y, z)
@@ -62,7 +60,6 @@ public class RigRenderer<T extends DeadMeridianZombie> extends MobRenderer<T, Ri
                 return;
             }
             VertexConsumer out = buffers.getBuffer(type);
-            // the light is added to what is there, so the brightest parts are simply drawn twice
             for (float left = model.glow(); left > 0.01F; left -= 1.0F) {
                 int shade = Mth.clamp((int) (left * 255.0F), 0, 255);
                 model.draw(stack, out, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFF000000 | shade << 16 | shade << 8 | shade, true);

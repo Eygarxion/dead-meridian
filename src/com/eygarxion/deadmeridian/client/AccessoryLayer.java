@@ -71,7 +71,6 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         }
     }
 
-    /** How far forward a device has to sit to be on top of the clothes, and not in a pouch. */
     private static float front(ItemStack chest, float x0, float x1, float y0, float y1) {
         if (chest.getItem() instanceof OutfitArmorItem outfit) {
             return OutfitModels.of(outfit.outfit(), EquipmentSlot.CHEST).front(x0, x1, y0, y1) + 0.3F;

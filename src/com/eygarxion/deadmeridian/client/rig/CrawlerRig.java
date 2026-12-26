@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** What is left of someone from the waist up. Two arms do all the work. */
 public final class CrawlerRig extends Rig {
     private static final int LEFT = 0;
     private static final int RIGHT = 1;
@@ -50,7 +49,6 @@ public final class CrawlerRig extends Rig {
             return;
         }
         float phase = motion.phase(partial);
-        // the left hand holds from 0 to a good half: the body leans over it, rolls and is dragged past it
         float pull = cos(TURN * (phase - 0.31F));
         float heave = cos(TURN * 2.0F * (phase - 0.25F));
         pose.shift(root, -0.7F * pull * going, 0.5F * heave * going, 1.1F * sin(TURN * 2.0F * (phase - 0.1F)) * going);
@@ -73,7 +71,6 @@ public final class CrawlerRig extends Rig {
         float side = motion.spring(Motion.SIDE, Motion.SOFT, partial);
         float going = motion.going(partial);
         float phase = motion.phase(partial);
-        // what hangs behind keeps its own course for a while
         pose.turn(waist, 0.0F, twist * 0.5F, 0.0F);
         for (int i = 0; i < 3; i++) {
             pose.turn(tail[i], 0.0F, twist * 0.6F + 6.0F * sin(time * 0.9F - i * 0.7F) * (1.0F - 0.6F * going) - 8.0F * cos(TURN * phase - 1.1F - i * 0.8F) * going, -side * 0.4F);

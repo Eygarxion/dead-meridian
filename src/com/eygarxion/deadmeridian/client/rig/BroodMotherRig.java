@@ -57,7 +57,6 @@ public final class BroodMotherRig extends Biped {
         pose.scale(belly, 1.0F + breath + swell * 0.07F - spent * 0.05F, 1.0F + breath - bounce * 0.006F, 1.0F + breath + swell * 0.09F - spent * 0.06F);
         pose.turn(belly, bounce * 0.6F, 0.0F, -side * 0.6F + quake * 1.4F);
         pose.shift(belly, 0.0F, bounce * 0.08F, 0.0F);
-        // the skirt stays out of the way of the knees
         float step = cos(TURN * motion.phase(partial)) * going;
         pose.turn(frontSkirt, -7.0F * going - 3.0F * Math.abs(step) + ahead * 0.5F, 0.0F, -side * 0.5F);
         pose.turn(backSkirt, 5.0F * going + 3.0F * Math.abs(step) + ahead * 0.5F, 0.0F, -side * 0.5F);

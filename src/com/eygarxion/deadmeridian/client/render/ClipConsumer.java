@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
-/** Lets through what lies on one side of a plane, in the space the pose comes from. */
 public final class ClipConsumer implements VertexConsumer {
     private static final int X = 0;
     private static final int Y = 1;

@@ -7,10 +7,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The vanilla one remembers where it was going after {@code stop()} and keeps pushing the mob there. Something that has just crouched
- * for a leap was turned back towards its last path that way, in the crouch and all through the air.
- */
 public class ClimbNavigation extends WallClimberNavigation {
     private boolean halted;
 
@@ -36,7 +32,6 @@ public class ClimbNavigation extends WallClimberNavigation {
         return super.moveTo(target, speed);
     }
 
-    /** Giving up on a path is not the same as being told to stop: that is when it goes straight for the wall. */
     @Override
     protected void doStuckDetection(Vec3 position) {
         boolean told = halted;

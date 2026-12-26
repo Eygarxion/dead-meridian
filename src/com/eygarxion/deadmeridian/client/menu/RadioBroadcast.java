@@ -80,7 +80,6 @@ public final class RadioBroadcast {
             load();
         }
         if (playing != null) {
-            // with the voices turned down nothing plays, but the text should still stay long enough to read
             if (!minecraft.getSoundManager().isActive(playing) && Util.getMillis() - started > current.seconds() * 1000.0F) {
                 playing = null;
                 ended = Util.getMillis();

@@ -43,7 +43,6 @@ public final class SnareRig extends Climber {
         float ahead = motion.spring(Motion.AHEAD, Motion.SOFT, partial);
         float side = motion.spring(Motion.SIDE, Motion.SOFT, partial);
         float bounce = motion.spring(Motion.UP, Motion.MIDDLE, partial);
-        // the neck is a snake with a head on it
         pose.turn(neck, 2.0F * sin(time * 1.1F) * still, 5.0F * sin(time * 0.7F) * still, 3.0F * sin(time * 0.9F) * still);
         pose.turn(upperNeck, 3.0F * sin(time * 1.1F - 1.0F) * still + bounce * 0.8F, 6.0F * sin(time * 0.7F - 1.0F) * still, -side * 0.5F);
         for (int i = 0; i < 3; i++) {
@@ -63,19 +62,16 @@ public final class SnareRig extends Climber {
             pose.turn(neck, -4.0F * heave, 0.0F, 0.0F);
             pose.shift(hips, 0.0F, -0.8F * heave, -0.9F * heave);
         }
-        // the one that is thrown is drawn on its own
         float out = motion.extra(OUT, partial);
         if (out > 0.0F) {
             pose.swell(tongue[0], Math.max(0.001F, 1.0F - out));
         }
     }
 
-    /** Where the tongue leaves the mouth, in model space. */
     public Vector3f mouth(Vector3f into) {
         return pose.world(tongue[0]).getTranslation(into);
     }
 
-    /** A spot on the texture with the colour of the tongue. */
     public float[] flesh() {
         float[] quads = bones.quads[tongue[1]];
         return new float[]{(quads[3] + quads[13]) * 0.5F, (quads[4] + quads[14]) * 0.5F};

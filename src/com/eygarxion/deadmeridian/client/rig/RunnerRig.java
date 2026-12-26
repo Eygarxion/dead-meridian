@@ -29,7 +29,6 @@ public final class RunnerRig extends Biped {
     @Override
     protected void arms(Motion motion, float slow, float fast, float phase, float twice) {
         super.arms(motion, slow, fast, phase, twice);
-        // one hand is already out for whoever runs in front
         pose.turn(arm[RIGHT], -30.0F * fast, -6.0F * fast, 0.0F);
         pose.turn(fore[RIGHT], 22.0F * fast, 0.0F, 0.0F);
         pose.turn(hand[RIGHT], -16.0F * fast, 0.0F, 0.0F);
@@ -40,7 +39,6 @@ public final class RunnerRig extends Biped {
     @Override
     protected void finish(Motion motion, Cue cue, float partial, float time) {
         super.finish(motion, cue, partial, time);
-        // cannot stand still, not even while it stands
         float twitch = motion.extra(TWITCH, partial) * (1.0F - 0.6F * motion.running(partial));
         pose.turn(head, 5.0F * twitch, -17.0F * twitch, 11.0F * twitch);
         pose.turn(chest, 0.0F, 4.0F * twitch, 0.0F);

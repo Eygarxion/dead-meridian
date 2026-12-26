@@ -79,7 +79,6 @@ public final class FinisherClient {
         return active;
     }
 
-    /** How far a finisher has tipped its victim over by now: from 0, still on its own feet, to 1. */
     public static float tipped(LivingEntity entity, float partial) {
         Victim victim = VICTIMS.get(entity.getId());
         if (victim == null) {
@@ -426,7 +425,6 @@ public final class FinisherClient {
             }
         }
 
-        /** Last of all, because the pose pushed here only comes off again if nobody stops the drawing. */
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void onRenderPre(RenderLivingEvent.Pre<?, ?> event) {
             LivingEntity entity = event.getEntity();

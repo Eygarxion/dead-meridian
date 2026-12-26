@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** Stands and walks like a man, only a little too calm. What is wrong with it shows in the moments between. */
 public final class SubjectZeroRig extends Biped {
     private static final int TWITCH = 0;
     private static final int TWITCH_ARM = 1;
@@ -59,7 +58,6 @@ public final class SubjectZeroRig extends Biped {
         }
         float laugh = motion.weight("laugh", partial) * Ease.window(motion.time("laugh", partial), 3.0F, 8.0F, 30.0F, 38.0F);
         if (laugh > 0.0F) {
-            // short thrusts of breath, so the way out is quicker than the way back
             float ha = (float) Math.pow(0.5F + 0.5F * sin(time * 25.0F), 2.0);
             pose.turn(chest, 9.0F * ha * laugh, 0.0F, 0.0F);
             pose.turn(waist, 3.0F * ha * laugh, 0.0F, 0.0F);
@@ -76,7 +74,6 @@ public final class SubjectZeroRig extends Biped {
         float ahead = motion.spring(Motion.AHEAD, Motion.SOFT, partial);
         float side = motion.spring(Motion.SIDE, Motion.SOFT, partial);
         float step = sin(TURN * motion.phase(partial)) * motion.going(partial);
-        // while it gathers its strength the chains lift as if they had no weight
         float lift = motion.weight("pulse", partial) * Ease.window(motion.time("pulse", partial), 3.0F, 13.0F, 15.5F, 21.0F);
         float time = motion.seed + (cue.age + partial) / 20.0F;
         for (int s = 0; s < 2; s++) {

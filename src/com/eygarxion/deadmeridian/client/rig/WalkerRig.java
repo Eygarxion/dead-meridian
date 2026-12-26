@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** The common dead. They all have the same body, but no two next to each other carry it the same way. */
 public final class WalkerRig extends Biped {
     private static final int HUNT = 0;
     private static final int JERK = 1;
@@ -62,19 +61,16 @@ public final class WalkerRig extends Biped {
         }
     }
 
-    /** What has gone wrong with this one. */
     private void carry(int manner, int s, float by, float time) {
         float m = SIDES[s];
         float slow = sin(time * 0.53F);
         switch (manner) {
             case 0 -> {
-                // the head has become too heavy
                 pose.turn(neck, 6.0F * by, 0.0F, m * 8.0F * by);
                 pose.turn(head, 8.0F * by, 5.0F * slow * by, m * (17.0F + 4.0F * slow) * by);
                 pose.turn(clav[s], 0.0F, 0.0F, m * 3.0F * by);
             }
             case 1 -> {
-                // bent over, the arms hang in front of the knees
                 pose.turn(waist, 12.0F * by, 0.0F, 0.0F);
                 pose.turn(chest, 15.0F * by, 0.0F, m * 3.0F * by);
                 pose.turn(neck, -6.0F * by, 0.0F, 0.0F);
@@ -83,7 +79,6 @@ public final class WalkerRig extends Biped {
                 both(fore, (6.0F + 3.0F * slow) * by, 0.0F, 0.0F);
             }
             case 2 -> {
-                // one hand is always out
                 pose.turn(arm[s], (-52.0F + 5.0F * slow) * by, 0.0F, m * 4.0F * by);
                 pose.turn(fore[s], -14.0F * by, 0.0F, 0.0F);
                 pose.turn(hand[s], (24.0F + 8.0F * sin(time * 1.7F)) * by, 0.0F, 0.0F);
@@ -91,7 +86,6 @@ public final class WalkerRig extends Biped {
                 pose.turn(head, 0.0F, m * -5.0F * by, m * -7.0F * by);
             }
             case 3 -> {
-                // the shoulder is out of its joint
                 pose.turn(chest, 4.0F * by, m * -6.0F * by, m * 7.0F * by);
                 pose.turn(arm[s], 20.0F * by, 0.0F, m * 13.0F * by);
                 pose.turn(fore[s], (-58.0F + 4.0F * slow) * by, m * 20.0F * by, 0.0F);
@@ -100,7 +94,6 @@ public final class WalkerRig extends Biped {
                 pose.turn(head, -6.0F * by, m * 9.0F * by, m * -10.0F * by);
             }
             default -> {
-                // walks in its sleep
                 for (int k = 0; k < 2; k++) {
                     pose.turn(arm[k], (-44.0F - k * 9.0F + 3.0F * sin(time * 0.7F + k * 2.0F)) * by, 0.0F, 0.0F);
                     pose.turn(fore[k], (-9.0F + k * 5.0F) * by, 0.0F, 0.0F);
@@ -111,7 +104,6 @@ public final class WalkerRig extends Biped {
         }
     }
 
-    /** Hands towards the living. Not everyone gets both of them up. */
     private void reach(Motion motion, float time, float by, float step) {
         int manner = manner(motion);
         int bad = manner == 3 ? side(motion) : -1;

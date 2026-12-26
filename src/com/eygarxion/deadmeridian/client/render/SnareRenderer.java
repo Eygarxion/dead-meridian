@@ -80,7 +80,6 @@ public class SnareRenderer extends RigRenderer<Snare> {
         }
     }
 
-    /** The mouth as it was just drawn, from the feet of the mob. */
     private Vec3 mouth(Snare entity, float partialTick) {
         Vector3f at = rig.mouth(new Vector3f()).mul(rig.scale * entity.getScale() / 16.0F);
         at.rotateY((180.0F - Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot)) * Mth.DEG_TO_RAD);

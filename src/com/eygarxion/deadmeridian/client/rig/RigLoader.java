@@ -15,7 +15,6 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 
-/** Puts a rig together from its geometry, its clips and its textures, with every reload of the resources. */
 final class RigLoader {
     private interface Parser<R> {
         R read(InputStream in) throws IOException;
@@ -35,7 +34,6 @@ final class RigLoader {
         }
     }
 
-    /** A body that gets its skin later. Nobody knows yet where that one has holes, so every face counts as if it had some. */
     static Rig bare(ResourceManager manager, String name, String clips) {
         return make(manager, clips, bones(manager, name, null, null));
     }
@@ -64,7 +62,6 @@ final class RigLoader {
         return Rigs.make(name, bones, open(manager, DeadMeridian.id("rigs/" + name + ".clips.json"), in -> Clip.read(json(in), bones)));
     }
 
-    /** Takes the topmost version of a file that can be read. A broken resource pack should not keep the game from starting. */
     private static <R> R open(ResourceManager manager, ResourceLocation file, Parser<R> parser) {
         List<Resource> versions = manager.getResourceStack(file);
         for (int i = versions.size() - 1; i >= 0; i--) {
@@ -81,7 +78,6 @@ final class RigLoader {
         return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
     }
 
-    /** Looks for a pixel that lights up, or for one that is not solid. */
     private static boolean any(NativeImage image, float u0, float v0, float u1, float v1, boolean lit) {
         int x0 = Mth.clamp(Mth.floor(Math.min(u0, u1) * image.getWidth() + 0.01F), 0, image.getWidth() - 1);
         int y0 = Mth.clamp(Mth.floor(Math.min(v0, v1) * image.getHeight() + 0.01F), 0, image.getHeight() - 1);

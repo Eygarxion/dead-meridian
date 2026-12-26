@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** Sneaks around its prey, goes up the nearest wall and drops from there. */
 public final class ProwlerRig extends Climber {
     private static final int STALK = 1;
     private static final int LEAP = 3;
@@ -57,13 +56,11 @@ public final class ProwlerRig extends Climber {
         super.finish(motion, cue, partial, time);
         float coil = motion.weight("crouch", partial) * Ease.ramp(motion.time("crouch", partial), 4.0F, 10.0F);
         if (coil > 0.0F) {
-            // weighs the jump, the way a cat does
             pose.turn(hips, 0.0F, 2.6F * sin(time * 9.0F) * coil, 2.0F * sin(time * 9.0F) * coil);
             pose.turn(chest, 0.6F * sin(time * 31.0F) * coil, -2.0F * sin(time * 9.0F) * coil, 0.0F);
         }
         float ahead = motion.spring(Motion.AHEAD, Motion.SOFT, partial);
         pose.turn(hood, Ease.clamp(ahead * 0.12F, -2.0F, 2.0F), 0.0F, 0.0F);
-        // in the air the body follows its own path
         float flying = Math.max(motion.weight("leap", partial), motion.weight("dive", partial)) * motion.air(partial);
         if (flying > 0.0F) {
             float path = (float) Math.toDegrees(Math.atan2(-motion.rising(), Math.max(0.12F, motion.speed(partial))));

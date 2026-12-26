@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** Was a player a moment ago. The body still knows how to walk, it only forgets what for. */
 public final class TurnedRig extends Biped {
     private static final int HUNT = 0;
     private static final int JERK = 1;
@@ -33,7 +32,6 @@ public final class TurnedRig extends Biped {
             motion.play("wake");
         }
         motion.ease(HUNT, hunts ? 1.0F : 0.0F, 0.12F, 0.05F);
-        // now and then it finds its own hand and does not know it
         int beat = cue.age + (int) (motion.seed * 97.0F);
         if (!hunts && !cue.dead && motion.going(1.0F) < 0.05F && beat % 260 == 0) {
             motion.play("recall");
@@ -48,7 +46,6 @@ public final class TurnedRig extends Biped {
     @Override
     protected void live(Motion motion, Cue cue, float partial, float time) {
         super.live(motion, cue, partial, time);
-        // the head hangs to one side, the shoulder below it as well
         float side = motion.seed % 1.0F < 0.5F ? 1.0F : -1.0F;
         float hunt = Ease.smooth(motion.extra(HUNT, partial));
         float slack = 1.0F - 0.6F * hunt;
@@ -60,7 +57,6 @@ public final class TurnedRig extends Biped {
         }
     }
 
-    /** Both hands go for the throat, never at the same height and never still. */
     private void reach(float time, float by, float step) {
         for (int s = 0; s < 2; s++) {
             float beat = time * 4.2F + s * 2.3F;

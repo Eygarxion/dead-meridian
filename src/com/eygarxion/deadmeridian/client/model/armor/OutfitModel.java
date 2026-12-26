@@ -14,7 +14,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 
-/** An empty body whose parts the game moves as usual. The pieces of an outfit hang on them. */
 public final class OutfitModel extends HumanoidModel<LivingEntity> {
     private final RigMesh mesh;
     private final int onHead;
@@ -57,7 +56,6 @@ public final class OutfitModel extends HumanoidModel<LivingEntity> {
     public void renderToBuffer(PoseStack pose, VertexConsumer out, int light, int overlay, int color) {
         pose.pushPose();
         if (young) {
-            // the big head of a child
             pose.scale(0.75F, 0.75F, 0.75F);
             pose.translate(0.0F, 1.0F, 0.0F);
         }
@@ -81,7 +79,6 @@ public final class OutfitModel extends HumanoidModel<LivingEntity> {
                 : part == rightLeg ? onRightLeg : part == leftLeg ? onLeftLeg : -1;
     }
 
-    /** What hangs on one part of the body, where that part is now. */
     public void piece(ModelPart part, PoseStack pose, VertexConsumer out, int light, int overlay, int color) {
         int bone = bone(part);
         if (bone < 0 || !part.visible) {
@@ -93,7 +90,6 @@ public final class OutfitModel extends HumanoidModel<LivingEntity> {
         pose.popPose();
     }
 
-    /** The same for a body with elbows and knees, one stretch between two joints at a time. A part is cut only once, so it always has to come with the same joints. */
     public void piece(ModelPart part, float[] joints, float lap, int stretch, PoseStack pose, VertexConsumer out, int light, int overlay, int color) {
         int bone = bone(part);
         if (bone < 0 || !part.visible) {
@@ -106,7 +102,6 @@ public final class OutfitModel extends HumanoidModel<LivingEntity> {
         pose.popPose();
     }
 
-    /** Where the chest ends in front, for what gets clipped onto it. */
     public float front(float x0, float x1, float y0, float y1) {
         return mesh.front(onBody, x0, x1, y0, y1);
     }

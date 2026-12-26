@@ -5,7 +5,6 @@ import java.util.Map;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.monster.Zombie;
 
-/** The zombies of the game have no fields of ours, what the rig wants to remember about them is kept here. */
 final class WalkerModel extends RigModel<Zombie> {
     private static final int VANILLA_DEATH = 20;
 
@@ -37,7 +36,6 @@ final class WalkerModel extends RigModel<Zombie> {
         notes(mob).motion = memory;
     }
 
-    /** The server only sends the swing of the arm, every new one is a blow. */
     @Override
     protected int strikes(Zombie mob) {
         Notes note = notes(mob);

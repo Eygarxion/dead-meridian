@@ -2,7 +2,6 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import java.util.Map;
 
-/** Everything on two legs. The fields are the manners of one kind, set in its constructor. Angles are degrees, lengths model units. */
 public abstract class Biped extends Rig {
     protected static final int LEFT = 0;
     protected static final int RIGHT = 1;
@@ -25,7 +24,6 @@ public abstract class Biped extends Rig {
     protected final int[][] fingers = {pair("f0"), pair("f1"), pair("f2"), pair("f3")};
     protected final int[][] tips = {pair("g0"), pair("g1"), pair("g2"), pair("g3")};
 
-    // walk
     protected float sway = 1.0F;
     protected float bob = 0.4F;
     protected float hipYaw = 6.0F;
@@ -36,17 +34,13 @@ public abstract class Biped extends Rig {
     protected float lean = 4.0F;
     protected float armSwing = 18.0F;
     protected float foreSwing = 12.0F;
-    /** Sinks onto the dragged leg. */
     protected float limp;
-    // run
     protected float runBob = 1.2F;
     protected float runLean = 12.0F;
     protected float runYaw = 9.0F;
     protected float runArm = 34.0F;
     protected float runFore = 40.0F;
-    // the rest
     protected float breath = 1.0F;
-    /** How much of the shaking the head keeps to itself, 1 holds it perfectly still. */
     protected float steady = 0.75F;
     protected float loose = 0.5F;
     protected float flinch = 5.0F;
@@ -65,13 +59,11 @@ public abstract class Biped extends Rig {
         return new int[]{bone(name + "_l"), bone(name + "_r")};
     }
 
-    /** The same turn on both sides, given for the right one. */
     protected final void both(int[] bones, float x, float y, float z) {
         pose.turn(bones[RIGHT], x, y, z);
         pose.turn(bones[LEFT], x, -y, -z);
     }
 
-    /** Closes the hands, one is a fist. */
     protected final void grip(int side, float by) {
         for (int i = 0; i < 4; i++) {
             pose.turn(fingers[i][side], 0.0F, 0.0F, -SIDES[side] * by * 52.0F);
@@ -94,7 +86,6 @@ public abstract class Biped extends Rig {
         }
     }
 
-    /** A blow lands the moment the mob swings, so the clip has to be at its peak after two or three ticks. */
     protected void strike(Motion motion, boolean right) {
         motion.stop(right ? "hit_l" : "hit_r");
         motion.play(right ? "hit_r" : "hit_l");
@@ -159,10 +150,8 @@ public abstract class Biped extends Rig {
         float phase = motion.phase(partial);
         float held = motion.grip(partial);
         float middle = TURN * (phase - held * 0.5F);
-        // 1 over the left foot and -1 over the right one, twice is 1 while one leg passes the other, reach is 1 with the left leg in front
         float over = cos(middle) * (1.0F - 2.0F * Math.abs(stride.beat(RIGHT, running) - stride.beat(LEFT, running) - 0.5F));
         float twice = cos(middle * 2.0F);
-        // on all fours both feet push together, so the hips cannot follow a single one
         float apart = 1.0F - 2.0F * Math.abs(stride.beat(RIGHT, running) - stride.beat(LEFT, running) - 0.5F);
         float reach = cos(TURN * phase) * apart;
         float late = cos(TURN * phase - 0.45F) * apart;
@@ -186,7 +175,6 @@ public abstract class Biped extends Rig {
         pose.turn(chest, 0.0F, 0.0F, bank * 0.4F);
     }
 
-    /** Arms go against the legs, a little late. */
     protected void arms(Motion motion, float slow, float fast, float phase, float twice) {
         for (int s = 0; s < 2; s++) {
             float ahead = SIDES[s] * cos(TURN * phase - 0.5F);
@@ -220,7 +208,6 @@ public abstract class Biped extends Rig {
         pose.turn(head, pitch * 0.55F, wide * 0.46F, wide * -0.04F);
     }
 
-    /** What the body does on its own when it speeds up, stops, turns or lands. */
     protected void swing(Motion motion, float partial) {
         float ahead = motion.spring(Motion.AHEAD, Motion.MIDDLE, partial);
         float side = motion.spring(Motion.SIDE, Motion.MIDDLE, partial);

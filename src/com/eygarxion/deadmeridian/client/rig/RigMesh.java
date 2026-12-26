@@ -11,12 +11,9 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
-/** A skeleton and the way it gets on the screen. Mobs draw all of it, clothes hang one bone at a time on the body of whoever wears them. */
 public final class RigMesh {
-    /** Beyond this many blocks the smallest cubes are left out. */
     private static final float FINE = 36.0F;
 
-    /** What lies between two heights of one bone. */
     public record Slice(float[] quads, byte[] traits) {
     }
 
@@ -33,7 +30,6 @@ public final class RigMesh {
         this.pose = pose;
     }
 
-    /** For things without clips. The texture is only asked where it has holes. */
     public static RigMesh load(ResourceManager manager, String name, String texture) {
         Skeleton bones = RigLoader.bones(manager, name, DeadMeridian.id("textures/" + texture + ".png"));
         Pose pose = new Pose(bones);
@@ -41,7 +37,6 @@ public final class RigMesh {
         return new RigMesh(bones, pose);
     }
 
-    /** Forgets all turns, {@link #set} makes the new ones count. */
     public Pose loosen() {
         pose.reset();
         return pose;
@@ -51,10 +46,8 @@ public final class RigMesh {
         pose.build();
     }
 
-    /** From model space, upright and looking down -z, to where the renderer has put the model. */
     private void begin(PoseStack stack, float lift) {
         base.set(stack.last().pose()).translate(0.0F, lift, 0.0F).scale(-Skeleton.UNIT, -Skeleton.UNIT, Skeleton.UNIT);
-        // with a perspective view the eye is at the origin, so faces that look away from it can be left out
         seen = RenderSystem.getProjectionMatrix().m33() == 0.0F;
         skip = seen && base.m30() * base.m30() + base.m31() * base.m31() + base.m32() * base.m32() > FINE * FINE ? Skeleton.SMALL : 0;
     }
@@ -67,7 +60,6 @@ public final class RigMesh {
         }
     }
 
-    /** Everything but one bone, or really everything with -1. */
     public void draw(PoseStack stack, VertexConsumer out, int light, int overlay, int without) {
         begin(stack, 0.0F);
         for (int i = 0; i < bones.size; i++) {
@@ -78,7 +70,6 @@ public final class RigMesh {
         }
     }
 
-    /** One bone with its joint where the stack is now. */
     public void part(PoseStack stack, int index, VertexConsumer out, int light, int overlay, int color) {
         if (index >= 0) {
             part(stack, new Slice(bones.quads[index], bones.traits[index]), out, light, overlay, color);
@@ -91,7 +82,6 @@ public final class RigMesh {
         quads(slice.quads, slice.traits, out, light, overlay, color, false);
     }
 
-    /** Cuts a bone where a body bends. The joints are counted downwards from the top one, in pixels, and all pieces reach a little over them. */
     public Slice[] slices(int index, float[] joints, float lap) {
         Slice[] slices = new Slice[joints.length + 1];
         for (int i = 0; i < slices.length; i++) {
@@ -130,7 +120,6 @@ public final class RigMesh {
         return new Slice(all, signs);
     }
 
-    /** What of a polygon is above a height, or below it with -1. */
     private static List<float[]> cut(List<float[]> polygon, float height, float side) {
         List<float[]> left = new ArrayList<>();
         for (int i = 0; i < polygon.size(); i++) {
@@ -152,7 +141,6 @@ public final class RigMesh {
         return left;
     }
 
-    /** The foremost point of a bone within a patch of its front. All of it in pixels from the joint, the way a vanilla part counts them: y down, front is negative. */
     public float front(int index, float x0, float x1, float y0, float y1) {
         float best = 0.0F;
         float[] quads = index < 0 ? new float[0] : bones.quads[index];

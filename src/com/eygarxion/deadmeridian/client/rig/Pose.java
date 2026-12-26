@@ -4,7 +4,6 @@ import java.util.Arrays;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
-/** How one mob holds its bones in one frame. Turns are degrees on top of the resting pose, shifts are model units. */
 public final class Pose {
     final Skeleton rig;
     final float[] turn;
@@ -30,7 +29,6 @@ public final class Pose {
         Arrays.fill(scale, 1.0F);
     }
 
-    /** x tips the top forward, y turns to the mob's right, z tilts the top to its left. */
     public void turn(int bone, float x, float y, float z) {
         add(turn, bone, x, y, z);
     }
@@ -59,7 +57,6 @@ public final class Pose {
         }
     }
 
-    /** Leaves only the given share of what has been added to a bone so far. */
     void hush(int bone, float share) {
         if (bone >= 0) {
             for (int k = bone * 3; k < bone * 3 + 3; k++) {
@@ -68,7 +65,6 @@ public final class Pose {
         }
     }
 
-    /** What clips have asked of a foot while its leg is held to the ground. */
     float footPitch(int foot) {
         return turn[foot * 3];
     }
@@ -89,7 +85,6 @@ public final class Pose {
         }
     }
 
-    /** Hangs a bone on its parent with its own turn, shift and size. */
     void place(int bone) {
         Matrix4f matrix = world[bone];
         int parent = rig.parents[bone];
@@ -106,7 +101,6 @@ public final class Pose {
         }
     }
 
-    /** Turns a placed bone to face its own way in the world, whatever carries it. Its children are not moved along. */
     void face(int bone, Quaternionf turn, float weight) {
         if (bone < 0 || weight <= 0.0F) {
             return;
@@ -116,7 +110,6 @@ public final class Pose {
         matrix.translationRotate(matrix.m30(), matrix.m31(), matrix.m32(), now);
     }
 
-    /** Lets a placed bone hang the way it does at rest, however its carrier is turned: chains, cables, hair. The swing is in degrees. */
     void hang(int bone, float ahead, float side, float weight) {
         if (bone < 0) {
             return;

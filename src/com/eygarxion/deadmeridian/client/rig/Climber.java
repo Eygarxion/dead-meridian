@@ -3,19 +3,15 @@ package com.eygarxion.deadmeridian.client.rig;
 import java.util.Map;
 import org.joml.Quaternionf;
 
-/** A biped that goes up walls. Each hand and foot takes hold of a spot and keeps it until the body has passed. */
 public abstract class Climber extends Biped {
     private static final int CLIMB = 7;
 
-    /** Distance from the middle of the body to the wall. */
     protected float wall = 8.0F;
-    /** Height gained by one full round of all four limbs. */
     protected float round = 20.0F;
     protected float handHigh = 26.0F;
     protected float handWide = 6.0F;
     protected float footHigh = 5.0F;
     protected float footWide = 5.0F;
-    /** Turns of hips, waist, chest, neck and head that bring the body along the wall. */
     protected float[] along = {-20.0F, -8.0F, -8.0F, 0.0F, 10.0F};
     private final Quaternionf sole = new Quaternionf();
 

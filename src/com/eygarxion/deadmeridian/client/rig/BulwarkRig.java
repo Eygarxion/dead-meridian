@@ -37,7 +37,6 @@ public final class BulwarkRig extends Biped {
     @Override
     protected void arms(Motion motion, float slow, float fast, float phase, float twice) {
         super.arms(motion, slow, fast, phase, twice);
-        // the shield is too heavy to swing along
         pose.hush(arm[RIGHT], 0.35F);
         pose.hush(fore[RIGHT], 0.3F);
     }
@@ -82,7 +81,6 @@ public final class BulwarkRig extends Biped {
         if (shut <= 0.0F) {
             return;
         }
-        // held in front of the body: the arm finds its own way behind the plate
         arms[RIGHT].solve(pose, 7.0F + grip.stepX, 37.0F + grip.stepY + pose.world(hips).m31() - 28.0F, -21.0F + grip.stepZ, turn.rotationY(0.5F), shut);
         float step = cos(TURN * motion.phase(partial)) * motion.going(partial);
         pose.place(shield);

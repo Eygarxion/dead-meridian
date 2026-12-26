@@ -3,7 +3,6 @@ package com.eygarxion.deadmeridian.client.rig;
 import java.util.Map;
 import org.joml.Quaternionf;
 
-/** Crouches and lurks on two legs, but drops onto all fours as soon as it hunts. */
 public final class RunawayRig extends Climber {
     private static final int LEAP = 2;
     private static final int PIN = 4;
@@ -12,7 +11,6 @@ public final class RunawayRig extends Climber {
 
     RunawayRig(Skeleton bones, Map<String, Clip> clips) {
         super(bones, clips, 1.05F);
-        // where the hands strike the ground at a gallop
         arms[LEFT].home.set(-9.5F, 6.5F, -27.0F);
         arms[RIGHT].home.set(9.5F, 6.5F, -27.0F);
         legs = new Limb[]{legs[LEFT], legs[RIGHT], arms[LEFT], arms[RIGHT]};
@@ -59,7 +57,6 @@ public final class RunawayRig extends Climber {
         return limb < 2 ? 1.0F : gallop(motion, partial);
     }
 
-    /** Flat on the ground with the fingers ahead, hanging like a paw in between. */
     @Override
     protected Quaternionf palm(Footing hand) {
         return palm.rotationY((float) Math.toRadians(-hand.yaw)).rotateX((float) Math.toRadians(52.0F - 96.0F * hand.lifted));
@@ -77,7 +74,6 @@ public final class RunawayRig extends Climber {
             return;
         }
         float phase = motion.phase(partial);
-        // the front goes up while the hind legs push, the back bends when all four come together
         float rock = sin(TURN * (phase - 0.04F));
         float gather = cos(TURN * (phase - 0.93F));
         pose.shift(hips, 0.0F, (-3.0F + 2.0F * cos(TURN * 2.0F * (phase - 0.42F))) * by, 0.0F);

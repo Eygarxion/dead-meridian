@@ -3,10 +3,6 @@ package com.eygarxion.deadmeridian.entity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 
-/**
- * Turns the body with the head in a fight. The vanilla control lets a standing mob keep its body up to 75 degrees off for half a second,
- * so it crouched, leapt and struck sideways.
- */
 class CombatBodyControl extends BodyRotationControl {
     private static final float LOOSE = 20.0F;
 

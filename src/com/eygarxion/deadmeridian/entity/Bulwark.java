@@ -225,7 +225,6 @@ public class Bulwark extends DeadMeridianZombie {
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        // held up on the left hand, right above the head
         return new Vec3(0.0, dimensions.height() + 0.05 * scale, 0.0);
     }
 
