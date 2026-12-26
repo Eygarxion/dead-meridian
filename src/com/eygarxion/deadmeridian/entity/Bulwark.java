@@ -4,13 +4,10 @@ import com.eygarxion.deadmeridian.entity.goal.BulwarkCombatGoal;
 import com.eygarxion.deadmeridian.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
@@ -22,19 +19,15 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-public class Bulwark extends DeadMeridianZombie {
-    public static final byte ACTION_NONE = 0;
+public class Bulwark extends Boss {
     public static final byte ACTION_CHARGE = 1;
     public static final byte ACTION_STUN = 2;
     public static final byte ACTION_PUNCH = 3;
@@ -47,19 +40,15 @@ public class Bulwark extends DeadMeridianZombie {
     private static final double FRONT = 0.3;
     private static final float BULLET_THROUGH = 0.25F;
 
-    private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(Bulwark.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> GUARDING = SynchedEntityData.defineId(Bulwark.class, EntityDataSerializers.BOOLEAN);
 
-    private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.deadmeridian.bulwark"),
-            BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
     private int guardTicks;
     private int shieldBroken;
     private int shots;
     private int shotsToGuard;
 
     public Bulwark(EntityType<? extends Bulwark> type, Level level) {
-        super(type, level);
-        xpReward = 70;
+        super(type, level, "bulwark", BossEvent.BossBarColor.BLUE, 70);
         shotsToGuard = 1 + random.nextInt(2);
     }
 
@@ -79,24 +68,12 @@ public class Bulwark extends DeadMeridianZombie {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(ACTION, ACTION_NONE);
         builder.define(GUARDING, false);
     }
 
     @Override
-    protected void addBehaviourGoals() {
-        goalSelector.addGoal(2, new BulwarkCombatGoal(this));
-        goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-    }
-
-    public byte getAction() {
-        return entityData.get(ACTION);
-    }
-
-    public void setAction(byte action) {
-        entityData.set(ACTION, action);
+    protected Goal combatGoal() {
+        return new BulwarkCombatGoal(this);
     }
 
     public boolean guarding() {
@@ -130,17 +107,11 @@ public class Bulwark extends DeadMeridianZombie {
     public void die(DamageSource source) {
         super.die(source);
         ejectPassengers();
-        bossEvent.setProgress(0.0F);
-    }
-
-    public boolean enraged() {
-        return getHealth() < getMaxHealth() * 0.5F;
     }
 
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        bossEvent.setProgress(getHealth() / getMaxHealth());
         if (guardTicks > 0 && --guardTicks == 0) {
             lowerGuard();
         }
@@ -222,26 +193,6 @@ public class Bulwark extends DeadMeridianZombie {
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
         return new Vec3(0.0, dimensions.height() + 0.05 * scale, 0.0);
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bossEvent.removePlayer(player);
-    }
-
-    @Override
-    public void setCustomName(Component name) {
-        super.setCustomName(name);
-        if (name != null) {
-            bossEvent.setName(name);
-        }
     }
 
     @Override

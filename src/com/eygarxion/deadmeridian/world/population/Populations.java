@@ -1,13 +1,9 @@
 package com.eygarxion.deadmeridian.world.population;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
-import com.eygarxion.deadmeridian.entity.Abomination;
 import com.eygarxion.deadmeridian.entity.Bandit;
-import com.eygarxion.deadmeridian.entity.Bulwark;
-import com.eygarxion.deadmeridian.entity.Drifter;
-import com.eygarxion.deadmeridian.entity.Meltdown;
+import com.eygarxion.deadmeridian.entity.Boss;
 import com.eygarxion.deadmeridian.entity.Soldier;
-import com.eygarxion.deadmeridian.entity.StoryBoss;
 import com.eygarxion.deadmeridian.registry.ModEntities;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.world.city.CityCells;
@@ -177,7 +173,7 @@ public final class Populations {
         state.box = cell.box();
         List<Mob> legacy = level.getEntitiesOfClass(Mob.class, AABB.of(cell.box()).inflate(2),
                 m -> m.isAlive() && cellOf(m) == 0 && m.isPersistenceRequired()
-                        && (m.getType().is(ModTags.ZOMBIES) || m instanceof Bandit && !(m instanceof Soldier)) && !boss(m));
+                        && (m.getType().is(ModTags.ZOMBIES) || m instanceof Bandit && !(m instanceof Soldier)) && !(m instanceof Boss));
         if (!legacy.isEmpty() && legacy.size() >= Math.max(1, (cell.zombies() + cell.bandits()) / 3)) {
             for (Mob mob : legacy) {
                 mob.getPersistentData().putLong(CELL, cell.key());
@@ -203,10 +199,6 @@ public final class Populations {
             state.pending.add(fresh(ModEntities.BANDIT.get()));
         }
         return state;
-    }
-
-    private static boolean boss(Mob mob) {
-        return mob instanceof Abomination || mob instanceof Bulwark || mob instanceof Drifter || mob instanceof Meltdown || mob instanceof StoryBoss;
     }
 
     private static void wake(ServerLevel level, Cell cell, PopulationData.State state) {

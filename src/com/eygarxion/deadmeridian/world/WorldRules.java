@@ -1,15 +1,11 @@
 package com.eygarxion.deadmeridian.world;
 
 import com.eygarxion.deadmeridian.compat.ZombieGuns;
-import com.eygarxion.deadmeridian.entity.Abomination;
 import com.eygarxion.deadmeridian.entity.Bandit;
-import com.eygarxion.deadmeridian.entity.Bulwark;
-import com.eygarxion.deadmeridian.entity.Drifter;
-import com.eygarxion.deadmeridian.entity.Meltdown;
+import com.eygarxion.deadmeridian.entity.Boss;
 import com.eygarxion.deadmeridian.entity.Prowler;
 import com.eygarxion.deadmeridian.entity.Screamer;
 import com.eygarxion.deadmeridian.entity.Soldier;
-import com.eygarxion.deadmeridian.entity.StoryBoss;
 import com.eygarxion.deadmeridian.entity.Survivor;
 import com.eygarxion.deadmeridian.entity.goal.BossBreachGoal;
 import com.eygarxion.deadmeridian.entity.goal.BreakObstacleGoal;
@@ -204,8 +200,7 @@ public final class WorldRules {
             if (mob.getNavigation() instanceof GroundPathNavigation navigation && !(mob instanceof Prowler)) {
                 navigation.setCanOpenDoors(true);
                 mob.goalSelector.addGoal(1, new BreakObstacleGoal(mob));
-                if (mob instanceof Abomination || mob instanceof Bulwark || mob instanceof Drifter || mob instanceof Meltdown
-                        || mob instanceof StoryBoss) {
+                if (mob instanceof Boss) {
                     mob.goalSelector.addGoal(1, new BossBreachGoal(mob));
                 }
             }

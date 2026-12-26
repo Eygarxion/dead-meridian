@@ -1,11 +1,7 @@
 package com.eygarxion.deadmeridian.world;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
-import com.eygarxion.deadmeridian.entity.Abomination;
-import com.eygarxion.deadmeridian.entity.Bulwark;
-import com.eygarxion.deadmeridian.entity.Drifter;
-import com.eygarxion.deadmeridian.entity.Meltdown;
-import com.eygarxion.deadmeridian.entity.StoryBoss;
+import com.eygarxion.deadmeridian.entity.Boss;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.world.population.PopulationConfig;
 import com.eygarxion.deadmeridian.world.population.Populations;
@@ -65,8 +61,7 @@ public final class DayEscalation {
         if (event.loadedFromDisk() || event.getLevel().isClientSide() || !(entity instanceof Mob mob) || !mob.getType().is(ModTags.ZOMBIES)) {
             return;
         }
-        if (mob instanceof Abomination || mob instanceof Bulwark || mob instanceof Drifter || mob instanceof Meltdown || mob instanceof StoryBoss
-                || mob.getPersistentData().getBoolean(Populations.FIXED)) {
+        if (mob instanceof Boss || mob.getPersistentData().getBoolean(Populations.FIXED)) {
             return;
         }
         float f = Threat.near(mob.level(), mob.position());
