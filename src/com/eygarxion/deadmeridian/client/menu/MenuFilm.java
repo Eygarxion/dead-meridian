@@ -252,9 +252,9 @@ public final class MenuFilm {
             return null;
         }
         try (InputStream in = resource.get().open()) {
-            byte[] data = in.readAllBytes();
-            ByteBuffer buffer = MemoryUtil.memAlloc(data.length);
-            buffer.put(data).flip();
+            byte[] bytes = in.readAllBytes();
+            ByteBuffer buffer = MemoryUtil.memAlloc(bytes.length);
+            buffer.put(bytes).flip();
             return buffer;
         } catch (IOException e) {
             return null;
@@ -279,9 +279,9 @@ public final class MenuFilm {
                         wet.get(3).getAsInt()};
                 long total = 0L;
                 for (var element : root.getAsJsonArray("layers")) {
-                    JsonObject object = element.getAsJsonObject();
-                    String name = object.get("name").getAsString();
-                    JsonArray rects = object.getAsJsonArray("rects");
+                    JsonObject layer = element.getAsJsonObject();
+                    String name = layer.get("name").getAsString();
+                    JsonArray rects = layer.getAsJsonArray("rects");
                     int[][] boxes = new int[frames][];
                     ByteBuffer[] images = new ByteBuffer[frames];
                     for (int i = 0; i < frames; i++) {
@@ -295,7 +295,7 @@ public final class MenuFilm {
                         }
                         total += images[i].remaining();
                     }
-                    layers.add(new Layer(name, object.get("width").getAsInt(), object.get("height").getAsInt(), boxes, images));
+                    layers.add(new Layer(name, layer.get("width").getAsInt(), layer.get("height").getAsInt(), boxes, images));
                 }
                 LOGGER.info("Menu scene: {} frames in {} layers, {} MB compressed, read in {} ms", frames, layers.size(),
                         String.format("%.1f", total / 1048576.0), Util.getMillis() - begin);

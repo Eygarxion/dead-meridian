@@ -38,7 +38,7 @@ public final class StoryProgress extends SavedData {
     }
 
     private static StoryProgress load(CompoundTag tag, HolderLookup.Provider registries) {
-        StoryProgress data = new StoryProgress();
+        StoryProgress loaded = new StoryProgress();
         for (Tag t : tag.getList("groups", Tag.TAG_COMPOUND)) {
             CompoundTag g = (CompoundTag) t;
             Group group = new Group();
@@ -46,25 +46,25 @@ public final class StoryProgress extends SavedData {
             for (Tag id : g.getList("entitled", Tag.TAG_INT_ARRAY)) {
                 group.entitled.add(NbtUtils.loadUUID(id));
             }
-            data.groups.put(g.getUUID("id"), group);
+            loaded.groups.put(g.getUUID("id"), group);
         }
         for (Tag t : tag.getList("players", Tag.TAG_COMPOUND)) {
             CompoundTag p = (CompoundTag) t;
-            data.lastGroup.put(p.getUUID("id"), p.getUUID("group"));
+            loaded.lastGroup.put(p.getUUID("id"), p.getUUID("group"));
         }
         for (Tag id : tag.getList("claimed", Tag.TAG_INT_ARRAY)) {
-            data.claimed.add(NbtUtils.loadUUID(id));
+            loaded.claimed.add(NbtUtils.loadUUID(id));
         }
         if (tag.hasUUID("professor")) {
-            data.professor = tag.getUUID("professor");
+            loaded.professor = tag.getUUID("professor");
         }
-        data.professorHome = NbtUtils.readBlockPos(tag, "home").orElse(null);
-        return data;
+        loaded.professorHome = NbtUtils.readBlockPos(tag, "home").orElse(null);
+        return loaded;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        ListTag list = new ListTag();
+        ListTag saved = new ListTag();
         for (Map.Entry<UUID, Group> entry : groups.entrySet()) {
             CompoundTag g = new CompoundTag();
             g.putUUID("id", entry.getKey());
@@ -74,9 +74,9 @@ public final class StoryProgress extends SavedData {
                 entitled.add(NbtUtils.createUUID(id));
             }
             g.put("entitled", entitled);
-            list.add(g);
+            saved.add(g);
         }
-        tag.put("groups", list);
+        tag.put("groups", saved);
         ListTag players = new ListTag();
         for (Map.Entry<UUID, UUID> entry : lastGroup.entrySet()) {
             CompoundTag p = new CompoundTag();
@@ -142,11 +142,11 @@ public final class StoryProgress extends SavedData {
     }
 
     public static void add(ServerPlayer player, int flag) {
-        StoryProgress data = get(player.server);
-        Group group = data.group(player);
+        StoryProgress progress = get(player.server);
+        Group group = progress.group(player);
         if ((group.flags & flag) != flag) {
             group.flags |= flag;
-            data.setDirty();
+            progress.setDirty();
         }
         for (ServerPlayer member : StoryTeams.online(player)) {
             sync(member, group.flags);
@@ -154,22 +154,22 @@ public final class StoryProgress extends SavedData {
     }
 
     public static void complete(ServerPlayer player) {
-        StoryProgress data = get(player.server);
-        Group group = data.group(player);
+        StoryProgress progress = get(player.server);
+        Group group = progress.group(player);
         if ((group.flags & Story.CURED) == 0) {
             group.entitled.addAll(StoryTeams.members(player));
-            data.setDirty();
+            progress.setDirty();
         }
         add(player, Story.CURED);
     }
 
     public static boolean owed(ServerPlayer player) {
-        StoryProgress data = get(player.server);
+        StoryProgress progress = get(player.server);
         UUID id = player.getUUID();
-        if (data.claimed.contains(id)) {
+        if (progress.claimed.contains(id)) {
             return false;
         }
-        for (Group group : data.groups.values()) {
+        for (Group group : progress.groups.values()) {
             if (group.entitled.contains(id)) {
                 return true;
             }
@@ -178,9 +178,9 @@ public final class StoryProgress extends SavedData {
     }
 
     public static void claim(ServerPlayer player) {
-        StoryProgress data = get(player.server);
-        if (data.claimed.add(player.getUUID())) {
-            data.setDirty();
+        StoryProgress progress = get(player.server);
+        if (progress.claimed.add(player.getUUID())) {
+            progress.setDirty();
         }
     }
 

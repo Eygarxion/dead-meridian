@@ -92,18 +92,18 @@ public final class RaidRules {
                 }
             }
         }
-        List<List<Integer>> result = new ArrayList<>();
+        List<List<Integer>> groups = new ArrayList<>();
         int[] slot = new int[n];
         Arrays.fill(slot, -1);
         for (int i = 0; i < n; i++) {
             int root = find(parent, i);
             if (slot[root] < 0) {
-                slot[root] = result.size();
-                result.add(new ArrayList<>());
+                slot[root] = groups.size();
+                groups.add(new ArrayList<>());
             }
-            result.get(slot[root]).add(i);
+            groups.get(slot[root]).add(i);
         }
-        return result;
+        return groups;
     }
 
     private static int find(int[] parent, int i) {

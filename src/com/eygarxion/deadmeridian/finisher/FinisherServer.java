@@ -114,13 +114,13 @@ public final class FinisherServer {
         }
         run.ticks++;
         LivingEntity target = run.target;
-        FinisherClips.Clip data = run.data();
+        FinisherClips.Clip clip = run.clip();
         boolean gone = target.isRemoved() || target.level() != player.level();
         boolean lost = gone && !run.struck || !player.isAlive() || player.position().distanceToSqr(run.spot.stand()) > FAR * FAR;
         if (!lost) {
             if (!gone) {
                 if (!run.struck) {
-                    Vec3 at = run.spot.body().add(run.path(data.victim(run.ticks)));
+                    Vec3 at = run.spot.body().add(run.path(clip.victim(run.ticks)));
                     Vec3 ground = FinisherSpot.onFloor(target.level(), at, run.spot.body().y);
                     target.moveTo(ground.x, ground.y, ground.z, run.spot.yaw() + 180.0F, 0.0F);
                 }
@@ -129,9 +129,9 @@ public final class FinisherServer {
                     target.deathTime = Math.min(target.deathTime, 1);
                 }
             }
-            for (int i = 0; i < data.eventTicks.length; i++) {
-                if (data.eventTicks[i] + 1 == run.ticks) {
-                    event(player, run, data.eventTypes[i]);
+            for (int i = 0; i < clip.eventTicks.length; i++) {
+                if (clip.eventTicks[i] + 1 == run.ticks) {
+                    event(player, run, clip.eventTypes[i]);
                 }
             }
             for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16.0),
@@ -140,7 +140,7 @@ public final class FinisherServer {
                 mob.getNavigation().stop();
             }
         }
-        if (lost || run.ticks >= data.length) {
+        if (lost || run.ticks >= clip.length) {
             finish(player, run);
         }
     }
@@ -350,7 +350,7 @@ public final class FinisherServer {
             this.hadAi = hadAi;
         }
 
-        FinisherClips.Clip data() {
+        FinisherClips.Clip clip() {
             return FinisherClips.get(clip);
         }
 

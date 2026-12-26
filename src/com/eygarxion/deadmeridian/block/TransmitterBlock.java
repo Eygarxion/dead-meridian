@@ -82,17 +82,17 @@ public class TransmitterBlock extends HorizontalDirectionalBlock implements Usab
         }
         Map<Item, Integer> parts = AirdropConfig.parts();
         if (!player.hasInfiniteMaterials()) {
-            MutableComponent list = Component.empty();
+            MutableComponent needed = Component.empty();
             boolean missing = false;
             for (Map.Entry<Item, Integer> part : parts.entrySet()) {
-                if (!list.getSiblings().isEmpty()) {
-                    list.append(", ");
+                if (!needed.getSiblings().isEmpty()) {
+                    needed.append(", ");
                 }
-                list.append(Component.translatable("message.deadmeridian.transmitter_part", part.getValue(), part.getKey().getDescription()));
+                needed.append(Component.translatable("message.deadmeridian.transmitter_part", part.getValue(), part.getKey().getDescription()));
                 missing |= player.getInventory().countItem(part.getKey()) < part.getValue();
             }
             if (missing) {
-                tell(player, Component.translatable("message.deadmeridian.transmitter_parts", list), ChatFormatting.YELLOW);
+                tell(player, Component.translatable("message.deadmeridian.transmitter_parts", needed), ChatFormatting.YELLOW);
                 level.playSound(null, pos, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 0.7F, 0.7F);
                 return;
             }

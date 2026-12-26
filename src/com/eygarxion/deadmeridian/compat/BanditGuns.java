@@ -279,12 +279,12 @@ public final class BanditGuns {
             float pitch = (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG) + (float) bandit.getRandom()
                     .nextGaussian() * spread * 0.6F;
             IGunOperator operator = IGunOperator.fromLivingEntity(bandit);
-            ShootResult result = operator.shoot(() -> pitch, () -> yaw);
-            if (result == ShootResult.SUCCESS) {
+            ShootResult shot = operator.shoot(() -> pitch, () -> yaw);
+            if (shot == ShootResult.SUCCESS) {
                 bandit.level().broadcastEntityEvent(bandit, Gunner.RECOIL_EVENT);
                 return true;
             }
-            if (result == ShootResult.NOT_DRAW) {
+            if (shot == ShootResult.NOT_DRAW) {
                 operator.draw(bandit::getMainHandItem);
             }
             return false;

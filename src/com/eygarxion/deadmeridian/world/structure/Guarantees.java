@@ -151,8 +151,7 @@ public final class Guarantees {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         RandomState random = level.getChunkSource().randomState();
         long seed = level.getSeed();
-        int reach = (CityPlan.DISTRICT * CityPlan.DISTRICT_REACH
-                + CityPlan.DISTRICT) * 16;
+        int reach = (CityPlan.DISTRICT * CityPlan.DISTRICT_REACH + CityPlan.DISTRICT) * 16;
         int limit = BORDER - reach;
         int spacing = placement.spacing();
         List<ChunkPos> centers = new ArrayList<>();
@@ -266,20 +265,8 @@ public final class Guarantees {
         int half = option.entry().profile().surfaceExtent();
         List<long[]> scored = new ArrayList<>(Crew.map(Math.min(open.size(), ANCHOR_POOL), i -> {
             Layout.Site site = open.get(i);
-            int wet = 0;
-            int low = Integer.MAX_VALUE;
-            int high = Integer.MIN_VALUE;
-            for (int dx = -half; dx <= half; dx += 32) {
-                for (int dz = -half; dz <= half; dz += 32) {
-                    if (ground.dry(site.x() + dx, site.z() + dz) == TerrainCache.WET) {
-                        wet++;
-                    }
-                    int top = Math.max(ground.top(site.x() + dx, site.z() + dz), generator.getSeaLevel());
-                    low = Math.min(low, top);
-                    high = Math.max(high, top);
-                }
-            }
-            return new long[]{wet * 1000L + (high - low), i, wet};
+            int[] relief = relief(ground, generator, site, half);
+            return new long[]{relief[0] * 1000L + relief[1], i, relief[0]};
         }));
         scored.sort(Comparator.comparingLong(a -> a[0]));
         List<Pick> tries = new ArrayList<>();
@@ -293,6 +280,23 @@ public final class Guarantees {
             }
         }
         return null;
+    }
+
+    private static int[] relief(FlatJigsawStructure.Ground ground, ChunkGenerator generator, Layout.Site site, int half) {
+        int wet = 0;
+        int low = Integer.MAX_VALUE;
+        int high = Integer.MIN_VALUE;
+        for (int dx = -half; dx <= half; dx += 32) {
+            for (int dz = -half; dz <= half; dz += 32) {
+                if (ground.dry(site.x() + dx, site.z() + dz) == TerrainCache.WET) {
+                    wet++;
+                }
+                int top = Math.max(ground.top(site.x() + dx, site.z() + dz), generator.getSeaLevel());
+                low = Math.min(low, top);
+                high = Math.max(high, top);
+            }
+        }
+        return new int[]{wet, high - low};
     }
 
     private static Pick first(ServerLevel level, ChunkGenerator generator, RandomState random, long seed, Layout layout, Structure structure,
@@ -406,21 +410,9 @@ public final class Guarantees {
                     || ground.city(new BoundingBox(site.x() - extent, 0, site.z() - extent, site.x() + extent, 0, site.z() + extent))) {
                 return new long[]{Long.MAX_VALUE, i};
             }
-            int wet = 0;
-            int low = Integer.MAX_VALUE;
-            int high = Integer.MIN_VALUE;
-            for (int dx = -half; dx <= half; dx += 32) {
-                for (int dz = -half; dz <= half; dz += 32) {
-                    if (ground.dry(site.x() + dx, site.z() + dz) == TerrainCache.WET) {
-                        wet++;
-                    }
-                    int top = Math.max(ground.top(site.x() + dx, site.z() + dz), generator.getSeaLevel());
-                    low = Math.min(low, top);
-                    high = Math.max(high, top);
-                }
-            }
+            int[] relief = relief(ground, generator, site, half);
             long spawn = boss && Math.hypot(site.x(), site.z()) < SPAWN_CLEAR ? 1L << 40 : 0L;
-            return new long[]{spawn + wet * 1000L + (high - low), i};
+            return new long[]{spawn + relief[0] * 1000L + relief[1], i};
         }));
         scored.sort(Comparator.comparingLong(a -> a[0]));
         List<Pick> tries = new ArrayList<>();
@@ -445,9 +437,9 @@ public final class Guarantees {
             for (long city : tag.getLongArray("hard_cities")) {
                 saved.hardCities.add(city);
             }
-            ListTag list = tag.getList("sites", Tag.TAG_COMPOUND);
-            for (int i = 0; i < list.size(); i++) {
-                CompoundTag entry = list.getCompound(i);
+            ListTag sites = tag.getList("sites", Tag.TAG_COMPOUND);
+            for (int i = 0; i < sites.size(); i++) {
+                CompoundTag entry = sites.getCompound(i);
                 saved.sites.add(new Distribution.Guarantee(Relocated.id(entry.getString("layer")), entry.getInt("x"), entry.getInt("z"),
                         Relocated.id(entry.getString("structure")), entry.getInt("ease")));
             }
@@ -459,7 +451,7 @@ public final class Guarantees {
             tag.putBoolean("done", done);
             tag.putLongArray("cities", cities.stream().mapToLong(Long::longValue).toArray());
             tag.putLongArray("hard_cities", hardCities.stream().mapToLong(Long::longValue).toArray());
-            ListTag list = new ListTag();
+            ListTag saved = new ListTag();
             for (Distribution.Guarantee site : sites) {
                 CompoundTag entry = new CompoundTag();
                 entry.putString("layer", site.layer());
@@ -467,9 +459,9 @@ public final class Guarantees {
                 entry.putInt("z", site.cellZ());
                 entry.putString("structure", site.structure());
                 entry.putInt("ease", site.ease());
-                list.add(entry);
+                saved.add(entry);
             }
-            tag.put("sites", list);
+            tag.put("sites", saved);
             return tag;
         }
     }

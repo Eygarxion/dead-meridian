@@ -1263,7 +1263,7 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
             tag.put("Bed", NbtUtils.writeBlockPos(bed));
         }
         tag.put("Inventory", inventory.createTag(registryAccess()));
-        ListTag list = new ListTag();
+        ListTag saved = new ListTag();
         bonds.forEach((id, bond) -> {
             CompoundTag b = new CompoundTag();
             b.putUUID("Player", id);
@@ -1273,9 +1273,9 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
             b.putInt("Gifts", bond.gifts);
             b.putLong("Present", bond.presentDay);
             b.putLong("Night", bond.nightDay);
-            list.add(b);
+            saved.add(b);
         });
-        tag.put("Bonds", list);
+        tag.put("Bonds", saved);
         tag.putBoolean("Male", male());
         tag.putInt("Growth", growth);
         tag.putInt("Personality", personality());

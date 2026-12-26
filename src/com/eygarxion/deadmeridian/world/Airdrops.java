@@ -63,18 +63,18 @@ public final class Airdrops {
     }
 
     public static void call(ServerLevel level, BlockPos station, Player caller) {
-        Data data = data(level);
+        Schedule schedule = schedule(level);
         int min = AirdropConfig.minTicks();
         int wait = min + level.random.nextInt(Math.max(1, AirdropConfig.maxTicks() - min + 1));
-        data.drops.add(new Drop(data.next++, station.immutable(), target(level, station), level.getGameTime(), level.getGameTime() + wait, false,
+        schedule.drops.add(new Drop(schedule.next++, station.immutable(), target(level, station), level.getGameTime(), level.getGameTime() + wait, false,
                 caller.getUUID()));
-        data.setDirty();
+        schedule.setDirty();
     }
 
     public static void opened(ServerLevel level, BlockPos pos) {
-        Data data = data(level);
-        if (data.drops.removeIf(drop -> drop.landed && drop.target.equals(pos) && unmark(level, drop))) {
-            data.setDirty();
+        Schedule schedule = schedule(level);
+        if (schedule.drops.removeIf(drop -> drop.landed && drop.target.equals(pos) && unmark(level, drop))) {
+            schedule.setDirty();
         }
     }
 
@@ -83,18 +83,18 @@ public final class Airdrops {
         if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
             return;
         }
-        Data data = data(level);
-        if (data.drops.isEmpty()) {
+        Schedule schedule = schedule(level);
+        if (schedule.drops.isEmpty()) {
             return;
         }
         long now = level.getGameTime();
-        for (Iterator<Drop> iterator = data.drops.iterator(); iterator.hasNext(); ) {
+        for (Iterator<Drop> iterator = schedule.drops.iterator(); iterator.hasNext(); ) {
             Drop drop = iterator.next();
             if (!drop.landed) {
                 report(level, drop, now);
                 if (now >= drop.due) {
                     land(level, drop);
-                    data.setDirty();
+                    schedule.setDirty();
                 } else if (drop.due - now <= FALL_TICKS) {
                     descend(level, drop, now);
                 }
@@ -106,7 +106,7 @@ public final class Airdrops {
             if (level.isLoaded(drop.target) && !level.getBlockState(drop.target).is(SiteBlocks.SUPPLY_DROP.get())) {
                 unmark(level, drop);
                 iterator.remove();
-                data.setDirty();
+                schedule.setDirty();
                 continue;
             }
             mark(level, drop);
@@ -344,8 +344,8 @@ public final class Airdrops {
         return open >= 3;
     }
 
-    private static Data data(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Data::new, Data::load), NAME);
+    private static Schedule schedule(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Schedule::new, Schedule::load), NAME);
     }
 
     private static final class Drop {
@@ -368,25 +368,25 @@ public final class Airdrops {
         }
     }
 
-    private static final class Data extends SavedData {
+    private static final class Schedule extends SavedData {
         private final List<Drop> drops = new ArrayList<>();
         private int next;
 
-        private static Data load(CompoundTag tag, HolderLookup.Provider registries) {
-            Data data = new Data();
-            data.next = tag.getInt("next");
+        private static Schedule load(CompoundTag tag, HolderLookup.Provider registries) {
+            Schedule schedule = new Schedule();
+            schedule.next = tag.getInt("next");
             for (Tag entry : tag.getList("drops", Tag.TAG_COMPOUND)) {
                 CompoundTag drop = (CompoundTag) entry;
-                data.drops.add(new Drop(drop.getInt("id"), BlockPos.of(drop.getLong("station")), BlockPos.of(drop.getLong("target")),
+                schedule.drops.add(new Drop(drop.getInt("id"), BlockPos.of(drop.getLong("station")), BlockPos.of(drop.getLong("target")),
                         drop.getLong("called"), drop.getLong("due"), drop.getBoolean("landed"),
                         drop.hasUUID("caller") ? drop.getUUID("caller") : null));
             }
-            return data;
+            return schedule;
         }
 
         @Override
         public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-            ListTag list = new ListTag();
+            ListTag saved = new ListTag();
             for (Drop drop : drops) {
                 CompoundTag entry = new CompoundTag();
                 entry.putInt("id", drop.id);
@@ -398,9 +398,9 @@ public final class Airdrops {
                 if (drop.caller != null) {
                     entry.putUUID("caller", drop.caller);
                 }
-                list.add(entry);
+                saved.add(entry);
             }
-            tag.put("drops", list);
+            tag.put("drops", saved);
             tag.putInt("next", next);
             return tag;
         }

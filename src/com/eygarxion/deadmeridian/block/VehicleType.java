@@ -40,29 +40,29 @@ public enum VehicleType {
     }
 
     private static double[][] bus(double front, double[][] doors, double firstRow, boolean rearDoor) {
-        List<double[]> list = new ArrayList<>();
-        list.add(new double[]{3, 0, front, 45, 8, 160});
-        list.add(new double[]{3, 44, front, 45, 46, 160});
-        list.add(new double[]{3, 8, front, 4.5, 44, 160});
-        list.add(new double[]{3, 8, 158.5, 45, 44, 160});
-        list.add(new double[]{3, 8, front, 45, 44, front + 2});
+        List<double[]> boxes = new ArrayList<>();
+        boxes.add(new double[]{3, 0, front, 45, 8, 160});
+        boxes.add(new double[]{3, 44, front, 45, 46, 160});
+        boxes.add(new double[]{3, 8, front, 4.5, 44, 160});
+        boxes.add(new double[]{3, 8, 158.5, 45, 44, 160});
+        boxes.add(new double[]{3, 8, front, 45, 44, front + 2});
         if (front > 1) {
-            list.add(new double[]{9, 0, 0, 39, 27, front});
+            boxes.add(new double[]{9, 0, 0, 39, 27, front});
         }
         double z = front;
         for (double[] door : doors) {
-            list.add(new double[]{43.5, 8, z, 45, 44, door[0]});
-            list.add(new double[]{43.5, 38, door[0], 45, 44, door[1]});
+            boxes.add(new double[]{43.5, 8, z, 45, 44, door[0]});
+            boxes.add(new double[]{43.5, 38, door[0], 45, 44, door[1]});
             z = door[1];
         }
-        list.add(new double[]{43.5, 8, z, 45, 44, 160});
+        boxes.add(new double[]{43.5, 8, z, 45, 44, 160});
         for (double row = firstRow; row < 146; row += 11) {
-            list.add(new double[]{5, 8, row, 19, 12, row + 6});
+            boxes.add(new double[]{5, 8, row, 19, 12, row + 6});
             if (!rearDoor || row < 84 || row > 104) {
-                list.add(new double[]{29, 8, row, 43, 12, row + 6});
+                boxes.add(new double[]{29, 8, row, 43, 12, row + 6});
             }
         }
-        return list.toArray(new double[0][]);
+        return boxes.toArray(new double[0][]);
     }
 
     private static double[][] cage(double[][] boxes) {

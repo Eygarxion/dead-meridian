@@ -5,6 +5,7 @@ import com.eygarxion.deadmeridian.client.Voices;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
 import net.minecraft.Util;
@@ -21,6 +22,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.slf4j.Logger;
 
+import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -56,16 +58,16 @@ public final class RadioBroadcast {
         try (Reader reader = Minecraft.getInstance().getResourceManager().openAsReader(DeadMeridian.id("radio/broadcasts.json"))) {
             JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
             for (Map.Entry<String, JsonElement> entry : root.entrySet()) {
-                List<Line> list = new ArrayList<>();
+                List<Line> lines = new ArrayList<>();
                 JsonArray array = entry.getValue().getAsJsonArray();
                 for (JsonElement element : array) {
                     JsonObject line = element.getAsJsonObject();
-                    list.add(new Line(line.get("text").getAsString(), line.get("seconds").getAsFloat()));
+                    lines.add(new Line(line.get("text").getAsString(), line.get("seconds").getAsFloat()));
                 }
-                LINES.put(entry.getKey(), list);
+                LINES.put(entry.getKey(), lines);
             }
-        } catch (Exception exception) {
-            LOGGER.warn("Radio broadcasts unavailable", exception);
+        } catch (IOException | JsonParseException e) {
+            LOGGER.warn("Radio broadcasts unavailable", e);
         }
     }
 

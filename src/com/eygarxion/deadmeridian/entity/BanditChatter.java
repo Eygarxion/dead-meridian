@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -67,7 +68,7 @@ public final class BanditChatter {
                 root.getAsJsonObject("combat").entrySet().forEach(e -> combat.put(e.getKey(), scenes(e.getValue().getAsJsonArray())));
                 talk.addAll(scenes(root.getAsJsonArray("talk")));
                 root.getAsJsonArray("mumble").forEach(e -> mumble.add(e.getAsString()));
-            } catch (Exception e) {
+            } catch (IOException e) {
                 throw new IllegalStateException("Missing " + name + " dialogue", e);
             }
         }

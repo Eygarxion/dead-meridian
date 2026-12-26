@@ -31,7 +31,7 @@ public class PopulationData extends SavedData {
     }
 
     private static PopulationData load(CompoundTag tag, HolderLookup.Provider registries) {
-        PopulationData data = new PopulationData();
+        PopulationData loaded = new PopulationData();
         for (Tag entry : tag.getList("cells", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) entry;
             State state = new State();
@@ -43,14 +43,14 @@ public class PopulationData extends SavedData {
             state.banditsGone = c.getLong("banditsGone");
             int[] b = c.getIntArray("box");
             state.box = b.length == 6 ? new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]) : new BoundingBox(0, 0, 0, 0, 0, 0);
-            data.states.put(c.getLong("key"), state);
+            loaded.states.put(c.getLong("key"), state);
         }
-        return data;
+        return loaded;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        ListTag list = new ListTag();
+        ListTag saved = new ListTag();
         states.forEach((key, state) -> {
             CompoundTag c = new CompoundTag();
             c.putLong("key", key);
@@ -62,9 +62,9 @@ public class PopulationData extends SavedData {
             c.putLong("banditsGone", state.banditsGone);
             BoundingBox b = state.box;
             c.putIntArray("box", new int[]{b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()});
-            list.add(c);
+            saved.add(c);
         });
-        tag.put("cells", list);
+        tag.put("cells", saved);
         return tag;
     }
 }

@@ -57,9 +57,9 @@ public record WorkbenchRecipe(String group, List<SizedIngredient> ingredients, I
 
     @Override
     public NonNullList<Ingredient> getIngredients() {
-        NonNullList<Ingredient> list = NonNullList.create();
-        ingredients.forEach(i -> list.add(i.ingredient()));
-        return list;
+        NonNullList<Ingredient> shown = NonNullList.create();
+        ingredients.forEach(i -> shown.add(i.ingredient()));
+        return shown;
     }
 
     @Override

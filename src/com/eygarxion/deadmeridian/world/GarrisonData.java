@@ -17,11 +17,11 @@ public class GarrisonData extends SavedData {
     }
 
     private static GarrisonData load(CompoundTag tag, HolderLookup.Provider registries) {
-        GarrisonData data = new GarrisonData();
+        GarrisonData garrisons = new GarrisonData();
         for (long key : tag.getLongArray("bosses")) {
-            data.bosses.add(key);
+            garrisons.bosses.add(key);
         }
-        return data;
+        return garrisons;
     }
 
     @Override

@@ -20,10 +20,10 @@ public class RaidData extends SavedData {
     }
 
     private static RaidData load(CompoundTag tag, HolderLookup.Provider registries) {
-        RaidData data = new RaidData();
-        data.next = tag.contains("Next") ? tag.getLong("Next") : -1;
-        data.sinceBoss = tag.getInt("SinceBoss");
-        return data;
+        RaidData raids = new RaidData();
+        raids.next = tag.contains("Next") ? tag.getLong("Next") : -1;
+        raids.sinceBoss = tag.getInt("SinceBoss");
+        return raids;
     }
 
     @Override

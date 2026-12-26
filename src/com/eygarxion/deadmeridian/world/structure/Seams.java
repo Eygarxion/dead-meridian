@@ -75,18 +75,18 @@ public final class Seams {
         if (shaped.getBlock() != state.getBlock()) {
             return;
         }
-        BlockState result = state;
+        BlockState joined = state;
         if (state.getBlock() instanceof WallBlock) {
             EnumProperty<WallSide> property = wallSide(side);
             if ((state.getValue(property) == WallSide.NONE) != (shaped.getValue(property) == WallSide.NONE)) {
-                result = state.setValue(property, shaped.getValue(property));
+                joined = state.setValue(property, shaped.getValue(property));
             }
         } else {
             Property<Boolean> property = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
-            result = state.setValue(property, shaped.getValue(property));
+            joined = state.setValue(property, shaped.getValue(property));
         }
-        if (result != state) {
-            level.setBlock(pos, result, FLAGS);
+        if (joined != state) {
+            level.setBlock(pos, joined, FLAGS);
         }
     }
 

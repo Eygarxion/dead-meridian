@@ -184,11 +184,11 @@ public final class RaidConfig {
 
     public static Map<String, Integer> specialWeights() {
         List<?> weights = SPECIAL_WEIGHTS.get();
-        Map<String, Integer> map = new LinkedHashMap<>();
+        Map<String, Integer> pool = new LinkedHashMap<>();
         for (int i = 0; i < SPECIAL_TYPES.size(); i++) {
-            map.put(SPECIAL_TYPES.get(i), i < weights.size() ? ((Number) weights.get(i)).intValue() : 0);
+            pool.put(SPECIAL_TYPES.get(i), i < weights.size() ? ((Number) weights.get(i)).intValue() : 0);
         }
-        return map;
+        return pool;
     }
 
     public static List<String> bossPool() {

@@ -101,11 +101,11 @@ public class Turned extends DeadMeridianZombie {
         super.addAdditionalSaveData(tag);
         getProfileId().ifPresent(id -> tag.putUUID("ProfileId", id));
         tag.putString("ProfileName", getProfileName());
-        ListTag list = new ListTag();
+        ListTag saved = new ListTag();
         for (ItemStack stack : carried) {
-            list.add(stack.save(registryAccess()));
+            saved.add(stack.save(registryAccess()));
         }
-        tag.put("Carried", list);
+        tag.put("Carried", saved);
         if (!getBack().isEmpty()) {
             tag.put("Back", getBack().save(registryAccess()));
         }
@@ -120,9 +120,9 @@ public class Turned extends DeadMeridianZombie {
         entityData.set(PROFILE_NAME, tag.getString("ProfileName"));
         carried.clear();
         entityData.set(BACK, ItemStack.parseOptional(registryAccess(), tag.getCompound("Back")));
-        ListTag list = tag.getList("Carried", Tag.TAG_COMPOUND);
-        for (int i = 0; i < list.size(); i++) {
-            ItemStack.parse(registryAccess(), list.getCompound(i)).ifPresent(carried::add);
+        ListTag saved = tag.getList("Carried", Tag.TAG_COMPOUND);
+        for (int i = 0; i < saved.size(); i++) {
+            ItemStack.parse(registryAccess(), saved.getCompound(i)).ifPresent(carried::add);
         }
     }
 }

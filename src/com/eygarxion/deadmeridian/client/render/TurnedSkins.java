@@ -24,9 +24,9 @@ public final class TurnedSkins {
         UUID id = turned.getProfileId().orElse(FALLBACK);
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.getConnection() != null) {
-            PlayerInfo info = minecraft.getConnection().getPlayerInfo(id);
-            if (info != null) {
-                return info.getSkin();
+            PlayerInfo online = minecraft.getConnection().getPlayerInfo(id);
+            if (online != null) {
+                return online.getSkin();
             }
         }
         PlayerSkin loaded = LOADED.get(id);

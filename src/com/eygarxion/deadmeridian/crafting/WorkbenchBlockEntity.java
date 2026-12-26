@@ -100,9 +100,9 @@ public class WorkbenchBlockEntity extends BlockEntity {
         if (job == null || level == null) {
             return -1;
         }
-        List<RecipeHolder<WorkbenchRecipe>> list = recipes();
-        for (int i = 0; i < list.size(); i++) {
-            if (list.get(i).id().equals(job)) {
+        List<RecipeHolder<WorkbenchRecipe>> recipes = recipes();
+        for (int i = 0; i < recipes.size(); i++) {
+            if (recipes.get(i).id().equals(job)) {
                 return i;
             }
         }
@@ -127,11 +127,11 @@ public class WorkbenchBlockEntity extends BlockEntity {
     }
 
     public void start(Player player, int index) {
-        List<RecipeHolder<WorkbenchRecipe>> list = recipes();
-        if (index < 0 || index >= list.size()) {
+        List<RecipeHolder<WorkbenchRecipe>> recipes = recipes();
+        if (index < 0 || index >= recipes.size()) {
             return;
         }
-        RecipeHolder<WorkbenchRecipe> holder = list.get(index);
+        RecipeHolder<WorkbenchRecipe> holder = recipes.get(index);
         WorkbenchRecipe recipe = holder.value();
         if (job != null) {
             if (!job.equals(holder.id())) {
@@ -254,11 +254,11 @@ public class WorkbenchBlockEntity extends BlockEntity {
             tag.putInt("Total", total);
         }
         if (!held.isEmpty()) {
-            ListTag list = new ListTag();
+            ListTag saved = new ListTag();
             for (ItemStack stack : held) {
-                list.add(stack.save(registries));
+                saved.add(stack.save(registries));
             }
-            tag.put("Held", list);
+            tag.put("Held", saved);
         }
     }
 

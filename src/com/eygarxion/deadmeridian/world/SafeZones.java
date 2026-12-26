@@ -49,7 +49,7 @@ public class SafeZones extends SavedData {
     }
 
     private static SafeZones load(CompoundTag tag, HolderLookup.Provider registries) {
-        SafeZones data = new SafeZones();
+        SafeZones loaded = new SafeZones();
         for (Tag t : tag.getList("zones", Tag.TAG_COMPOUND)) {
             CompoundTag z = (CompoundTag) t;
             Zone zone = new Zone(NbtUtils.readBlockPos(z, "c").orElse(BlockPos.ZERO), z.getInt("r"), z.getInt("k"));
@@ -57,14 +57,14 @@ public class SafeZones extends SavedData {
             for (Tag id : z.getList("h", Tag.TAG_INT_ARRAY)) {
                 zone.hostile.add(NbtUtils.loadUUID(id));
             }
-            data.zones.add(zone);
+            loaded.zones.add(zone);
         }
-        return data;
+        return loaded;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        ListTag list = new ListTag();
+        ListTag saved = new ListTag();
         for (Zone zone : zones) {
             CompoundTag z = new CompoundTag();
             z.put("c", NbtUtils.writeBlockPos(zone.center));
@@ -76,9 +76,9 @@ public class SafeZones extends SavedData {
                 ids.add(NbtUtils.createUUID(id));
             }
             z.put("h", ids);
-            list.add(z);
+            saved.add(z);
         }
-        tag.put("zones", list);
+        tag.put("zones", saved);
         return tag;
     }
 

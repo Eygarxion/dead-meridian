@@ -51,8 +51,8 @@ public final class LootBudget extends SavedData {
         int tier = flat.profile().map(Profile::radiation).orElse(0);
         double budget = flat.lootBudget() * (1 + LootConfig.RADIATION_BONUS.get() * tier);
         String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(flat) + "@" + start.getChunkPos().toLong();
-        LootBudget data = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
-        return data.new Ledger(key, budget);
+        LootBudget budgets = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
+        return budgets.new Ledger(key, budget);
     }
 
     public static int crate(LootContext context) {
@@ -66,19 +66,19 @@ public final class LootBudget extends SavedData {
         if (!start.isValid()) {
             return 0;
         }
-        LootBudget data = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
+        LootBudget budgets = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(LootBudget::new, LootBudget::load, null), NAME);
         String key = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()) + "@" + start.getChunkPos()
                 .toLong() + "#crates";
-        int count = data.spent.getInt(key) + 1;
-        data.spent.putInt(key, count);
-        data.setDirty();
+        int count = budgets.spent.getInt(key) + 1;
+        budgets.spent.putInt(key, count);
+        budgets.setDirty();
         return count;
     }
 
     private static LootBudget load(CompoundTag tag, HolderLookup.Provider registries) {
-        LootBudget data = new LootBudget();
-        data.spent.merge(tag.getCompound("spent"));
-        return data;
+        LootBudget loaded = new LootBudget();
+        loaded.spent.merge(tag.getCompound("spent"));
+        return loaded;
     }
 
     @Override

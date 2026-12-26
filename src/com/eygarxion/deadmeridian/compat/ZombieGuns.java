@@ -78,10 +78,10 @@ public final class ZombieGuns {
             gun.setBulletInBarrel(stack, true);
             float yaw = mob.getYRot() + (mob.getRandom().nextFloat() - 0.5F) * 150.0F;
             float pitch = (mob.getRandom().nextFloat() - 0.5F) * 26.0F;
-            ShootResult result = IGunOperator.fromLivingEntity(mob).shoot(() -> pitch, () -> yaw);
-            if (result == ShootResult.SUCCESS) {
+            ShootResult shot = IGunOperator.fromLivingEntity(mob).shoot(() -> pitch, () -> yaw);
+            if (shot == ShootResult.SUCCESS) {
                 shots--;
-            } else if (result == ShootResult.NOT_DRAW) {
+            } else if (shot == ShootResult.NOT_DRAW) {
                 IGunOperator.fromLivingEntity(mob).draw(mob::getMainHandItem);
             }
         }

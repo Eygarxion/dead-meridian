@@ -367,16 +367,16 @@ public final class RescueEvents {
     }
 
     private static List<Bandit> captors(ServerLevel level, Event e) {
-        List<Bandit> list = new ArrayList<>();
+        List<Bandit> captors = new ArrayList<>();
         e.captors.removeIf(id -> {
             Entity entity = level.getEntity(id);
             if (entity instanceof Bandit bandit && bandit.isAlive()) {
-                list.add(bandit);
+                captors.add(bandit);
                 return false;
             }
             return level.isLoaded(e.pos);
         });
-        return list;
+        return captors;
     }
 
     public static boolean captorsNear(Survivor victim) {

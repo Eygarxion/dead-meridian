@@ -38,14 +38,14 @@ final class BlockShapes {
     }
 
     static Map<Direction, VoxelShape> horizontal(double[]... boxes) {
-        Map<Direction, VoxelShape> map = new EnumMap<>(Direction.class);
+        Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             VoxelShape shape = Shapes.empty();
             for (double[] b : boxes) {
                 shape = Shapes.or(shape, rotate(facing, b[0], b[1], b[2], b[3], b[4], b[5]));
             }
-            map.put(facing, shape);
+            shapes.put(facing, shape);
         }
-        return map;
+        return shapes;
     }
 }

@@ -169,7 +169,7 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
                 spots[i] = new int[]{(int) Math.floor(Math.cos(angle) * distance), (int) Math.floor(Math.sin(angle) * distance)};
             }
             int limit = bestScore;
-            List<int[]> results = Crew.map(spots.length, i -> {
+            List<int[]> found = Crew.map(spots.length, i -> {
                 int score = score(state.sampler(), biomes, spots[i][0], spots[i][1], limit);
                 if (score >= limit) {
                     return null;
@@ -177,15 +177,15 @@ public class UniquePlacement extends RandomSpreadStructurePlacement {
                 int[] spot = generator == null ? spots[i] : ground(generator, heights, state, spots[i][0], spots[i][1], rise, wet);
                 return spot == null ? null : new int[]{score, spot[0], spot[1]};
             });
-            for (int[] result : results) {
-                if (result == null || result[0] >= bestScore) {
+            for (int[] spot : found) {
+                if (spot == null || spot[0] >= bestScore) {
                     continue;
                 }
-                ChunkPos chunk = new ChunkPos(result[1] >> 4, result[2] >> 4);
-                if (result[0] == 0) {
+                ChunkPos chunk = new ChunkPos(spot[1] >> 4, spot[2] >> 4);
+                if (spot[0] == 0) {
                     return chunk;
                 }
-                bestScore = result[0];
+                bestScore = spot[0];
                 best = chunk;
             }
         }
