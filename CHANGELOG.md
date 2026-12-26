@@ -24,6 +24,9 @@
 - The Prowler's leap never looked right because the game kept turning it back towards its old path: it slid along while crouching and flew sideways or backwards. It faces you now, crouches on the spot and comes straight at you. The Runaway and the Snare had the same problem.
 - Zombies that stood still and attacked could be turned up to 75 degrees away from what they were hitting.
 - The Snare turns with whoever it is pulling in.
+- With a TaCZ gun in your hands, the interact hint showed on every one of our blocks. It only shows on those that do something now, and you can get on the vehicles without putting the gun away.
+- With the voice volume at zero, the text of the radio on the title screen was gone before you could read it.
+- The quest "Old World Stubbornness" couldn't be finished: a netherite pickaxe needs an upgrade template from the closed Nether. The Military Workbench makes one from a diamond pickaxe, two netherite ingots and a block of iron.
 
 **Good to know**
 - Worlds and settings from 1.0.2 are kept. The server and everyone on it need the same version.

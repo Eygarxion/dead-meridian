@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.power;
 
 import com.eygarxion.deadmeridian.block.DecorBlock;
+import com.eygarxion.deadmeridian.block.Usable;
 import com.eygarxion.deadmeridian.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class GeneratorBlock extends DecorBlock implements EntityBlock {
+public class GeneratorBlock extends DecorBlock implements EntityBlock, Usable {
     public GeneratorBlock(Properties properties, double[]... boxes) {
         super(properties, true, boxes);
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));

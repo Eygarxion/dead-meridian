@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Map;
 
 
-public class VehicleBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class VehicleBlock extends HorizontalDirectionalBlock implements EntityBlock, Usable {
     private static final ThreadLocal<VehicleType> PENDING = new ThreadLocal<>();
     private static boolean clearing;
     private final MapCodec<VehicleBlock> codec = MapCodec.unit(this);
@@ -88,8 +88,13 @@ public class VehicleBlock extends HorizontalDirectionalBlock implements EntityBl
     }
 
     @Override
+    public boolean usable(BlockState state) {
+        return type.storage && type.opensStorage(state.getValue(type.part));
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!type.storage || !type.opensStorage(state.getValue(type.part))) {
+        if (!usable(state)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide && level.getBlockEntity(origin(pos, state)) instanceof VehicleStorage storage) {

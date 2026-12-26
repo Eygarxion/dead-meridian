@@ -32,6 +32,11 @@ public class SeatMultiBlock extends MultiDecorBlock {
     }
 
     @Override
+    public boolean usable(BlockState state) {
+        return seatable(state.getValue(footprint.part)) || super.usable(state);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         int part = state.getValue(footprint.part);
         if (!seatable(part) || player.isPassenger() || player.isSecondaryUseActive() || !level.getEntitiesOfClass(Seat.class, new AABB(pos).inflate(0.0, 1.0, 0.0)).isEmpty()) {

@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class StorageDecorBlock extends DecorBlock implements EntityBlock, StorageHolder {
+public class StorageDecorBlock extends DecorBlock implements EntityBlock, StorageHolder, Usable {
     private final int rows;
     private final SoundEvent openSound;
 

@@ -31,6 +31,11 @@ public class StorageMultiBlock extends MultiDecorBlock implements EntityBlock, S
     }
 
     @Override
+    public boolean usable(BlockState state) {
+        return true;
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(originOf(pos, state)) instanceof DecorStorage storage) {
             player.openMenu(storage);

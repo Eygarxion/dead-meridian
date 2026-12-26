@@ -55,7 +55,7 @@ SINGLE = {
 }
 NAMES = {'life_ring': ('Life Ring', 'Can Simidi'), 'mooring_bollard': ('Mooring Bollard', 'Baba'), 'rope_coil': ('Coiled Rope', 'Halat Kangalı'),
          'wellhead': ('Wellhead Valve', 'Kuyu Başı Vanası')}
-TAGS = ('carryon/tags/block/block_blacklist.json', 'carryon/tags/blocks/block_blacklist.json', 'tacz/tags/block/interact_key/whitelist.json')
+TAGS = ('carryon/tags/block/block_blacklist.json', 'carryon/tags/blocks/block_blacklist.json')
 
 
 def assets():

@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class StretcherBlock extends DecorBlock {
+public class StretcherBlock extends DecorBlock implements Usable {
     public StretcherBlock(Properties properties) {
         this(properties, new double[]{2, 0, 0, 14, 12.5, 16});
     }
@@ -97,6 +97,11 @@ public class StretcherBlock extends DecorBlock {
 
     @Override
     public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity sleeper) {
+        return Sleepable.is(state);
+    }
+
+    @Override
+    public boolean usable(BlockState state) {
         return Sleepable.is(state);
     }
 

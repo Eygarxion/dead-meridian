@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class BackpackBlock extends DecorBlock implements EntityBlock, StorageHolder {
+public class BackpackBlock extends DecorBlock implements EntityBlock, StorageHolder, Usable {
     public BackpackBlock(Properties properties, double[]... boxes) {
         super(properties, false, boxes);
     }

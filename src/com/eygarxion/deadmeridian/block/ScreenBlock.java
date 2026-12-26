@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class ScreenBlock extends DecorBlock implements Powered {
+public class ScreenBlock extends DecorBlock implements Powered, Usable {
     public ScreenBlock(Properties properties, double[]... boxes) {
         super(properties, true, boxes);
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));

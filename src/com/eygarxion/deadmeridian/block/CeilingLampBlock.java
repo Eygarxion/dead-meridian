@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class CeilingLampBlock extends DecorBlock implements Powered {
+public class CeilingLampBlock extends DecorBlock implements Powered, Usable {
     public CeilingLampBlock(Properties properties) {
         super(properties, true, new double[]{1, 12.5, 4, 15, 16, 12});
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, true));

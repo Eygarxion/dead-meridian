@@ -469,7 +469,7 @@ def chapters(qid):
         q('n_eight', 12.5, -1, 'minecraft:netherite_ingot', item('minecraft:netherite_ingot', 8), ('Sekiz Külçe', 'Eight Ingots'),
           (['8 netherite külçesi biriktir: tam bir Juggernaut takımına yeter.'], ['Collect 8 netherite ingots, enough for a full Juggernaut set.']), deps=['n_ingot'], reward=(D + 'ballistic_plate', 2), shape='hexagon', size=1.3),
         q('n_pick', 15, -1, 'minecraft:netherite_pickaxe', item('minecraft:netherite_pickaxe'), ('Eski Dünyanın İnadı', 'Old World Stubbornness'),
-          (['Mekanik üreticilerle bir netherite kazma yap.'], ['Make a netherite pickaxe with mechanical crafters.']), deps=['n_eight']),
+          (['Askeri Tezgah\'ta bir netherite kazma yap.'], ['Make a netherite pickaxe at the Military Workbench.']), deps=['n_eight']),
         q('n_waste', 7.5, 1, D + 'hazard_barrel', where(B + 'waste_depot'), ('Sızan Variller', 'Leaking Drums'),
           (['Bir atık deposuna gir.'], ['Enter a waste depot.']), deps=['n_suit']),
         q('n_plant', 10, 1, D + 'control_panel', where(D + 'nuclear_facility'), ('Reaktör', 'The Reactor'),

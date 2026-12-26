@@ -4,7 +4,8 @@
   "package": "com.eygarxion.deadmeridian.mixin.tacz",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "TaczBulletLeanMixin"
+    "TaczBulletLeanMixin",
+    "TaczInteractMixin"
   ],
   "injectors": {
     "defaultRequire": 0

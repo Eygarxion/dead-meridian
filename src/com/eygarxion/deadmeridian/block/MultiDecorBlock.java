@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Map;
 
 
-public class MultiDecorBlock extends HorizontalDirectionalBlock {
+public class MultiDecorBlock extends HorizontalDirectionalBlock implements Usable {
     private static final ThreadLocal<Footprint> PENDING = new ThreadLocal<>();
     private static boolean clearing;
     private final MapCodec<MultiDecorBlock> codec = MapCodec.unit(this);
@@ -139,6 +139,11 @@ public class MultiDecorBlock extends HorizontalDirectionalBlock {
 
     @Override
     public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity sleeper) {
+        return Sleepable.is(state);
+    }
+
+    @Override
+    public boolean usable(BlockState state) {
         return Sleepable.is(state);
     }
 

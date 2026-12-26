@@ -1,17 +1,33 @@
 {
- "replace": false,
- "values": [
-  {
-   "id": "deadmeridian:survivor",
-   "required": false
-  },
-  {
-   "id": "deadmeridian:professor",
-   "required": false
-  },
-  {
-   "id": "deadmeridian:soldier",
-   "required": false
-  }
- ]
+  "replace": false,
+  "values": [
+    {
+      "id": "deadmeridian:survivor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:professor",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:soldier",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:motorcycle",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:gyrocopter",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:huey",
+      "required": false
+    },
+    {
+      "id": "deadmeridian:wheelchair",
+      "required": false
+    }
+  ]
 }

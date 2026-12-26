@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class LockerBlock extends TallDecorBlock implements EntityBlock, StorageHolder {
+public class LockerBlock extends TallDecorBlock implements EntityBlock, StorageHolder, Usable {
     private final SoundEvent openSound;
 
     public LockerBlock(Properties properties, SoundEvent openSound, double[]... boxes) {

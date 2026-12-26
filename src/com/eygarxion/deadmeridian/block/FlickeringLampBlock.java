@@ -20,6 +20,11 @@ public class FlickeringLampBlock extends CeilingLampBlock {
     }
 
     @Override
+    public boolean usable(BlockState state) {
+        return false;
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return InteractionResult.PASS;
     }

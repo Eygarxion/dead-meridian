@@ -38,7 +38,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 
-public class BearTrapBlock extends HorizontalDirectionalBlock {
+public class BearTrapBlock extends HorizontalDirectionalBlock implements Usable {
     public static final MapCodec<BearTrapBlock> CODEC = simpleCodec(BearTrapBlock::new);
     public static final BooleanProperty ARMED = BooleanProperty.create("armed");
     private static final VoxelShape ARMED_SHAPE = Block.box(1, 0, 1, 15, 2, 15);
@@ -104,8 +104,13 @@ public class BearTrapBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
+    public boolean usable(BlockState state) {
+        return !state.getValue(ARMED);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (state.getValue(ARMED)) {
+        if (!usable(state)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 
-public class SupplyDropBlock extends BaseEntityBlock {
+public class SupplyDropBlock extends BaseEntityBlock implements Usable {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty FALLING = BooleanProperty.create("falling");
     private static final MapCodec<SupplyDropBlock> CODEC = simpleCodec(SupplyDropBlock::new);

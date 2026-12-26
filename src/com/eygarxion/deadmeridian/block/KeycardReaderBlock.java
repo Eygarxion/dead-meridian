@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class KeycardReaderBlock extends WallDecalBlock {
+public class KeycardReaderBlock extends WallDecalBlock implements Usable {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final int PULSE = 40;
 

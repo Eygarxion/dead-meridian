@@ -10,7 +10,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class SeatBlock extends DecorBlock {
+public class SeatBlock extends DecorBlock implements Usable {
     private final double height;
     private final double back;
 

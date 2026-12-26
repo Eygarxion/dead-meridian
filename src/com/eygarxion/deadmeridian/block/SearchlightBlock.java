@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 
-public class SearchlightBlock extends DecorBlock implements Powered {
+public class SearchlightBlock extends DecorBlock implements Powered, Usable {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public SearchlightBlock(Properties properties, double[]... boxes) {

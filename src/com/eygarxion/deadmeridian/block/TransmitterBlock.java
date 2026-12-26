@@ -33,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Map;
 
 
-public class TransmitterBlock extends HorizontalDirectionalBlock {
+public class TransmitterBlock extends HorizontalDirectionalBlock implements Usable {
     public static final BooleanProperty USED = BooleanProperty.create("used");
     private static final MapCodec<TransmitterBlock> CODEC = simpleCodec(TransmitterBlock::new);
     private static final VoxelShape SHAPE = Block.box(0.5, 0.0, 0.5, 15.5, 16.0, 15.5);
