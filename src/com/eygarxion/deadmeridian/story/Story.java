@@ -36,10 +36,6 @@ public final class Story {
         set(player, get(player) | flag);
     }
 
-    public static int delivered(Player player) {
-        return Integer.bitCount(get(player) & ALL_DNA);
-    }
-
     public static void award(ServerPlayer player, String path) {
         AdvancementHolder holder = player.server.getAdvancements().get(DeadMeridian.id("story/" + path));
         if (holder == null) {

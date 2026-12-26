@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
-import java.util.stream.Stream;
 
 public final class CityCatalog {
     public record Entry(String id, int weight, int max) {
@@ -71,10 +70,5 @@ public final class CityCatalog {
 
     private static boolean open(Entry entry, Map<String, Integer> used, Set<String> avoid) {
         return (entry.max() == 0 || used.getOrDefault(entry.id(), 0) < entry.max()) && !avoid.contains(entry.id());
-    }
-
-    public static List<String> all() {
-        return Stream.of(PLAZA, CORE, MID_FULL, MID_HALF, MID_QUAD, OUTER_HALF, OUTER_FULL)
-                .flatMap(List::stream).map(Entry::id).distinct().toList();
     }
 }

@@ -22,7 +22,7 @@ public class SenseHiddenPlayerGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (mob.getTarget() != null || --scanDelay > 0 || Stealth.dozing(mob)) {
+        if (mob.getTarget() != null || --scanDelay > 0) {
             return false;
         }
         scanDelay = 20 + mob.getRandom().nextInt(10);

@@ -105,7 +105,6 @@ public final class Clip {
         }
     }
 
-    public final String name;
     public final float length;
     final float in;
     final float out;
@@ -115,7 +114,6 @@ public final class Clip {
     final Track[] tracks;
 
     private Clip(String name, JsonObject json, Skeleton rig, boolean shared, boolean slack) {
-        this.name = name;
         length = json.get("length").getAsFloat();
         in = number(json, "in", 2.0F);
         out = number(json, "out", 4.0F);

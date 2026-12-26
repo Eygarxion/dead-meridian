@@ -108,7 +108,6 @@ public class RigModel<T extends Zombie> extends EntityModel<T> {
         cue.ground = mob.onGround() || mob.isNoAi();
         cue.angry = mob.isAggressive();
         cue.dead = mob.deathTime > 0;
-        cue.health = mob.getHealth() / mob.getMaxHealth();
         cue.strikes = strikes(mob);
         cue.hurts = motion.hurts + (mob.hurtTime > memory.ticks[1] ? 1 : 0);
         memory.ticks[1] = mob.hurtTime;

@@ -5,12 +5,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
-import java.util.Set;
 
 public final class Relocated {
     private static final String BUILDINGS = "deadmeridian_buildings";
-    public static final Set<String> NAMES = Set.of("gas_station", "hospital", "house", "military_base", "prison", "radio_tower",
-            "research_facility", "safe_zone_desert", "safe_zone_plains", "school", "scrapyard", "waste_depot", "sites", "safe_zones");
 
     private Relocated() {
     }

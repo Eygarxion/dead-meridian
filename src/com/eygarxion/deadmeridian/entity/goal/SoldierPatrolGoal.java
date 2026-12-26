@@ -22,7 +22,7 @@ public class SoldierPatrolGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!soldier.isLeader() || soldier.sentry() || soldier.getTarget() != null) {
+        if (!soldier.isLeader() || soldier.getTarget() != null) {
             return false;
         }
         if (wait > 0) {

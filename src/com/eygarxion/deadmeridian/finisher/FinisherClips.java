@@ -67,7 +67,7 @@ public final class FinisherClips {
             if (in == null) {
                 throw new IllegalStateException("missing " + file);
             }
-            return new Clip(name, JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());
+            return new Clip(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -82,7 +82,6 @@ public final class FinisherClips {
     }
 
     public static final class Clip {
-        public final String name;
         public final JsonObject script;
         public final int length;
         public final float gap;
@@ -97,8 +96,7 @@ public final class FinisherClips {
         private final List<float[]> path;
         private final List<float[]> steps;
 
-        Clip(String name, JsonObject script) {
-            this.name = name;
+        Clip(JsonObject script) {
             this.script = script;
             length = script.get("length").getAsInt();
             gap = script.get("gap").getAsFloat();

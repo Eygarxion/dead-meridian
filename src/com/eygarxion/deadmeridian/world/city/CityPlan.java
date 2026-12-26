@@ -157,14 +157,6 @@ public final class CityPlan {
         return INVALID;
     }
 
-    public static CityPlan create(long seed, int centerX, int centerZ, Terrain terrain, int seaLevel) {
-        return create(seed, centerX, centerZ, terrain, seaLevel, false);
-    }
-
-    public static CityPlan create(long seed, int centerX, int centerZ, Terrain terrain, int seaLevel, boolean lenient) {
-        return create(seed, centerX, centerZ, terrain, seaLevel, lenient, false);
-    }
-
     public static CityPlan create(long seed, int centerX, int centerZ, Terrain terrain, int seaLevel, boolean lenient, boolean hard) {
         SplittableRandom rng = new SplittableRandom(mix(seed, centerX, 0, centerZ));
         int count = SPREAD * 2 / SAMPLE + 1;

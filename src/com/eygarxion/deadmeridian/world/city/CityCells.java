@@ -54,10 +54,6 @@ public final class CityCells {
         return out;
     }
 
-    public static void invalidate() {
-        CACHE.clear();
-    }
-
     private static List<Cell> cells(ServerLevel level, CityPlan plan) {
         long seed = level.getSeed();
         List<int[]> camps = new ArrayList<>();

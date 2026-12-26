@@ -47,10 +47,6 @@ public final class SurvivorLines {
     private SurvivorLines() {
     }
 
-    public static String pick(String category, RandomSource random) {
-        return pick(category, random, false);
-    }
-
     public static String pick(String category, RandomSource random, boolean male) {
         List<String> keys = (male ? MALE : CATEGORIES).get(category);
         return keys == null || keys.isEmpty() ? null : keys.get(random.nextInt(keys.size()));

@@ -26,8 +26,6 @@ public final class Noise {
         void hear(Vec3 pos, LivingEntity source, double loudness);
     }
 
-    private static final double DOZING_HEARING = 0.5;
-
     public static void emit(ServerLevel level, Vec3 pos, double radius, LivingEntity source) {
         if (source instanceof ServerPlayer player) {
             radius *= Threat.noise(player);
@@ -36,9 +34,6 @@ public final class Noise {
         AABB area = new AABB(pos, pos).inflate(radius * 1.6);
         for (Mob mob : level.getEntitiesOfClass(Mob.class, area, m -> m.isAlive() && m.getType().is(ModTags.ZOMBIES))) {
             double reach = radius * (mob instanceof Listener listener ? listener.hearingMultiplier() : 1.0);
-            if (Stealth.dozing(mob)) {
-                reach *= DOZING_HEARING;
-            }
             double distSq = mob.distanceToSqr(pos);
             if (distSq > reach * reach) {
                 continue;

@@ -44,11 +44,6 @@ public final class ParkourAnimations {
         return PLAYING.get(player.getId());
     }
 
-    public static boolean dashing(Player player) {
-        Playing playing = PLAYING.get(player.getId());
-        return playing != null && playing.dash && playing.move == 0;
-    }
-
     public static boolean sliding(Player player) {
         Playing playing = PLAYING.get(player.getId());
         return playing != null && playing.move == Moves.SLIDE;
@@ -74,10 +69,6 @@ public final class ParkourAnimations {
         } else {
             PLAYING.put(player.getId(), next);
         }
-    }
-
-    public static void clear(Player player) {
-        PLAYING.remove(player.getId());
     }
 
     @EventBusSubscriber(modid = Combat.MOD_ID, value = Dist.CLIENT)

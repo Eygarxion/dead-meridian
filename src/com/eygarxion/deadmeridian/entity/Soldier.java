@@ -4,7 +4,6 @@ import com.eygarxion.deadmeridian.compat.BanditGuns;
 import com.eygarxion.deadmeridian.entity.goal.BanditFollowLeaderGoal;
 import com.eygarxion.deadmeridian.entity.goal.BanditMeleeGoal;
 import com.eygarxion.deadmeridian.entity.goal.GateGoal;
-import com.eygarxion.deadmeridian.entity.goal.SentryGoal;
 import com.eygarxion.deadmeridian.entity.goal.SoldierPatrolGoal;
 import com.eygarxion.deadmeridian.registry.ModArmor;
 import com.eygarxion.deadmeridian.registry.ModTags;
@@ -78,8 +77,6 @@ public class Soldier extends Bandit {
     private int waypoint;
     private BlockPos post;
     private int postRadius;
-    private boolean sentry;
-    private float watchYaw;
     private int chatCooldown;
     private UUID lastListener;
     private long hostileLine;
@@ -115,7 +112,6 @@ public class Soldier extends Bandit {
         goalSelector.addGoal(3, new BanditMeleeGoal(this));
         goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(this, 1.0));
         goalSelector.addGoal(4, new BanditFollowLeaderGoal(this));
-        goalSelector.addGoal(5, new SentryGoal(this));
         goalSelector.addGoal(5, new SoldierPatrolGoal(this));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
@@ -211,27 +207,6 @@ public class Soldier extends Bandit {
         restrictTo(center, radius);
     }
 
-    public void standGuard(BlockPos spot, float yaw) {
-        sentry = true;
-        watchYaw = yaw;
-        station(spot, 3);
-        setCamo(FOREST);
-        equip(getRandom());
-        setPersistenceRequired();
-    }
-
-    public boolean sentry() {
-        return sentry;
-    }
-
-    public float watchYaw() {
-        return watchYaw;
-    }
-
-    public List<BlockPos> route() {
-        return route;
-    }
-
     public void setRoute(List<BlockPos> points) {
         route.clear();
         route.addAll(points);
@@ -313,7 +288,7 @@ public class Soldier extends Bandit {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide && !sentry && source.getEntity() instanceof Player player && !player.isSpectator()) {
+        if (!level().isClientSide && source.getEntity() instanceof Player player && !player.isSpectator()) {
             declareEnemy(player);
             for (Soldier mate : level().getEntitiesOfClass(Soldier.class, getBoundingBox().inflate(48.0), Soldier::isAlive)) {
                 mate.declareEnemy(player);
@@ -409,9 +384,6 @@ public class Soldier extends Bandit {
             tag.put("Post", NbtUtils.writeBlockPos(post));
             tag.putInt("PostRadius", postRadius);
         }
-        if (sentry) {
-            tag.putFloat("WatchYaw", watchYaw);
-        }
     }
 
     @Override
@@ -430,8 +402,6 @@ public class Soldier extends Bandit {
         if (tag.contains("Post")) {
             NbtUtils.readBlockPos(tag, "Post").ifPresent(pos -> station(pos, tag.getInt("PostRadius")));
         }
-        sentry = tag.contains("WatchYaw") && post != null;
-        watchYaw = tag.getFloat("WatchYaw");
     }
 
     private static CompoundTag wrap(Tag tag) {

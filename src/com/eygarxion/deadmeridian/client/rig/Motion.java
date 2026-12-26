@@ -433,14 +433,6 @@ public final class Motion {
         return Ease.lerp(partial, speedO, speed);
     }
 
-    public float ahead(float partial) {
-        return Ease.lerp(partial, aheadO, ahead);
-    }
-
-    public float side(float partial) {
-        return Ease.lerp(partial, sideO, side);
-    }
-
     public float air(float partial) {
         return Ease.lerp(partial, airO, air);
     }

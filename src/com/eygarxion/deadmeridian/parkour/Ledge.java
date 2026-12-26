@@ -20,10 +20,6 @@ public final class Ledge {
     private Ledge() {
     }
 
-    public static Direction facing(float yaw) {
-        return Direction.fromYRot(yaw);
-    }
-
     public static double top(Level level, BlockPos pos) {
         VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
         return shape.isEmpty() ? -1.0 : shape.max(Direction.Axis.Y);

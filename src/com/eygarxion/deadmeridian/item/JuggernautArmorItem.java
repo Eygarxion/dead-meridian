@@ -5,9 +5,7 @@ import com.google.common.base.Suppliers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorMaterial;
@@ -44,16 +42,6 @@ public class JuggernautArmorItem extends OutfitArmorItem {
             case LEGGINGS -> 0.08;
             default -> 0.04;
         };
-    }
-
-    public static double mobility(LivingEntity entity) {
-        double factor = 1.0;
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && entity.getItemBySlot(slot).getItem() instanceof JuggernautArmorItem armor) {
-                factor -= armor.penalty;
-            }
-        }
-        return factor;
     }
 
     @Override

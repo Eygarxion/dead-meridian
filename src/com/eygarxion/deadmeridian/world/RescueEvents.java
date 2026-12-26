@@ -90,7 +90,6 @@ public final class RescueEvents {
         long nextLine;
         long nextScream;
         long deadline = -1L;
-        boolean noticed;
         boolean engaged;
         long reply = -1;
         boolean sprung;
@@ -262,9 +261,6 @@ public final class RescueEvents {
                 victim.hurt(level.damageSources().mobAttack(captors.get(0)), 1000.0F);
             }
             return true;
-        }
-        if (distance < 48.0) {
-            e.noticed = true;
         }
         if (!e.engaged && (captors.stream().anyMatch(b -> b.getTarget() != null) || distance < 7.0)) {
             e.engaged = true;

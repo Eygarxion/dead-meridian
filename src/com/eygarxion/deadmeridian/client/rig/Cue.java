@@ -24,5 +24,4 @@ public final class Cue {
     public float lookPitch;
     public float size = 1.0F;
     public float tipped;
-    public float health = 1.0F;
 }

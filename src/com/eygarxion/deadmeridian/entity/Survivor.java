@@ -10,7 +10,6 @@ import com.eygarxion.deadmeridian.entity.goal.SurvivorCaptiveGoal;
 import com.eygarxion.deadmeridian.entity.goal.SurvivorFollowGoal;
 import com.eygarxion.deadmeridian.entity.goal.SurvivorMeleeGoal;
 import com.eygarxion.deadmeridian.entity.goal.SurvivorStayGoal;
-import com.eygarxion.deadmeridian.item.MeleeWeaponItem;
 import com.eygarxion.deadmeridian.network.SurvivorSpeech;
 import com.eygarxion.deadmeridian.network.SurvivorView;
 import com.eygarxion.deadmeridian.registry.ModAttachments;
@@ -76,9 +75,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -96,7 +93,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.EnumSet;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -451,10 +447,6 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         return post;
     }
 
-    public SimpleContainer inventory() {
-        return inventory;
-    }
-
     public int trust(Player player) {
         Bond bond = bonds.get(player.getUUID());
         return bond == null ? 0 : bond.trust;
@@ -588,10 +580,6 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         restrictTo(home, 24);
         setPersistenceRequired();
         return data;
-    }
-
-    public void setLook(int look) {
-        entityData.set(LOOK, Math.floorMod(look, male() ? MALE_LOOKS : LOOKS));
     }
 
     public boolean male() {
@@ -1347,14 +1335,6 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         updateWeapon();
     }
 
-    public List<ItemStack> items() {
-        return inventory.getItems();
-    }
-
-    public static boolean meleeItem(ItemStack stack) {
-        return stack.getItem() instanceof SwordItem || stack.getItem() instanceof MeleeWeaponItem || stack.getItem() instanceof AxeItem;
-    }
-
     @Override
     protected PathNavigation createNavigation(Level level) {
         return new GateNavigation(this, level);
@@ -1368,19 +1348,11 @@ public class Survivor extends PathfinderMob implements Gunner, Merchant {
         super.doPush(entity);
     }
 
-    public int role() {
-        return role;
-    }
-
     public void setRole(int role) {
         this.role = role;
         if (role > 0 && getCustomName() != null) {
             setCustomName(Component.translatable("survivor.deadmeridian.role." + Trades.ROLES[role], getCustomName()));
         }
-    }
-
-    public BlockPos bed() {
-        return bed;
     }
 
     private void trade(ServerPlayer player, int tier) {

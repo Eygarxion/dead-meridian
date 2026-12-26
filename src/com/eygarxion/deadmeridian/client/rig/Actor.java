@@ -16,8 +16,6 @@ public final class Actor {
         }
     }
 
-    static final int LEFT = 0;
-    static final int RIGHT = 1;
     private static final float SKULL = 5.7F;
     private static final float TALL = 9.7F;
 

@@ -47,8 +47,6 @@ public class Wheelchair extends Entity {
     private float yawStep;
     private int empty;
     private int stuck;
-    public float wheel;
-    public float wheelO;
     private int lerpSteps;
     private double lerpX;
     private double lerpY;
@@ -207,7 +205,6 @@ public class Wheelchair extends Entity {
     @Override
     public void tick() {
         super.tick();
-        wheelO = wheel;
         Player pusher = pusher();
         boolean pushed = pusher != null && (!level().isClientSide || pusher.isLocalPlayer());
         if (pusher != null && level().isClientSide) {
@@ -233,7 +230,6 @@ public class Wheelchair extends Entity {
         yawStep = Mth.wrapDegrees(getYRot() - yawBefore);
         Vec3 facing = Vec3.directionFromRotation(0.0F, getYRot());
         double speed = (getX() - xo) * facing.x + (getZ() - zo) * facing.z;
-        wheel += (float) speed * 90.0F;
         checkInsideBlocks();
         if (!level().isClientSide) {
             if (entityData.get(PUSHER) != 0) {

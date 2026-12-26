@@ -16,10 +16,6 @@ public class DnaSampleItem extends Item {
         this.boss = boss;
     }
 
-    public String boss() {
-        return boss;
-    }
-
     public int index() {
         return Story.BOSSES.indexOf(boss);
     }

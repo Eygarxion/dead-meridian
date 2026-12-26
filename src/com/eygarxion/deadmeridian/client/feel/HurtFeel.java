@@ -489,12 +489,10 @@ public final class HurtFeel {
 
     static final class Marker {
         final Vec3 from;
-        final int total;
         int life;
 
         Marker(Vec3 from, int life) {
             this.from = from;
-            this.total = life;
             this.life = life;
         }
     }

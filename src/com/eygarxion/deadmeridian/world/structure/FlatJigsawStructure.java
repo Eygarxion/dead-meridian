@@ -114,14 +114,6 @@ public class FlatJigsawStructure extends Structure implements Distributed {
         this.lootBudget = lootBudget;
     }
 
-    public StructureTemplatePool startPool() {
-        return startPool.value();
-    }
-
-    public boolean singlePiece() {
-        return size <= 1;
-    }
-
     public double lootBudget() {
         return lootBudget;
     }

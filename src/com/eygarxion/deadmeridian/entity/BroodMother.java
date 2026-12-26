@@ -47,10 +47,6 @@ public class BroodMother extends StoryBoss {
         return new BroodMotherCombatGoal(this);
     }
 
-    public int burstStage() {
-        return burstStage;
-    }
-
     public boolean nextBurst() {
         int due = (int) ((1.0F - getHealth() / getMaxHealth()) * 4.0F);
         if (due > burstStage) {

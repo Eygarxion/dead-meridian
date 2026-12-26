@@ -21,7 +21,6 @@ public final class ModTags {
             ResourceLocation.fromNamespaceAndPath("tacz", "bullets"));
     public static final TagKey<DamageType> CAUSES_BLEEDING = TagKey.create(Registries.DAMAGE_TYPE, DeadMeridian.id("causes_bleeding"));
     public static final TagKey<EntityType<?>> CLIMBERS = TagKey.create(Registries.ENTITY_TYPE, DeadMeridian.id("climbers"));
-    public static final TagKey<EntityType<?>> HORDE = TagKey.create(Registries.ENTITY_TYPE, DeadMeridian.id("horde"));
     public static final TagKey<Item> AIRCRAFT_FUEL = TagKey.create(Registries.ITEM, DeadMeridian.id("aircraft_fuel"));
     public static final TagKey<Item> ACCESSORY_EYES = TagKey.create(Registries.ITEM, DeadMeridian.id("accessories/eyes"));
     public static final TagKey<Item> ACCESSORY_BACK = TagKey.create(Registries.ITEM, DeadMeridian.id("accessories/back"));

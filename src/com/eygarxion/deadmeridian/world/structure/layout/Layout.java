@@ -64,10 +64,6 @@ public final class Layout {
         return settings;
     }
 
-    public double field(int x, int z) {
-        return field.value(x, z);
-    }
-
     public int half(Site site) {
         return site.profile().extent() + site.slack() + settings.padding();
     }
@@ -104,10 +100,6 @@ public final class Layout {
 
     public int ease(Site site) {
         return site == null || site.layer() < 0 ? 0 : eases.getOrDefault(key(site.layer(), site.cellX(), site.cellZ()), 0);
-    }
-
-    public boolean guaranteed(Site site) {
-        return forced.get(key(site.layer(), site.cellX(), site.cellZ())) == site;
     }
 
     public List<Site> guaranteed() {

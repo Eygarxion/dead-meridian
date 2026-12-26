@@ -82,10 +82,6 @@ public class SafeZones extends SavedData {
         return tag;
     }
 
-    public List<Zone> zones() {
-        return zones;
-    }
-
     public Zone at(BlockPos pos) {
         for (Zone zone : zones) {
             if (zone.contains(pos)) {

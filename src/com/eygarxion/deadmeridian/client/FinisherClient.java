@@ -68,10 +68,6 @@ public final class FinisherClient {
         return show != null;
     }
 
-    static FinisherStage.Show show() {
-        return show;
-    }
-
     public static void charge(int value) {
         need = Math.max(0, value);
     }

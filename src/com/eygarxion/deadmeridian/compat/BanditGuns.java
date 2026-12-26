@@ -4,7 +4,6 @@ import com.eygarxion.deadmeridian.entity.Gunner;
 import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.api.entity.ShootResult;
 import com.tacz.guns.api.item.IGun;
-import com.tacz.guns.api.item.attachment.AttachmentType;
 import com.tacz.guns.api.item.builder.AmmoItemBuilder;
 import com.tacz.guns.api.item.builder.GunItemBuilder;
 import com.tacz.guns.api.item.gun.FireMode;
@@ -51,17 +50,6 @@ public final class BanditGuns {
     public static ItemStack build(Level level, String name) {
         return GunItemBuilder.create().setId(ResourceLocation.fromNamespaceAndPath("tacz", name)).setAmmoCount(30).setAmmoInBarrel(true)
                 .setFireMode(SEMI.contains(name) ? FireMode.SEMI : FireMode.AUTO).build(level.registryAccess());
-    }
-
-    public static ItemStack suppressed(Level level) {
-        return GunItemBuilder.create().setId(ResourceLocation.fromNamespaceAndPath("tacz", "hk416d")).setAmmoCount(30).setAmmoInBarrel(true)
-                .setFireMode(FireMode.AUTO)
-                .putAttachment(AttachmentType.MUZZLE, ResourceLocation.fromNamespaceAndPath("tacz", "muzzle_silencer_knight_qd"))
-                .putAttachment(AttachmentType.SCOPE, ResourceLocation.fromNamespaceAndPath("tacz", "sight_exp3"))
-                .putAttachment(AttachmentType.GRIP, ResourceLocation.fromNamespaceAndPath("tacz", "grip_magpul_afg_2"))
-                .putAttachment(AttachmentType.EXTENDED_MAG, ResourceLocation.fromNamespaceAndPath("tacz", "extended_mag_2"))
-                .putAttachment(AttachmentType.LASER, ResourceLocation.fromNamespaceAndPath("tacz", "laser_peq15"))
-                .build(level.registryAccess());
     }
 
     public static ItemStack starter(Level level, String name) {

@@ -182,10 +182,6 @@ public final class Skeleton {
         return byName.getOrDefault(name, -1);
     }
 
-    public String name(int bone) {
-        return names[bone];
-    }
-
     Matrix4f restWorld(int bone) {
         return restWorld[bone];
     }
