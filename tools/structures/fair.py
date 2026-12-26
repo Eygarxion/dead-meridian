@@ -4,10 +4,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
-import burnpit as bp
 import burnsite as bs
 import lib
-from arch import Grid, Site, furnish
+from arch import Grid, furnish
 from city_lib import shatter
 from kit import DATA, HORIZ, OPP, PREV, STEP, Struct, full, turn
 
@@ -638,9 +637,7 @@ def bigtop(seed=9901):
                         p.set(x, EDGE - 1, z, CANVAS['purple'])
     for k in range(24):
         ang = 2 * math.pi * (k + 0.5) / 24
-        ex, ez = cx + math.cos(ang) * (A + 1.2), cz + math.sin(ang) * (B + 1.2)
         ox, oz = int(round(cx + math.cos(ang) * (A + 6))), int(round(cz + math.sin(ang) * (B + 6)))
-        ix, iz = int(round(ex)), int(round(ez))
         if not (2 <= ox < W - 2 and 2 <= oz < D - 2) or (wx0 - 2 <= ox < wx0 + ww + 2 and oz < wz0 + wd + 2) or (abs(ox - cx) <= 8 and oz > cz):
             continue
         if p.get(ox, g + 1, oz) is None:
@@ -673,7 +670,7 @@ def bigtop(seed=9901):
                 p.pave(x, z, 'walk')
                 p.pave(W - 1 - x, z, 'walk')
     p.jigs = [(0, g + 1, 88, 'west', 'west_north', 'west_north'), (W - 1, g + 1, 88, 'east', 'coaster', 'coaster'), (cx, g + 1, D - 1, 'south', 'bigtop', None)]
-    report = p.done((cx, g + 1, D - 1))
+    p.done((cx, g + 1, D - 1))
     audit_bigtop(p, cx, cz, a, b)
     return p
 
@@ -839,7 +836,6 @@ def ferris(v=0):
                 p.pave(x, z, 'plaza')
             elif abs(x - cx) <= 3 and z > 22:
                 p.pave(x, z, 'walk')
-    rim = []
     N = 16
     for zz in (cz - 1, cz + 1):
         prev = None
@@ -1192,7 +1188,7 @@ def coaster(v=0):
             p.pave(x, z, 'walk') if p.get(x, g + 1, z) is None else None
     p.litter(160)
     p.jigs = [(0, g + 1, 88, 'west', 'coaster', None)]
-    report = p.done((31, g + 1, 78))
+    p.done((31, g + 1, 78))
     import player
     blocks = {k: v for k, v in p.blocks.items() if v[0] != 'air'}
     seen, jumps = player.explore(blocks, p.entry)
@@ -1381,7 +1377,6 @@ def rides(v=0):
 
 def scene(p, room, k):
     x0, z0, x1, z1 = p.bounds(room)
-    figs = ['scare_figure_ghoul', 'scare_figure_clown', 'mannequin', 'scare_figure_ghoul']
     kinds = k % 4
     if kinds == 0:
         p.wall_run(room, ['show_trunk', None, 'scare_figure_ghoul', None, None, 'show_trunk', None], rate=0.9, limit=5)
@@ -1779,8 +1774,6 @@ def maze(v=0):
             grid.put('D' if door else 'c', (3 + i * 3, 1 + j * 3))
             if not door:
                 grid.put('c', (3 + i * 3, 2 + j * 3))
-            else:
-                break_ = None
         else:
             grid.put('D' if door else 'c', (1 + i * 3, 3 + j * 3))
             if not door:
@@ -1945,7 +1938,7 @@ def parking(side, v=0):
             p.set(x, g + 1, FZ, 'bricks')
             p.set(x, g + 2, FZ, 'stone_brick_wall')
         p.no_furniture.add((x, FZ))
-        if z_strip := (x % 5 == 0):
+        if x % 5 == 0:
             for z in range(FZ + 4, D - 1):
                 p.set(x, g, z, 'white_concrete') if (z % 3) else None
     outer = 0 if side == 'w' else W - 1

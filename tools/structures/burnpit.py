@@ -4,7 +4,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
-import arch
 from arch import Grid, Site, furnish
 from kit import DATA, HORIZ, OPP, PREV, STEP, Struct, full
 

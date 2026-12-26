@@ -4,9 +4,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import safe2
-from safe2 import P, Q
-from kit import BUILDINGS_DATA, HORIZ, OPP, PREV, STEP, Struct, full
+import safe_zone
+from safe_zone import P, Q
+from kit import BUILDINGS_DATA, OPP, PREV, STEP, Struct
 
 N, SY, M, ID = 22, 12, 'deadmeridian:', 'deadmeridian:'
 PLANE = json.load(open(os.path.join(os.path.dirname(__file__), 'base/plane.json')))
@@ -15,10 +15,10 @@ Q.lib.COLORS.update({M + 'plane_wreck': (204, 202, 194), M + 'plane_wing': (204,
                      M + 'truck_cab': (150, 50, 40), M + 'ambulance': (230, 230, 230), M + 'helicopter_wreck': (70, 80, 56)})
 
 
-class Spot(safe2.Camp):
+class Spot(safe_zone.Camp):
     def __init__(self, name, seed, soil):
         Q.Zone.__init__(self, name, N, N, seed, sy=SY)
-        self.path, self.kind, self.pal = 'micro/' + name, 'plains', safe2.PALETTE['plains']
+        self.path, self.kind, self.pal = 'micro/' + name, 'plains', safe_zone.PALETTE['plains']
         self.entities, self.tint, self.lots, self.ways, self.mask = {}, seed % 7, [], [], set()
         self.soil, self.paint, self.poor = soil, {}, []
         self.loot = P.HOME
@@ -172,7 +172,6 @@ class Spot(safe2.Camp):
         Struct.save(out, os.path.join(BUILDINGS_DATA, 'structure', self.path + '.nbt'))
         c = collections.Counter(b[0].replace(M, '') for b in out.blocks.values())
         boxes = sum(c[k] for k in ('chest', 'duffel_bag', 'suitcase', 'backpack', 'medical_crate', 'supply_crate_green', 'supply_crate_blue', 'relief_boxes', 'ammo_crate', 'locker', 'dumpster', 'trash_bin', 'fridge', 'medical_cart', 'barrel'))
-        flag = [k for k in self.paint if k[0] in (0, N - 1) or k[1] in (0, N - 1)]
         print('%-18s alan %3d denetim %s kap %d %s' % (self.path, len(self.paint), bad, boxes, dict(collections.Counter(d.get('LootTable', d['id']) for d in out.nbt.values()))))
         s = Struct(N, SY, N)
         s.blocks = {k: b for k, b in out.blocks.items() if b[0] != 'air'}
@@ -490,7 +489,7 @@ def cargo_3(p):
 
 def shelter_0(p):
     p.blob(11, 11, 6, 'mud')
-    room = p.hut(8, 7, 7, 6, M + 'corrugated_panel', M + 'corrugated_panel', 'south')
+    p.hut(8, 7, 7, 6, M + 'corrugated_panel', M + 'corrugated_panel', 'south')
     p.put(('camp_cot_olive', 9, 8, 'south'), ('locker', 13, 8, 'south'), ('wooden_table', 13, 10, 'west'), ('water_jugs', 12, 8, 'south'), ('oil_drum', 6, 11, 'north'))
     p.chest(9, 1, 11, 'east', M + 'chests/house')
     p.fire(11, 16)

@@ -1,7 +1,5 @@
-import json
 import math
 import os
-import sys
 
 import bpy
 import numpy as np
@@ -225,7 +223,6 @@ def render_depth(scene, path, border=None):
     far.use_nodes = True
     far.node_tree.nodes['Background'].inputs[0].default_value = (4000, 4000, 4000, 1)
     scene.world = far
-    hidden = [o for o in scene.objects if o.type == 'LIGHT']
     render(scene, path, border)
     scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.filter_width, scene.cycles.use_adaptive_sampling, scene.world = keep
     for slot, mat in saved:

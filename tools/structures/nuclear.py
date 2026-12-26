@@ -1573,7 +1573,6 @@ def surface(seed=701):
     report = p.deliver()
     p.nbt[(OX, 0, OZ)]['final_state'] = 'minecraft:' + p.pal['floor']
     Struct.save(p, os.path.join(DATA, 'structure', p.path + '.nbt'))
-    p2 = PIECES['surface']
     return report
 
 

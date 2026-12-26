@@ -100,7 +100,6 @@ class Pen:
                    (x + s * 0.6, y - s * 0.15), (x + s * 0.05, y - s * 0.15)], fill, 1.8)
 
     def gear(self, x, y, r, fill, teeth=8):
-        c = self.c
         points = []
         for i in range(teeth * 4):
             angle = math.tau * i / (teeth * 4) - math.tau / (teeth * 8)

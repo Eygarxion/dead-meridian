@@ -10,7 +10,7 @@ import city_full
 import city_mid
 import city_outer
 from city_lib import write_loot
-from kit import DATA, ROOT
+from kit import ROOT
 
 BUILDERS = (city_core.PLAZA + city_core.CORE + city_full.MID_FULL + city_mid.MID_HALF + city_mid.MID_QUAD + city_outer.OUTER_QUAD
             + city_outer.OUTER_FULL)

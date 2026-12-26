@@ -1,5 +1,4 @@
 import collections
-import math
 import os
 import random
 import sys
@@ -9,9 +8,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
 import reconnect
 from arch import Site
 from reconnect import nbt
-from kit import BUILDINGS_DATA, COLORS, HORIZ, OPP, PREV, STEP, Struct, full
-from school2 import Campus, Draft
-from scrap2 import HUB, JX, M, ROT, SD, SW, Yard, turn
+from kit import BUILDINGS_DATA, COLORS, OPP, PREV, STEP, Struct, full
+from school import Campus, Draft
+from scrapyard import HUB, JX, M, ROT, SD, Yard, turn
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'base', 'waste_depot')
 JIG = 'deadmeridian:waste_depot_sector'
@@ -298,7 +297,6 @@ def power_room(p, room):
 
 def control_room(p, room, table=None):
     x0, z0, x1, z1 = p.bounds(room)
-    y = room.y
     for z, names in ((z0 + 2, ['computer_monitor', 'computer_monitor', 'radio_station']), (z0 + 5, ['computer_monitor', 'scattered_papers', 'computer_monitor'])):
         for k, x in enumerate(range(x0 + 1, x1)):
             if p.fits(room, [(x, z)]):

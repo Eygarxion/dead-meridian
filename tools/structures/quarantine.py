@@ -1,5 +1,4 @@
 import json
-import math
 import os
 import sys
 
@@ -688,7 +687,7 @@ def arena(v=0):
                     p.set(x, G + 9, z, 'light_gray_concrete')
                 if x % 5 == 0:
                     p.mod('flickering_lamp' if x % 10 == 0 else 'ceiling_lamp', x, G + 8, pz)
-    rooms = prefab(p, 5, 6, 12, 9, 'Z', (11, 4), loot=MEDICAL)
+    prefab(p, 5, 6, 12, 9, 'Z', (11, 4), loot=MEDICAL)
     p.mount('sign_decon', 17, G + 3, 10, 'east')
     for x in range(50, 66):
         for z in range(5, 10):
@@ -756,7 +755,6 @@ def arena(v=0):
 def gate(v=0):
     W, D = 71, 72
     p = Zone('gate_%d' % v, W, D, 10200 + v)
-    road = lambda x, z: 31 <= x <= 39
 
     def ground(x, z):
         return p.field(x, z)

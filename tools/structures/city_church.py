@@ -5,7 +5,6 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from city_full import FULL, STAINED, lot, remains
 from city_lib import CITY_LOOT, ground, interior_decay, rubble_heap, shatter, tree, tufts, vines
-from kit import HORIZ
 
 WALL = 'stone_bricks'
 TRIM = 'polished_andesite'

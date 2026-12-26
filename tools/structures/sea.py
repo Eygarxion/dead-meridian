@@ -863,7 +863,6 @@ def oil_rig():
             for dz in range(-2, 3):
                 if abs(dx) + abs(dz) < 4:
                     for y in range(0, MAIN):
-                        skin = abs(dx) == 2 or abs(dz) == 2 or abs(dx) + abs(dz) == 3
                         s.set(lx + dx, y, lz + dz, ('yellow_terracotta' if y in (D + 1, D + 2) else M + 'rusted_panel' if noise(lx + dx, y, lz + dz, 3, 33) > 0.7 else
                                                     'moss_block' if y <= D + 1 and noise(lx + dx, y, lz + dz, 2, 34) > 0.6 else LEG) if y else LEG)
     for a, b in ((legs[0], legs[1]), (legs[2], legs[3]), (legs[0], legs[2]), (legs[1], legs[3])):
@@ -1082,7 +1081,6 @@ def oil_rig():
         s.set(40, MAIN, z, M + 'hazard_block') if z % 2 else None
     for x, z in ((hx - 5, hz - 3), (hx - 5, hz + 3), (hx + 5, hz - 3), (hx + 5, hz + 3), (hx - 3, hz - 5), (hx + 3, hz - 5), (hx - 3, hz + 5), (hx + 3, hz + 5)):
         s.set(x, HP, z, 'redstone_lamp', lit='false')
-    wx, wz = Q1 + 2, Z1 + 2
     for y in range(HP + 1, HP + 5):
         s.set(hx + 7, y, hz + 7, 'spruce_fence') if s.get(hx + 7, HP, hz + 7) else None
     if s.get(hx + 7, HP, hz + 7):

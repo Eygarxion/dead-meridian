@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
 import burnpit as bp
 from arch import Grid, Site, furnish
 from city_lib import shatter
-from kit import DATA, HORIZ, OPP, PREV, STEP, VEHICLE_SIZES, Struct, full
+from kit import DATA, HORIZ, PREV, VEHICLE_SIZES, Struct, full
 
 M = bp.M
 NS = bp.NS

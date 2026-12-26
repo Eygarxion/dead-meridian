@@ -2,7 +2,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from gas_station import noise2
+from lib import noise2
 from kit import B, CW, DATA, HORIZ, OPP, STEP, VEHICLE_SIZES, footprint, full, loot
 
 CITY_LOOT = 'deadmeridian:chests/city'

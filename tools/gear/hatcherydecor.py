@@ -3,7 +3,6 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 import mats as M

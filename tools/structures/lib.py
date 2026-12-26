@@ -43,7 +43,7 @@ COLORS = {
     'deadmeridian:traffic_cone': (230, 110, 30), 'deadmeridian:wooden_barricade': (140, 104, 64), 'deadmeridian:corpse_skeleton': (128, 132, 104), 'deadmeridian:corpse_patient': (160, 196, 216),
     'deadmeridian:corpse_sitting': (92, 108, 74), 'deadmeridian:corpse_bitten': (70, 84, 120), 'deadmeridian:corpse_rubble': (150, 148, 142),
     'deadmeridian:blood_writing_stay_away': (110, 12, 10), 'deadmeridian:blood_writing_infected': (110, 12, 10), 'deadmeridian:blood_writing_do_not_open': (110, 12, 10),
-    'dark_oak_planks': (66, 43, 20), 'dark_oak_slab': (66, 43, 20), 'polished_andesite_slab': (132, 134, 133), 'polished_andesite_stairs': (132, 134, 133), 'smoker': (90, 84, 80),
+    'dark_oak_planks': (66, 43, 20), 'dark_oak_slab': (66, 43, 20), 'polished_andesite_slab': (132, 134, 133), 'polished_andesite_stairs': (132, 134, 133),
     'hanging_roots': (160, 115, 90), 'birch_log': (215, 210, 200), 'birch_leaves': (110, 150, 70), 'flowering_azalea_leaves': (120, 135, 80),
     'light_gray_carpet': (140, 140, 135), 'brown_carpet': (110, 75, 45), 'andesite_slab': (136, 136, 136), 'cobblestone_slab': (128, 127, 128),
     'bone_block': (220, 215, 195), 'spruce_trapdoor': (110, 80, 50), 'sea_lantern': (170, 200, 190),
@@ -255,3 +255,17 @@ class Struct:
         for _, poly, c, plant in faces:
             d.polygon([(ox + x * scale, oy - y * scale) for x, y in poly], fill=c, outline=None if plant else tuple(max(0, v - 18) for v in c))
         img.save(path)
+
+
+def noise2(x, z, cell, seed):
+    def h(ix, iz):
+        n = (ix * 73856093) ^ (iz * 19349663) ^ (seed * 83492791)
+        n = (n ^ (n >> 13)) * 1274126177 & 0xFFFFFFFF
+        return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
+    fx, fz = x / cell, z / cell
+    ix, iz = math.floor(fx), math.floor(fz)
+    tx, tz = fx - ix, fz - iz
+    tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
+    a = h(ix, iz) * (1 - tx) + h(ix + 1, iz) * tx
+    b = h(ix, iz + 1) * (1 - tx) + h(ix + 1, iz + 1) * tx
+    return a * (1 - tz) + b * tz

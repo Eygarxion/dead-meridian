@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import mats as M
 import decor as D
 import structdecor as SD
-from core import Box, fbm3, rand2
+from core import Box, fbm3
 from blocks import ASSETS, DATA, write
 
 glow = SD.glow

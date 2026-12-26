@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import vehicles as V
 from core import texel_quads
-from vehicles import Kit, bake, bullets, chain, charred, chrome, fabric, glass, icon, paint, plain, scorch, split, write
+from vehicles import Kit, bake, chain, charred, chrome, fabric, glass, icon, paint, plain, scorch, split, write
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 OUT = os.path.join(ROOT, 'res/assets/deadmeridian')

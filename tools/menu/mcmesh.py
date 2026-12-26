@@ -261,7 +261,7 @@ class World:
         full = {}
         for pos, (name, props) in self.blocks.items():
             full[pos] = bake(name, props)['full']
-        verts, uvs, colors, raw = [], [], [], []
+        verts, colors, raw = [], [], []
         for pos, (name, props) in self.blocks.items():
             if keep and not keep(pos):
                 continue

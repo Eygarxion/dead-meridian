@@ -7,11 +7,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
 import lib
 import quarantine as Q
-from arch import Grid, Room, furnish
+from arch import Room, furnish
 from city_lib import vines
-from fair import line
-from gas_station import noise2
-from kit import DATA, HORIZ, OPP, PREV, STEP, Struct, full, turn
+from lib import noise2
+from kit import DATA, HORIZ, OPP, PREV, STEP, Struct, full
 from quarantine import G, Zone, shell
 
 M = 'deadmeridian:'
@@ -626,7 +625,6 @@ def plant_house(p, room, style='nursery', infect=0.2, eggs=0.0, active=0, loot=S
                 p.no_furniture.add(c)
     lo, hi = min(aisle), max(aisle)
     bands = [(2, lo - 2), (hi + 2, span - 3)]
-    wall_side = [1, span - 2]
     j = 2
     block = 0
     while j < run - 3:
@@ -838,7 +836,6 @@ def arena(v=0):
     keep_clear = {(x, z) for x in range(cx - 4, cx + 5) for z in range(cz - 4, cz + 5)}
     room.clear |= keep_clear & room.cells
     p.no_furniture |= keep_clear
-    top = room.hh(int(room.s))
     for px, pz in ((x0 + 8, z0 + 9), (x0 + w - 10, z0 + 9), (x0 + 8, z0 + d - 11), (x0 + w - 10, z0 + d - 11)):
         for dx in (0, 1):
             for dz in (0, 1):
@@ -919,7 +916,7 @@ def arena(v=0):
 def glass_e(v=0):
     p = Biome('glass_e', 11200 + v, v=v)
     p.no_trees = set()
-    W, D = p.size[0], p.size[2]
+    W = p.size[0]
     p.trail([(0, 35), (W - 6, 35)], 3)
     p.trail([(33, 4), (33, 66)], 3)
     for x in range(2, 66):
@@ -1032,7 +1029,7 @@ def forest_sw(v=0):
     p = Biome('forest_sw', 11400 + v, v=v)
     p.no_trees = set()
     p.infect = 0.25
-    W, D = p.size[0], p.size[2]
+    W = p.size[0]
     p.trail([(W - 1, 20), (52, 18), (40, 28), (30, 30)], 3, 'trail')
     p.trail([(52, 16), (58, 0)], 3, 'trail')
     hx, hz = (22, 24) if v == 0 else (36, 6)
@@ -1116,7 +1113,7 @@ def forest_nw(v=0):
     p = Biome('forest_nw', 11500 + v, v=v)
     p.no_trees = set()
     p.infect = 0.5
-    W, D = p.size[0], p.size[2]
+    W = p.size[0]
     p.trail([(W - 1, 20), (56, 24), (48, 40), (44, 50)], 3, 'trail')
     gx, gz = (38, 46) if v == 0 else (44, 40)
     for x in range(gx - 2, gx + 13):
@@ -1141,7 +1138,6 @@ def forest_ne(v=0):
     p = Biome('forest_ne', 11600 + v, v=v)
     p.no_trees = set()
     p.infect = 0.3
-    W, D = p.size[0], p.size[2]
     p.trail([(0, 20), (14, 22), (22, 36), (20, 52)], 3, 'trail')
     sx, sz = (10, 30) if v == 0 else (8, 40)
     for x in range(sx - 2, sx + 15):
@@ -1172,7 +1168,6 @@ def forest_se(v=0):
     p = Biome('forest_se', 11700 + v, v=v)
     p.no_trees = set()
     p.infect = 0.25
-    W, D = p.size[0], p.size[2]
     p.trail([(0, 20), (12, 18), (24, 22), (30, 34)], 3, 'trail')
     plots(p, 6, 26, 3 if v == 0 else 2, 2)
     hx, hz = (36, 12) if v == 0 else (28, 4)
@@ -1200,7 +1195,7 @@ def forest_se(v=0):
 def glass_w(v=0):
     p = Biome('glass_w', 11800 + v, v=v)
     p.no_trees = set()
-    W, D = p.size[0], p.size[2]
+    W = p.size[0]
     p.trail([(W - 1, 35), (8, 35)], 3)
     p.trail([(36, 6), (36, 64)], 3)
     for x in range(6, W):

@@ -287,7 +287,6 @@ def chalkboard(lang, seed):
 
 def icon():
     cv = Canvas(5)
-    global W, H
     cv.hand(W / 2, H / 2 + 10, 230, -0.15)
     img = cv.image(5).crop((128, 0, 384, 256)).resize((32, 32), Image.LANCZOS)
     a = np.array(img)

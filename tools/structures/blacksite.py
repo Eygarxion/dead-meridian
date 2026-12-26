@@ -4,11 +4,11 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
 import arch
-import nuclear2 as N
-from arch import Grid, Site
+import nuclear as N
+from arch import Site
 from kit import HORIZ, OPP, STEP, full
 from lib import COLORS
-from nuclear2 import BOSS, DOOR, GATE, MAIN, shell
+from nuclear import BOSS, DOOR, GATE, MAIN, shell
 
 ROOT = 'blacksite/'
 NS = 'deadmeridian:'
@@ -645,7 +645,6 @@ def dead_end(level, name, main, seed):
     w, h, length = WIDTH[kind] + 2, HEIGHT[kind] + 1, 11
     p = Lab('b%d/%s' % (level, name), w, h + 1, length, FLOORPAL[level], seed)
     p.plan(0, h, 0, 0, shell(w, length))
-    inner = [(x, z) for x in range(1, w - 1) for z in range(1, length - 1)]
     lane(p, [(x, z) for x in range(1, w - 1) for z in range(0, length)], w // 2, 'z', main)
     p.gate(w // 2, 0, 'north', kind, None, frame=False)
     p.panels(h, [(w // 2, z) for z in range(1, 5)], step=3, phase=1, dead=0.7)
@@ -1386,7 +1385,7 @@ def yard(seed=2600):
         for dy in range(1, 5):
             p.set(x, dy, 4, M + 'board_concrete')
     for name, x, z, f in (('suv_black', 48, 10, 'south'), ('suv_black_burnt', 52, 16, 'north'), ('suv_black', 48, 22, 'south'), ('military_truck', 54, 24, 'north')):
-        cells = N.park(p, name, x, z, f)
+        N.park(p, name, x, z, f)
     for x, z, name in ((6, 32, 'hazard_barrel'), (6, 33, 'oil_drum'), (37, 45, 'supply_crate_blue'), (37, 46, 'supply_crate_blue'), (38, 46, 'medical_crate'),
                        (32, 7, 'concrete_barrier'), (33, 7, 'concrete_barrier'), (27, 8, 'traffic_cone'), (36, 40, 'corpse_soldier'), (12, 30, 'satellite_dish'),
                        (20, 46, 'ibc_tank'), (21, 46, 'ibc_tank'), (10, 34, 'dumpster')):

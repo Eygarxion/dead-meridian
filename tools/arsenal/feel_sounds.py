@@ -1,5 +1,5 @@
 import numpy as np, subprocess, sys, os
-from scipy.signal import butter, lfilter, sosfilt
+from scipy.signal import butter, sosfilt
 
 SR = 44100
 OUT = sys.argv[1] if len(sys.argv) > 1 else "res/assets/deadmeridian/sounds/feel"

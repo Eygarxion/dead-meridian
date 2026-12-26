@@ -101,7 +101,6 @@ def glass_panel(seed, broken=False):
         H, W = f.pos.shape[:2]
         u, v = uvn(f)
         c = np.ones((H, W, 3)) * C((190, 224, 230))
-        edge = np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v))
         a = (rand2(f.i, f.j, seed) > 0.86) | (np.abs(u - v - 0.15) < 0.02)
         if broken:
             depth = 0.1 + 0.25 * fbm3(f.pos, 1.0, seed + 1) ** 2

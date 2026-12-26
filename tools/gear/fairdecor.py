@@ -11,7 +11,7 @@ import decor as D
 import citydecor as CD
 import structdecor as SD
 import nucleardecor as ND
-from cells import FAIR, FAIR_PANELS, FAIR_SIGNS, FAIR_POSTERS
+from cells import FAIR, FAIR_SIGNS, FAIR_POSTERS
 from core import Box, fbm3, rand2
 from blocks import ASSETS, DATA, write
 

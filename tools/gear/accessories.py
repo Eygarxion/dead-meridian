@@ -5,12 +5,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import citydecor as CD
 import decor as D
 import mats as M
 from blocks import ASSETS
 from core import Box, rasterize, rx, ry, texel_quads
-from vehicles import bake
 
 DARK = (44, 47, 52)
 OLIVE = (86, 94, 62)

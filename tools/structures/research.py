@@ -1,1085 +1,729 @@
+import collections
 import json
 import os
-import random
 import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from gas_station import noise2
-from kit import B, HORIZ, STEP, OPP, DATA, PREV, full, worldgen, loot
-from lib import Struct
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'audit'))
+from hospital import Simulator, Wing
+from kit import BUILDINGS_DATA, COLORS, OPP, PREV, STEP, Struct
+from school import Campus, Draft
 
-LH = 7
-SITE = 'research'
-CORRIDOR = 'deadmeridian:research_corridor'
-DOOR = 'deadmeridian:research_door'
-SHAFT = 'deadmeridian:research_shaft'
-LOOT = 'deadmeridian:chests/research_facility'
-RARE = 'deadmeridian:chests/research_rare'
-FACINGS = ['north', 'east', 'south', 'west']
-PALETTE = {
-    1: dict(floor=('white_concrete', 'light_gray_concrete'), wall='white_concrete', stripe='light_blue_concrete', base='light_gray_concrete',
-            ceil='light_gray_concrete', trim='gray_concrete'),
-    2: dict(floor=('white_concrete', 'white_concrete', 'light_gray_concrete'), wall='quartz_block', stripe='cyan_concrete', base='light_gray_concrete',
-            ceil='smooth_stone', trim='cyan_terracotta'),
-    3: dict(floor=('polished_deepslate', 'deepslate_tiles'), wall='deepslate_bricks', stripe='yellow_concrete', base='black_concrete',
-            ceil='polished_deepslate', trim='black_concrete'),
-}
-SIGNS = ['biohazard_sign', 'radiation_sign']
+LH, WD, RL = 8, 7, 14
+M = 'deadmeridian:'
+CORR, DOOR, SHAFT = M + 'research_corridor', M + 'research_door', M + 'research_shaft'
+CHEST, RARE = M + 'chests/research_facility', M + 'chests/research_rare'
+PAL = {1: dict(floor=('white_concrete', 'light_gray_concrete'), wall='white_concrete', stripe='light_blue_concrete', base='light_gray_concrete', ceil='light_gray_concrete', line='light_blue_concrete'),
+       2: dict(floor=('white_concrete', 'polished_diorite'), wall='white_concrete', stripe='cyan_concrete', base='cyan_terracotta', ceil='smooth_stone', line='cyan_concrete'),
+       3: dict(floor=('polished_deepslate', 'deepslate_tiles'), wall='deepslate_bricks', stripe='yellow_concrete', base='black_concrete', ceil='polished_deepslate', line='yellow_concrete')}
+COLORS.update({'cyan_stained_glass': (76, 127, 153), 'light_blue_concrete': (36, 137, 199), 'cyan_concrete': (21, 119, 136), 'deepslate_bricks': (70, 70, 72), 'polished_deepslate': (72, 72, 74), 'deepslate_tiles': (54, 54, 56), 'light_blue_stained_glass': (102, 153, 216),
+               M + 'lab_bench': (210, 214, 216), M + 'medical_crate': (230, 230, 230), M + 'control_panel': (70, 80, 90), M + 'server_rack': (30, 32, 36), M + 'grow_bed': (90, 120, 60), M + 'industrial_pipe': (120, 124, 120)})
 
 
-def pool(path):
-    return 'deadmeridian:%s/%s' % (SITE, path)
-
-
-WALLS = {'white_concrete', 'quartz_block', 'deepslate_bricks', 'light_gray_concrete', 'black_concrete', 'light_blue_concrete', 'cyan_concrete', 'yellow_concrete'}
-
-
-class P(B):
+class Lab(Wing):
     def __init__(self, name, sx, sy, sz, seed, level):
-        super().__init__(sx, sy, sz, seed)
-        self.name = name
-        self.level = level
-        self.pal = PALETTE.get(level, PALETTE[1])
-        self.jigsaws = []
-
-    def jig(self, x, y, z, front, name, pool, top='up', final='minecraft:air', joint='rollable', priority=0):
-        self.nbt[(x, y, z)] = {'id': 'minecraft:jigsaw', 'name': name, 'target': name, 'pool': pool, 'joint': joint,
-                               'final_state': final, 'selection_priority': 0, 'placement_priority': priority}
-        self.jigsaws.append((x, y, z, front, top, name, pool, final))
-
-    def seal(self):
-        for x, y, z, front, top, *_ in self.jigsaws:
-            self.set(x, y, z, 'jigsaw', orientation=front + '_' + top)
-
-
-def shell(p, x0=0, z0=0, x1=None, z1=None):
-    pal = p.pal
-    x1 = p.size[0] - 1 if x1 is None else x1
-    z1 = p.size[2] - 1 if z1 is None else z1
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            p.set(x, 0, z, pal['floor'][(x + z) % len(pal['floor'])])
-            p.set(x, LH - 1, z, pal['ceil'])
-            edge = x in (x0, x1) or z in (z0, z1)
-            for y in range(1, LH - 1):
-                if edge:
-                    p.set(x, y, z, pal['base'] if y == 1 else (pal['stripe'] if y == 2 else pal['wall']))
-                else:
-                    p.set(x, y, z, 'air')
-
-
-def opening(p, x, z, facing, width=3, height=3):
-    half = width // 2
-    for d in range(-half, half + 1):
-        for y in range(1, 1 + height):
-            pos = (x + d, y, z) if facing in ('north', 'south') else (x, y, z + d)
-            p.set(*pos, 'air')
-            p.keep.add(pos)
-    dx, dz = STEP[facing]
-    for k in range(1, 3):
-        for d in range(-half, half + 1):
-            for y in range(1, 1 + height):
-                pos = (x - dx * k + d, y, z - dz * k) if facing in ('north', 'south') else (x - dx * k, y, z - dz * k + d)
-                p.keep.add(pos)
-
-
-def door_frame(p, x, z, facing, reader=True):
-    pal = p.pal
-    half = 1
-    for d in (-2, 2):
-        pos = (x + d, z) if facing in ('north', 'south') else (x, z + d)
-        for y in range(1, 5):
-            p.set(pos[0], y, pos[1], pal['trim'])
-    for d in range(-2, 3):
-        pos = (x + d, z) if facing in ('north', 'south') else (x, z + d)
-        p.set(pos[0], 4, pos[1], pal['trim'])
-    if reader:
-        dx, dz = STEP[facing]
-        inward = OPP[facing]
-        rx, rz = (x + 2, z - dz) if facing in ('north', 'south') else (x - dx, z + 2)
-        if p.get(rx, 2, rz) in (None, 'air'):
-            p.mod('keycard_reader', rx, 2, rz, inward)
-            p.keep.add((rx, 2, rz))
-
-
-HOLE_DX = (1, 2)
-
-
-def stair_hole(p, jx, jz, pool, floor_y=0):
-    for dx in HOLE_DX:
-        p.set(jx + dx, floor_y, jz, 'air')
-        p.set(jx + dx, floor_y, jz + 1, 'air')
-        p.stairs(jx + dx, floor_y, jz + 2, 'south', 'polished_andesite_stairs')
-        for y in range(floor_y + 1, floor_y + 4):
-            for dz in (0, 1, 2, 3):
-                p.keep.add((jx + dx, y, jz + dz))
-    for dz in (-1, 0, 1):
-        p.set(jx + 3, floor_y + 1, jz + dz, 'iron_bars')
-        p.keep.add((jx + 3, floor_y + 1, jz + dz))
-    for dx in (1, 2):
-        p.set(jx + dx, floor_y + 1, jz - 1, 'iron_bars')
-        p.keep.add((jx + dx, floor_y + 1, jz - 1))
-    for dz in (-1, 0, 1):
-        p.set(jx, floor_y + 1, jz + dz, 'iron_bars')
-        p.keep.add((jx, floor_y + 1, jz + dz))
-    p.jig(jx, floor_y, jz, 'down', SHAFT, pool, top='south', final='minecraft:' + p.pal['floor'][0], joint='aligned', priority=1)
-
-
-def stair_run(p, jx, jz):
-    for k in range(6):
-        z = jz - 4 + k
-        for dx in HOLE_DX:
-            p.stairs(jx + dx, 1 + k, z, 'south', 'polished_andesite_stairs')
-            for y in range(1, k + 1):
-                p.set(jx + dx, y, z, 'polished_andesite')
-            for y in range(2 + k, LH - 1):
-                p.set(jx + dx, y, z, 'air')
-            for y in range(0, LH):
-                p.keep.add((jx + dx, y, z))
-    for dx in HOLE_DX:
-        for z in (jz - 2, jz - 1, jz):
-            p.set(jx + dx, LH - 1, z, 'air')
-        for y in (1, 2):
-            p.keep.add((jx + dx, y, jz - 5))
-    for k in range(1, 6):
-        p.set(jx, 1 + k, jz - 4 + k, 'iron_bars')
-    for y in (1, 2, 3):
-        for z in range(jz - 5, jz + 2):
-            p.keep.add((jx + 3, y, z))
-    p.jig(jx, LH - 1, jz, 'up', SHAFT, 'minecraft:empty', top='south', final='minecraft:' + p.pal['ceil'], joint='aligned')
-
-
-def weather(p, amount=1.0, lamps_off=0.25):
-    R = p.R
-    sx, sy, sz = p.size
-    for (x, y, z), (name, props) in list(p.blocks.items()):
-        if (x, y, z) in p.keep:
-            continue
-        r = R.random()
-        if name in WALLS and 0 < y < LH - 1 and r < 0.05 * amount:
-            p.set(x, y, z, R.choice(['cracked_stone_bricks', 'andesite', 'tuff', 'light_gray_concrete', 'cobblestone']))
-        elif name in ('glass_pane', 'white_stained_glass_pane', 'glass') and r < 0.45:
-            p.set(x, y, z, 'air')
-        elif name in ('deadmeridian:ceiling_lamp',) and r < lamps_off:
-            p.set(x, y, z, 'air')
-    for (x, y, z), (name, props) in list(p.blocks.items()):
-        if name != 'air' or (x, y, z) in p.keep or not (0 < x < sx - 1 and 0 < z < sz - 1):
-            continue
-        below = p.get(x, y - 1, z)
-        above = p.get(x, y + 1, z)
-        r = R.random()
-        if y == 1 and full(below) and r < 0.03 * amount:
-            p.set(x, y, z, R.choice(['gravel', 'cobblestone', 'moss_carpet', 'light_gray_carpet']) if p.level < 3 else R.choice(['gravel', 'cobblestone', 'black_carpet']))
-        elif y == LH - 2 and full(above) and r < 0.05 * amount:
-            p.set(x, y, z, 'cobweb')
-        elif y == LH - 2 and full(above) and r < 0.065 * amount and p.level < 3:
-            p.set(x, y, z, 'hanging_roots', waterlogged='false')
-
-
-def finish(p):
-    weather(p, 1.0 if p.level < 3 else 0.7)
-    p.fill_air(LH - 1)
-    p.validate(verbose=False)
-    p.seal()
-    return p
-
-
-def lamps(p, positions, flicker=0.55):
-    for x, z in positions:
-        if p.get(x, LH - 2, z) in (None, 'air'):
-            p.lamp(x, LH - 2, z, p.R.random() < flicker)
-
-
-def corridor(level, seed, variant=0):
-    p = P('corridor' if not variant else 'corridor_%d' % variant, 5, LH, 13, seed, level)
-    shell(p)
-    pal = p.pal
-    for z in range(13):
-        p.set(2, 0, z, pal['trim'])
-    pools = pool('l%d/corridors' % level), pool('l%d/rooms' % level)
-    p.jig(2, 1, 0, 'north', CORRIDOR, pools[0])
-    opening(p, 2, 0, 'north')
-    p.jig(2, 1, 12, 'south', CORRIDOR, pools[0])
-    opening(p, 2, 12, 'south')
-    p.jig(0, 1, 6, 'west', DOOR, pools[1])
-    opening(p, 0, 6, 'west')
-    p.jig(4, 1, 6, 'east', DOOR, pools[1])
-    opening(p, 4, 6, 'east')
-    R = p.R
-    for z in range(1, 12):
-        if z % 4:
-            p.set(1, LH - 2, z, 'iron_bars')
-    lamps(p, [(2, 3), (2, 9)], 0.6)
-    if R.random() < 0.5:
-        p.mod('security_camera', 3, 4, 11, 'north')
-    if variant == 1:
-        for z in (4, 8):
-            for x in (1, 3):
-                p.set(x, 1, z, 'iron_bars')
-        p.mod('concrete_barrier', 1, 1, 9, 'east')
-        p.mod('corpse_soldier' if level < 3 else 'corpse_hazmat', 3, 1, 9, 'north')
-        p.blood(2, 1, 9)
-        p.mod('blood_splatter', 2, 1, 10, 'south')
-    elif variant == 2:
-        for z in range(3, 10):
-            if R.random() < 0.6:
-                p.mod('blood_splatter' if z % 2 else 'blood_pool', 2, 1, z, R.choice(HORIZ))
-        p.mod('corpse_scientist', 1, 1, 10, 'south')
-        p.mod('blood_writing_run', 3, 3, 3, 'west')
-    elif variant == 3:
-        p.mod('wheelchair', 1, 1, 3, 'south')
-        p.mod('scattered_papers', 3, 1, 8, 'north')
-        p.cot('stretcher', 3, 1, 9, 'south')
-    if level == 3:
-        p.mod(R.choice(SIGNS), 3, 3, 2, 'west')
-    return finish(p)
-
-
-def corner(level, seed):
-    p = P('corner', 5, LH, 5, seed, level)
-    shell(p)
-    target = pool('l%d/corridors' % level)
-    p.jig(2, 1, 0, 'north', CORRIDOR, target)
-    opening(p, 2, 0, 'north')
-    p.jig(4, 1, 2, 'east', CORRIDOR, target)
-    opening(p, 4, 2, 'east')
-    lamps(p, [(2, 2)])
-    return finish(p)
-
-
-def junction(level, seed, four=False):
-    p = P('cross' if four else 'junction', 5, LH, 5, seed, level)
-    shell(p)
-    target = pool('l%d/corridors' % level)
-    for x, z, f in ((2, 0, 'north'), (4, 2, 'east'), (0, 2, 'west')) + (((2, 4, 'south'),) if four else ()):
-        p.jig(x, 1, z, f, CORRIDOR, target)
-        opening(p, x, z, f)
-    lamps(p, [(2, 2)])
-    return finish(p)
-
-
-def plug(name, kind, level, seed):
-    p = P(name, 5, LH, 1, seed, level)
-    pal = p.pal
-    for x in range(5):
-        p.set(x, 0, 0, pal['floor'][0])
-        p.set(x, LH - 1, 0, pal['ceil'])
-        for y in range(1, LH - 1):
-            p.set(x, y, 0, pal['base'] if y == 1 else (pal['stripe'] if y == 2 else pal['wall']))
-    if kind != DOOR and seed % 2:
-        p.set(2, 2, 0, 'cobblestone')
-        p.set(2, 1, 0, 'gravel')
-    p.jig(2, 1, 0, 'north', kind, 'minecraft:empty', final='minecraft:' + pal['base'])
-    p.seal()
-    return p
-
-
-def room(name, level, seed, fill, size=11, door_x=None):
-    p = P(name, size, LH, size, seed, level)
-    shell(p)
-    dx = door_x if door_x is not None else size // 2
-    door_frame(p, dx, 0, 'north', reader=p.R.random() < 0.6)
-    opening(p, dx, 0, 'north')
-    fill(p, p.R)
-    p.jig(dx, 1, 0, 'north', DOOR, 'minecraft:empty')
-    return finish(p)
-
-
-def office(p, R):
-    for x0 in (1, 6):
-        for z in (3, 7):
-            p.mod('wooden_table', x0 + 1, 1, z, 'north')
-            p.mod('computer_monitor', x0 + 1, 2, z, 'south', lit='true' if R.random() < 0.3 else 'false')
-            if R.random() < 0.8:
-                p.mod('office_chair', x0 + 1, 1, z + 1, 'north')
-            if R.random() < 0.6:
-                p.mod('scattered_papers', x0 + 2, 1, z, R.choice(HORIZ))
-    for z in (2, 4, 6, 8):
-        if R.random() < 0.7:
-            p.tall('locker', 9, 1, z, 'west')
-    p.chest(1, 1, 9, 'east', LOOT)
-    p.mod('corpse_scientist', 4, 1, 5, R.choice(HORIZ))
-    p.blood(5, 1, 5)
-    lamps(p, [(3, 5), (7, 5)])
-
-
-def security(p, R):
-    for x in range(2, 9):
-        p.set(x, 1, 8, 'deadmeridian:metal_table', north='false', south='false', east='true' if x < 8 else 'false', west='true' if x > 2 else 'false')
-        p.mod('computer_monitor', x, 2, 8, 'north', lit='true' if R.random() < 0.5 else 'false')
-    for x in (3, 5, 7):
-        p.mod('office_chair', x, 1, 7, 'south')
-    p.tall('weapon_rack', 1, 1, 2, 'east')
-    p.tall('weapon_rack', 1, 1, 4, 'east')
-    p.tall('locker', 9, 1, 2, 'west')
-    p.chest(9, 1, 4, 'west', LOOT)
-    p.mod('corpse_soldier_sitting', 8, 1, 6, 'west')
-    p.mod('blood_splatter', 7, 1, 6, 'north')
-    p.mod('security_camera', 9, 4, 1, 'south')
-    lamps(p, [(5, 4)], 0.7)
-
-
-def dorm(p, R):
-    for x in (1, 4, 7):
-        for z in (2, 6):
-            if R.random() < 0.85:
-                p.mod('bunk_bed', x + 1, 1, z, 'south', part='foot')
-                p.mod('bunk_bed', x + 1, 1, z + 1, 'south', part='head')
-    for x in (2, 5, 8):
-        if R.random() < 0.7:
-            p.tall('locker', x, 1, 9, 'north')
-        else:
-            p.chest(x, 1, 9, 'north', LOOT)
-    p.mod('corpse_bitten', 6, 1, 5, 'east')
-    p.mod('blood_pool', 6, 1, 4, 'north')
-    p.mod('backpack', 3, 1, 5, 'south')
-    lamps(p, [(5, 4)])
-
-
-def cafeteria(p, R):
-    for z in (3, 7):
-        for x in range(2, 9):
-            p.set(x, 1, z, 'deadmeridian:metal_table', north='false', south='false', east='true' if x < 8 else 'false', west='true' if x > 2 else 'false')
-            if R.random() < 0.7:
-                p.mod('metal_bench', x, 1, z - 1, 'south')
-            if R.random() < 0.7:
-                p.mod('metal_bench', x, 1, z + 1, 'north')
-    for x in range(2, 9):
-        p.set(x, 1, 9, 'smooth_stone')
-    p.set(3, 2, 9, 'cauldron')
-    p.mod('cash_register', 6, 2, 9, 'north')
-    p.mod('corpse_bitten' if R.random() < 0.6 else 'corpse_scientist', 5, 1, 5, 'east')
-    p.blood(4, 1, 5)
-    lamps(p, [(3, 5), (7, 5)])
-
-
-def storage(p, R):
-    for x in range(1, 10):
-        for z in (1, 9):
-            r = R.random()
-            if r < 0.3:
-                p.mod('ammo_crate' if p.level != 2 else 'hazard_barrel', x, 1, z, 'south' if z == 1 else 'north')
-            elif r < 0.55:
-                p.set(x, 1, z, 'barrel', facing='up', open='false')
-                if R.random() < 0.5:
-                    p.set(x, 2, z, 'barrel', facing='up', open='false')
-            elif r < 0.7:
-                p.mod('oil_drum', x, 1, z, 'north')
-    p.chest(5, 1, 9, 'north', LOOT)
-    p.chest(9, 1, 5, 'west', LOOT)
-    p.mod('jerry_can', 3, 1, 5, 'east')
-    lamps(p, [(5, 5)], 0.8)
-
-
-def decon(p, R):
-    for x in range(1, 10):
-        p.set(x, 0, 5, 'yellow_concrete' if x % 2 else 'black_concrete')
-    for z in (2, 8):
-        for x in (2, 4, 6, 8):
-            p.set(x, 5, z, 'iron_bars')
-            p.set(x, 4, z, 'end_rod', facing='down')
-    for x in (1, 9):
-        for z in range(2, 9, 2):
-            p.tall('locker', x, 1, z, 'east' if x == 1 else 'west')
-    p.mod('corpse_hazmat', 5, 1, 9, 'north')
-    p.mod('hazard_barrel', 3, 1, 9, 'north')
-    p.mod('blood_splatter', 6, 1, 7, 'south')
-    p.mod('biohazard_sign', 5, 3, 1, 'south')
-    lamps(p, [(5, 3), (5, 7)], 0.4)
-
-
-def server(p, R):
-    for x in (2, 4, 6, 8):
-        for z in (2, 4, 6):
-            if R.random() < 0.85:
-                p.tall('server_rack', x, 1, z, 'south')
-    p.set(2, 1, 8, 'deadmeridian:metal_table', north='false', south='false', east='true', west='false')
-    p.set(3, 1, 8, 'deadmeridian:metal_table', north='false', south='false', east='false', west='true')
-    p.mod('computer_monitor', 2, 2, 8, 'north', lit='true')
-    p.mod('office_chair', 2, 1, 9, 'north')
-    p.mod('generator', 9, 1, 9, 'west')
-    p.mod('corpse_sitting', 7, 1, 9, 'north')
-    lamps(p, [(5, 5)], 0.6)
-
-
-def lounge(p, R):
-    p.mod('armchair', 2, 1, 3, 'east')
-    p.mod('armchair', 2, 1, 5, 'east')
-    p.mod('wooden_table', 4, 1, 4, 'east')
-    p.mod('wooden_table', 9, 1, 4, 'west')
-    p.mod('broken_lcd_tv', 9, 2, 4, 'west')
-    for x in range(2, 8):
-        p.set(x, 1, 8, 'deadmeridian:wooden_table', north='false', south='false', east='true' if x < 7 else 'false', west='true' if x > 2 else 'false')
-        if R.random() < 0.6:
-            p.mod('wooden_chair', x, 1, 7, 'south')
-    p.mod('chalkboard', 5, 3, 9, 'north')
-    p.mod('corpse_sitting', 8, 1, 7, 'west')
-    lamps(p, [(5, 5)])
-
-
-def conference(p, R):
-    for x in range(2, 9):
-        for z in (4, 5):
-            p.set(x, 1, z, 'deadmeridian:wooden_table', north='true' if z == 5 else 'false', south='true' if z == 4 else 'false',
-                  east='true' if x < 8 else 'false', west='true' if x > 2 else 'false')
-        if R.random() < 0.8:
-            p.mod('office_chair', x, 1, 3, 'south')
-        if R.random() < 0.8:
-            p.mod('office_chair', x, 1, 6, 'north')
-    p.mod('chalkboard', 5, 3, 9, 'north')
-    p.mod('scattered_papers', 4, 2, 4, 'north')
-    p.mod('corpse_doctor', 7, 1, 8, 'west')
-    p.blood(6, 1, 8)
-    lamps(p, [(3, 5), (7, 5)])
-
-
-def lab(p, R):
-    for x in range(1, 10):
-        if x == 5:
-            p.chest(x, 1, 9, 'north', LOOT)
-        else:
-            p.mod('lab_bench', x, 1, 9, 'north')
-    for x in (3, 7):
-        for z in (3, 5):
-            p.mod('lab_bench', x, 1, z, 'south' if z == 3 else 'north')
-    for x in (3, 7):
-        if R.random() < 0.7:
-            p.mod('chemical_flasks', x, 2, 3, 'south')
-    p.mod('computer_monitor', 1, 2, 9, 'north', lit='true')
-    p.mod('corpse_scientist', 5, 1, 6, R.choice(HORIZ))
-    p.blood(5, 1, 7)
-    p.tall('specimen_tank_broken' if R.random() < 0.5 else 'specimen_tank', 9, 1, 2, 'west')
-    lamps(p, [(3, 4), (7, 4), (5, 7)], 0.4)
-
-
-def specimen(p, R):
-    for x in (2, 4, 6, 8):
-        for z in (3, 7):
-            p.tall('specimen_tank' if R.random() < 0.55 else 'specimen_tank_broken', x, 1, z, 'north')
-    p.mod('hazard_barrel', 1, 1, 9, 'north')
-    p.mod('blood_writing_do_not_open', 5, 3, 9, 'north')
-    p.mod('corpse_hazmat', 9, 1, 9, 'west')
-    p.mod('blood_splatter', 5, 1, 5, 'east')
-    lamps(p, [(5, 5)], 0.7)
-
-
-def autopsy(p, R):
-    for x in (2, 5, 8):
-        p.cot('stretcher', x, 1, 4, 'south')
-        if R.random() < 0.6:
-            p.mod('corpse_patient', x, 1, 7, R.choice(HORIZ))
-    for x in range(1, 10, 2):
-        if R.random() < 0.7:
-            p.mod('body_bag', x, 1, 9, 'east')
-    p.mod('iv_stand', 3, 1, 3, 'south')
-    p.mod('lab_bench', 9, 1, 2, 'west')
-    p.mod('blood_pool', 5, 1, 6, 'north')
-    p.chest(1, 1, 2, 'east', LOOT)
-    lamps(p, [(5, 5)], 0.5)
-
-
-def cryo(p, R):
-    for x in (2, 4, 6, 8):
-        for z in (2, 8):
-            p.set(x, 0, z, 'blue_ice')
-            if R.random() < 0.7:
-                p.tall('specimen_tank', x, 1, z, 'south' if z == 2 else 'north')
-            else:
-                p.set(x, 1, z, 'packed_ice')
-    for x in range(1, 10):
-        p.set(x, 0, 5, 'packed_ice')
-    p.mod('corpse_scientist', 6, 1, 5, 'west')
-    p.mod('lab_bench', 9, 1, 5, 'west')
-    p.mod('computer_monitor', 9, 2, 5, 'west', lit='true')
-    lamps(p, [(5, 3), (5, 7)], 0.3)
-
-
-def chemical(p, R):
-    for x in range(1, 10):
-        for z in (1, 9):
-            r = R.random()
-            if r < 0.45:
-                p.mod('hazard_barrel', x, 1, z, 'south' if z == 1 else 'north')
-            elif r < 0.65:
-                p.mod('lab_bench', x, 1, z, 'south' if z == 1 else 'north')
-                if R.random() < 0.6:
-                    p.mod('chemical_flasks', x, 2, z, 'south')
-    p.mod('corpse_hazmat', 5, 1, 5, 'east')
-    p.mod('biohazard_sign', 5, 3, 10, 'north')
-    p.chest(9, 1, 5, 'west', LOOT)
-    lamps(p, [(5, 5)], 0.6)
-
-
-def surgery(p, R):
-    p.cot('stretcher', 5, 1, 4, 'south')
-    for x, z in ((3, 4), (7, 4), (4, 7)):
-        p.mod('iv_stand', x, 1, z, 'south')
-    p.mod('lab_bench', 9, 1, 4, 'west')
-    p.mod('chemical_flasks', 9, 2, 4, 'west')
-    p.mod('corpse_slumped_doctor', 1, 1, 8, 'east')
-    p.mod('blood_pool', 5, 1, 6, 'east')
-    p.mod('wheelchair', 8, 1, 8, 'west')
-    lamps(p, [(5, 4)], 0.3)
-
-
-def greenhouse(p, R):
-    for x in range(1, 10):
-        for z in (2, 3, 7, 8):
-            p.set(x, 0, z, 'moss_block')
-            p.set(x, 1, z, R.choice(['short_grass', 'fern', 'brown_mushroom', 'moss_carpet', 'short_grass']))
-    p.mod('corpse_scientist', 5, 1, 5, 'east')
-    p.mod('chemical_flasks', 9, 1, 5, 'west')
-    for x in range(1, 10, 2):
-        p.set(x, 5, 5, 'verdant_froglight')
-    lamps(p, [(3, 5), (7, 5)], 0.3)
-
-
-def cells(p, R):
-    for x0 in (1, 4, 7):
-        if x0 < 7:
-            for z in range(6, 10):
-                for y in (1, 2, 3):
-                    p.set(x0 + 2, y, z, 'iron_bars')
-        broken = R.random() < 0.5
-        for x in range(x0, min(x0 + 3, 10)):
-            for y in (1, 2, 3):
-                if not (broken and x == x0 + 1 and y < 3):
-                    p.set(x, y, 5, 'iron_bars')
-        if R.random() < 0.6:
-            p.mod('blood_pool', x0 + 1, 1, 8, R.choice(HORIZ))
-        else:
-            p.mod('corpse_skeleton', x0 + 1, 1, 8, 'east')
-        if R.random() < 0.5:
-            p.mod('tally_marks', x0 + 1, 2, 9, 'north')
-    p.mod('blood_writing_no_way_out', 5, 3, 1, 'south')
-    p.mod('security_camera', 9, 4, 1, 'south')
-    lamps(p, [(5, 3)], 0.8)
-
-
-def generator_room(p, R):
-    for x in (2, 4, 6, 8):
-        p.mod('generator', x, 1, 8, 'north')
-    for x in range(1, 10):
-        p.set(x, 5, 8, 'iron_bars')
-    for z in range(2, 7):
-        if R.random() < 0.6:
-            p.mod('oil_drum', 9, 1, z, 'west')
-    p.mod('radiation_sign', 5, 3, 9, 'north')
-    p.mod('jerry_can', 1, 1, 3, 'east')
-    p.mod('corpse_legless', 4, 1, 5, 'east')
-    p.blood(5, 1, 5)
-    p.chest(1, 1, 2, 'east', LOOT)
-    lamps(p, [(5, 4)], 0.8)
-
-
-def incinerator(p, R):
-    for x in (3, 7):
-        for y in (1, 2):
-            p.set(x - 1, y, 9, 'blast_furnace', facing='north', lit='false')
-            p.set(x, y, 9, 'blast_furnace', facing='north', lit='false')
-            p.set(x + 1, y, 9, 'blast_furnace', facing='north', lit='false')
-    for x in range(1, 10):
-        for z in range(6, 9):
-            if R.random() < 0.3:
-                p.set(x, 0, z, 'gray_concrete_powder')
-    for x in (1, 3, 5):
-        if R.random() < 0.8:
-            p.mod('body_bag', x, 1, 3, 'east')
-    p.mod('corpse_torso', 8, 1, 4, 'west')
-    p.mod('blood_pool', 7, 1, 4, 'north')
-    lamps(p, [(5, 5)], 0.9)
-
-
-def archive(p, R):
-    for z in (2, 4, 6):
-        for x in range(1, 9):
-            if R.random() < 0.85:
-                p.set(x, 1, z, 'bookshelf')
-                if R.random() < 0.6:
-                    p.set(x, 2, z, 'bookshelf')
-    for x in (2, 5, 8):
-        p.tall('locker', x, 1, 9, 'north')
-    p.mod('scattered_papers', 4, 1, 8, 'east')
-    p.mod('scattered_papers', 7, 1, 7, 'north')
-    p.chest(9, 1, 8, 'west', RARE)
-    p.mod('corpse_scientist', 6, 1, 8, 'east')
-    lamps(p, [(5, 3), (5, 7)], 0.7)
-
-
-def director(p, R):
-    p.set(4, 1, 6, 'deadmeridian:wooden_table', north='false', south='false', east='true', west='false')
-    p.set(5, 1, 6, 'deadmeridian:wooden_table', north='false', south='false', east='true', west='true')
-    p.set(6, 1, 6, 'deadmeridian:wooden_table', north='false', south='false', east='false', west='true')
-    p.mod('computer_monitor', 5, 2, 6, 'north', lit='true')
-    p.mod('scattered_papers', 6, 2, 6, 'north')
-    p.mod('office_chair', 5, 1, 7, 'north')
-    p.mod('corpse_doctor', 5, 1, 8, 'east')
-    p.mod('blood_pool', 4, 1, 8, 'east')
-    for x in (1, 2, 8, 9):
-        p.set(x, 1, 9, 'bookshelf')
-        p.set(x, 2, 9, 'bookshelf')
-    p.mod('armchair', 2, 1, 3, 'east')
-    p.mod('armchair', 8, 1, 3, 'west')
-    p.chest(9, 1, 6, 'west', RARE)
-    lamps(p, [(5, 4)], 0.3)
-
-
-def observation(p, R):
-    for x in range(1, 10):
-        for y in (2, 3, 4):
-            p.set(x, y, 6, 'glass_pane' if R.random() < 0.7 else 'air')
-        p.set(x, 1, 6, p.pal['wall'])
-    for x in range(2, 9):
-        p.set(x, 1, 5, 'deadmeridian:metal_table', north='false', south='false', east='true' if x < 8 else 'false', west='true' if x > 2 else 'false')
-    for x in (3, 5, 7):
-        p.mod('computer_monitor', x, 2, 5, 'north', lit='true')
-        p.mod('office_chair', x, 1, 4, 'south')
-    p.tall('specimen_tank_broken', 5, 1, 8, 'north')
-    p.mod('corpse_bitten', 3, 1, 8, 'east')
-    p.mod('blood_splatter', 7, 1, 8, 'west')
-    p.mod('blood_writing_run', 5, 3, 1, 'south')
-    lamps(p, [(5, 3), (5, 8)], 0.8)
-
-
-def specimen_hall(p, R):
-    for x in (3, 6, 9, 12):
-        for z in (4, 10):
-            p.tall('specimen_tank' if R.random() < 0.4 else 'specimen_tank_broken', x, 1, z, 'south')
-    for x in range(2, 14):
-        p.set(x, 0, 7, 'yellow_concrete' if x % 2 else 'black_concrete')
-    p.chest(7, 1, 13, 'north', RARE)
-    p.chest(8, 1, 13, 'north', RARE)
-    p.mod('corpse_hazmat', 1, 1, 13, 'east')
-    p.mod('corpse_scientist', 10, 1, 7, 'north')
-    p.blood(11, 1, 7)
-    p.mod('blood_splatter', 6, 1, 8, 'east')
-    p.mod('blood_writing_infected', 7, 3, 13, 'north')
-    for x in (1, 13):
-        for z in (5, 9):
-            p.mod('hazard_barrel', x, 1, z, 'east')
-    lamps(p, [(4, 7), (10, 7), (7, 3), (7, 11)], 0.6)
-
-
-def big_cafeteria(p, R):
-    for z in (4, 8, 12):
-        for x in range(2, 12):
-            p.set(x, 1, z, 'deadmeridian:metal_table', north='false', south='false', east='true' if x < 11 else 'false', west='true' if x > 2 else 'false')
-            if R.random() < 0.6:
-                p.mod('metal_bench', x, 1, z - 1, 'south')
-            if R.random() < 0.6:
-                p.mod('metal_bench', x, 1, z + 1, 'north')
-    for z in range(2, 13):
-        p.set(13, 1, z, 'smooth_stone')
-    p.mod('cash_register', 13, 2, 6, 'west')
-    p.set(13, 2, 9, 'cauldron')
-    p.chest(13, 1, 13, 'west', LOOT)
-    for x, z in ((4, 6), (9, 10)):
-        p.mod('corpse_bitten', x, 1, z, R.choice(HORIZ))
-        p.blood(x + 1, 1, z)
-    p.mod('blood_writing_help', 7, 3, 14, 'north')
-    lamps(p, [(4, 4), (10, 4), (4, 10), (10, 10)], 0.5)
-
-
-def hub(level, seed):
-    p = P('hub%d' % level, 15, LH, 15, seed, level)
-    shell(p)
-    target = pool('l%d/corridors' % level)
-    for x, z, f in ((7, 0, 'north'), (14, 10, 'east'), (0, 11, 'west'), (7, 14, 'south')):
-        core = level == 3 and f == 'north'
-        p.jig(x, 1, z, f, DOOR if core else CORRIDOR, pool('l3/core') if core else target)
-        opening(p, x, z, f)
-        door_frame(p, x, z, f, reader=core)
-    stair_run(p, 1, 8)
-    if level < 3:
-        stair_hole(p, 10, 4, pool('hub%d' % (level + 1)))
-        for nz in range(3, 8):
-            for nx in range(10, 14):
-                for y in range(1, 4):
-                    p.keep.add((nx, y, nz))
-        sign = 'radiation_sign' if level == 2 else 'biohazard_sign'
-        p.mod(sign, 12, 3, 1, 'south')
-    for x, z in ((5, 3), (9, 9), (5, 11)):
-        p.lamp(x, LH - 2, z, p.R.random() < 0.6)
-    p.mod('security_camera', 13, 4, 13, 'north')
-    desk = [(5, 12), (6, 12), (7, 12)]
-    for x, z in desk:
-        p.set(x, 1, z, 'deadmeridian:metal_table', north='false', south='false', east='true' if x < 7 else 'false', west='true' if x > 5 else 'false')
-    p.mod('computer_monitor', 6, 2, 12, 'north', lit='true')
-    p.mod('corpse_soldier' if level == 1 else ('corpse_scientist' if level == 2 else 'corpse_hazmat'), 8, 1, 11, 'east')
-    p.blood(9, 1, 11)
-    text = {1: 'evacuated', 2: 'do_not_open', 3: 'run'}[level]
-    p.mod('blood_writing_' + text, 4, 3, 13, 'north')
-    for i in range(3):
-        p.set(10 + i, 3, 0, p.pal['stripe'])
-    return finish(p)
-
-
-def shaft(seed):
-    p = P('shaft', 10, LH, 11, seed, 1)
-    shell(p)
-    for x in range(1, 9):
-        for z in range(1, 10):
-            p.set(x, 0, z, 'polished_andesite' if (x + z) % 2 else 'andesite')
-    stair_run(p, 1, 8)
-    stair_hole(p, 5, 4, pool('hub1'))
-    p.mod('biohazard_sign', 4, 3, 1, 'south')
-    p.mod('blood_writing_stay_away', 6, 3, 9, 'north')
-    p.mod('corpse_soldier_sitting', 8, 1, 9, 'north')
-    p.lamp(4, LH - 2, 3, True)
-    p.lamp(6, LH - 2, 8, True)
-    return finish(p)
-
-
-def surface(seed):
-    SX, SZ, SY = 44, 36, 14
-    p = P('surface', SX, SY, SZ, seed, 1)
-    R = p.R
-
-    def ground(x, z):
-        n = noise2(x, z, 4, 91)
-        road = 18 <= x <= 25 and z >= 22 or 4 <= x <= 40 and 25 <= z <= 31
-        if road:
-            return 'gravel' if n > 0.82 else 'gray_concrete'
-        return 'grass_block' if n < 0.62 else ('coarse_dirt' if n < 0.78 else 'gravel')
-    p.ground(ground)
-    for x in range(SX):
-        for z in (0, SZ - 1):
-            if z == SZ - 1 and 18 <= x <= 25:
-                continue
-            fence(p, x, z, x % 4 == 0)
-    for z in range(SZ):
-        for x in (0, SX - 1):
-            fence(p, x, z, z % 4 == 0)
-    bx0, bx1, bz0, bz1 = 8, 35, 4, 20
-    for x in range(bx0, bx1 + 1):
-        for z in range(bz0, bz1 + 1):
-            p.set(x, 0, z, 'light_gray_concrete' if (x + z) % 2 else 'white_concrete')
-    p.walls(bx0, bz0, bx1, bz1, 1, 5, 'white_concrete')
-    for x in range(bx0, bx1 + 1):
-        p.set(x, 1, bz0, 'gray_concrete')
-        p.set(x, 1, bz1, 'gray_concrete')
-        p.set(x, 5, bz0, 'light_blue_concrete')
-        p.set(x, 5, bz1, 'light_blue_concrete')
-    for z in range(bz0, bz1 + 1):
-        p.set(bx0, 1, z, 'gray_concrete')
-        p.set(bx1, 1, z, 'gray_concrete')
-        p.set(bx0, 5, z, 'light_blue_concrete')
-        p.set(bx1, 5, z, 'light_blue_concrete')
-    p.carve(bx0 + 1, 1, bz0 + 1, bx1 - 1, 5, bz1 - 1)
-    p.fill(bx0, 6, bz0, bx1, 6, bz1, 'gray_concrete')
-    for x in range(bx0, bx1 + 1):
-        p.set(x, 7, bz0, 'smooth_stone_slab', type='bottom', waterlogged='false')
-        p.set(x, 7, bz1, 'smooth_stone_slab', type='bottom', waterlogged='false')
-    for z in range(bz0, bz1 + 1):
-        p.set(bx0, 7, z, 'smooth_stone_slab', type='bottom', waterlogged='false')
-        p.set(bx1, 7, z, 'smooth_stone_slab', type='bottom', waterlogged='false')
-    for x in range(bx0 + 2, bx1 - 1, 3):
-        for zz in (bz0, bz1):
-            for y in (2, 3, 4):
-                p.set(x, y, zz, 'glass_pane')
-    for x in range(20, 24):
-        p.carve(x, 1, bz1, x, 3, bz1)
-    p.door(20, 1, bz1, 'north', True, 'iron_door', 'left')
-    p.door(23, 1, bz1, 'north', False, 'iron_door', 'right')
-    p.mod('wooden_barricade', 21, 1, bz1, 'north')
-    p.mod('keycard_reader', 24, 2, bz1 + 1, 'south')
-    for x in range(19, 25):
-        for z in (21, 22):
-            p.set(x, 4, z, 'smooth_stone_slab', type='bottom', waterlogged='false')
-    for x in (19, 24):
-        for y in range(1, 4):
-            p.set(x, y, 22, 'andesite_wall', up='true', north='none', south='none', east='none', west='none', waterlogged='false')
-    p.fill(bx0 + 1, 1, 12, 27, 5, 12, 'white_concrete')
-    p.carve(21, 1, 12, 22, 3, 12)
-    p.fill(27, 1, bz0 + 1, 27, 5, 11, 'white_concrete')
-    p.carve(27, 1, 8, 27, 2, 8)
-    p.door(27, 1, 8, 'east', False, 'iron_door')
-    p.mod('keycard_reader', 28, 2, 9, 'east')
-    for x in range(12, 18):
-        p.set(x, 1, 16, 'deadmeridian:metal_table', north='false', south='false', east='true' if x < 17 else 'false', west='true' if x > 12 else 'false')
-    p.mod('computer_monitor', 13, 2, 16, 'south', lit='false')
-    p.mod('computer_monitor', 15, 2, 16, 'south', lit='true')
-    p.mod('office_chair', 14, 1, 17, 'north')
-    p.mod('metal_bench', 30, 1, 18, 'west')
-    p.mod('metal_bench', 30, 1, 17, 'west')
-    p.mod('corpse_soldier', 24, 1, 15, 'north')
-    p.blood(24, 1, 16)
-    p.mod('security_camera', bx1 - 1, 4, bz1 - 1, 'north')
-    p.tall('locker', bx0 + 1, 1, 14, 'east')
-    p.tall('locker', bx0 + 1, 1, 15, 'east')
-    p.chest(bx0 + 1, 1, 18, 'east', LOOT)
-    for x in range(10, 26, 5):
-        for z in (6, 9):
-            p.set(x, 1, z, 'deadmeridian:metal_table', north='false', south='false', east='false', west='false')
-            p.mod('computer_monitor', x, 2, z, 'south', lit='false')
-            if R.random() < 0.6:
-                p.mod('office_chair', x, 1, z + 1, 'north')
-    p.mod('scattered_papers', 14, 1, 7, 'east')
-    p.mod('corpse_scientist', 18, 1, 8, 'east')
-    p.mod('biohazard_sign', 29, 3, 5, 'south')
-    stair_hole(p, 29, 6, pool('shaft'))
-    p.mod('radiation_sign', 33, 3, 5, 'south')
-    p.mod('blood_writing_do_not_open', 34, 3, 9, 'west')
-    for y in range(1, 6):
-        for x in (33, 34):
-            p.set(x, y, 13, 'iron_bars' if y < 5 else 'gray_concrete')
-    p.fill(32, 1, 14, 34, 5, 19, 'gray_concrete')
-    p.carve(33, 1, 15, 33, 4, 18)
-    p.door(33, 1, 14, 'north', True, 'iron_door')
-    p.mod('corpse_bitten', 33, 1, 17, 'north')
-    for x, z in ((12, 8), (20, 8), (14, 16), (24, 17), (30, 9)):
-        p.lamp(x, 5, z, R.random() < 0.6)
-    p.mod('satellite_dish', 12, 7, 8, 'south')
-    for y in range(7, 13):
-        p.set(30, y, 17, 'iron_bars')
-    p.set(30, 13, 17, 'lightning_rod', facing='up', powered='false', waterlogged='false')
-    p.mod('generator', 37, 1, 6, 'west')
-    p.mod('generator', 37, 1, 8, 'west')
-    p.mod('oil_drum', 39, 1, 6, 'north')
-    p.mod('hazard_barrel', 39, 1, 8, 'north')
-    p.vehicle('suv_black', 10, 1, 28, 'west')
-    p.vehicle('ambulance', 33, 1, 27, 'west')
-    for x in (17, 26):
-        for y in range(1, 4):
-            p.set(x, y, SZ - 1, 'stone_bricks')
-    for x in range(18, 22):
-        p.set(x, 2, SZ - 1, 'white_wool' if x % 2 else 'red_wool')
-    p.set(18, 1, SZ - 1, 'andesite_wall', up='true', north='none', south='none', east='none', west='none', waterlogged='false')
-    p.walls(27, 31, 30, 34, 1, 3, 'light_gray_concrete')
-    p.carve(28, 1, 32, 29, 3, 33)
-    p.fill(27, 4, 31, 30, 4, 34, 'gray_concrete')
-    p.carve(27, 1, 32, 27, 2, 32)
-    p.set(28, 2, 31, 'glass_pane')
-    p.set(30, 2, 33, 'glass_pane')
-    p.mod('metal_chair', 29, 1, 33, 'west')
-    p.mod('corpse_soldier_sitting', 28, 1, 32, 'east')
-    for x, z in ((19, 33), (24, 30), (15, 29)):
-        p.mod('concrete_barrier', x, 1, z, 'east')
-    p.mod('czech_hedgehog', 14, 1, 33, 'north')
-    for vx, vz in ((3, 16), (3, 21)):
-        p.fill(vx, 1, vz, vx + 2, 2, vz + 2, 'light_gray_concrete')
-        for x in range(vx, vx + 3):
-            for z in range(vz, vz + 3):
-                p.set(x, 3, z, 'iron_bars' if (x + z) % 2 else 'iron_trapdoor', **({} if (x + z) % 2 else {'facing': 'north', 'half': 'bottom', 'open': 'false', 'powered': 'false', 'waterlogged': 'false'}))
-        p.mod('biohazard_sign', vx + 1, 2, vz + 3, 'south')
-    for x, z in ((6, 3), (38, 3), (6, 23), (38, 23)):
-        for y in range(1, 5):
-            p.set(x, y, z, 'andesite_wall', up='true', north='none', south='none', east='none', west='none', waterlogged='false')
-        p.set(x, 5, z, 'smooth_stone')
-        p.mod('searchlight', x, 6, z, 'south' if z < 10 else 'north')
-    for x, z, h in ((3, 10, 5), (40, 18, 4), (4, 33, 4), (40, 33, 5)):
-        if p.get(x, 1, z) in (None, 'air'):
-            p.tree(x, z, h)
-    p.weather(glass=0.5, crack=0.05, floor_moss=0.05, cobweb=0.04, vine=0.03, walls=('white_concrete', 'light_gray_concrete', 'gray_concrete'))
-    p.fill_air()
-    p.grow(0.4)
-    p.validate(verbose=False)
-    p.seal()
-    return p
-
-
-def fence(p, x, z, post):
-    if post:
-        for y in range(1, 4):
-            p.set(x, y, z, 'andesite_wall', up='true', north='none', south='none', east='none', west='none', waterlogged='false')
-        p.mod('barbed_wire', x, 4, z, 'north')
-    else:
-        for y in range(1, 4):
-            p.set(x, y, z, 'iron_bars')
-
-
+        Wing.__init__(self, name, sx, sy, sz, seed)
+        self.path = 'research/' + name
+        self.level, self.pal, self.loot, self.allow = level, PAL[level], CHEST, False
+
+    def skin(self, x, dy, z):
+        p = self.pal
+        return p['base'] if dy <= 1 else p['stripe'] if dy == 3 else p['wall']
+
+    def tiles(self, x, z):
+        return self.pal['floor'][(x + z) % 2]
+
+    def put_item(self, room, name, x, z, f, dy=1):
+        if name == 'chest' and not self.allow:
+            return
+        Campus.put_item(self, room, name, x, z, f, dy)
+
+    def stash(self, room, table):
+        return False
+
+    def coffer(self, room, table, count=1):
+        self.allow, keep, self.loot = True, self.loot, table
+        for _ in range(count):
+            self.run(room, ['chest']) or self.run(room, ['chest'], False)
+        self.allow, self.loot = False, keep
+
+    def ceiling(self, x0, z0, x1, z1, y):
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                self.set(x, y, z, self.pal['ceil'])
+
+    def duct(self, cells, axis):
+        for x, z in cells:
+            if self.get(x, LH - 2, z) is None:
+                self.set(x, LH - 2, z, M + 'industrial_pipe', axis=axis)
+
+    def center(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        return (x0 + x1) // 2, (z0 + z1) // 2
+
+    def tank(self, room, x, z, color):
+        if self.get(x, room.y + 1, z) is None and self.fits(room, [(x, z)]):
+            self.set(x, room.y + 1, z, 'smooth_stone')
+            for dy in (2, 3):
+                self.set(x, room.y + dy, z, color)
+            self.set(x, room.y + 4, z, M + 'vent_duct')
+            self.no_furniture.add((x, z))
+
+    def k_g(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for x in range(x0 + 1, x1):
+            if self.fits(room, [(x, z0 + 1)]):
+                self.item(room, 'metal_table', x, z0 + 1)
+                self.item(room, 'computer_monitor', x, z0 + 1, 'south', dy=2, lit='true' if self.chance(0.4) else 'false')
+                if x % 2:
+                    self.one(room, 'office_chair', x, z0 + 2, 'north')
+        self.run(room, ['weapon_rack', 'weapon_rack'])
+        self.run(room, ['locker', 'locker', 'locker']) or self.run(room, ['locker'])
+        self.run(room, ['control_panel', 'control_panel'], False)
+        self.hang(room, 'security_camera', 2, 4)
+        self.litter(room, ['shell_casings', 'scattered_papers', 'blood_pool'], 6)
+
+    def k_b(self, room):
+        n, used = 0, []
+        for x, z, f in self.ring(room):
+            dx, dz = STEP[f]
+            if n < 8 and all(abs(x - a) + abs(z - b) >= 2 for a, b in used) and self.fits(room, [(x, z), (x + dx, z + dz)]):
+                self.cot('bunk_bed', x + dx, room.y + 1, z + dz, OPP[f])
+                self.keep |= {(x, room.y + 1, z), (x + dx, room.y + 1, z + dz)}
+                self.no_furniture |= {(x, z), (x + dx, z + dz)}
+                used.append((x, z))
+                n += 1
+        self.some(room, ['locker', 'suitcase', 'duffel_bag', 'trash_bin', 'armchair'], 4)
+        cx, cz = self.center(room)
+        self.rug(room, [(cx + i, cz + j) for i in (-1, 0, 1) for j in (-1, 0, 1)], 'light_blue_carpet')
+        self.litter(room, ['scattered_papers'], 5)
+
+    def k_t(self, room):
+        self.run(room, ['sofa', 'sofa', 'sofa'], False) or self.run(room, ['sofa'], False)
+        self.run(room, ['fridge', 'kitchen_counter', 'stove']) or self.run(room, ['fridge'])
+        self.run(room, ['vending_machine'])
+        cx, cz = self.center(room)
+        if self.fits(room, [(cx, cz), (cx - 1, cz), (cx + 1, cz)]):
+            self.item(room, 'wooden_table', cx, cz)
+            self.item(room, 'wooden_chair', cx - 1, cz, 'east')
+            self.item(room, 'wooden_chair', cx + 1, cz, 'west')
+        self.some(room, ['potted_fern', 'bookcase', 'trash_bin'], 2)
+        self.litter(room, ['scattered_papers', 'blood_pool'], 4)
+
+    def k_m(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        cz = (z0 + z1) // 2
+        for x in range(x0 + 2, x1 - 1):
+            if self.fits(room, [(x, cz)]):
+                self.item(room, 'wooden_table', x, cz)
+                self.top(room, ['scattered_papers', None, 'computer_monitor'], x, cz, 'south')
+                self.one(room, 'office_chair', x, cz - 1, 'south', 0.85)
+                self.one(room, 'office_chair', x, cz + 1, 'north', 0.85)
+        self.hang(room, 'chalkboard')
+        self.hang(room, 'notice_board')
+        self.some(room, ['potted_dead_bush', 'filing_cabinet', 'trash_bin'], 3)
+        self.litter(room, ['scattered_papers'], 7)
+
+    def k_x(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for x, z in room.cells:
+            self.set(x, room.y, z, 'yellow_concrete' if z % 4 == 0 else 'white_concrete')
+        for x in (x0 + 2, x1 - 2):
+            for z in range(z0 + 3, z1 - 1, 4):
+                if self.fits(room, [(x, z)]):
+                    for dy in (1, 2, 3):
+                        self.set(x, room.y + dy, z, 'light_gray_stained_glass' if dy < 3 else M + 'vent_duct')
+                    self.no_furniture.add((x, z))
+        self.run(room, ['locker'] * 4) or self.run(room, ['locker'] * 2)
+        self.run(room, ['portable_sink', 'portable_sink'], False)
+        self.run(room, ['metal_bench', 'metal_bench'], False)
+        self.hang(room, 'sign_decon', 1, 4)
+        self.litter(room, ['blood_pool', 'scattered_papers'], 4)
+
+    def k_v(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for z in range(z0 + 2, z1 - 1, 3):
+            for x in range(x0 + 1, x1):
+                if self.fits(room, [(x, z)]) and not self.chance(0.12):
+                    self.tall('server_rack', x, room.y + 1, z, 'south')
+                    self.keep |= {(x, room.y + 1, z), (x, room.y + 2, z)}
+        self.run(room, ['control_panel', 'control_panel'], False)
+        self.some(room, ['filing_cabinet', 'trash_bin'], 1)
+        self.litter(room, ['debris', 'scattered_papers'], 4)
+
+    def k_f(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for x in (x0 + 2, x0 + 5, x1 - 5, x1 - 2):
+            self.tank(room, x, z1 - 1, 'light_blue_stained_glass')
+        for x in range(x0 + 2, x1 - 1):
+            if self.fits(room, [(x, z0 + 4)]):
+                self.item(room, 'lab_bench', x, z0 + 4, 'south')
+                self.top(room, ['chemical_flasks', 'microscope', None, 'computer_monitor'], x, z0 + 4, 'south')
+            if self.fits(room, [(x, z0 + 7)]):
+                self.mod('conveyor_belt', x, room.y + 1, z0 + 7, 'east')
+                self.no_furniture.add((x, z0 + 7))
+        self.some(room, ['medical_crate', 'control_panel', 'fridge'], 3)
+        self.litter(room, ['broken_glass', 'scattered_papers'], 6)
+
+    def k_y(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for x, z in room.cells:
+            if self.chance(0.16):
+                self.set(x, room.y, z, 'packed_ice' if self.chance(0.4) else 'light_blue_concrete')
+        for x in range(x0 + 2, x1, 3):
+            for z in range(z0 + 2, z1 - 1, 2):
+                if self.fits(room, [(x, z)]) and not self.chance(0.1):
+                    self.tall('fridge', x, room.y + 1, z, 'east') if self.chance(0.15) else self.tank(room, x, z, 'light_blue_stained_glass')
+        self.run(room, ['control_panel', 'control_panel'], False)
+        self.litter(room, ['broken_glass', 'scattered_papers'], 5)
+
+    def k_G(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for x in range(x0 + 1, x1, 3):
+            for z in range(z0 + 2, z1):
+                if self.fits(room, [(x, z)]):
+                    self.item(room, 'grow_bed', x, z, 'north')
+                    if self.get(x, room.y + LH - 2, z) is None and z % 3 == 0:
+                        self.mod('ceiling_lamp', x, room.y + LH - 2, z, 'north')
+        self.some(room, ['soil_bags', 'watering_cans', 'plant_pots', 'ibc_tank'], 3, False)
+        self.grow_in(room, 0.25)
+
+    def k_i(self, room):
+        self.beds(room, ['field_bed', 'field_bed_bloody'], 1)
+        self.run(room, ['steel_toilet']) or self.run(room, ['steel_toilet'], False)
+        self.hang(room, 'blood_splatter') if self.chance(0.5) else None
+        self.litter(room, ['blood_pool', 'scattered_papers'], 2)
+
+    def k_o(self, room):
+        self.run(room, ['control_panel'] * 4, False) or self.run(room, ['control_panel'] * 2, False)
+        n = 0
+        for x, z, f in self.ring(room):
+            dx, dz = STEP[f]
+            if n < 3 and self.fits(room, [(x, z), (x + dx, z + dz)]):
+                self.item(room, 'metal_table', x, z)
+                self.item(room, 'computer_monitor', x, z, f, dy=2, lit='true' if self.chance(0.3) else 'false')
+                self.item(room, 'office_chair', x + dx, z + dz, OPP[f])
+                n += 1
+        self.some(room, ['filing_cabinet', 'trash_bin'], 2)
+        self.litter(room, ['scattered_papers', 'blood_pool'], 5)
+
+    def k_n(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        cx = (x0 + x1) // 2
+        for x in range(cx - 2, cx + 3):
+            for dy in range(1, 5):
+                self.set(x, room.y + dy, z1, 'polished_blackstone' if not (abs(x - cx) <= 1 and dy in (1, 2)) else 'iron_bars')
+            self.no_furniture.add((x, z1))
+        for dy in (5, 6):
+            self.set(cx, room.y + dy, z1, M + 'industrial_pipe', axis='y')
+        for x in (cx - 4, cx + 4):
+            for z in (z0 + 4, z0 + 7):
+                self.multi(room, 'body_bag', x, z, 'north')
+        self.some(room, ['control_panel', 'oil_drum', 'hazard_barrel', 'waste_drum'], 4, False)
+        self.litter(room, ['debris', 'blood_pool'], 6)
+
+    def k_h(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        for z in range(z0 + 2, z1 - 1, 3):
+            for x in range(x0 + 2, x1 - 1):
+                if self.fits(room, [(x, z)]):
+                    self.item(room, 'lab_bench', x, z, 'south')
+                    self.top(room, ['chemical_flasks', 'chemical_flasks', 'specimen_jars', 'microscope', None], x, z, 'south')
+        for x in (x0, x1):
+            self.tank(room, x, z1, 'lime_stained_glass')
+        self.some(room, ['hazard_barrel', 'filing_cabinet', 'kitchen_sink', 'ibc_tank'], 3)
+        self.hang(room, 'biohazard_sign', 1, 3)
+        self.litter(room, ['broken_glass', 'scattered_papers'], 6)
+
+    def k_Q(self, room):
+        x0, z0, x1, z1 = self.bounds(room)
+        cx, cz = self.center(room)
+        for dx in range(-3, 4):
+            for dz in range(-3, 4):
+                d = max(abs(dx), abs(dz))
+                if d <= 3 and abs(dx) + abs(dz) <= 5:
+                    self.set(cx + dx, room.y, cz + dz, 'yellow_concrete' if d == 3 else 'black_concrete')
+                if abs(dx) + abs(dz) <= 3 and d <= 2:
+                    self.no_furniture.add((cx + dx, cz + dz))
+                    edge = d == 2 or abs(dx) + abs(dz) == 3
+                    for dy in range(1, LH - 1):
+                        self.set(cx + dx, room.y + dy, cz + dz, 'polished_deepslate' if dy in (1, LH - 2) else 'light_blue_stained_glass' if edge else 'sea_lantern' if not (dx or dz) and dy in (3, 4) else 'cyan_stained_glass')
+        for x, z in ((x0 + 2, z0 + 3), (x1 - 2, z0 + 3), (x0 + 2, z1 - 3), (x1 - 2, z1 - 3)):
+            for dz in range(-1, 2):
+                if self.fits(room, [(x, z + dz)]):
+                    self.item(room, 'lab_bench', x, z + dz, 'east')
+                    self.top(room, ['chemical_flasks', 'microscope', 'computer_monitor'], x, z + dz, 'east')
+        self.run(room, ['control_panel'] * 5, False) or self.run(room, ['control_panel'] * 3, False)
+        self.run(room, ['server_rack'] * 3)
+        self.run(room, ['medical_crate', 'medical_crate'])
+        self.beds(room, ['exam_table', 'field_bed_bloody'], 3, 4)
+        for x, z, f in self.ring(room, solid_back=True):
+            if self.multi(room, 'corpse_hazmat', x, z, f):
+                break
+        self.coffer(room, RARE, 2)
+        self.litter(room, ['blood_pool', 'scattered_papers', 'broken_glass', 'shell_casings'], 16)
+
+    def k_s(self, room):
+        Wing.k_s(self, room)
+        ammo = {1: 3, 3: 7}.get(self.level, 0)
+        while ammo > 0 and len(room.cells) > 60:
+            n = min(3, ammo)
+            if not (self.run(room, ['ammo_crate'] * n, False) or self.run(room, ['ammo_crate'], False)):
+                break
+            ammo -= n
+
+    def outfit(self, loot=()):
+        big = max((r for r in self.rooms if r.kind != 'C'), key=lambda r: len(r.cells), default=None)
+        for table, n in loot:
+            self.coffer(big, table, n)
+        for room in list(self.rooms):
+            fn = getattr(self, 'k_' + room.kind, None)
+            if fn:
+                fn(room)
+            self.lights(room, step=4)
+            if self.level < 3:
+                self.grow_in(room, 0.03)
+
+
+def whole(k):
+    return lambda d: d.room(k, 1, 1, 12, 12)
+
+
+def split(a, b):
+    return lambda d: d.room('C', 1, 1, 12, 4).room(a, 1, 6, 6, 12).room(b, 8, 6, 12, 12).put('D', 3, 5).put('D', 10, 5)
+
+
+def three(k):
+    return lambda d: d.room('C', 1, 1, 12, 4).room(k, 1, 6, 3, 12).room(k, 5, 6, 8, 12).room(k, 10, 6, 12, 12).put('D', 2, 5).put('D', 6, 5).put('D', 11, 5)
+
+
+def side(a, b):
+    return lambda d: d.room(a, 1, 1, 8, 12).room(b, 10, 1, 12, 12).put('D', 9, 6)
+
+
+F, RR = CHEST, RARE
 ROOMS = {
-    1: [('office', office, 3), ('security', security, 2), ('dorm', dorm, 3), ('cafeteria', cafeteria, 2), ('storage', storage, 2),
-        ('decon', decon, 2), ('server', server, 2), ('lounge', lounge, 2), ('conference', conference, 2)],
-    2: [('lab', lab, 4), ('specimen', specimen, 3), ('autopsy', autopsy, 2), ('cryo', cryo, 2), ('chemical', chemical, 2),
-        ('surgery', surgery, 2), ('greenhouse', greenhouse, 1), ('office', office, 1), ('director', director, 1), ('server', server, 1)],
-    3: [('cells', cells, 4), ('generator', generator_room, 2), ('incinerator', incinerator, 2), ('archive', archive, 1),
-        ('observation', observation, 3), ('storage', storage, 2), ('chemical', chemical, 1), ('specimen', specimen, 2)],
+    1: [('office', split('P', 'P'), 3, [(F, 1)]), ('office_2', side('P', 'P'), 2, [(F, 1)]), ('security', whole('g'), 2, [(F, 1)]), ('dorm', whole('b'), 2, [(F, 1)]), ('dorm_2', side('b', 'H'), 2, [(F, 1)]), ('cafeteria', whole('K'), 3, [(F, 1)]),
+        ('storage', whole('s'), 2, [(F, 2)]), ('decon', whole('x'), 2, []), ('server', whole('v'), 2, []), ('lounge', side('t', 's'), 2, []), ('conference', whole('m'), 2, []), ('clinic', three('E'), 2, [])],
+    2: [('lab', side('X', 'P'), 3, [(F, 1)]), ('lab_2', whole('X'), 2, [(F, 1)]), ('serum', whole('f'), 2, [(RR, 1)]), ('ward', whole('W'), 3, []), ('surgery', split('U', 'V'), 2, []), ('cryo', whole('y'), 2, []), ('chemical', whole('h'), 2, [(F, 1)]),
+        ('garden', whole('G'), 1, []), ('director', side('P', 'a'), 1, [(RR, 1)]), ('office', split('P', 'P'), 1, [(F, 1)]), ('server', whole('v'), 1, []), ('trial', split('W', 'X'), 2, [(F, 1)])],
+    3: [('isolation', three('i'), 4, []), ('isolation_2', split('i', 'i'), 2, []), ('observation', split('o', 'i'), 3, []), ('generator', whole('B'), 2, [(F, 1)]), ('incinerator', whole('n'), 1, []), ('archive', whole('a'), 1, [(RR, 1)]),
+        ('storage', whole('s'), 2, [(F, 2)]), ('chemical', whole('h'), 2, [(F, 1)]), ('coldstore', whole('y'), 2, [])],
 }
-BIG = {1: [('big_cafeteria', big_cafeteria, 2)], 2: [('big_specimen', specimen_hall, 1)], 3: [('specimen_hall', specimen_hall, 3)]}
 
 
-def build_level(level):
-    base = 9000 + level * 1000
-    pieces = {
-        'corridor': corridor(level, base + 1),
-        'corridor_blocked': corridor(level, base + 2, 1),
-        'corridor_bloody': corridor(level, base + 3, 2),
-        'corridor_med': corridor(level, base + 4, 3),
-        'corner': corner(level, base + 5),
-        'junction': junction(level, base + 6),
-        'cross': junction(level, base + 7, True),
-        'corridor_end': plug('corridor_end', CORRIDOR, level, base + 8),
-        'door_end': plug('door_end', DOOR, level, base + 9),
-        'hub': hub(level, base + 10),
-    }
-    rooms = []
-    for i, (name, fn, w) in enumerate(ROOMS[level]):
-        pieces['room_' + name] = room('room_' + name, level, base + 100 + i, fn)
-        rooms.append(('room_' + name, w))
-    for i, (name, fn, w) in enumerate(BIG[level]):
-        pieces[name] = room(name, level, base + 200 + i, fn, size=15)
-        rooms.append((name, w))
-    pools = {
-        'l%d/corridors' % level: (pool('l%d/corridor_ends' % level), [('corridor', 5), ('corridor_blocked', 1), ('corridor_bloody', 1), ('corridor_med', 1),
-                                                                                  ('corner', 2), ('junction', 2), ('cross', 1)]),
-        'l%d/corridor_ends' % level: ('minecraft:empty', [('corridor_end', 1)]),
-        'l%d/rooms' % level: (pool('l%d/door_ends' % level), rooms),
-        'l%d/door_ends' % level: ('minecraft:empty', [('door_end', 1)]),
-        'hub%d' % level: ('minecraft:empty', [('hub', 1)]),
-    }
+def room(level, name, layout, seed, loot):
+    p = Lab('l%d/%s' % (level, name), RL, LH, RL, seed, level)
+    d = layout(Draft())
+    d.put('O', 6, 0, 7, 0)
+
+    p.raise_up(0, LH - 1, d, p.skin, inner=p.pal['wall'], floor=p.pal['floor'][0], door='birch_door' if level < 3 else 'dark_oak_door', front='birch_door')
+    for (x, z), ch in d.cells.items():
+        if ch not in '#':
+            p.set(x, 0, z, {'P': 'oak_planks', 'b': 'birch_planks', 't': 'birch_planks', 'K': 'birch_planks', 's': 'smooth_stone', 'a': 'smooth_stone', 'B': 'stone', 'G': 'podzol'}.get(ch, p.tiles(x, z)) if level < 3 or ch in 'Pa' else p.tiles(x, z))
+    p.ceiling(0, 0, RL - 1, RL - 1, LH - 1)
+    if any(r.kind == 'i' for r in p.rooms):
+        for x in range(1, 13):
+            if d.cells.get((x, 5)) == '#' and d.cells.get((x, 6)) == 'i':
+                for y in (1, 2, 3):
+                    p.set(x, y, 5, 'glass')
+    if name == 'observation':
+        for z in (8, 9, 10):
+            p.set(7, 2, z, 'glass_pane')
+            p.set(7, 3, z, 'glass_pane')
+    if level > 1:
+        p.duct([(x, 2) for x in range(1, 13)], 'x')
+    p.outfit(loot)
+    p.webs(0.05)
+    p.jig(6, 1, 0, 'north', DOOR, 'minecraft:empty')
+    return p
+
+
+def hall(seed):
+    p = Lab('l3/serum_hall', 20, LH, 20, seed, 3)
+    d = Draft().room('Q', 1, 1, 18, 18).put('O', 9, 0, 10, 0)
+    p.raise_up(0, LH - 1, d, p.skin, inner=p.pal['wall'], floor='polished_deepslate')
+    for x in range(1, 19):
+        for z in range(1, 19):
+            p.set(x, 0, z, p.tiles(x, z))
+    p.ceiling(0, 0, 19, 19, LH - 1)
+    p.outfit()
+    p.webs(0.04)
+    p.jig(9, 1, 0, 'north', DOOR, 'minecraft:empty')
+    return p
+
+
+def tube(p, cells, opens, arrows=True):
+    sx, _, sz = p.size
+    for x in range(sx):
+        for z in range(sz):
+            p.set(x, 0, z, p.tiles(x, z))
+            p.set(x, LH - 1, z, p.pal['ceil'])
+            if (x, z) not in cells and (x, z) not in opens:
+                for y in range(1, LH - 1):
+                    p.set(x, y, z, p.skin(x, y, z))
+
+
+def passage(level, name, seed, look):
+    p = Lab('l%d/%s' % (level, name), RL, LH, WD, seed, level)
+    cells = {(x, z) for x in range(RL) for z in range(1, 6)}
+    tube(p, cells, set())
+    for x in range(RL):
+        p.set(x, 0, 3, p.pal['line'])
+    for x in (6, 7):
+        for z in (0, 6):
+            for y in (1, 2, 3):
+                p.set(x, y, z, None)
+    clear = {(x, 3) for x in range(RL)} | {(x, z) for x in (6, 7, 0, 13) for z in range(1, 6)}
+    room_ = p.space('C', 0, cells, clear)
+    room_.h = LH - 1
+    for x in range(RL):
+        for z in (1, 5):
+            if x % 5 != 2:
+                p.set(x, LH - 2, z, M + 'industrial_pipe', axis='x')
+    for x in (2, 7, 11):
+        p.mod('flickering_lamp' if p.chance(0.5) else 'ceiling_lamp', x, LH - 2, 3, 'north', **({'lit': 'true'}))
+    if look == 'blocked':
+        for x, z in ((3, 1), (3, 2), (10, 5), (10, 4)):
+            p.mod('concrete_barrier', x, 1, z, 'east')
+        p.mod('sandbag', 4, 1, 1, 'east')
+        p.mod('shell_casings', 4, 1, 2, 'north')
+    elif look == 'medical':
+        p.cot('stretcher', 2, 1, 1, 'east')
+        p.mod('wheelchair', 10, 1, 5, 'north')
+        p.mod('medical_cart', 11, 1, 1, 'south')
+    elif look == 'bloody':
+        for x in range(1, 13, 2):
+            p.mod('blood_pool', x, 1, 2 + x % 3, 'north')
+        if level < 3:
+            p.mod('corpse_scientist', 10, 1, 4, 'north')
+        p.mount('blood_writing_help', 3, 2, 1, 'south')
+    else:
+        p.mod('trash_bin', 2, 1, 1, 'south')
+        p.mod('metal_bench', 10, 1, 5, 'north')
+        p.mod('metal_bench', 11, 1, 5, 'north')
     if level == 3:
-        pools['l3/core'] = (pool('l3/door_ends'), [('specimen_hall', 1)])
-    if level == 1:
-        pieces['shaft'] = shaft(base + 11)
-        pools['shaft'] = ('minecraft:empty', [('shaft', 1)])
-    return pieces, pools
+        p.mount('biohazard_sign', 9, 3, 1, 'south')
+    p.litter(room_, ['scattered_papers', 'debris', 'blood_pool', 'broken_glass'], 5)
+    p.jig(0, 1, 3, 'west', CORR, pool('l%d/corridors' % level), 5)
+    p.jig(13, 1, 3, 'east', CORR, pool('l%d/corridors' % level), 5)
+    p.jig(7, 1, 0, 'north', DOOR, pool('l%d/rooms' % level))
+    p.jig(6, 1, 6, 'south', DOOR, pool('l%d/rooms' % level))
+    return p
 
 
-def write_all(levels, start, extra=None):
-    shutil.rmtree(os.path.join(DATA, 'structure', SITE), ignore_errors=True)
-    shutil.rmtree(os.path.join(DATA, 'worldgen/template_pool', SITE), ignore_errors=True)
-    start.save(os.path.join(DATA, 'structure', SITE, 'surface.nbt'))
-    pools = {'start': ('minecraft:empty', [('surface', 1)])}
-    for name, (p, pool_def) in (extra or {}).items():
-        p.save(os.path.join(DATA, 'structure', SITE, name + '.nbt'))
-        pools[name] = pool_def
-    for level, (pieces, lp) in levels.items():
-        for name, p in pieces.items():
-            p.save(os.path.join(DATA, 'structure', SITE, 'l%d' % level, name + '.nbt'))
-        for key, (fallback, elements) in lp.items():
-            pools[key] = (fallback, [('l%d/%s' % (level, n), w) for n, w in elements])
-    
-    for key, (fallback, elements) in pools.items():
-        path = os.path.join(DATA, 'worldgen/template_pool', SITE, key + '.json')
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        json.dump({'fallback': fallback, 'elements': [{'weight': w, 'element': {
-            'element_type': 'minecraft:single_pool_element', 'location': pool(n),
-            'processors': 'minecraft:empty', 'projection': 'rigid'}} for n, w in elements]}, open(path, 'w'), indent=2)
-    return pools
+def node(level, name, seed, sides):
+    p = Lab('l%d/%s' % (level, name), WD, LH, WD, seed, level)
+    cells = {(x, z) for x in range(1, 6) for z in range(1, 6)}
+    opens = set()
+    for s in sides:
+        for i in range(1, 6):
+            opens.add({'n': (i, 0), 's': (i, 6), 'w': (0, i), 'e': (6, i)}[s])
+    tube(p, cells, opens)
+    p.space('C', 0, cells | opens, cells).h = LH - 1
+    p.set(3, 0, 3, p.pal['line'])
+    p.mod('flickering_lamp', 3, LH - 2, 3, 'north', lit='true')
+    p.litter(p.rooms[0], ['scattered_papers', 'debris'], 1)
+    for s, x, z, f in (('n', 3, 0, 'north'), ('s', 3, 6, 'south'), ('w', 0, 3, 'west'), ('e', 6, 3, 'east')):
+        if s in sides:
+            p.jig(x, 1, z, f, CORR, pool('l%d/corridors' % level), 5)
+    return p
 
 
-def rotate_piece(piece, turns):
-    sx, sy, sz = piece.size
-    blocks = {}
-    for (x, y, z), b in piece.blocks.items():
-        nx, nz, cd, cw = x, z, sz, sx
-        for _ in range(turns):
-            nx, nz = cd - 1 - nz, nx
-            cw, cd = cd, cw
-        blocks[(nx, y, nz)] = b
-    jigs = []
-    for x, y, z, front, top, name, pool, final in piece.jigsaws:
-        nx, nz, cd, cw = x, z, sz, sx
-        f, t = front, top
-        for _ in range(turns):
-            nx, nz = cd - 1 - nz, nx
-            cw, cd = cd, cw
-            if f in FACINGS:
-                f = FACINGS[(FACINGS.index(f) + 1) % 4]
-            if t in FACINGS:
-                t = FACINGS[(FACINGS.index(t) + 1) % 4]
-        jigs.append((nx, y, nz, f, t, name, pool, final))
-    size = (sx if turns % 2 == 0 else sz, sy, sz if turns % 2 == 0 else sx)
-    return blocks, jigs, size
+def plug(level, name, width, jx, kind):
+    p = Lab('l%d/%s' % (level, name), width, LH, 1, 7, level)
+    for x in range(width):
+        for y in range(LH):
+            p.set(x, y, 0, p.pal['ceil'] if y in (0, LH - 1) else p.skin(x, y, 0))
+    p.jig(jx, 1, 0, 'north', kind, 'minecraft:empty')
+    p.plugged = True
+    return p
 
 
-OFFSET = {'north': (0, 0, -1), 'south': (0, 0, 1), 'east': (1, 0, 0), 'west': (-1, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0)}
-OPPOSITE = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'up': 'down', 'down': 'up'}
+def pool(key):
+    return 'deadmeridian:research/' + key
 
 
-def assemble(levels, start, pools, seed, depth=9, max_dist=48, extra=None):
-    rng = random.Random(seed)
-    lookup = {name: p for name, (p, _) in (extra or {}).items()}
-    for level, (pieces, lp) in levels.items():
-        for name, p in pieces.items():
-            lookup['l%d/%s' % (level, name)] = p
-    lookup['surface'] = start
-    placed = []
-    boxes = []
-    blocks, jigs, size = rotate_piece(start, 0)
-    queue = [(blocks, jigs, size, (0, 0, 0), 0, 'surface', 0)]
-    boxes.append(((0, 0, 0), size))
-    while queue:
-        blocks, jigs, size, pos, d, name, turns = queue.pop(0)
-        placed.append((blocks, pos, name, size))
-        ordered = sorted(jigs, key=lambda j: 0 if j[3] in ('up', 'down') else 1)
-        for x, y, z, front, top, jname, target, final in ordered:
-            if not target or target == 'minecraft:empty':
+OX, OZ, TOP, DECK = 10, 7, 4 * LH, 3 * LH
+
+
+def building(seed):
+    p = Lab('surface', 44, TOP + 16, 36, seed, 1)
+    quarters = {1: ('g', 'x', 't'), 2: ('X', 'v', 'E'), 3: ('B', 'a', 's')}
+    for level in (3, 2, 1):
+        y = (3 - level) * LH
+        p.pal = PAL[level]
+        d = Draft().room('C', OX + 1, OZ + 8, OX + 21, OZ + 12).room('C', OX + 9, OZ + 1, OX + 13, OZ + 19).room('S', OX + 15, OZ + 1, OX + 21, OZ + 6)
+        for x in range(OX + 9, OX + 14):
+            for z in (OZ + 7, OZ + 13):
+                d.put('C', x, z)
+        for z in range(OZ + 8, OZ + 13):
+            for x in (OX + 8, OX + 14):
+                d.put('C', x, z)
+        nw, sw, se = quarters[level]
+        d.room(nw, OX + 1, OZ + 1, OX + 7, OZ + 6).room(sw, OX + 1, OZ + 14, OX + 7, OZ + 19).room(se, OX + 15, OZ + 14, OX + 21, OZ + 19)
+        d.put('D', OX + 8, OZ + 4).put('D', OX + 8, OZ + 17).put('D', OX + 14, OZ + 17).put('O', OX + 14, OZ + 3, OX + 14, OZ + 4)
+        d.put('O', OX, OZ + 8, OX, OZ + 12).put('O', OX + 22, OZ + 8, OX + 22, OZ + 12).put('O', OX + 9, OZ + 20, OX + 13, OZ + 20)
+        if level == 3:
+            d.put('O', OX + 10, OZ, OX + 11, OZ)
+        else:
+            d.put('O', OX + 9, OZ, OX + 13, OZ)
+        before = len(p.rooms)
+        p.raise_up(y, LH - 1, d, p.skin, inner=p.pal['wall'], floor=p.pal['floor'][0], door='birch_door' if level < 3 else 'dark_oak_door', front='birch_door')
+        for r in p.rooms[before:]:
+            r.h = LH - 1
+            r.level = level
+            for x, z in r.cells:
+                p.set(x, y, z, p.pal['line'] if r.kind == 'C' and (z == OZ + 10 or x == OX + 11) else p.tiles(x, z))
+            if r.kind == 'C':
+                r.clear |= {(x, z) for x, z in r.cells if z == OZ + 10 or x == OX + 11}
+                p.no_furniture |= r.clear
+        p.ceiling(OX, OZ, OX + 22, OZ + 20, y + LH - 1)
+    for x in range(OX + 14, OX + 23):
+        for z in range(OZ, OZ + 8):
+            edge = x in (OX + 14, OX + 22) or z in (OZ, OZ + 7)
+            for y in range(DECK, TOP):
+                p.set(x, y, z, p.skin(x, (y - DECK) % LH, z) if edge else p.tiles(x, z) if y == DECK else None)
+    for y in (LH - 1, 2 * LH - 1, 3 * LH - 1, DECK):
+        for x in range(OX + 17, OX + 22):
+            for z in range(OZ + 2, OZ + 6):
+                p.set(x, y, z, None)
+    p.pal = PAL[1]
+    ext = lambda x, dy, z: 'gray_concrete' if dy == 0 else 'light_blue_concrete' if dy == 4 else 'light_gray_concrete' if (x, z) in {(12, 7), (33, 7), (12, 22), (33, 22)} else 'white_concrete'
+    g = Draft().room('G', 13, 8, 17, 13).room('P', 19, 8, 22, 13).room('S', 24, 8, 32, 13).room('L', 13, 15, 26, 21).room('E', 28, 15, 32, 21)
+    g.put('D', 15, 14).put('D', 21, 14).put('O', 25, 14, 26, 14).put('D', 27, 18).put('O', 17, 22, 19, 22)
+    g.glaze(tall='L')
+    names = len(p.rooms)
+    p.raise_up(TOP, 5, g, ext, inner='white_concrete', floor='smooth_stone', floors={'L': 'polished_andesite', 'P': 'oak_planks', 'E': 'white_concrete', 'G': 'smooth_stone'}, door='birch_door', front='birch_door', glass='light_blue_stained_glass_pane')
+    surf = p.rooms[names:]
+    for x, z in g.cells:
+        p.set(x, TOP + 5, z, 'light_gray_concrete')
+        if any((x + dx, z + dz) not in g.cells for dx, dz in STEP.values()):
+            p.set(x, TOP + 6, z, 'white_concrete')
+    p.ustair(OX + 15, OZ + 2, [(0, LH), (LH, LH), (2 * LH, LH), (3 * LH, LH)], 2, 7)
+    for x in range(OX + 17, OX + 22):
+        for z in range(OZ + 2, OZ + 6):
+            n = p.get(x, TOP, z)
+            if n is not None and not n.endswith('_stairs'):
+                p.set(x, TOP, z, None)
+    for x, z, side_ in g.piers:
+        dx, dz = STEP[side_]
+        for y in range(TOP, TOP + 5):
+            p.set(x + dx, y, z + dz, 'light_gray_concrete')
+        p.mask.add((x + dx, z + dz))
+    for r in p.rooms:
+        if r in surf:
+            {'G': lambda r: (p.study(r), p.run(r, ['locker', 'locker']), p.hang(r, 'security_camera', 1, 3)), 'P': p.k_P, 'L': p.k_L, 'E': p.k_E}.get(r.kind, lambda r: None)(r)
+        else:
+            p.level, p.pal = r.level, PAL[r.level]
+            fn = getattr(p, 'k_' + r.kind, None)
+            fn(r) if fn else None
+        p.lights(r, step=4)
+    p.level, p.pal = 1, PAL[1]
+    p.coffer(next(r for r in surf if r.kind == 'G'), CHEST)
+    paved = lambda x, z: 15 <= x <= 21 and z >= 22 or 22 <= x <= 41 and 25 <= z <= 32
+    for x in range(44):
+        for z in range(36):
+            if (x, z) not in g.cells:
+                v = p.n(x, z, 4, 6)
+                if p.get(x, TOP, z) is None:
+                    p.set(x, TOP, z, ('gravel' if v > 0.85 else 'gray_concrete') if paved(x, z) else 'gravel' if v > 0.68 else 'packed_mud' if v > 0.42 else 'light_gray_concrete' if v > 0.2 else 'brown_terracotta')
+    for x in range(1, 43):
+        for z in range(1, 35):
+            if x not in (1, 42) and z not in (1, 34) or z == 34 and 15 <= x <= 21:
                 continue
-            key = target.split(SITE + '/')[1]
-            fallback, elements = pools[key]
-            cands = []
-            if d < depth:
-                bag = [n for n, w in elements for _ in range(w)]
-                rng.shuffle(bag)
-                for n in bag:
-                    if n not in cands:
-                        cands.append(n)
-            if fallback != 'minecraft:empty':
-                cands += [n for n, _ in pools[fallback.split(SITE + '/')[1]][1]]
-            ox, oy, oz = OFFSET[front]
-            tx, ty, tz = pos[0] + x + ox, pos[1] + y + oy, pos[2] + z + oz
-            done = False
-            for n in cands:
-                for t in rng.sample([0, 1, 2, 3], 4):
-                    rb, rj, rs = rotate_piece(lookup[n], t)
-                    for kx, ky, kz, kf, kt, kname, kpool, kfinal in rj:
-                        if kname != jname or kf != OPPOSITE[front]:
-                            continue
-                        if front in ('up', 'down') and kt != top:
-                            continue
-                        b0 = (tx - kx, ty - ky, tz - kz)
-                        b1 = (b0[0] + rs[0], b0[1] + rs[1], b0[2] + rs[2])
-                        if any(not (b1[0] <= a[0] or b0[0] >= a[0] + s[0] or b1[1] <= a[1] or b0[1] >= a[1] + s[1] or b1[2] <= a[2] or b0[2] >= a[2] + s[2]) for a, s in boxes):
-                            continue
-                        cx, cz = start.size[0] // 2, start.size[2] // 2
-                        if max(abs(b0[0] - cx), abs(b0[2] - cz), abs(b1[0] - cx), abs(b1[2] - cz)) > max_dist:
-                            continue
-                        boxes.append((b0, rs))
-                        queue.append((rb, [j for j in rj if (j[0], j[1], j[2]) != (kx, ky, kz)], rs, b0, d + 1, n, t))
-                        done = True
-                        break
-                    if done:
-                        break
-                if done:
-                    break
-    return placed
+            post = (x if z in (1, 34) else z) % 5 == 0
+            for y in (1, 2, 3):
+                if not (x == 42 and 12 <= z <= 14 and y > 1):
+                    p.set(x, TOP + y, z, 'andesite_wall' if post else 'iron_bars')
+            if post:
+                p.mod('barbed_wire', x, TOP + 4, z, 'north')
+    for x in (14, 22):
+        for y in range(1, 5):
+            p.set(x, TOP + y, 34, 'light_blue_concrete' if y == 4 else 'white_concrete')
+    for x in range(15, 22):
+        for z in (23, 24):
+            p.set(x, TOP + 4, z, 'light_blue_concrete' if z == 24 else 'white_concrete')
+    for x in (15, 21):
+        for y in (1, 2, 3):
+            p.set(x, TOP + y, 24, 'white_concrete')
+    for x0, z0 in ((5, 8), (5, 16), (37, 9)):
+        for x in range(x0, x0 + 3):
+            for z in range(z0, z0 + 3):
+                p.set(x, TOP + 1, z, 'gray_concrete')
+                p.set(x, TOP + 2, z, M + 'vent_duct' if (x, z) != (x0 + 1, z0 + 1) else M + 'metal_grate')
+                p.mask.add((x, z))
+    for n, x, z in (('ac_unit', 15, 10), ('ac_unit', 18, 10), ('satellite_dish', 22, 18), ('ac_unit', 30, 18)):
+        p.prop(n, x, z, 'south', y=TOP + 6)
+    for cx in (28,):
+        for dx, dy in ((0, 0), (-1, 1), (0, 1), (1, 1), (0, 2)):
+            p.set(cx + dx, TOP + 6 + dy, 22, 'red_concrete')
+    from city_lib import car
+    for v, x, z, f in (('ambulance', 25, 27, 'west'), ('suv_black', 36, 28, 'west'), ('sedan_crashed', 17, 28, 'north')):
+        if not car(p, v, x, z, f, y=TOP + 1):
+            print('arac sigmadi', v)
+    for n, x, z, f in (('concrete_barrier', 16, 32, 'south'), ('concrete_barrier', 20, 32, 'south'), ('traffic_cone', 18, 31, 'north'), ('portable_floodlight', 13, 26, 'south'), ('body_bag', 10, 25, 'north'), ('body_bag', 12, 25, 'north'), ('medical_crate', 9, 22, 'north'),
+                       ('relief_pallet', 8, 24, 'north'), ('supply_crate_blue', 8, 26, 'north'), ('searchlight', 3, 3, 'south'), ('searchlight', 40, 3, 'south'), ('generator', 37, 15, 'west'), ('oil_drum', 38, 17, 'north'), ('wheelchair', 24, 24, 'south')):
+        p.prop(n, x, z, f, y=TOP + 1, **({'lit': 'false'} if n == 'generator' else {'lit': 'true'} if n == 'searchlight' else {}))
+    p.mod('camp_tent_blue', 6, TOP + 1, 29, 'south')
+    p.mod('camp_tent_olive', 11, TOP + 1, 29, 'south')
+    p.mount('sign_field_hospital', 18, TOP + 3, 23, 'south')
+    for x in (14, 22):
+        p.mount('radiation_sign', x, TOP + 2, 35, 'south')
+    p.mount('radiation_sign', 15, TOP + 2, 25, 'south')
+    p.mount('radiation_sign', 21, TOP + 2, 25, 'south')
+    for x in range(2, 42):
+        for z in range(2, 34):
+            if p.get(x, TOP + 1, z) is None and (x, z) not in p.mask and p.get(x, TOP, z) in ('packed_mud', 'brown_terracotta') and p.chance(0.1):
+                p.set(x, TOP + 1, z, 'dead_bush' if p.get(x, TOP, z) == 'brown_terracotta' else 'moss_carpet')
+    p.shatter(0.2)
+    p.webs(0.04)
+    p.entry = (20, TOP + 1, 29)
+    return p
 
 
-def compose(placed):
-    xs = [p[0] for _, p, _, _ in placed] + [p[0] + s[0] for _, p, _, s in placed]
-    ys = [p[1] for _, p, _, _ in placed] + [p[1] + s[1] for _, p, _, s in placed]
-    zs = [p[2] for _, p, _, _ in placed] + [p[2] + s[2] for _, p, _, s in placed]
-    out = Struct(max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
-    for blocks, (px, py, pz), name, size in placed:
-        for (x, y, z), b in blocks.items():
-            if b[0] != 'jigsaw':
-                out.blocks[(x + px - min(xs), y + py - min(ys), z + pz - min(zs))] = b
-    return out, min(ys)
+def cut(p):
+    p.validate(verbose=False, anchors=[(x, TOP, z) for x in range(44) for z in range(36)])
+    p.finish(verbose=False)
+    import decor
+    import shapes
+    live = {k: v for k, v in p.blocks.items() if v[0] != 'air'}
+    print('merkez', p.check()['bad'], 'baglanti', len(shapes.audit(live)), 'dekor', collections.Counter((a, b) for _, a, b, _, _ in decor.problems(live)).most_common(4))
+    chest = {k: d for k, d in p.nbt.items() if p.get(*k) == 'chest'}
+    surf, core = Struct(44, 16, 36), Struct(23, TOP, 21)
+    for (x, y, z), b in p.blocks.items():
+        if b[0] == 'air':
+            continue
+        if y >= TOP:
+            surf.blocks[(x, y - TOP, z)] = b
+        elif OX <= x <= OX + 22 and OZ <= z <= OZ + 20:
+            core.blocks[(x - OX, y, z - OZ)] = b
+    for (x, y, z), d in chest.items():
+        if y >= TOP:
+            surf.nbt[(x, y - TOP, z)] = d
+        else:
+            core.nbt[(x - OX, y, z - OZ)] = d
+    for s in (surf, core):
+        for x in range(s.size[0]):
+            for y in range(s.size[1]):
+                for z in range(s.size[2]):
+                    if s is surf or y < DECK or 14 < x < 22 and 0 < z < 7:
+                        s.blocks.setdefault((x, y, z), ('air', {}))
+
+    def jig(s, x, y, z, orient, name, target, final, joint='rollable', place=0):
+        s.blocks[(x, y, z)] = ('jigsaw', {'orientation': orient})
+        s.nbt[(x, y, z)] = {'id': 'minecraft:jigsaw', 'name': name, 'target': name, 'pool': target, 'joint': joint, 'final_state': final, 'selection_priority': 0, 'placement_priority': place}
+    jig(surf, OX + 14, 0, OZ, 'down_south', SHAFT, pool('core'), 'minecraft:gray_concrete', 'aligned', 1)
+    jig(core, 14, TOP - 1, 0, 'up_south', SHAFT, 'minecraft:empty', 'minecraft:white_concrete', 'aligned')
+    for k, b in list(core.blocks.items()):
+        if k[1] == TOP - 1 and b[0].endswith('_lamp'):
+            core.blocks[k] = ('air', {})
+    core.jigs, core.rooms = [], []
+    for level in (1, 2, 3):
+        y = (3 - level) * LH + 1
+        for x, z, f in ((0, 10, 'west'), (22, 10, 'east'), (11, 20, 'south'), (11, 0, 'north')):
+            if level == 3 and f == 'north':
+                x = 11
+                name, target = DOOR, 'l3/core'
+            else:
+                name, target = CORR, 'l%d/first' % level
+            jig(core, x, y, z, f + '_up', name, pool(target), 'minecraft:air')
+            core.jigs.append((x, y, z, f, name, pool(target), 0, 0))
+    for r in p.rooms:
+        if r.y < TOP:
+            class V:
+                pass
+            v = V()
+            v.kind, v.y, v.cells = r.kind, r.y, {(x - OX, z - OZ) for x, z in r.cells}
+            core.rooms.append(v)
+    Struct.save(surf, os.path.join(BUILDINGS_DATA, 'structure/research/surface.nbt'))
+    Struct.save(core, os.path.join(BUILDINGS_DATA, 'structure/research/core.nbt'))
+    return surf, core
+
+
+def build_all():
+    sdir, pdir = os.path.join(BUILDINGS_DATA, 'structure/research'), os.path.join(BUILDINGS_DATA, 'worldgen/template_pool/research')
+    shutil.rmtree(sdir, ignore_errors=True)
+    shutil.rmtree(pdir, ignore_errors=True)
+    pieces = {}
+    big = building(9700)
+    surf, core = cut(big)
+    pieces['core'] = core
+    pools = {'start': (None, [('surface', 1)]), 'core': (None, [('core', 1)]), 'l3/core': ('l3/door_ends', [('l3/serum_hall', 1)])}
+
+    def add(p):
+        rep = p.deliver()
+        pieces[p.path.split('/', 1)[1]] = p
+        return rep
+    add(hall(9790))
+    for level in (1, 2, 3):
+        L = 'l%d/' % level
+        rooms = []
+        for i, (name, layout, w, loot) in enumerate(ROOMS[level]):
+            rep = add(room(level, name, layout, 9800 + level * 100 + i, loot))
+            rooms.append((L + name, w))
+            if rep['chest'] != sum(n for _, n in loot):
+                print('sandik farkli', level, name, rep, loot)
+        for i, look in enumerate(('plain', 'blocked', 'medical', 'bloody')):
+            add(passage(level, 'corridor_' + look, 9850 + level * 100 + i, look))
+        for name, sides in (('corner', 'ne'), ('corner_2', 'nw'), ('junction', 'new'), ('cross', 'nesw')):
+            add(node(level, name, 9870 + level, sides))
+        add(plug(level, 'corridor_end', WD, 3, CORR))
+        add(plug(level, 'door_end', 4, 1, DOOR))
+        pools[L + 'rooms'] = (L + 'door_ends', rooms)
+        pools[L + 'door_ends'] = (None, [(L + 'door_end', 1)])
+        pools[L + 'corridor_ends'] = (None, [(L + 'corridor_end', 1)])
+        pools[L + 'first'] = (L + 'corridor_ends', [(L + 'corridor_' + k, w) for k, w in (('plain', 4), ('blocked', 2), ('medical', 2), ('bloody', 2))])
+        pools[L + 'corridors'] = (L + 'corridor_ends', [(L + 'corridor_plain', 4), (L + 'corridor_blocked', 2), (L + 'corridor_medical', 2), (L + 'corridor_bloody', 2), (L + 'corner', 1), (L + 'corner_2', 1), (L + 'junction', 2), (L + 'cross', 1), (L + 'corridor_end', WEIGHT)])
+    for k, (fb, el) in pools.items():
+        f = os.path.join(pdir, k + '.json')
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        json.dump({'fallback': pool(fb) if fb else 'minecraft:empty', 'elements': [{'weight': w, 'element': {'element_type': 'minecraft:single_pool_element', 'location': pool(e), 'processors': 'deadmeridian:research_barrels', 'projection': 'rigid'}} for e, w in el]}, open(f, 'w'), indent=2)
+    return Simulator(pieces, pools, [('core', 1)]), big
+
+
+WEIGHT = 4
+
+
+def audit(sim, count=40):
+    import player
+    out, bad, sig = [], collections.Counter(), set()
+    for s in range(count):
+        placed, boxes, lost = sim.build(s, depth=8, reach=48)
+        blocks, cells = sim.blocks(placed)
+        seen, _ = player.explore(blocks, (11, 2 * LH + 1, 10))
+        reach = collections.defaultdict(set)
+        for x, z, h in seen:
+            reach[(x, z)].add(h)
+        for name, kind, cs, y in cells:
+            if not any(any(y + 1 <= h <= y + 1.5 for h in reach.get(c, ())) for c in cs):
+                bad[(name, kind)] += 1
+        for l in lost:
+            bad[('kapanmadi', l)] += 1
+        names = [p[0] for p in placed]
+        sig.add(tuple(sorted(placed)))
+        rooms = [n for n in names if n.split('/')[-1] in {r[0] for lv in ROOMS for r in ROOMS[lv]}]
+        cnt = lambda b: sum(1 for n in names for v in sim.pieces[n].blocks.values() if v[0] == b)
+        out.append((len(rooms), cnt('chest'), cnt(M + 'ammo_crate'), max(max(abs(b[0] - 11), abs(b[3] - 11), abs(b[2] - 10), abs(b[5] - 10)) for b in boxes), [sum(n.startswith('l%d/' % k) for n in rooms) for k in (1, 2, 3)]))
+    return out, bad, len(sig)
 
 
 if __name__ == '__main__':
-    levels = {lv: build_level(lv) for lv in (1, 2, 3)}
-    start = surface(9001)
-    pools = write_all(levels, start)
-    worldgen('research_facility', 9, 48, 3, adaptation='none', margin=4, start='research')
-    loot('research_facility')
-    loot('research_rare')
-    os.makedirs(PREV, exist_ok=True)
-    for seed in (1, 2, 3):
-        placed = assemble(levels, start, pools, seed)
-        names = [n for _, _, n, _ in placed]
-        print('seed', seed, 'pieces', len(placed), {lv: sum(1 for n in names if n.startswith('l%d/' % lv)) for lv in (1, 2, 3)},
-              'rooms', sum(1 for n in names if '/room_' in n or 'specimen' in n or 'cafeteria' in n))
-        comp, y0 = compose(placed)
-        surface_y = -y0
+    sim, big = build_all()
+    out, bad, uniq = audit(sim)
+    n = len(out)
+    print('oda', sum(o[0] for o in out) / n, min(o[0] for o in out), max(o[0] for o in out), 'sandik', sum(o[1] for o in out) / n + 1, 'muhimmat', sum(o[2] for o in out) / n, 'erisim', max(o[3] for o in out), 'farkli', uniq, out[:6])
+    print('sorun', [b for b in bad.most_common() if b[0][0] != 'kapanmadi'][:12])
+    s = Struct(44, 16, 36)
+    s.blocks = {(x, y - TOP, z): b for (x, y, z), b in big.blocks.items() if y >= TOP}
+    s.render(os.path.join(PREV, 'res_surface.png'), yaw=-30, pitch=34, scale=17, size=(800, 800))
+    for seed in (1, 2):
+        placed, boxes, _ = sim.build(seed, depth=8, reach=48)
+        blocks, _ = sim.blocks(placed)
+        x0, z0 = min(k[0] for k in blocks), min(k[2] for k in blocks)
         for lv in (1, 2, 3):
-            cut = Struct(*comp.size)
-            ly = surface_y - (lv + 1) * LH
-            cut.blocks = {k: v for k, v in comp.blocks.items() if ly <= k[1] < ly + LH - 1}
-            cut.render(os.path.join(PREV, 'research_%d_l%d.png' % (seed, lv)), yaw=-30, pitch=60, scale=8, size=(1600, 1200))
-        if seed == 1:
-            comp.render(os.path.join(PREV, 'research_full.png'), yaw=-30, pitch=25, scale=6, size=(1600, 1200))
-            start.preview('research_surface', cut=(4,))
+            y = (3 - lv) * LH
+            st = Struct(110, 10, 110)
+            st.blocks = {(x - x0, yy - y, z - z0): b for (x, yy, z), b in blocks.items() if y <= yy <= y + 3}
+            st.render(os.path.join(PREV, 'res_%d_l%d.png' % (seed, lv)), yaw=0, pitch=68, scale=10, size=(800, 800))

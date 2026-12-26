@@ -1,6 +1,4 @@
 import json
-import json
-import math
 import os
 import random
 import sys
@@ -8,7 +6,6 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'gear'))
 from cells import CITY, PANELS, FAIR, FAIR_PANELS, FAIR_HANGING, QUAR, QUAR_PANELS, HATCH, HATCH_SIGNS, HATCH_HANGING, HATCH_FULL, HATCH_WALL, BLACK, BLACK_FULL, BLACK_WALL, FUEL
-from gas_station import noise2
 from lib import Struct, COLORS, NOT_FULL
 import shapes
 import decor
@@ -40,10 +37,10 @@ CW = {'north': 'east', 'east': 'south', 'south': 'west', 'west': 'north'}
 HORIZ = ('north', 'east', 'south', 'west')
 
 COLORS.update({
-    'dark_oak_door': (66, 44, 22), 'dark_oak_fence': (66, 44, 22), 'dark_oak_log': (60, 46, 26), 'deepslate_tile_stairs': (54, 54, 58), 'deepslate_tile_slab': (54, 54, 58),
+    'dark_oak_door': (66, 44, 22), 'dark_oak_fence': (66, 44, 22), 'dark_oak_log': (60, 46, 26), 'deepslate_tile_stairs': (54, 54, 58),
     'dirt_path': (148, 122, 66), 'light_blue_bed': (58, 175, 217), 'light_blue_carpet': (58, 175, 217), 'podzol': (92, 64, 26), 'potted_fern': (90, 70, 50),
     'red_bed': (160, 39, 34), 'green_bed': (84, 109, 27), 'yellow_bed': (248, 197, 39), 'white_bed': (234, 236, 236), 'pink_bed': (237, 141, 172), 'pink_carpet': (237, 141, 172),
-    'lime_carpet': (112, 185, 25), 'dark_oak_stairs': (66, 44, 22), 'dark_oak_slab': (66, 44, 22), 'spruce_door': (106, 80, 48), 'birch_door': (200, 186, 130),
+    'lime_carpet': (112, 185, 25), 'dark_oak_stairs': (66, 44, 22), 'spruce_door': (106, 80, 48), 'birch_door': (200, 186, 130),
     'stripped_dark_oak_log': (96, 76, 50), 'stripped_spruce_wood': (116, 90, 52), 'rooted_dirt': (144, 104, 76), 'potted_dead_bush': (110, 80, 50),
     'andesite_wall': (136, 136, 136), 'polished_andesite_stairs': (132, 134, 133), 'birch_planks': (192, 175, 121), 'smooth_stone_slab': (158, 158, 158),
     'moss_block': (89, 109, 45), 'azalea_leaves': (90, 118, 44), 'terracotta': (152, 94, 67), 'birch_leaves': (98, 140, 60), 'spruce_stairs': (114, 84, 48), 'oak_stairs': (162, 130, 78),

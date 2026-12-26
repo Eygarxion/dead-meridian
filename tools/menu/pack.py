@@ -4,7 +4,7 @@ import sys
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import binary_closing, binary_fill_holes, binary_opening, gaussian_filter, maximum_filter
+from scipy.ndimage import gaussian_filter, maximum_filter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

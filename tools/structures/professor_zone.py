@@ -4,7 +4,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import quarantine as Q
-from arch import Grid
 from kit import DATA, HORIZ, OPP, PREV, STEP, Struct
 from quarantine import G, M, NS, Zone, beds, canopy, fit_out, long_item, reopen, shell, tall_item, tent
 

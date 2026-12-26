@@ -249,7 +249,6 @@ def shade_where(c, mask, k):
 
 def glass(tint=(40, 70, 78), seed=221):
     def m(f):
-        p = f.pos
         H, W = f.pos.shape[:2]
         t = (f.i / max(W - 1, 1) + (1 - f.j / max(H - 1, 1))) / 2
         c = C(tint) * (0.75 + 0.35 * t)[..., None]

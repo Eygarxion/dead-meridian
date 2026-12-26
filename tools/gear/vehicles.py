@@ -1,4 +1,3 @@
-import json
 import math
 import os
 import sys
@@ -7,8 +6,8 @@ import numpy as np
 from PIL import Image
 
 import mats as M
-from core import Box, blit, build_faces, fbm3, pack, paint_faces, rand2, rasterize, rx, ry, texel_quads
-from blocks import ASSETS, DATA, write
+from core import Box, blit, build_faces, fbm3, paint_faces, rand2, rasterize, rx, ry, texel_quads
+from blocks import ASSETS, write
 
 C = M.C
 PREV = '/tmp/dm/prev/vehicles'
@@ -318,7 +317,6 @@ class Kit:
 
 def car(o):
     k = Kit()
-    W = 32
     hatch = o.get('hatch', False)
     L = 45 if hatch else 48
     seed = o['seed']
@@ -472,7 +470,6 @@ def grass_tufts(k, spots, seed):
 
 def police_decal(f, c):
     z = f.pos[..., 2]
-    y = f.pos[..., 1]
     white = (z > 15) & (z < 33)
     if f.name == 'up':
         white = (z > 20) & (z < 36)
@@ -802,8 +799,6 @@ def truck(o):
     trim = plain((30, 30, 32), seed + 1)
     frame = plain((40, 40, 42), seed + 2, 0.15)
     steel = chrome(seed + 3, 0.35)
-    interior = plain((44, 44, 46), seed + 4)
-    seat = fabric((70, 54, 44), seed + 5, torn=0.3)
     glass_kind = o.get('glass', {})
     gl = lambda key, s: glass(glass_kind.get(key, 'cracked'), seed + s)
     for x0, x1, outer in ((3, 10, -1), (38, 45, 1)):
@@ -900,7 +895,7 @@ def bus(o):
                         gk = 'shattered' if rng.random() < 0.6 else 'gone'
                     if gk != 'gone':
                         gx = (x0 + 0.5, x0 + 1) if side == 'l' else (x1 - 1, x1 - 0.5)
-                        g = k.add((gx[0], 22, p + 2), (gx[1], 38, q), glass(gk, seed + 100 + int(p) + (0 if side == 'l' else 500)))
+                        k.add((gx[0], 22, p + 2), (gx[1], 38, q), glass(gk, seed + 100 + int(p) + (0 if side == 'l' else 500)))
                     if kind == 'prison':
                         for b in np.arange(p + 4, q - 1, 3):
                             k.add(((x0 - 0.4) if side == 'l' else x1 - 0.2, 22, b), ((x0 + 0.2) if side == 'l' else x1 + 0.4, 38, b + 0.6), frame)
@@ -1217,8 +1212,6 @@ def military_truck(o):
 
 def army_decal(f, c):
     if f.name in ('east', 'west'):
-        y = f.pos[..., 1]
-        z = f.pos[..., 2]
         t = text_mask(f, '4021', ('east', 'west'), 28, 22, 0.5)
         c[..., :3] = np.where(t[..., None], C((214, 210, 196)), c[..., :3])
     return c
@@ -1255,7 +1248,6 @@ def scorch(seed, amount=0.35):
 @vehicle('helicopter_wreck', (3, 3, 8))
 def helicopter_wreck():
     k = Kit()
-    seed = 3800
     body = paint((70, 80, 56), 3801, rust=0.12, low=18, chip=0.03, decal=chain(heli_decal, scorch(3802), bullets(3803, 0.008)))
     trim = plain((34, 36, 34), 3804)
     metal = chrome(3805, rust=0.5)

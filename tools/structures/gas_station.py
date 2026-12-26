@@ -1,382 +1,253 @@
-import math
+import collections
+import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from lib import Struct, SOLID
+import kit
+import reconnect
+from arch import Grid, Site
+from city_lib import car
+from houses import Home
+from kit import BUILDINGS_DATA, COLORS, HORIZ, PREV, Struct, full
 
 SX, SY, SZ = 46, 14, 36
-S = Struct(SX, SY, SZ, seed=7)
-R = S.rng
-
-STORE = (2, 16, 8, 28)
-CANOPY = (23, 40, 5, 30)
-ISLANDS = (26, 34)
-COLUMNS = [(26, 11), (26, 24), (34, 11), (34, 24)]
-PUMPS_Z = (15, 20)
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'base', 'gas_station.nbt')
+PLANTS = {'short_grass', 'tall_grass', 'fern', 'poppy', 'dandelion', 'dead_bush', 'moss_carpet', 'deadmeridian:traffic_cone', 'deadmeridian:debris', 'deadmeridian:spiked_barrel'}
+PLAN = ['sssss#HHH#SSS'] * 3 + ['sssss##D##SSS', '##D###SSSSSSS'] + ['__SSSSSSSSSSS'] * 13 + ['##SSSSSSSSSSS']
+COLORS.update({'deadmeridian:fuel_pump': (190, 50, 46), 'deadmeridian:fuel_pump_broken': (140, 70, 56), 'deadmeridian:store_shelf': (150, 154, 158), 'deadmeridian:sign_fuel': (200, 30, 30),
+               'deadmeridian:price_board': (30, 30, 34), 'deadmeridian:vending_machine': (172, 34, 30), 'deadmeridian:dumpster': (40, 84, 52), 'deadmeridian:food_counter': (200, 180, 140),
+               'deadmeridian:shopping_cart': (176, 180, 184), 'deadmeridian:cash_register': (40, 40, 42), 'light_blue_stained_glass_pane': (130, 180, 210)})
 
 
-def noise2(x, z, cell, seed):
-    def h(ix, iz):
-        n = (ix * 73856093) ^ (iz * 19349663) ^ (seed * 83492791)
-        n = (n ^ (n >> 13)) * 1274126177 & 0xFFFFFFFF
-        return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
-    fx, fz = x / cell, z / cell
-    ix, iz = math.floor(fx), math.floor(fz)
-    tx, tz = fx - ix, fz - iz
-    tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
-    a = h(ix, iz) * (1 - tx) + h(ix + 1, iz) * tx
-    b = h(ix, iz + 1) * (1 - tx) + h(ix + 1, iz + 1) * tx
-    return a * (1 - tz) + b * tz
+class Station(Home):
+    def __init__(self, name, seed):
+        Site.__init__(self, name, SX, SY, SZ, seed)
+        self.loot = 'deadmeridian:chests/gas_station'
+        self.mask, self.outer, self.windows, self.boards, self.chests = set(), [], [], [], 0
+        for pos, (n, props) in reconnect.read(BASE)[2].items():
+            n = n.replace('minecraft:', '')
+            if n not in ('air', 'cave_air'):
+                self.blocks[pos] = (n, dict(props))
+
+    def clear(self, x0, y0, z0, x1, y1, z1, keep=()):
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                for z in range(z0, z1 + 1):
+                    if self.get(x, y, z) not in keep:
+                        self.set(x, y, z, None)
+
+    def park(self, name, x, z, facing):
+        W, H, L = kit.VEHICLE_SIZES[name]
+        cells = [(x + ox, z + oz) for k in range(L) for i in range(W)
+                 for ox, oz in [kit.turn(facing, i - (W - 1) // 2, k)]]
+        for cx, cz in cells:
+            for y in range(1, H + 1):
+                if self.get(cx, y, cz) in PLANTS:
+                    self.set(cx, y, cz, None)
+        return car(self, name, x, z, facing)
+
+    def deliver(self):
+        self.finish(verbose=False)
+        report = self.check()
+        report['count'] = collections.Counter(n[13:] for n, _ in self.blocks.values() if n.startswith('deadmeridian:'))
+        report['chests'] = sum(1 for n, _ in self.blocks.values() if n == 'chest')
+        report['loot'] = sum(1 for k in self.nbt if self.get(*k) == 'chest')
+        for x in range(SX):
+            for z in range(SZ):
+                for y in range(1, SY):
+                    if self.get(x, y, z) is None:
+                        self.set(x, y, z, 'air')
+        Struct.save(self, os.path.join(BUILDINGS_DATA, 'structure', self.path + '.nbt'))
+        return report
 
 
-def ground():
-    for x in range(SX):
-        for z in range(SZ):
-            n = noise2(x, z, 5, 1)
-            block = 'black_concrete' if n > 0.68 else 'gray_concrete'
-            if noise2(x, z, 3, 2) > 0.8:
-                block = 'gray_concrete_powder'
-            S.set(x, 0, z, block)
-    for z in range(STORE[2] - 1, STORE[3] + 2):
-        for x in range(STORE[1] + 1, STORE[1] + 3):
-            S.set(x, 0, z, 'smooth_stone')
-    for z in range(STORE[2], STORE[3] + 1, 3):
-        for x in range(STORE[1] + 4, STORE[1] + 9):
-            if R.random() > 0.25:
-                S.set(x, 0, z, 'white_concrete')
-    for x in range(CANOPY[0] - 2, CANOPY[1] + 3):
-        for z in (CANOPY[2] - 3, CANOPY[3] + 3):
-            if R.random() > 0.3 and z < SZ:
-                S.set(x, 0, z, 'yellow_concrete')
-
-
-def store():
-    x0, x1, z0, z1 = STORE
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            S.set(x, 0, z, 'white_concrete' if (x + z) % 2 == 0 else 'light_gray_concrete')
-            edge = x in (x0, x1) or z in (z0, z1)
+def market(p, mood):
+    floor = {(x, z): p.blocks[(x, 0, z)] for x in range(3, 16) for z in range(9, 28)}
+    for x in range(3, 16):
+        for z in range(9, 28):
             for y in range(1, 6):
-                if edge:
-                    S.set(x, y, z, 'stone_bricks' if y == 1 else 'white_terracotta')
-            S.set(x, 6, z, 'gray_concrete')
-            if edge:
-                S.set(x, 7, z, 'smooth_stone_slab', type='bottom')
-    for z in range(z0 + 1, z1):
-        if (z - z0) % 5 == 0:
-            for y in range(1, 6):
-                S.set(x1, y, z, 'white_concrete')
+                if not (x == 15 and z > 13 and p.get(x, y, z) == 'deadmeridian:wooden_barricade'):
+                    p.set(x, y, z, None)
+    for z in range(17, 21):
+        for y in range(1, 6):
+            p.set(15, y, z, None)
+    g = Grid(13, 19)
+    for r, row in enumerate(PLAN):
+        g.rows[r] = list(row)
+    p.storey(0, 6, 3, 9, g, wall='white_concrete', door='birch_door')
+    for (x, z), b in floor.items():
+        p.blocks[(x, 0, z)] = b
+    shop = max((r for r in p.rooms if r.kind == 'S'), key=lambda r: len(r.cells))
+    shop.doors += 1
+    shop.clear |= {(x, z) for x in (13, 14, 15) for z in (18, 19)}
+    p.no_furniture |= shop.clear
+    stock = next(r for r in p.rooms if r.kind == 's')
+    stock.clear.add((3, 12))
+    p.no_furniture.add((3, 12))
+    fridges = p.R.sample(range(15, 26), 4)
+    for z in range(14, 27):
+        for x in (3, 4):
+            p.set(x, 3, z, 'white_concrete')
+            p.set(x, 4, z, 'red_concrete' if x == 4 else 'white_concrete')
+        if z in fridges:
+            for y in (1, 2):
+                p.set(3, y, z, 'white_concrete')
+            p.tall('fridge', 4, 1, z, 'east')
+        else:
+            if p.chance(0.85):
+                p.tall('store_shelf', 3, 1, z, 'east')
+            for y in (1, 2):
+                if p.chance(0.72 if mood != 'siege' else 0.5):
+                    p.set(4, y, z, 'light_blue_stained_glass_pane')
+    gone = {'looted': 0.12, 'evac': 0.06, 'siege': 0.18}[mood]
+    for z0, x1 in ((15, 11), (19, 11), (23, 9)):
+        for z, f in ((z0, 'north'), (z0 + 1, 'south')):
+            for x in range(7, x1 + 1):
+                if p.chance(gone):
+                    if p.chance(0.6):
+                        p.mod('debris', x, 1, z, p.R.choice(HORIZ))
+                    continue
+                p.tall('store_shelf', x, 1, z, f)
+                p.keep |= {(x, 1, z), (x, 2, z)}
+    p.set(9, 1, 16, None)
+    p.set(9, 2, 16, None)
+    p.chest(9, 1, 16, 'south', p.loot)
+    for x, z in ((12, 24), (13, 24), (14, 24), (12, 25), (12, 26), (12, 27)):
+        p.set(x, 1, z, 'smooth_quartz')
+        p.no_furniture.add((x, z))
+    p.mod('cash_register', 13, 2, 24, 'south')
+    if p.chance(0.7):
+        p.mod('food_containers', 12, 2, 26, 'west')
+    p.mod('scattered_papers', 14, 2, 24, 'south')
+    for x in (14, 15):
+        p.tall('store_shelf', x, 1, 27, 'north')
+    p.chest(13, 1, 27, 'north', p.loot)
+    p.no_furniture |= {(x, z) for x in (13, 14, 15) for z in (24, 25, 26)}
+    p.mod('security_camera', 15, 5, 22, 'west')
+    p.mod('trash_bin', 5, 1, 27, 'north')
+    for x in (6, 7, 8):
+        p.mod('food_counter', x, 1, 27, 'north')
+    p.tall('vending_machine', 9, 1, 27, 'north')
+    p.tall('vending_machine', 10, 1, 27, 'north')
+    p.mod('arcade_cabinet_' + {'looted': 'red', 'evac': 'teal', 'siege': 'yellow'}[mood], 13, 1, 9, 'south')
+    p.mod('claw_machine', 15, 1, 9, 'south')
+    p.mod('newspaper_box', 15, 1, 13, 'west')
+    p.mod('trash_bin', 13, 1, 12, 'east')
+    p.run(stock, ['store_shelf', 'store_shelf', 'store_shelf']) or p.run(stock, ['store_shelf', 'store_shelf'])
+    p.run(stock, ['chest'])
+    p.some(stock, ['locker', 'water_jugs', 'trash_bin'], 2)
+    wc = next(r for r in p.rooms if r.kind == 'H')
+    p.run(wc, ['toilet'])
+    p.run(wc, ['kitchen_sink'])
+    for x in (6, 10, 14):
+        for z in (14, 18, 22, 26):
+            if p.get(x, 5, z) is None and full(p.get(x, 6, z)):
+                p.lamp(x, 5, z, flicker=p.chance(0.5))
+    for x, z in ((5, 11), (10, 10), (14, 10)):
+        p.lamp(x, 5, z, flicker=True)
+    carts = 0
+    cells = sorted(shop.cells)
+    p.R.shuffle(cells)
+    pool = {'looted': ['scattered_papers', 'debris', 'broken_glass', 'food_containers'], 'evac': ['scattered_papers', 'dead_leaves'],
+            'siege': ['shell_casings', 'blood_pool', 'broken_glass', 'debris']}[mood]
+    n = 0
+    for x, z in cells:
+        if (x, z) in p.no_furniture or p.taken(shop, x, z) or not full(p.get(x, 0, z)):
             continue
-        for y in range(1, 5):
-            S.set(x1, y, z, 'glass_pane')
-        S.set(x1, 1, z, 'stone_bricks')
-    for z in (18, 19):
-        S.set(x1, 1, z, 'iron_door', facing='east', half='lower', hinge='left' if z == 18 else 'right', open='false', powered='false')
-        S.set(x1, 2, z, 'iron_door', facing='east', half='upper', hinge='left' if z == 18 else 'right', open='false', powered='false')
-        S.set(x1, 3, z, 'glass_pane')
-        S.set(x1, 4, z, 'glass_pane')
-    for z in range(z0, z1 + 1):
-        S.set(x1 + 1, 5, z, 'red_concrete')
-        S.set(x1 + 1, 6, z, 'white_concrete')
-    for x in (x0, x1):
-        pass
-    for z in (12, 24):
-        for y in (3, 4):
-            S.set(x0, y, z, 'glass_pane')
-    for x in range(5, 13, 4):
-        for y in (3, 4):
-            S.set(x, y, z0, 'glass_pane')
-            S.set(x, y, z1, 'glass_pane')
-    S.set(x0, 1, 12, 'iron_door', facing='west', half='lower', hinge='left', open='false', powered='false')
-    S.set(x0, 2, 12, 'iron_door', facing='west', half='upper', hinge='left', open='false', powered='false')
-    S.set(x0, 3, 12, 'white_terracotta')
-    for z in range(z0 + 1, z1):
-        S.set(x0 + 1, 1, z, 'white_concrete')
-        S.set(x0 + 1, 2, z, 'white_concrete')
-        S.set(x0 + 1, 3, z, 'white_concrete')
-        S.set(x0 + 2, 1, z, 'light_blue_stained_glass_pane')
-        S.set(x0 + 2, 2, z, 'light_blue_stained_glass_pane')
-        S.set(x0 + 2, 3, z, 'white_concrete' if z % 4 == 0 else 'light_blue_stained_glass_pane')
-    for z in (12, 13):
-        for y in (1, 2, 3):
-            S.set(x0 + 1, y, z, None)
-            S.set(x0 + 2, y, z, None)
-    for zr in (12, 16, 20):
-        for x in range(6, 12):
-            S.set(x, 1, zr, 'spruce_planks')
-            S.set(x, 2, zr, 'spruce_slab', type='top')
-            if R.random() < 0.35:
-                S.set(x, 3, zr, R.choice(['flower_pot', 'candle', 'brown_mushroom']), **({'candles': 1, 'lit': 'false', 'waterlogged': 'false'} if False else {}))
-    for x in range(12, 15):
-        S.set(x, 1, 24, 'smooth_quartz')
-        S.set(x, 2, 24, 'quartz_slab', type='bottom')
-    for z in range(25, 28):
-        S.set(12, 1, z, 'smooth_quartz')
-        S.set(12, 2, z, 'quartz_slab', type='bottom')
-    S.set(13, 2, 24, 'smoker', facing='north', lit='false')
-    for x in range(x0 + 3, x1):
-        for z in range(z0 + 1, z1):
-            if (x - x0) % 4 == 2 and (z - z0) % 5 == 2:
-                S.set(x, 6, z, 'white_stained_glass')
-    for x, y, z in ((x0 + 3, 2, 8), (3, 3, 9)):
-        pass
-    for dx in (0, 1):
-        for dz in (0, 1):
-            S.set(5 + dx, 7, 12 + dz, 'light_gray_concrete')
-            S.set(10 + dx, 7, 20 + dz, 'light_gray_concrete')
-    S.set(5, 8, 12, 'iron_trapdoor', facing='north', half='bottom', open='false', powered='false', waterlogged='false')
-    S.set(10, 8, 20, 'iron_trapdoor', facing='north', half='bottom', open='false', powered='false', waterlogged='false')
+        if carts < 2 and x > 11 and z < 24 and p.fits(shop, [(x, z)]):
+            p.mod('shopping_cart', x, 1, z, p.R.choice(HORIZ))
+            carts += 1
+        elif n < 9:
+            name = p.R.choice(pool)
+            if name != 'food_containers' or p.fits(shop, [(x, z)]):
+                p.mod(name, x, 1, z, p.R.choice(HORIZ))
+                n += 1
+    if mood == 'siege':
+        for z in (15, 16, 21, 22):
+            if p.get(14, 1, z) is None:
+                p.mod('sandbag', 14, 1, z, 'east')
+        p.mod('corpse_bitten', 14, 1, 26, 'north')
 
 
-def canopy():
-    x0, x1, z0, z1 = CANOPY
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            edge = x in (x0, x1) or z in (z0, z1)
-            S.set(x, 6, z, 'white_concrete')
-            S.set(x, 7, z, 'red_concrete' if edge else 'light_gray_concrete')
-            if edge:
-                S.set(x, 8, z, 'smooth_stone_slab', type='bottom')
-    for x in range(x0 + 3, x1 - 1, 4):
-        for z in range(z0 + 3, z1 - 1, 4):
-            S.set(x, 6, z, 'white_stained_glass')
-    for x, z in COLUMNS:
-        S.set(x, 1, z, 'polished_andesite')
-        for y in range(2, 6):
-            S.set(x, y, z, 'white_concrete')
-    for ix in ISLANDS:
-        for z in range(9, 27):
-            for x in (ix, ix + 1):
-                if S.get(x, 1, z) is None:
-                    S.set(x, 1, z, 'smooth_stone_slab', type='bottom')
-        for pz in PUMPS_Z:
-            for x in (ix, ix + 1):
-                S.set(x, 1, pz, 'gray_concrete')
-                S.set(x, 2, pz, 'white_concrete')
-                S.set(x, 3, pz, 'black_stained_glass')
-                S.set(x, 4, pz, 'red_concrete')
-            S.set(ix - 1, 2, pz, 'lever', face='wall', facing='west', powered='false')
-            S.set(ix + 2, 2, pz, 'lever', face='wall', facing='east', powered='false')
-        S.set(ix, 2, 26, 'cauldron')
-
-
-def pylon():
-    x, z = 42, 2
-    for y in range(1, 8):
-        S.set(x, y, z, 'gray_concrete')
-        S.set(x + 1, y, z, 'gray_concrete')
-    for xx in range(40, 46):
-        for y in range(8, 12):
-            border = xx in (40, 45) or y in (8, 11)
-            S.set(xx, y, z, 'white_concrete' if border else 'black_concrete')
-        S.set(xx, 11, z, 'red_concrete')
-        S.set(xx, 12, z, 'white_concrete')
-
-
-def car():
-    x0, z0 = 19, 30
-    for x in range(x0, x0 + 6):
-        for z in (z0, z0 + 1):
-            S.set(x, 1, z, 'smooth_sandstone')
-    for x in (x0 + 1, x0 + 4):
-        for z in (z0, z0 + 1):
-            S.set(x, 1, z, 'black_concrete')
-    for x in range(x0 + 1, x0 + 5):
-        for z in (z0, z0 + 1):
-            S.set(x, 2, z, 'black_stained_glass' if x in (x0 + 2, x0 + 3) else 'smooth_sandstone')
-            S.set(x, 3, z, 'smooth_sandstone_slab', type='bottom')
-    for x in (x0, x0 + 5):
-        for z in (z0, z0 + 1):
-            S.set(x, 2, z, 'smooth_sandstone_slab', type='bottom')
-    for x, y, z in ((x0 + 2, 1, z0), (x0 + 5, 1, z0 + 1), (x0 + 3, 3, z0)):
-        S.set(x, y, z, 'orange_terracotta' if y == 1 else 'smooth_sandstone_slab', **({'type': 'bottom'} if y == 3 else {}))
-
-
-def dumpster():
-    for z in (3, 4, 5):
-        S.set(1, 1, z, 'green_terracotta')
-        S.set(0, 1, z, 'green_terracotta')
-        S.set(1, 2, z, 'dark_oak_trapdoor', facing='east', half='bottom', open='false', powered='false', waterlogged='false')
-        S.set(0, 2, z, 'dark_oak_trapdoor', facing='east', half='bottom', open='false', powered='false', waterlogged='false')
-
-
-def tree(x, z, height=5):
-    S.set(x, 0, z, 'dirt')
-    for y in range(1, height + 1):
-        S.set(x, y, z, 'oak_log', axis='y')
-    for dx in range(-2, 3):
-        for dz in range(-2, 3):
-            for dy in range(height - 1, height + 2):
-                if abs(dx) + abs(dz) + max(0, dy - height) * 2 <= 3 and S.get(x + dx, dy, z + dz) is None and R.random() > 0.15:
-                    S.set(x + dx, dy, z + dz, 'oak_leaves', persistent='true', distance='1', waterlogged='false')
-    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1)):
-        S.set(x + dx, 0, z + dz, 'grass_block', snowy='false')
-
-
-def weather():
-    x0, x1, z0, z1 = STORE
-    for (x, y, z), (name, props) in list(S.blocks.items()):
-        r = R.random()
-        if name == 'stone_bricks':
-            if r < 0.3:
-                S.set(x, y, z, 'mossy_stone_bricks')
-            elif r < 0.5:
-                S.set(x, y, z, 'cracked_stone_bricks')
-        elif name == 'white_terracotta':
-            n = noise2(x + z, y * 3, 3, 5)
-            if n > 0.72:
-                S.set(x, y, z, 'light_gray_terracotta')
-        elif name in ('glass_pane', 'light_blue_stained_glass_pane') and r < 0.45:
-            S.set(x, y, z, None)
-        elif name == 'white_stained_glass' and r < 0.5:
-            S.set(x, y, z, None)
-        elif name == 'iron_door' and z == 19 and x == x1:
-            S.set(x, y, z, None)
-    for x in range(SX):
-        for z in range(SZ):
-            if S.get(x, 0, z) not in ('gray_concrete', 'black_concrete', 'gray_concrete_powder', 'white_concrete', 'yellow_concrete', 'smooth_stone'):
-                continue
-            border = min(x, z, SX - 1 - x, SZ - 1 - z)
-            n = noise2(x, z, 4, 9)
-            crack = noise2(x * 2.3, z * 0.7, 2, 11) > 0.84 or noise2(x * 0.6, z * 2.1, 2, 12) > 0.86
-            grass_chance = max(0.0, 0.75 - border * 0.18) + (0.25 if n > 0.72 else 0.0)
-            covered = S.get(x, 1, z) is not None
-            if R.random() < grass_chance and not covered:
-                S.set(x, 0, z, 'grass_block', snowy='false')
-            elif crack and not covered:
-                S.set(x, 0, z, R.choice(['gravel', 'coarse_dirt', 'grass_block', 'grass_block', 'moss_block']), **({'snowy': 'false'} if False else {}))
-                if S.get(x, 0, z) == 'grass_block':
-                    S.set(x, 0, z, 'grass_block', snowy='false')
-    for (x, y, z), (name, props) in list(S.blocks.items()):
-        if y == 0 and name in ('grass_block', 'moss_block') and S.get(x, 1, z) is None:
-            r = R.random()
-            if r < 0.35:
-                S.set(x, 1, z, 'short_grass')
-            elif r < 0.42:
-                S.set(x, 1, z, 'fern')
-            elif r < 0.46:
-                S.set(x, 1, z, R.choice(['poppy', 'dandelion']))
-            elif r < 0.52:
-                S.set(x, 1, z, 'tall_grass', half='lower')
-                S.set(x, 2, z, 'tall_grass', half='upper')
-        elif y == 0 and name == 'coarse_dirt' and S.get(x, 1, z) is None and R.random() < 0.3:
-            S.set(x, 1, z, 'dead_bush')
-    for x in range(x0 + 1, x1):
-        for z in range(z0 + 1, z1):
-            if S.get(x, 0, z) in ('white_concrete', 'light_gray_concrete') and noise2(x, z, 3, 21) > 0.7:
-                S.set(x, 0, z, R.choice(['coarse_dirt', 'gravel', 'moss_block']))
-                if S.get(x, 1, z) is None and R.random() < 0.4:
-                    S.set(x, 1, z, 'moss_carpet')
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            if S.get(x, 6, z) == 'gray_concrete' and noise2(x, z, 4, 31) > 0.62:
-                S.set(x, 7, z, 'moss_carpet') if S.get(x, 7, z) is None else None
-    holes = [(6, 20), (7, 20), (6, 21), (13, 11)]
-    for x, z in holes:
-        S.set(x, 6, z, None)
-        S.set(x, 1, z, R.choice(['gravel', 'cobblestone'])) if S.get(x, 1, z) is None else None
-    cx0, cx1, cz0, cz1 = CANOPY
-    for x in range(cx1 - 6, cx1 + 1):
-        for z in range(cz1 - 6, cz1 + 1):
-            for y in (6, 7, 8):
-                S.set(x, y, z, None)
-    for z in range(cz1 - 6, cz1 + 1):
-        for k in range(6):
-            x = cx1 - 6 + k
-            y = 6 - k
-            if y < 1:
-                break
-            edge = z == cz1 or k == 5
-            S.set(x, y, z, 'red_concrete' if edge and R.random() < 0.8 else 'light_gray_concrete')
-            if S.get(x, y - 1, z) is None and y > 1 and R.random() < 0.6:
-                S.set(x, y - 1, z, 'white_concrete')
-    for z in range(cz1 - 6, cz1 + 1, 3):
-        S.set(cx1 - 7, 5, z, 'iron_bars')
-    debris = ['light_gray_concrete', 'red_concrete', 'white_concrete', 'gravel', 'white_concrete']
-    for _ in range(26):
-        x = R.randint(cx1 - 5, cx1 + 1)
-        z = R.randint(cz1 - 5, cz1 + 1)
-        y = 1
-        while S.get(x, y, z) is not None and y < 4:
-            y += 1
-        if y < 4 and S.get(x, y - 1, z) in SOLID | {None} and (y == 1 or S.solid(x, y - 1, z)):
-            S.set(x, y, z, R.choice(debris))
-    for x in range(cx0, cx1 + 1):
-        for z in range(cz0, cz1 + 1):
-            if S.get(x, 6, z) == 'white_concrete' and R.random() < 0.05 and (x, z) not in COLUMNS:
-                S.set(x, 6, z, None)
-            if S.get(x, 6, z) is not None and S.get(x, 5, z) is None and R.random() < 0.025:
-                for y in range(5, 5 - R.randint(1, 3), -1):
-                    if S.get(x, y, z) is None:
-                        S.set(x, y, z, 'chain', axis='y', waterlogged='false')
-    for x in range(cx0, cx1 + 1):
-        for z in range(cz0, cz1 + 1):
-            if S.get(x, 7, z) == 'light_gray_concrete' and noise2(x, z, 3, 41) > 0.66:
-                if S.get(x, 8, z) is None:
-                    S.set(x, 8, z, R.choice(['moss_carpet', 'oak_leaves']), **({} if False else {}))
-                    if S.get(x, 8, z) == 'oak_leaves':
-                        S.set(x, 8, z, 'oak_leaves', persistent='true', distance='1', waterlogged='false')
-    vines()
-    cobwebs()
-
-
-def vines():
-    dirs = {'north': (0, 0, -1), 'south': (0, 0, 1), 'east': (1, 0, 0), 'west': (-1, 0, 0)}
-    candidates = []
-    for (x, y, z), (name, _) in list(S.blocks.items()):
-        if name in ('white_terracotta', 'light_gray_terracotta', 'stone_bricks', 'mossy_stone_bricks', 'cracked_stone_bricks', 'white_concrete', 'red_concrete') and y >= 2:
-            candidates.append((x, y, z))
-    R.shuffle(candidates)
-    placed = 0
-    for x, y, z in candidates:
-        if placed > 70:
+def station(name, seed, mood, broken, cars):
+    p = Station(name, seed)
+    if cars is not None:
+        for pos in [k for k, (n, _) in p.blocks.items() if n in ('deadmeridian:sedan_burnt', 'deadmeridian:sedan_crashed')]:
+            p.set(*pos, None)
+    market(p, mood)
+    k = 0
+    for cx in (26, 34):
+        for z in (15, 20):
+            p.clear(cx - 1, 1, z, cx + 2, 3, z, keep=('vine',))
+            for x, f in ((cx, 'west'), (cx + 1, 'east')):
+                for y in (1, 2, 3):
+                    p.set(x, y, z, None)
+                if k not in broken[1]:
+                    p.tall('fuel_pump_broken' if k in broken[0] else 'fuel_pump', x, 1, z, f)
+                else:
+                    p.slab(x, 1, z, 'smooth_stone_slab')
+                    p.mod('debris', x, 2, z, f)
+                    p.set(x, 2, z, None)
+                k += 1
+        p.set(cx, 1, 17, None)
+        p.mod('trash_bin', cx, 1, 17, 'west')
+    for (x, y, z), (n, _) in list(p.blocks.items()):
+        if n == 'white_stained_glass' and y == 6 and x >= 23 and p.get(x, 5, z) is None and p.chance(0.75):
+            p.lamp(x, 5, z, flicker=p.chance(0.5))
+    done = {}
+    for x in (31, 33, 29, 35):
+        if p.mount('sign_fuel', x, 7, 4, 'north'):
+            done['north'] = x
             break
-        if noise2(x + y, z, 3, 51) < 0.6:
-            continue
-        for face, (dx, dy, dz) in dirs.items():
-            px, py, pz = x - dx, y, z - dz
-            if S.get(px, py, pz) is None and 0 <= px < SX and 0 <= pz < SZ:
-                length = R.randint(1, 4)
-                for k in range(length):
-                    yy = py - k
-                    if yy < 1 or S.get(px, yy, pz) is not None or not S.solid(px + dx, yy, pz + dz):
-                        break
-                    S.set(px, yy, pz, 'vine', **{f: str(f == face).lower() for f in dirs}, up='false')
-                    placed += 1
-                break
-    for x in range(CANOPY[0], CANOPY[1] + 1):
-        for z in range(CANOPY[2], CANOPY[3] + 1):
-            if S.get(x, 6, z) is not None and S.get(x, 5, z) is None and noise2(x, z, 3, 61) > 0.72:
-                for k in range(R.randint(1, 3)):
-                    if S.get(x, 5 - k, z) is None:
-                        S.set(x, 5 - k, z, 'vine', north='false', south='false', east='false', west='false', up=str(k == 0).lower())
-                        if k > 0:
-                            S.set(x, 5 - k, z, None)
-                            break
+    for z in (14, 16, 12, 21):
+        if p.mount('sign_fuel', 41, 7, z, 'east'):
+            done['east'] = z
+            break
+    for z in (18, 17, 19):
+        for y in (6, 7):
+            if 'shop' not in done and p.mount('sign_fuel', 18, y, z, 'east'):
+                done['shop'] = (z, y)
+    for side, z in (('north', 1), ('south', 3)):
+        for x in (42, 43):
+            for y in (8, 9, 10, 11):
+                if 'price' + side not in done and p.mount('price_board', x, y, z, side):
+                    done['price' + side] = (x, y)
+    p.clear(0, 1, 3, 1, 2, 5)
+    p.mod('dumpster', 0, 1, 3, 'south') if False else p.mod('dumpster', 0, 1, 4, 'north')
+    if p.get(17, 1, 22) is None:
+        p.mod('newspaper_box', 17, 1, 22, 'east')
+    for x, z in ((25, 16), (33, 21)):
+        if p.get(x, 1, z) in PLANTS | {None}:
+            p.mod('jerry_can', x, 1, z, 'north')
+    parked = [c for c in cars or [] if p.park(*c)]
+    p.entry = (18, 1, 18)
+    return p, done, parked
 
 
-def cobwebs():
-    x0, x1, z0, z1 = STORE
-    spots = [(x0 + 1, 5, z0 + 1), (x0 + 1, 5, z1 - 1), (x1 - 1, 5, z0 + 1), (x1 - 1, 5, z1 - 1), (8, 3, 16), (10, 3, 12), (x0 + 3, 4, z0 + 1)]
-    for x, y, z in spots:
-        if S.get(x, y, z) is None:
-            S.set(x, y, z, 'cobweb')
+VARIANTS = [
+    ('gas_station', 6100, 'looted', ((1, 6), ()), None),
+    ('gas_station_1', 6107, 'evac', ((4,), ()), [('taxi', 30, 13, 'north'), ('suv_black', 22, 19, 'north'), ('hatchback_stripped', 30, 18, 'north')]),
+    ('gas_station_2', 6114, 'siege', ((0, 3, 7), ()), [('offroad_flipped', 30, 19, 'east'), ('truck_cab', 31, 28, 'north'), ('sedan_burnt', 22, 12, 'north')]),
+]
 
 
-ground()
-store()
-canopy()
-pylon()
-car()
-dumpster()
-tree(19, 3, 6)
-tree(44, 33, 5)
-weather()
+def build_all():
+    elements = []
+    for name, seed, mood, broken, cars in VARIANTS:
+        p, done, parked = station(name, seed, mood, broken, cars)
+        report = p.deliver()
+        c = report.pop('count')
+        print(name, report, done, [x[0] for x in parked], {k: c[k] for k in ('fuel_pump', 'fuel_pump_broken', 'store_shelf', 'fridge', 'wooden_barricade', 'cash_register', 'food_counter', 'arcade_cabinet_red', 'claw_machine', 'sign_fuel', 'price_board', 'dumpster', 'ceiling_lamp', 'flickering_lamp', 'shopping_cart', 'toilet')})
+        elements.append({'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': 'deadmeridian:' + name, 'processors': 'deadmeridian:gas_station', 'projection': 'rigid'}})
+        os.makedirs(PREV, exist_ok=True)
+        p.render(os.path.join(PREV, name + '_a.png'), yaw=-30, pitch=32, scale=14, size=(800, 800))
+        p.render(os.path.join(PREV, name + '_b.png'), yaw=60, pitch=25, scale=14, size=(800, 800))
+        s = Struct(17, 6, 30)
+        s.blocks = {(x - 1, y, z): b for (x, y, z), b in p.blocks.items() if y <= 3 and x <= 17 and z <= 29 and not (y == 3 and x < 5)}
+        s.render(os.path.join(PREV, name + '_in.png'), yaw=90, pitch=60, scale=26, size=(800, 800))
+    json.dump({'fallback': 'minecraft:empty', 'elements': elements}, open(os.path.join(BUILDINGS_DATA, 'worldgen/template_pool/gas_station/start.json'), 'w'), indent=2)
+
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/dm/prev/gas_station.nbt'
-    n, p = S.save(out)
-    print('blocks', n, 'palette', p)
-    S.render('/tmp/dm/prev/gas_station_a.png', yaw=-30, pitch=32)
-    S.render('/tmp/dm/prev/gas_station_b.png', yaw=150, pitch=32)
+    build_all()

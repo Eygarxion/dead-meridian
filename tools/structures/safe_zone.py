@@ -1,379 +1,428 @@
+import collections
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from gas_station import noise2
-from kit import B, DATA, COLORS, write_single, loot
+import quarantine as Q
 
-COLORS.update({'deadmeridian:container_red': (150, 46, 36), 'deadmeridian:container_blue': (38, 78, 128), 'deadmeridian:container_green': (62, 100, 64),
-               'deadmeridian:container_orange': (196, 104, 36), 'deadmeridian:container_gray': (112, 116, 118), 'deadmeridian:container_door': (100, 104, 106),
-               'deadmeridian:prefab_panel': (226, 226, 218), 'deadmeridian:hmg_turret': (84, 92, 60), 'deadmeridian:aa_gun': (84, 92, 60),
-               'deadmeridian:military_workbench': (84, 92, 60), 'deadmeridian:sandbag': (150, 136, 98), 'deadmeridian:barbed_wire': (90, 90, 90),
-               'smooth_sandstone': (223, 214, 170), 'cut_sandstone': (217, 206, 159), 'sandstone_slab': (216, 203, 155), 'smooth_stone': (158, 158, 158),
-               'packed_mud': (142, 106, 79), 'farmland': (110, 74, 44), 'wheat': (200, 180, 80), 'carrots': (90, 160, 50), 'potatoes': (110, 150, 50),
-               'yellow_concrete': (240, 175, 21), 'white_concrete': (207, 213, 214), 'gray_concrete': (54, 57, 61), 'light_gray_concrete': (125, 125, 115),
-               'gray_concrete_powder': (76, 81, 84), 'coarse_dirt': (119, 85, 59), 'gravel': (131, 127, 126), 'grass_block': (95, 159, 53), 'red_sand': (190, 102, 33),
-               'iron_door': (200, 200, 200), 'stone_button': (125, 125, 125), 'glass_pane': (170, 200, 210), 'iron_bars': (140, 140, 140),
-               'chest': (160, 120, 60), 'scaffolding': (170, 140, 90), 'white_bed': (234, 236, 236), 'green_bed': (84, 109, 27), 'brown_bed': (114, 71, 40),
-               'brown_wool': (114, 71, 40), 'water': (50, 90, 190), 'cauldron': (70, 70, 72), 'lantern': (200, 160, 80)})
+Q.G = 0
+import professor_zone as P
+from kit import BUILDINGS_DATA, OPP, PREV, STEP, Struct
 
-SX, SY, SZ = 80, 14, 80
-GATE = range(38, 42)
+N, SY, M = 80, 22, 'deadmeridian:'
+PALETTE = {'plains': dict(colors=['green', 'blue', 'red', 'gray', 'orange', 'gray'], base=('packed_mud', 'gravel', 'brown_terracotta'), road='gray_concrete', worn='gravel', walk='smooth_stone', big='olive', small='tan'),
+           'desert': dict(colors=['orange', 'red', 'gray', 'orange', 'blue', 'gray'], base=('sand', 'smooth_sandstone', 'red_sand'), road='smooth_sandstone', worn='packed_mud', walk='cut_sandstone', big='tan', small='white')}
 
 
-class Zone:
-    def __init__(self, kind):
-        self.kind = kind
-        self.S = B(SX, SY, SZ, seed=7100 if kind == 'desert' else 7200)
-        self.R = self.S.R
-        desert = kind == 'desert'
-        self.colors = (['orange', 'red', 'gray', 'orange', 'blue', 'gray'] if desert else ['green', 'blue', 'red', 'gray', 'orange', 'green'])
-        self.wool = 'brown_wool' if desert else 'green_wool'
-        self.road = 'smooth_sandstone' if desert else 'gravel'
-        self.path = 'packed_mud' if desert else 'coarse_dirt'
-        self.roof = 'smooth_stone_slab'
+class Camp(P.Campus):
+    def __init__(self, name, kind, seed):
+        Q.Zone.__init__(self, name, N, N, seed, sy=SY)
+        self.path, self.kind, self.pal = name, kind, PALETTE[kind]
+        self.entities, self.tint, self.lots, self.ways = {}, seed % 7, [], []
 
-    def ground(self):
-        desert = self.kind == 'desert'
+    def color(self):
+        self.tint += 1
+        return self.pal['colors'][(self.tint * 3 + int(self.n(self.tint, 5, 1, 11) * 3)) % len(self.pal['colors'])]
+
+    def lane(self, x0, z0, x1, z1, kind='road'):
+        self.ways.append((x0, z0, x1, z1, kind))
+
+    def floor(self):
+        a, b, c = self.pal['base']
 
         def fn(x, z):
-            n = noise2(x, z, 5, 71)
-            road = (38 <= x <= 41 and 18 <= z <= 79) or (10 <= x <= 69 and 44 <= z <= 47)
-            if road:
-                return self.road if noise2(x, z, 2, 72) < 0.85 else self.path
-            if desert:
-                return 'sand' if n < 0.62 else ('sandstone' if n < 0.8 else 'red_sand')
-            return 'grass_block' if n < 0.7 else ('coarse_dirt' if n < 0.86 else 'gravel')
-        self.S.ground(fn)
+            for x0, z0, x1, z1, kind in self.ways:
+                if x0 <= x <= x1 and z0 <= z <= z1:
+                    return self.pal['worn'] if self.n(x, z, 2, 82) > 0.84 else self.pal[kind]
+            n = self.n(x, z, 6, 81)
+            return a if n < 0.56 else b if n < 0.76 else c
+        self.ground(fn)
 
-    def container_run(self, cells, y0):
-        seg = 0
-        for i, (x, z) in enumerate(cells):
-            if i % 6 == 0:
-                seg = self.R.choice(self.colors)
-            for y in range(y0, y0 + 3):
-                self.S.set(x, y, z, 'deadmeridian:container_' + seg)
+    def lot(self, name, x0, z0, w, d):
+        try:
+            P.lot(self, name, x0, z0, w, d)
+        except ValueError as e:
+            print('CAKISMA', self.path, e, (x0, z0, w, d))
+        if x0 < 5 or z0 < 5 or x0 + w > 75 or z0 + d > 75:
+            print('TASMA', self.path, name, (x0, z0, w, d))
 
-    def wall(self):
-        ring = []
-        for x in range(2, 78):
-            ring.append((x, 2))
-        for z in range(3, 78):
-            ring.append((77, z))
-        for x in range(76, 1, -1):
-            ring.append((x, 77))
-        for z in range(76, 2, -1):
-            ring.append((2, z))
-        inner = [(x + (1 if x == 2 else -1 if x == 77 else 0), z + (1 if z == 2 else -1 if z == 77 else 0)) for x, z in ring]
-        for layer, y0 in ((ring, 1), (ring, 4), (inner, 1), (inner, 4)):
-            self.container_run([c for c in layer if not (c[0] in GATE and c[1] >= 76)], y0)
-        for x, z in ring:
-            if not (x in GATE and z >= 76) and (x + z) % 2 == 0:
-                self.S.mod('barbed_wire', x, 7, z, 'north')
+    def tower(self, x0, z0, f, gun):
+        self.lot('tower', x0 - 1, z0 - 1, 7, 7)
+        P.tower(self, x0, z0, f)
+        if not gun:
+            self.set(x0 + 2, 10, z0 + 2, None)
+            self.mod('ammo_crate' if self.chance(0.5) else 'stool', x0 + 3, 10, z0 + (1 if f == 'north' else 3), 'north')
+
+    def cabin(self, x0, z0, rooms, side, kinds='b', width=5, loot=P.HOME):
+        w = rooms * width + 1
+        self.lot('cabin', x0, z0 - (side == 'north'), w, 8)
+        P.cabin(self, x0, z0, rooms, side, kinds, width, 7, loot)
+        z, f = (z0 + 7, 'south') if side == 'south' else (z0 - 1, 'north')
+        for k in range(rooms):
+            x = x0 + k * width + 4
+            name = self.R.choice(['large_planter', 'wooden_bench', 'water_jugs', 'trash_bin', None, 'plant_pots'])
+            if name:
+                self.prop(name, x, z, f)
+
+    def tent(self, x0, z0, w, d, color, kind, door, loot):
+        self.lot('tent', x0, z0, w, d)
+        room = Q.tent(self, x0, z0, w, d, color, kind, door=door, floor='smooth_stone' if kind in 'hJ' else 'spruce_planks')
+        self.base_loot = loot
+        P.fit(self, room) if kind == 'h' else Q.fit_out(self, room)
+        return room
+
+    def container(self, x0, z0, kind, along='x', end=True):
+        self.lot('container', x0, z0, *((9, 5) if along == 'x' else (5, 9)))
+        P.box(self, x0, z0, 9, self.color(), along, width=5, height=4, hollow=True, floor='spruce_planks' if kind == 'b' else 'gray_concrete')
+        last = 8 if end else 0
+        gx, gz = (x0 + last, z0 + 2) if along == 'x' else (x0 + 2, z0 + last)
+        f = ('east' if end else 'west') if along == 'x' else ('south' if end else 'north')
+        for y in (1, 2):
+            self.set(gx, y, gz, None)
+            self.keep.add((gx, y, gz))
+        if kind == 'b':
+            self.door(gx, 1, gz, f, False, 'spruce_door', 'left')
+        cells = {(x, z) for x in range(x0 + 1, x0 + (8 if along == 'x' else 4)) for z in range(z0 + 1, z0 + (4 if along == 'x' else 8))}
+        room = Q.Room(kind, 0, 4, cells)
+        room.doors, room.gates = 1, [(gx, gz)]
+        dx, dz = STEP[OPP[f]]
+        room.clear = {(gx + dx, gz + dz), (gx + 2 * dx, gz + 2 * dz)}
+        self.no_furniture |= room.clear
+        self.rooms.append(room)
+        self.base_loot = P.SUPPLY
+        P.fit(self, room) if kind == 'b' else Q.fit_out(self, room)
+
+    def alcove(self, x0, z0, along, inward, items):
+        mid = 4
+        cells = [(x0 + i, z0 + 1) if along == 'x' else (x0 + 1, z0 + i) for i in range(1, 8)]
+        for x, z in cells:
+            self.set(x, 0, z, 'gray_concrete')
+            for y in (1, 2):
+                self.set(x, y, z, None)
+        x, z = (x0 + mid, z0 + (2 if inward == 'south' else 0)) if along == 'x' else (x0 + (2 if inward == 'east' else 0), z0 + mid)
+        dx, dz = STEP[inward]
+        for y in (1, 2):
+            self.set(x, y, z, None)
+            self.keep |= {(x, y, z), (x + dx, y, z + dz), (x - dx, y, z - dz)}
+        for (a, b), name in zip([cells[0], cells[1], cells[-1], cells[-2]], items):
+            if name:
+                self.mod(name, a, 1, b, inward)
+                self.keep.add((a, 1, b))
+
+    def walls(self):
+        def chunks(total):
+            out = []
+            while total > 0:
+                n = total if total <= 13 else 9
+                out.append(n)
+                total -= n
+            return out
+        placed = []
+        for level in (0, 1):
+            x = 2
+            for n in (chunks(76) if level == 0 else chunks(76)[::-1]):
+                P.box(self, x, 2, n, self.color(), 'x', level)
+                placed.append((x, 2, n, 'x', 'south', level))
+                x += n
+            if level:
+                x = 2
+                for n in chunks(76)[::-1]:
+                    P.box(self, x, 75, n, self.color(), 'x', 1)
+                    x += n
+            else:
+                for start in (2, 44):
+                    x = start
+                    for n in chunks(34):
+                        P.box(self, x, 75, n, self.color(), 'x', 0)
+                        placed.append((x, 75, n, 'x', 'north', 0))
+                        x += n
+            for wx, inward in ((2, 'east'), (75, 'west')):
+                z = 5
+                for n in (chunks(70) if level == 0 else chunks(70)[::-1]):
+                    P.box(self, wx, z, n, self.color(), 'z', level)
+                    placed.append((wx, z, n, 'z', inward, level))
+                    z += n
         for x in range(36, 44):
-            for z in (76, 77):
-                for y in (5, 6):
-                    self.S.set(x, y, z, 'deadmeridian:container_gray')
-        for x in GATE:
-            for z in (76, 77):
-                for y in (3, 4):
-                    self.S.set(x, y, z, 'iron_bars')
-        for i, x in enumerate(GATE):
-            self.S.door(x, 1, 77, 'south', False, 'iron_door', 'left' if i % 2 == 0 else 'right')
-            self.S.set(x, 1, 76, 'air')
-            self.S.set(x, 2, 76, 'air')
-        for x, z, f in ((37, 78, 'south'), (42, 78, 'south'), (37, 75, 'north'), (42, 75, 'north')):
-            self.S.set(x, 2, z, 'stone_button', face='wall', facing=f, powered='false')
-        for x in range(0, 80):
-            for z in (0, 79):
-                if not (34 <= x <= 45) and noise2(x, z, 3, 73) < 0.7:
-                    self.S.mod('barbed_wire', x, 1, z, 'north')
-        for z in range(0, 80):
-            for x in (0, 79):
-                if noise2(x, z, 3, 74) < 0.7:
-                    self.S.mod('barbed_wire', x, 1, z, 'north')
+            for z in (75, 76, 77):
+                self.set(x, 0, z, 'gray_concrete')
+                self.no_furniture.add((x, z))
+                if x in (36, 37, 42, 43):
+                    for y in (1, 2, 3):
+                        self.set(x, y, z, 'gray_concrete' if y < 3 else 'light_gray_concrete')
+        for x in range(38, 42):
+            self.door(x, 1, 76, 'south', False, 'waxed_copper_door', 'left' if x % 2 == 0 else 'right')
+            self.set(x, 3, 76, 'iron_bars')
+            for z in (74, 75, 77, 78):
+                for y in (1, 2, 3):
+                    self.keep.add((x, y, z))
+        for k in range(3, 77, 2):
+            for x, z, f in ((k, 3, 'north'), (k, 76, 'north'), (3, k, 'east'), (76, k, 'east')):
+                self.mod('barbed_wire', x, 7, z, f)
         for x in (33, 35, 44, 46):
-            self.S.mod('czech_hedgehog', x, 1, 79, 'north')
-        for x in range(34, 38):
-            self.S.mod('sandbag', x, 1, 79 if x % 2 else 78, 'south')
-        for x in range(42, 46):
-            self.S.mod('sandbag', x, 1, 78 if x % 2 else 79, 'south')
+            self.mod('czech_hedgehog', x, 1, 79, 'north')
+        for x in (34, 35, 36, 43, 44, 45):
+            self.mod('sandbag', x, 1, 78, 'south')
+        self.base = [q for q in placed if q[5] == 0 and q[2] == 9]
 
-    def tower(self, x0, z0, facing, gun=True):
-        S = self.S
-        for dx in (0, 4):
-            for dz in (0, 4):
-                for y in range(1, 9):
-                    S.set(x0 + dx, y, z0 + dz, 'stripped_spruce_log' if self.kind != 'desert' else 'stripped_birch_log', axis='y')
-        S.fill(x0, 9, z0, x0 + 4, 9, z0 + 4, 'spruce_planks' if self.kind != 'desert' else 'birch_planks')
-        for y in range(1, 10):
-            S.set(x0 + 1, y, z0 + 1, 'scaffolding', distance='0', bottom='false', waterlogged='false')
-        for i in range(5):
-            for x, z in ((x0 + i, z0), (x0 + i, z0 + 4), (x0, z0 + i), (x0 + 4, z0 + i)):
-                S.mod('sandbag', x, 10, z, 'north')
-        S.set(x0 + 1, 10, z0 + 1, 'air')
-        cx, cz = x0 + 2, z0 + 2
-        if gun:
-            S.mod('hmg_turret', cx, 10, cz, facing)
-        S.mod('searchlight', x0 + 3, 10, z0 + 3 if facing == 'north' else z0 + 1, facing, lit='true')
-        S.fill(x0 - 1, 12, z0 - 1, x0 + 5, 12, z0 + 5, 'spruce_slab' if self.kind != 'desert' else 'birch_slab', type='bottom', waterlogged='false')
-        for dx in (0, 4):
-            for dz in (0, 4):
-                S.set(x0 + dx, 11, z0 + dz, 'spruce_fence' if self.kind != 'desert' else 'birch_fence', north='false', south='false', east='false', west='false', waterlogged='false')
-
-    def house(self, x0, z0, door_side='south', kind='home'):
-        S = self.S
-        x1, z1 = x0 + 8, z0 + 6
-        S.fill(x0, 0, z0, x1, 0, z1, 'smooth_stone')
-        S.walls(x0, z0, x1, z1, 1, 3, 'deadmeridian:prefab_panel')
-        S.carve(x0 + 1, 1, z0 + 1, x1 - 1, 3, z1 - 1)
-        S.fill(x0 - 1, 4, z0 - 1, x1 + 1, 4, z1 + 1, self.roof, type='bottom', waterlogged='false')
-        S.fill(x0, 4, z0, x1, 4, z1, 'light_gray_concrete')
-        for x in (x0 + 2, x0 + 6):
-            for z in (z0, z1):
-                S.set(x, 2, z, 'glass_pane')
-        for z in (z0 + 3,):
-            S.set(x0, 2, z, 'glass_pane')
-            S.set(x1, 2, z, 'glass_pane')
-        dz = z1 if door_side == 'south' else z0
-        S.carve(x0 + 4, 1, dz, x0 + 4, 2, dz)
-        S.door(x0 + 4, 1, dz, 'south' if door_side == 'south' else 'north', False, 'spruce_door' if self.kind != 'desert' else 'birch_door')
-        inner_back = z0 + 1 if door_side == 'south' else z1 - 1
-        inner_front = z1 - 1 if door_side == 'south' else z0 + 1
-        face_in = 'south' if door_side == 'south' else 'north'
-        S.lamp(x0 + 4, 3, z0 + 3, False)
-        if kind == 'home':
-            bed = self.R.choice(['white_bed', 'green_bed', 'brown_bed', 'light_blue_bed'])
-            for bx in (x0 + 1, x0 + 7):
-                S.set(bx, 1, inner_back, bed, facing=face_in, part='head', occupied='false')
-                S.set(bx, 1, inner_back + (1 if door_side == 'south' else -1), bed, facing=face_in, part='foot', occupied='false')
-            S.chest(x0 + 2, 1, inner_back, face_in, 'deadmeridian:chests/safe_zone_house')
-            S.tall('wardrobe', x0 + 6, 1, inner_back, face_in)
-            S.mod('wooden_table', x0 + 4, 1, z0 + 3)
-            S.mod('wooden_chair', x0 + 3, 1, z0 + 3, 'east')
-            S.mod('wooden_chair', x0 + 5, 1, z0 + 3, 'west')
-            S.set(x0 + 1, 1, inner_front, 'potted_fern' if self.kind != 'desert' else 'potted_dead_bush')
-            S.set(x0 + 7, 1, inner_front, 'barrel', facing='up', open='false')
-        elif kind == 'command':
-            S.mod('map_table', x0 + 4, 1, z0 + 3)
-            S.mod('radio_station', x0 + 1, 1, inner_back, face_in)
-            S.tall('radio_rack', x0 + 2, 1, inner_back, face_in)
-            S.tall('server_rack', x0 + 6, 1, inner_back, face_in)
-            S.mod('computer_monitor', x0 + 7, 1, inner_back, face_in, lit='true')
-            S.mod('office_chair', x0 + 3, 1, z0 + 3, 'east')
-            S.mod('office_chair', x0 + 5, 1, z0 + 3, 'west')
-            S.chest(x0 + 7, 1, inner_front, 'west', 'deadmeridian:chests/safe_zone_supply')
-        elif kind == 'clinic':
-            for bx in (x0 + 1, x0 + 3, x0 + 5):
-                S.cot('military_cot', bx, 1, inner_back, face_in)
-            S.mod('iv_stand', x0 + 2, 1, inner_back, face_in)
-            S.mod('iv_stand', x0 + 6, 1, inner_back, face_in)
-            S.chest(x0 + 7, 1, inner_back, face_in, 'deadmeridian:chests/safe_zone_medical')
-            S.chest(x0 + 7, 1, inner_front, 'west', 'deadmeridian:chests/safe_zone_medical')
-            S.mod('lab_bench', x0 + 1, 1, inner_front, face_in)
-
-    def tent(self, x0, z0, length, kind):
-        S = self.S
-        x1, z1 = x0 + length - 1, z0 + 6
-        S.fill(x0, 0, z0, x1, 0, z1, self.path)
-        for x in range(x0, x1 + 1):
-            for z, y in ((z0, 1), (z0, 2), (z1, 1), (z1, 2), (z0 + 1, 3), (z1 - 1, 3), (z0 + 2, 4), (z1 - 2, 4), (z0 + 3, 4)):
-                S.set(x, y, z, self.wool)
-        for x in (x0, x1):
-            for z in range(z0, z1 + 1):
-                for y in range(1, 5):
-                    if (z, y) in ((z0, 1), (z0, 2), (z1, 1), (z1, 2), (z0 + 1, 3), (z1 - 1, 3), (z0 + 2, 4), (z1 - 2, 4), (z0 + 3, 4)):
-                        continue
-                    if (y <= 2) or (y == 3 and z0 + 1 < z < z1 - 1):
-                        S.set(x, y, z, self.wool)
-        S.carve(x0, 1, z0 + 3, x0, 2, z0 + 3)
-        S.carve(x1, 1, z0 + 3, x1, 2, z0 + 3)
-        if kind == 'mess':
-            for x in range(x0 + 2, x1 - 1, 3):
-                S.mod('wooden_table', x, 1, z0 + 2)
-                S.mod('wooden_table', x, 1, z0 + 4)
-                S.mod('wooden_bench', x, 1, z0 + 1, 'north')
-                S.mod('wooden_bench', x, 1, z0 + 5, 'south')
-            S.mod('stove', x0 + 1, 1, z0 + 1, 'east')
-            S.mod('kitchen_counter', x0 + 1, 1, z0 + 5, 'east')
-            S.chest(x1 - 1, 1, z0 + 1, 'west', 'deadmeridian:chests/safe_zone_supply')
-            S.set(x0 + 1, 1, z0 + 2, 'barrel', facing='up', open='false')
-        S.lamp(x0 + length // 2, 3, z0 + 3, False)
+    def sign(self, x, y, z, f, prefix):
+        self.set(x, y, z, 'spruce_wall_sign', facing=f, waterlogged='false')
+        text = lambda keys: {'messages': [json.dumps({'translate': k}) for k in keys], 'color': 'black', 'has_glowing_text': False}
+        self.nbt[(x, y, z)] = {'id': 'minecraft:sign', 'is_waxed': True, 'front_text': text(['sign.deadmeridian.zone.%s%d' % (prefix, i) for i in range(1, 5)]),
+                               'back_text': {'messages': ['""'] * 4, 'color': 'black', 'has_glowing_text': False}}
+        self.keep.add((x, y, z))
 
     def armory(self, x0, z0):
-        S = self.S
-        for x in range(x0, x0 + 10):
-            for z in (z0, z0 + 6):
-                for y in range(1, 4):
-                    S.set(x, y, z, 'deadmeridian:container_gray')
-        for z in range(z0, z0 + 7):
-            for y in range(1, 4):
-                S.set(x0, y, z, 'deadmeridian:container_gray')
-                S.set(x0 + 9, y, z, 'deadmeridian:container_gray')
-        S.fill(x0, 4, z0, x0 + 9, 4, z0 + 6, 'deadmeridian:container_gray')
-        S.fill(x0 + 1, 0, z0 + 1, x0 + 8, 0, z0 + 5, 'gray_concrete')
-        S.carve(x0 + 4, 1, z0, x0 + 5, 2, z0)
-        S.door(x0 + 4, 1, z0, 'north', False, 'iron_door', 'left')
-        S.door(x0 + 5, 1, z0, 'north', False, 'iron_door', 'right')
-        S.mod('military_workbench', x0 + 2, 1, z0 + 5, 'north')
-        S.tall('weapon_rack', x0 + 4, 1, z0 + 5, 'north')
-        S.tall('weapon_rack', x0 + 6, 1, z0 + 5, 'north')
-        S.chest(x0 + 8, 1, z0 + 5, 'north', 'deadmeridian:chests/safe_zone_armory')
-        S.chest(x0 + 8, 1, z0 + 1, 'west', 'deadmeridian:chests/safe_zone_armory')
-        S.mod('ammo_crate', x0 + 1, 1, z0 + 1, 'east')
-        S.mod('ammo_crate', x0 + 1, 1, z0 + 2, 'east')
-        S.tall('locker', x0 + 1, 1, z0 + 4, 'east')
-        S.lamp(x0 + 5, 3, z0 + 3, False)
+        self.lot('armory', x0, z0, 13, 8)
+        P.armory(self, x0, z0)
+        self.set(x0 + 3, 1, z0 + 5, None)
+        self.nbt.pop((x0 + 3, 1, z0 + 5), None)
+        self.mod('ammo_crate', x0 + 3, 1, z0 + 5, 'north')
+        self.sign(x0 + 8, 2, z0 + 7, 'south', 'm')
 
-    def helipad(self, cx, cz):
-        S = self.S
-        for x in range(cx - 6, cx + 7):
-            for z in range(cz - 6, cz + 7):
-                d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
-                if d <= 6.4:
-                    S.set(x, 0, z, 'yellow_concrete' if 5.4 < d else 'gray_concrete')
-        for z in range(cz - 3, cz + 4):
-            S.set(cx - 2, 0, z, 'white_concrete')
-            S.set(cx + 2, 0, z, 'white_concrete')
-        for x in range(cx - 1, cx + 2):
-            S.set(x, 0, cz, 'white_concrete')
+    def farm(self, x0, z0, w, d, crops):
+        self.lot('farm', x0 - 1, z0 - 1, w + 2, d + 2)
+        P.farm(self, x0, z0, w, d, crops)
 
-    def aa_pit(self, x0, z0):
-        S = self.S
-        for i in range(5):
-            for x, z in ((x0 + i, z0), (x0 + i, z0 + 4), (x0, z0 + i), (x0 + 4, z0 + i)):
-                if (x, z) != (x0 + 2, z0 + 4):
-                    S.mod('sandbag', x, 1, z, 'north')
-                    if i % 2 == 0:
-                        S.mod('sandbag', x, 2, z, 'north')
-        S.fill(x0 + 1, 0, z0 + 1, x0 + 3, 0, z0 + 3, 'gray_concrete')
-        S.mod('aa_gun', x0 + 2, 1, z0 + 2, 'north')
-        S.mod('ammo_crate', x0 + 1, 1, z0 + 3, 'east')
+    def pad(self, cx, cz):
+        self.lot('pad', cx - 7, cz - 7, 15, 15)
+        P.helipad(self, cx, cz)
 
-    def farm(self, x0, z0, w, d):
-        S = self.S
-        crops = ['wheat', 'carrots', 'potatoes']
+    def pit(self, x0, z0):
+        self.lot('pit', x0, z0, 5, 5)
+        P.pit(self, x0, z0)
+
+    def shade(self, x0, z0, w, d, color, items):
+        self.lot('canopy', x0, z0, w, d)
+        Q.canopy(self, x0, z0, w, d, color)
         for x in range(x0, x0 + w):
             for z in range(z0, z0 + d):
-                if x == x0 + w // 2:
-                    S.set(x, 0, z, 'water')
-                    continue
-                S.set(x, 0, z, 'farmland', moisture='7')
-                S.set(x, 1, z, crops[(x - x0) // 3 % 3], age=str(self.R.randint(2, 7)) if crops[(x - x0) // 3 % 3] == 'wheat' else str(self.R.randint(2, 7)))
-        for x in range(x0 - 1, x0 + w + 1):
-            for z in (z0 - 1, z0 + d):
-                S.set(x, 1, z, 'oak_fence', north='false', south='false', east='false', west='false', waterlogged='false')
-        for z in range(z0 - 1, z0 + d + 1):
-            for x in (x0 - 1, x0 + w):
-                S.set(x, 1, z, 'oak_fence', north='false', south='false', east='false', west='false', waterlogged='false')
-        S.set(x0 + w // 2, 1, z0 + d, 'oak_fence_gate', facing='south', open='false', powered='false', in_wall='false')
+                self.set(x, 4, z, Q.CANVAS[color])
+        for name, dx, dz, f in items:
+            self.prop(name, x0 + dx, z0 + dz, f)
 
-    def depot(self, x0, z0):
-        S = self.S
-        for i in range(4):
-            S.mod('oil_drum', x0 + i, 1, z0, 'north')
-            S.mod('jerry_can', x0 + i, 1, z0 + 1, 'north')
-        S.mod('generator', x0 + 5, 1, z0, 'south')
-        S.mod('satellite_dish', x0 + 7, 1, z0, 'south')
-        S.chest(x0 + 5, 1, z0 + 2, 'north', 'deadmeridian:chests/safe_zone_supply')
+    def cars(self, *spots):
+        for s in spots:
+            if not self.park(*s):
+                print('arac sigmadi', self.path, s)
 
-    def lamps(self):
-        S = self.S
-        for z in range(22, 75, 9):
-            for x in (37, 42):
-                S.mod('street_lamp', x, 1, z, 'east' if x == 37 else 'west')
-        for x in range(14, 68, 10):
-            if 36 <= x <= 43:
-                continue
-            S.mod('street_lamp', x, 1, 43, 'south')
+    def lamps(self, *spots):
+        for x, z, f in spots:
+            if not self.prop('street_lamp', x, z, f):
+                print('lamba sigmadi', self.path, x, z)
 
-    def sign(self, x, y, z, facing, prefix):
-        wood = 'spruce_wall_sign' if self.kind != 'desert' else 'birch_wall_sign'
-        self.S.set(x, y, z, wood, facing=facing, waterlogged='false')
-        text = lambda keys: {'messages': [json.dumps({'translate': k}) for k in keys], 'color': 'black', 'has_glowing_text': False}
-        self.S.nbt[(x, y, z)] = {'id': 'minecraft:sign', 'is_waxed': True,
-                                 'front_text': text(['sign.deadmeridian.zone.%s%d' % (prefix, i) for i in range(1, 5)]),
-                                 'back_text': {'messages': ['""'] * 4, 'color': 'black', 'has_glowing_text': False}}
-        self.S.keep.add((x, y, z))
-
-    def signs(self):
-        self.sign(35, 2, 78, 'south', 'l')
-        self.sign(44, 2, 78, 'south', 'l')
-        self.sign(36, 2, 75, 'north', 'l')
-        self.sign(43, 2, 75, 'north', 'm')
-        self.sign(48, 2, 63, 'north', 'm')
-        self.sign(35, 2, 15, 'south', 'm')
-
-    def flag(self, x, z):
-        S = self.S
-        for y in range(1, 9):
-            S.set(x, y, z, 'iron_bars' if y > 1 else 'polished_andesite')
-        for y in (7, 8):
-            for dx in (1, 2, 3):
-                S.set(x + dx, y, z, 'white_wool' if (y + dx) % 2 else ('red_wool' if self.kind == 'desert' else 'blue_wool'))
-
-    def build(self):
-        self.ground()
-        self.wall()
-        for x0, z0, f in ((4, 4, 'north'), (71, 4, 'north'), (4, 71, 'south'), (71, 71, 'south')):
-            self.tower(x0, z0, f)
-        self.tower(30, 69, 'south')
-        self.tower(45, 69, 'south')
-        self.house(33, 8, 'south', 'command')
-        for x0 in (12, 23):
-            for z0 in (12, 22, 32):
-                self.house(x0, z0, 'south' if z0 != 32 else 'north')
-        for x0 in (48, 59):
-            for z0 in (22, 32):
-                self.house(x0, z0, 'south' if z0 == 22 else 'north')
-        self.house(55, 9, 'south', 'clinic')
-        self.tent(12, 52, 13, 'mess')
-        self.farm(12, 62, 11, 6)
-        self.farm(26, 52, 8, 14)
-        self.helipad(58, 60)
-        self.aa_pit(47, 52)
-        self.armory(46, 64)
-        self.depot(66, 50)
-        self.flag(36, 20)
-        self.lamps()
-        self.signs()
-        self.S.fill_air()
-        self.S.validate()
-        return self.S
+    def props(self, *items):
+        for name, x, z, f in items:
+            if not self.prop(name, x, z, f):
+                print('esya sigmadi', self.path, name, x, z)
 
 
-def biome_tag(name, biomes):
-    p = os.path.join(DATA, 'tags/worldgen/biome/has_structure', name + '.json')
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump({'values': biomes}, open(p, 'w'), indent=2)
+WORK = [('military_workbench', 1, 1, 'south'), ('oil_drum', 3, 1, 'north'), ('oil_drum', 4, 1, 'north'), ('jerry_can', 5, 1, 'north'), ('supply_crate_green', 1, 3, 'north'), ('hose_reel', 6, 3, 'north')]
+REST = [('folding_table', 2, 1, 'north'), ('folding_chair', 2, 2, 'north'), ('folding_table', 5, 1, 'north'), ('folding_chair', 5, 2, 'north'), ('wooden_bench', 2, 4, 'north'), ('wooden_bench', 5, 4, 'north'), ('water_jugs', 7, 1, 'south')]
 
 
-def structure(name, biome_tag_name):
-    s = {'type': 'deadmeridian:flat_jigsaw', 'biomes': '#deadmeridian:has_structure/' + biome_tag_name, 'step': 'surface_structures', 'spawn_overrides': {},
-         'terrain_adaptation': 'beard_box', 'start_pool': 'deadmeridian:%s/start' % name, 'size': 1, 'max_distance_from_center': 80, 'max_slope': 4, 'floor_offset': 1,
-         'surface_margin': 6}
-    json.dump(s, open(os.path.join(DATA, 'worldgen/structure', name + '.json'), 'w'), indent=2)
+def street(p):
+    c = p.pal
+    p.lane(38, 24, 41, 76)
+    p.lane(8, 42, 71, 44)
+    p.lane(8, 23, 32, 24, 'walk')
+    p.floor()
+    p.walls()
+    for x, z, f, gun in ((6, 6, 'north', True), (69, 6, 'north', False), (6, 69, 'south', False), (69, 69, 'south', True), (30, 69, 'south', False), (45, 69, 'south', True)):
+        p.tower(x, z, f, gun)
+    p.cabin(8, 15, 2, 'south')
+    p.cabin(21, 15, 2, 'south', 'bu')
+    p.cabin(8, 26, 2, 'north')
+    p.cabin(21, 26, 2, 'north')
+    p.container(10, 35, 'b')
+    p.container(22, 35, 'b')
+    p.tent(34, 9, 11, 13, c['big'], 'Y', 'south', P.HOME)
+    p.cabin(47, 10, 1, 'south', 'N', 6, P.SUPPLY)
+    p.armory(55, 13)
+    p.pit(48, 24)
+    p.container(58, 27, 'J')
+    p.shade(47, 34, 8, 5, c['big'], WORK)
+    p.tent(8, 47, 15, 12, c['small'], 'Q', 'east', P.SUPPLY)
+    p.farm(10, 61, 9, 6, ['wheat', 'carrots', 'potatoes'])
+    p.farm(22, 62, 5, 10, ['potatoes', 'beetroots'])
+    p.shade(25, 48, 9, 6, 'blue', REST)
+    p.tent(46, 47, 9, 13, 'white', 'h', 'south', P.MED)
+    p.pad(64, 54)
+    p.cars(('military_jeep', 58, 22, 'west'), ('military_truck', 60, 65, 'north'), ('ambulance', 54, 63, 'north'))
+    p.props(('generator', 70, 32, 'west'), ('ibc_tank', 24, 57, 'north'), ('field_kitchen', 24, 47, 'east'), ('notice_board', 36, 46, 'east'), ('loudspeaker_pole', 43, 46, 'west'), ('portable_toilet', 34, 32, 'south'), ('portable_toilet', 34, 34, 'east'), ('portable_sink', 34, 36, 'east'),
+            ('portable_floodlight', 56, 46, 'south'), ('relief_pallet', 45, 62, 'north'), ('relief_boxes', 46, 62, 'north'), ('wheelbarrow', 20, 60, 'north'))
+    p.lamps(*[(x, z, f) for z in (28, 36, 50, 58, 66) for x, f in ((37, 'east'), (42, 'west'))], (14, 41, 'south'), (28, 45, 'north'), (52, 41, 'south'), (68, 41, 'south'), (19, 13, 'south'))
+    p.sign(47 + 4, 2, 17, 'south', 'm')
+    return p
+
+
+def plaza(p):
+    c = p.pal
+    p.lane(38, 54, 41, 76)
+    for a in ((24, 24, 55, 26), (24, 52, 55, 54), (24, 24, 26, 54), (53, 24, 55, 54)):
+        p.lane(*a, 'road')
+    p.lane(10, 38, 24, 39, 'walk')
+    p.lane(55, 38, 70, 39, 'walk')
+    p.lane(38, 20, 41, 24, 'walk')
+    p.floor()
+    p.walls()
+    for x, z, f, gun in ((6, 6, 'north', False), (69, 6, 'north', True), (6, 69, 'south', True), (69, 69, 'south', False), (45, 69, 'south', True)):
+        p.tower(x, z, f, gun)
+    p.pad(39, 35)
+    p.tent(32, 8, 15, 13, c['small'], 'Q', 'south', P.SUPPLY)
+    p.tent(13, 11, 11, 11, 'white', 'h', 'east', P.MED)
+    p.cabin(8, 27, 2, 'south')
+    p.cabin(8, 42, 2, 'north', 'bu')
+    p.cabin(8, 53, 2, 'south')
+    p.cabin(59, 27, 2, 'south')
+    p.cabin(59, 42, 2, 'north')
+    p.armory(52, 12)
+    p.tent(58, 53, 13, 11, c['big'], 'Y', 'west', P.HOME)
+    p.cabin(47, 58, 1, 'north', 'N', 6, P.SUPPLY)
+    p.container(26, 8, 'J', 'z')
+    p.container(22, 58, 'b')
+    p.farm(13, 65, 9, 7, ['carrots', 'wheat', 'beetroots'])
+    p.lot('greenhouse', 25, 65, 7, 9)
+    P.greenhouse(p, 25, 65, 7, 9)
+    p.pit(62, 21)
+    p.shade(28, 46, 9, 6, 'blue', REST)
+    p.shade(45, 46, 8, 5, c['big'], WORK)
+    p.cars(('military_truck', 57, 66, 'north'), ('military_jeep', 52, 22, 'west'), ('ambulance', 24, 29, 'south'))
+    p.props(('generator', 70, 25, 'west'), ('ibc_tank', 48, 10, 'north'), ('field_kitchen', 48, 14, 'west'), ('notice_board', 36, 56, 'east'), ('loudspeaker_pole', 43, 56, 'west'), ('portable_toilet', 11, 63, 'south'), ('portable_toilet', 13, 62, 'south'), ('portable_sink', 15, 62, 'south'),
+            ('portable_floodlight', 31, 28, 'south'), ('portable_floodlight', 47, 28, 'south'), ('wheelbarrow', 23, 66, 'north'), ('relief_pallet', 33, 22, 'north'), ('relief_boxes', 34, 22, 'north'))
+    p.lamps((23, 30, 'east'), (56, 25, 'west'), (23, 51, 'east'), (56, 52, 'west'), (37, 60, 'east'), (42, 61, 'west'), (37, 67, 'east'), (42, 67, 'west'), (36, 23, 'south'), (43, 23, 'south'), (21, 37, 'south'), (58, 37, 'south'))
+    p.sign(48, 2, 57, 'north', 'm')
+    return p
+
+
+def fields(p):
+    c = p.pal
+    p.lane(38, 58, 41, 76)
+    p.lane(8, 56, 71, 58)
+    p.lane(26, 22, 28, 56, 'walk')
+    p.lane(8, 33, 28, 34, 'walk')
+    p.lane(26, 22, 70, 23, 'walk')
+    p.floor()
+    p.walls()
+    for x, z, f, gun in ((6, 6, 'north', True), (69, 6, 'north', False), (6, 69, 'south', False), (69, 69, 'south', True), (37, 6, 'north', False), (30, 69, 'south', True)):
+        p.tower(x, z, f, gun)
+    p.pad(18, 23)
+    p.tent(45, 8, 13, 13, c['big'], 'Y', 'south', P.HOME)
+    p.cabin(60, 13, 1, 'south', 'N', 6, P.SUPPLY)
+    p.armory(21, 8)
+    p.pit(36, 15)
+    p.farm(31, 26, 9, 10, ['wheat', 'potatoes', 'carrots'])
+    p.farm(43, 26, 9, 10, ['beetroots', 'wheat', 'carrots'])
+    p.farm(31, 41, 9, 7, ['potatoes', 'carrots'])
+    p.shade(43, 41, 9, 6, 'blue', REST)
+    p.tent(56, 27, 15, 12, c['small'], 'Q', 'west', P.SUPPLY)
+    p.tent(9, 37, 13, 11, 'white', 'h', 'east', P.MED)
+    for x, side in ((8, 'north'), (20, 'north'), (47, 'north'), (59, 'north')):
+        p.cabin(x, 60, 2, side, 'ub' if x == 59 else 'b')
+    p.container(56, 42, 'b', 'x', False)
+    p.container(56, 49, 'b', 'x', False)
+    p.container(67, 45, 'J', 'z')
+    p.container(45, 49, 'b')
+    p.shade(8, 50, 8, 5, c['big'], WORK)
+    p.cars(('military_jeep', 34, 52, 'west'), ('ambulance', 22, 51, 'north'))
+    p.props(('generator', 70, 42, 'west'), ('ibc_tank', 54, 25, 'north'), ('field_kitchen', 61, 25, 'north'), ('notice_board', 36, 60, 'east'), ('loudspeaker_pole', 43, 60, 'west'), ('portable_toilet', 60, 70, 'south'), ('portable_toilet', 62, 70, 'south'), ('portable_sink', 64, 70, 'south'),
+            ('portable_floodlight', 24, 31, 'west'), ('wheelbarrow', 41, 38, 'north'), ('relief_pallet', 54, 36, 'north'), ('soil_bags', 42, 49, 'north'), ('watering_cans', 41, 26, 'north'))
+    p.lamps((25, 26, 'east'), (25, 36, 'east'), (25, 46, 'east'), (18, 55, 'south'), (34, 59, 'north'), (45, 59, 'north'), (66, 55, 'south'), (41, 24, 'south'), (56, 24, 'south'), (37, 66, 'east'), (42, 66, 'west'))
+    p.sign(64, 2, 20, 'south', 'm')
+    return p
+
+
+ITEMS = [['supply_crate_blue', None, 'relief_boxes', None], ['camp_cot_olive', None, 'duffel_bag', None], ['oil_drum', 'jerry_can', 'supply_crate_green', None], ['blanket_pile', None, 'water_jugs', 'food_containers']]
+
+
+def build(name, kind, layout, seed):
+    p = Camp(name, kind, seed)
+    p.mask = set()
+    layout(p)
+    free = []
+    for x0, z0, n, along, inward, _ in p.base:
+        dx, dz = STEP[inward]
+        cx, cz = (x0 + 4, z0 + 1) if along == 'x' else (x0 + 1, z0 + 4)
+        front = [(cx + dx * k, cz + dz * k) for k in (2, 3, 4)]
+        if all(p.open(x, z) for x, z in front[:2]):
+            free.append((x0, z0, along, inward))
+    p.R.shuffle(free)
+    for i, (x0, z0, along, inward) in enumerate(free[:7]):
+        items = ITEMS[i % 4] if i % 4 != 1 else [None, 'backpack', 'duffel_bag', None]
+        p.alcove(x0, z0, along, inward, items)
+    for x in (37, 42):
+        p.sign(x, 2, 78, 'south', 'l')
+        p.sign(x, 2, 74, 'north', 'l' if x == 37 else 'm')
+    if kind == 'plains':
+        for _ in range(60):
+            x, z = p.R.randint(8, 71), p.R.randint(8, 68)
+            if all(p.open(x + i, z + j) for i in (-1, 0, 1) for j in (-1, 0, 1)) and not any(a <= x <= b2 and b <= z <= d2 for a, b, b2, d2, _ in p.ways) and p.chance(0.3):
+                p.bush(x, z, 1)
+    for x in range(6, 74):
+        for z in range(6, 74):
+            g = p.get(x, 0, z)
+            if p.get(x, 1, z) is None and p.open(x, z):
+                if kind == 'plains' and g in ('packed_mud', 'brown_terracotta') and p.chance(0.1):
+                    p.set(x, 1, z, 'moss_carpet' if g == 'packed_mud' else 'dead_bush')
+                elif kind == 'desert' and g in ('sand', 'red_sand') and p.chance(0.03):
+                    p.set(x, 1, z, 'dead_bush')
+    p.entry = (39, 1, 72)
+    level_loot(p)
+    p.validate(ground_y=0, verbose=False)
+    p.finish(verbose=False)
+    rep = p.check()
+    tables = collections.Counter(d['LootTable'].split('/')[-1] for k, d in p.nbt.items() if p.get(*k) == 'chest')
+    c = collections.Counter(b[0].replace(M, '') for b in p.blocks.values())
+    print(name, layout.__name__, rep, dict(tables), {k: c[k] for k in ('aa_gun', 'hmg_turret', 'barrel', 'ammo_crate', 'iron_door', 'keycard_reader', 'waxed_copper_door', 'weapon_rack', 'field_bed', 'military_cot', 'camp_cot_olive', 'camp_cot_blue', 'grass_block', 'professor', 'keycard_lock')},
+          [k for k, b in p.blocks.items() if b[0] == 'deadmeridian:lab_console'])
+    for x in range(N):
+        for z in range(N):
+            for y in range(1, SY):
+                p.blocks.setdefault((x, y, z), ('air', {}))
+    Struct.save(p, os.path.join(BUILDINGS_DATA, 'structure', p.path + '.nbt'))
+    return p
+
+
+def level_loot(p):
+    have = collections.defaultdict(list)
+    for k, d in p.nbt.items():
+        if p.get(*k) == 'chest':
+            have[d['LootTable']].append(k)
+    for k in have[P.HOME][10:]:
+        p.set(*k, None)
+        p.nbt.pop(k)
+    for table, kinds, count in ((P.MED, 'h', 2), (P.SUPPLY, 'JQN', 3)):
+        rooms = [r for r in p.rooms if r.kind in kinds]
+        for room in sorted(rooms, key=lambda r: kinds.index(r.kind)) * 2:
+            if len(have[table]) >= count:
+                break
+            slot = next(((x, z, f) for x, z, f in p.ring(room) if p.fits(room, [(x, z)])), None)
+            if slot:
+                x, z, f = slot
+                p.chest(x, 1, z, f, table)
+                p.no_furniture.add((x, z))
+                have[table].append((x, 1, z))
+
+
+LAYOUTS = [street, plaza, fields]
+
+
+def build_all():
+    for kind in ('plains', 'desert'):
+        names = []
+        for i, layout in enumerate(LAYOUTS):
+            name = 'safe_zone_%s%s' % (kind, '_%d' % i if i else '')
+            names.append(name)
+            p = build(name, kind, layout, 9903 + i * 10 + (kind == 'desert'))
+            if kind == 'plains' or i == 0:
+                s = Struct(*p.size)
+                s.blocks = {k: b for k, b in p.blocks.items() if b[0] != 'air'}
+                s.render(os.path.join(PREV, name + '_a.png'), yaw=-25, pitch=48, scale=11, size=(1000, 1000))
+                s.blocks = {k: b for k, b in s.blocks.items() if k[1] <= 2}
+                s.render(os.path.join(PREV, name + '_b.png'), yaw=0, pitch=74, scale=12, size=(1000, 1000))
+        f = os.path.join(BUILDINGS_DATA, 'worldgen/template_pool/safe_zone_%s/start.json' % kind)
+        json.dump({'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': M + n, 'processors': 'minecraft:empty', 'projection': 'rigid'}} for n in names]}, open(f, 'w'), indent=2)
 
 
 if __name__ == '__main__':
-    for kind in ('desert', 'plains'):
-        z = Zone(kind)
-        S = z.build()
-        name = 'safe_zone_' + kind
-        print(name, write_single(name, struct=S))
-        S.preview(name)
-    opt = lambda ids: [{'id': i, 'required': False} for i in ids]
-    biome_tag('safe_zone_desert', ['minecraft:desert', 'minecraft:savanna', 'minecraft:savanna_plateau', 'minecraft:badlands', 'minecraft:wooded_badlands']
-              + opt(['#c:is_desert', '#c:is_savanna', '#c:is_badlands', 'terralith:hot_shrubland', 'terralith:desert_oasis', 'terralith:sandstone_valley',
-                     'terralith:ancient_sands', 'terralith:lush_desert', 'terralith:arid_highlands', 'terralith:savanna_slopes', 'terralith:red_oasis']))
-    biome_tag('safe_zone_plains', ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow']
-              + opt(['#c:is_plains', 'terralith:shrubland', 'terralith:steppe', 'terralith:valley_clearing', 'terralith:blooming_valley', 'terralith:highlands']))
-    structure('safe_zone_desert', 'safe_zone_desert')
-    structure('safe_zone_plains', 'safe_zone_plains')
-    json.dump({'structures': [{'structure': 'deadmeridian:safe_zone_desert', 'weight': 1}, {'structure': 'deadmeridian:safe_zone_plains', 'weight': 1}],
-               'placement': {'type': 'minecraft:random_spread', 'spacing': 72, 'separation': 32, 'salt': 77104411, 'exclusion_zone': {'other_set': 'deadmeridian:sites', 'chunk_count': 2}}},
-              open(os.path.join(DATA, 'worldgen/structure_set/safe_zones.json'), 'w'), indent=2)
-    p = os.path.join(DATA, 'tags/worldgen/structure/safe_zone.json')
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump({'values': ['deadmeridian:safe_zone_desert', 'deadmeridian:safe_zone_plains', 'deadmeridian:professor_zone']}, open(p, 'w'), indent=2)
+    build_all()

@@ -460,7 +460,6 @@ def searchlight(lit=True):
 def tally_marks():
     def fn(f, u, v):
         a = np.zeros(u.shape, bool)
-        cols = (f.i // 1)
         for g, (gx, gy) in enumerate(((0.12, 0.2), (0.45, 0.2), (0.12, 0.48), (0.45, 0.48), (0.12, 0.74), (0.62, 0.74))):
             for k in range(4):
                 x = gx + k * 0.06

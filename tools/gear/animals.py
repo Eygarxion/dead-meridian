@@ -2,7 +2,7 @@ import numpy as np
 
 import mats as M
 from core import Box, fbm3, rand2
-from corpses import BLOOD, BLOOD_DARK, BONE, blood_layer, pool, put
+from corpses import blood_layer, pool, put
 
 
 def pixel(base, var=0.08, seed=1):

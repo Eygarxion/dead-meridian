@@ -1,4 +1,3 @@
-import json
 import os
 import sys
 
@@ -6,8 +5,8 @@ import numpy as np
 from PIL import Image
 
 import mats as M
-from core import Box, rasterize, rot_xyz, rx, ry, texel_quads
-from itembuild import ROOT, build, fit, Q_TP, Q_FP, solve_translation, all_vertices
+from core import Box, rasterize, rx, ry, texel_quads
+from itembuild import ROOT, build, fit, solve_translation, all_vertices
 from weapons import rod
 
 ASSETS = os.path.join(ROOT, 'res/assets/deadmeridian')

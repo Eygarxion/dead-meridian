@@ -1,5 +1,4 @@
 import collections
-import json
 import math
 import os
 import random
@@ -9,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import kit
 from arch import Site
 from kit import BUILDINGS_DATA, COLORS, HORIZ, OPP, PREV, STEP, VEHICLE_SIZES, Struct, footprint, full
-from radio2 import Tower
+from radio_tower import Tower
 
 HUB, SW, SD = 35, 60, 25
 JX = SW - HUB + HUB // 2
@@ -717,7 +716,7 @@ def combos(hubs, sectors):
     import player
     R = random.Random(9)
     sets = [[s] * 4 for s in sectors] + [R.sample(sectors, 4) for _ in range(24)]
-    size, worst, bad = HUB + 2 * SD, 9e9, []
+    worst, bad = 9e9, []
     for i, parts in enumerate(sets):
         h = hubs[i % 2]
         blocks = assemble(h, parts)
