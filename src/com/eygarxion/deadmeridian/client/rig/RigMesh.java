@@ -1,10 +1,12 @@
 package com.eygarxion.deadmeridian.client.rig;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
+import com.eygarxion.deadmeridian.compat.SodiumVertices;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
@@ -14,6 +16,7 @@ import java.util.List;
 
 public final class RigMesh {
     private static final float FINE = 36.0F;
+    private static final SodiumVertices FAST = new SodiumVertices();
 
     public record Slice(float[] quads, byte[] traits) {
     }
@@ -24,6 +27,7 @@ public final class RigMesh {
     private final Matrix4f bone = new Matrix4f();
     private final Matrix4f back = new Matrix4f();
     private boolean seen;
+    private boolean fast;
     private int skip;
 
     RigMesh(Skeleton bones, Pose pose) {
@@ -47,28 +51,31 @@ public final class RigMesh {
         pose.build();
     }
 
-    private void begin(PoseStack stack, float lift) {
+    private void begin(PoseStack stack, float lift, VertexConsumer out) {
+        fast = FAST.open(out);
         base.set(stack.last().pose()).translate(0.0F, lift, 0.0F).scale(-Skeleton.UNIT, -Skeleton.UNIT, Skeleton.UNIT);
         seen = RenderSystem.getProjectionMatrix().m33() == 0.0F;
         skip = seen && base.m30() * base.m30() + base.m31() * base.m31() + base.m32() * base.m32() > FINE * FINE ? Skeleton.SMALL : 0;
     }
 
     void draw(PoseStack stack, float lift, VertexConsumer out, int light, int overlay, int color, boolean onlyGlowing) {
-        begin(stack, lift);
+        begin(stack, lift, out);
         for (int i = 0; i < bones.size; i++) {
             base.mul(pose.world(i), bone);
             quads(bones.quads[i], bones.traits[i], out, light, overlay, color, onlyGlowing);
         }
+        FAST.close();
     }
 
     public void draw(PoseStack stack, VertexConsumer out, int light, int overlay, int without) {
-        begin(stack, 0.0F);
+        begin(stack, 0.0F, out);
         for (int i = 0; i < bones.size; i++) {
             if (i != without) {
                 base.mul(pose.world(i), bone);
                 quads(bones.quads[i], bones.traits[i], out, light, overlay, 0xFFFFFFFF, false);
             }
         }
+        FAST.close();
     }
 
     public void part(PoseStack stack, int index, VertexConsumer out, int light, int overlay, int color) {
@@ -78,9 +85,10 @@ public final class RigMesh {
     }
 
     public void part(PoseStack stack, Slice slice, VertexConsumer out, int light, int overlay, int color) {
-        begin(stack, 0.0F);
+        begin(stack, 0.0F, out);
         bone.set(base);
         quads(slice.quads, slice.traits, out, light, overlay, color, false);
+        FAST.close();
     }
 
     public Slice[] slices(int index, float[] joints, float lap) {
@@ -201,14 +209,20 @@ public final class RigMesh {
         nx *= length;
         ny *= length;
         nz *= length;
+        int abgr = FastColor.ABGR32.fromArgb32(color);
+        int normal = (byte) (nx * 127.0F) & 0xFF | ((byte) (ny * 127.0F) & 0xFF) << 8 | ((byte) (nz * 127.0F) & 0xFF) << 16;
         for (int k = 0; k < 4; k++, at += 5) {
-            float vx = quads[at];
-            float vy = quads[at + 1];
-            float vz = quads[at + 2];
-            out.addVertex(bone.m00() * vx + bone.m10() * vy + bone.m20() * vz + bone.m30(),
-                    bone.m01() * vx + bone.m11() * vy + bone.m21() * vz + bone.m31(),
-                    bone.m02() * vx + bone.m12() * vy + bone.m22() * vz + bone.m32(),
-                    color, quads[at + 3], quads[at + 4], overlay, light, nx, ny, nz);
+            float px = quads[at];
+            float py = quads[at + 1];
+            float pz = quads[at + 2];
+            float vx = bone.m00() * px + bone.m10() * py + bone.m20() * pz + bone.m30();
+            float vy = bone.m01() * px + bone.m11() * py + bone.m21() * pz + bone.m31();
+            float vz = bone.m02() * px + bone.m12() * py + bone.m22() * pz + bone.m32();
+            if (fast) {
+                FAST.add(vx, vy, vz, abgr, quads[at + 3], quads[at + 4], overlay, light, normal);
+            } else {
+                out.addVertex(vx, vy, vz, color, quads[at + 3], quads[at + 4], overlay, light, nx, ny, nz);
+            }
         }
     }
 }
