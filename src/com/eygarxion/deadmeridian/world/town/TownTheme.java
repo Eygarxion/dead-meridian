@@ -2,22 +2,18 @@ package com.eygarxion.deadmeridian.world.town;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.biome.Biome;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
 
-public record TownTheme(String name, int weight, HolderSet<Biome> biomes, List<Building> hearts, List<Building> blocks, List<Building> halves,
+public record TownTheme(String name, int weight, Climate climate, List<Building> hearts, List<Building> blocks, List<Building> halves,
                         List<Building> quarters, int blockShare, int halfShare) {
     public static final Codec<TownTheme> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("name").forGetter(TownTheme::name),
             Codec.intRange(1, 1000).optionalFieldOf("weight", 1).forGetter(TownTheme::weight),
-            RegistryCodecs.homogeneousList(Registries.BIOME).fieldOf("biomes").forGetter(TownTheme::biomes),
+            Climate.CODEC.fieldOf("climate").forGetter(TownTheme::climate),
             Building.CODEC.listOf(1, 64).fieldOf("hearts").forGetter(TownTheme::hearts),
             Building.CODEC.listOf(1, 64).fieldOf("blocks").forGetter(TownTheme::blocks),
             Building.CODEC.listOf().optionalFieldOf("halves", List.of()).forGetter(TownTheme::halves),

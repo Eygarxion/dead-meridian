@@ -43,6 +43,8 @@ public class TownStructure extends Structure implements Distributed {
             Distribution.PROFILE_CODEC.optionalFieldOf("distribution").forGetter(s -> s.profile)
     ).apply(instance, TownStructure::new));
 
+    private static final int[][] SIDES = {{52, 0}, {-52, 0}, {0, 52}, {0, -52}, {38, 38}, {-38, 38}, {38, -38}, {-38, -38}};
+
     private final TownPlan.Rules rules;
     private final List<TownTheme> themes;
     private final Optional<Profile> profile;
@@ -89,7 +91,16 @@ public class TownStructure extends Structure implements Distributed {
 
     private TownTheme theme(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights, long seed, int x, int z) {
         Holder<Biome> biome = Distribution.surfaceBiome(generator, random, heights, x, z);
-        List<TownTheme> open = themes.stream().filter(theme -> theme.biomes().contains(biome)).toList();
+        if (!biomes().contains(biome)) {
+            return null;
+        }
+        Climate climate = Climate.of(biome.value());
+        for (int[] side : SIDES) {
+            if (Climate.of(Distribution.surfaceBiome(generator, random, heights, x + side[0], z + side[1]).value()) != climate) {
+                return null;
+            }
+        }
+        List<TownTheme> open = themes.stream().filter(theme -> theme.climate() == climate).toList();
         int total = open.stream().mapToInt(TownTheme::weight).sum();
         if (total == 0) {
             return null;

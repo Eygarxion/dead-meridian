@@ -12,7 +12,7 @@
     {
       "name": "brick",
       "weight": 4,
-      "biomes": "#deadmeridian:town/temperate",
+      "climate": "temperate",
       "hearts": [
         {
           "id": "town/brick/clock_square",
@@ -84,7 +84,7 @@
     {
       "name": "estate",
       "weight": 4,
-      "biomes": "#deadmeridian:town/temperate",
+      "climate": "temperate",
       "hearts": [
         {
           "id": "town/estate/plaza",
@@ -155,7 +155,7 @@
     {
       "name": "ruins",
       "weight": 3,
-      "biomes": "#deadmeridian:town/temperate",
+      "climate": "temperate",
       "hearts": [
         {
           "id": "town/ruins/crater",
@@ -231,7 +231,7 @@
     {
       "name": "desert",
       "weight": 1,
-      "biomes": "#deadmeridian:town/arid",
+      "climate": "arid",
       "hearts": [
         {
           "id": "town/desert/caravanserai",
@@ -294,7 +294,7 @@
     {
       "name": "winter",
       "weight": 1,
-      "biomes": "#deadmeridian:town/cold",
+      "climate": "cold",
       "hearts": [
         {
           "id": "town/winter/town_hall",
