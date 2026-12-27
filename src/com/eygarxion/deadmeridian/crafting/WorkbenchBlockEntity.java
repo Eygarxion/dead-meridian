@@ -56,13 +56,15 @@ public class WorkbenchBlockEntity extends BlockEntity {
     private ResourceLocation job;
     private int progress;
     private int total;
+    private int left;
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
             return switch (index) {
                 case 0 -> progress;
                 case 1 -> total;
-                default -> jobIndex();
+                case 2 -> jobIndex();
+                default -> left;
             };
         }
 
@@ -72,7 +74,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
 
         @Override
         public int getCount() {
-            return 3;
+            return 4;
         }
     };
 
@@ -126,7 +128,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
         return out.isEmpty() || ItemStack.isSameItemSameComponents(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize();
     }
 
-    public void start(Player player, int index) {
+    public void start(Player player, int index, int times) {
         List<RecipeHolder<WorkbenchRecipe>> recipes = recipes();
         if (index < 0 || index >= recipes.size()) {
             return;
@@ -151,6 +153,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
             held.addAll(recipe.gather(input, player.getInventory()));
         }
         job = holder.id();
+        left = recipe.oversized() ? 1 : times;
         progress = 0;
         total = Math.max(20, (int) Math.round(recipe.ticks() * (1.0 - SkillEffects.value(player, ModAttributes.CRAFT_SPEED))));
         setChanged();
@@ -216,9 +219,12 @@ public class WorkbenchBlockEntity extends BlockEntity {
         for (ItemStack stack : spare) {
             Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, stack);
         }
-        bench.job = null;
+        bench.left--;
         bench.progress = 0;
-        bench.total = 0;
+        if (bench.left <= 0 || !recipe.matches(bench.input) || !bench.fits(recipe.result())) {
+            bench.job = null;
+            bench.total = 0;
+        }
         bench.setChanged();
         level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.7F, 1.0F);
     }
@@ -252,6 +258,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
             tag.putString("Job", job.toString());
             tag.putInt("Progress", progress);
             tag.putInt("Total", total);
+            tag.putInt("Left", left);
         }
         if (!held.isEmpty()) {
             ListTag saved = new ListTag();
@@ -273,6 +280,7 @@ public class WorkbenchBlockEntity extends BlockEntity {
         job = tag.contains("Job") ? ResourceLocation.tryParse(tag.getString("Job")) : null;
         progress = tag.getInt("Progress");
         total = tag.getInt("Total");
+        left = tag.getInt("Left");
         held.clear();
         for (Tag stack : tag.getList("Held", Tag.TAG_COMPOUND)) {
             ItemStack.parse(registries, stack).ifPresent(held::add);

@@ -19,6 +19,7 @@ import java.util.List;
 public class WorkbenchMenu extends AbstractContainerMenu {
     public static final int CANCEL = 100000;
     public static final int ATTACH = 100001;
+    public static final int BATCH = 1000000;
     public static final int INPUT_X = 242;
     public static final int INPUT_Y = 22;
     public static final int OUTPUT_X = 308;
@@ -32,7 +33,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     private final Player player;
 
     public WorkbenchMenu(int id, Inventory inventory) {
-        this(id, inventory, null, new SimpleContainer(WorkbenchBlockEntity.INPUTS), new SimpleContainer(1), new SimpleContainerData(3));
+        this(id, inventory, null, new SimpleContainer(WorkbenchBlockEntity.INPUTS), new SimpleContainer(1), new SimpleContainerData(4));
     }
 
     public WorkbenchMenu(int id, Inventory inventory, WorkbenchBlockEntity bench) {
@@ -92,6 +93,10 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         return data.get(2);
     }
 
+    public int left() {
+        return data.get(3);
+    }
+
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (bench == null) {
@@ -104,7 +109,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         if (id == ATTACH) {
             return player instanceof ServerPlayer server && WorkbenchExtension.open(server, bench.getBlockPos());
         }
-        bench.start(player, id);
+        bench.start(player, id % BATCH, Math.min(1 + id / BATCH, 64));
         return true;
     }
 

@@ -13,6 +13,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.LightTexture;
@@ -58,9 +59,12 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     private static final int READY = 0xFF8FCF6A;
     private static final int PLACE = 0xFFE3C35A;
     private static final int MISSING = 0xFFD8574A;
+    private static final int[] BATCHES = {1, 5, 10, 64};
 
     private EditBox search;
     private Button action;
+    private Button amount;
+    private int batch;
     private RecipeCategory category = RecipeCategory.ALL;
     private boolean craftableOnly;
     private int scroll;
@@ -99,8 +103,20 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         });
         addRenderableWidget(search);
         action = addRenderableWidget(Button.builder(Component.translatable("gui.deadmeridian.workbench.craft"), b -> press())
-                .bounds(leftPos + RIGHT_X + 4, topPos + 72, 88, 18).build());
+                .bounds(leftPos + RIGHT_X + 4, topPos + 72, 54, 18).build());
+        amount = addRenderableWidget(Button.builder(times(), b -> cycle(hasShiftDown() ? -1 : 1))
+                .bounds(leftPos + RIGHT_X + 60, topPos + 72, 32, 18)
+                .tooltip(Tooltip.create(Component.translatable("gui.deadmeridian.workbench.batch.tip"))).build());
         refilter();
+    }
+
+    private Component times() {
+        return batch == BATCHES.length - 1 ? Component.translatable("gui.deadmeridian.workbench.batch.all") : Component.literal("x" + BATCHES[batch]);
+    }
+
+    private void cycle(int step) {
+        batch = Math.floorMod(batch + step, BATCHES.length);
+        amount.setMessage(times());
     }
 
     private Inventory inventory() {
@@ -170,7 +186,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
         WorkbenchRecipe recipe = selectedRecipe();
         if (recipe != null && recipe.ready(menu.input(), inventory()) && fits(recipe.result())) {
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, indexOf(selected));
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, indexOf(selected) + WorkbenchMenu.BATCH * (BATCHES[batch] - 1));
         }
     }
 
@@ -362,6 +378,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         if (job != null) {
             int percent = menu.total() > 0 ? menu.progress() * 100 / menu.total() : 0;
             text = Component.translatable("gui.deadmeridian.workbench.working", job.result().getHoverName(), percent);
+            if (menu.left() > 1) {
+                text = text.copy().append(" ").append(Component.translatable("gui.deadmeridian.workbench.batch.left", menu.left() - 1));
+            }
             color = PLACE;
         } else if (recipe == null) {
             text = Component.translatable("gui.deadmeridian.workbench.select");
