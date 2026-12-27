@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.1
+
+**Performance**
+- Flickering lamps no longer cost you frames. Almost every building has them, a city has close to three hundred, and each one switched on its own around the clock. Every switch made the game light and draw the walls around it again, for you and for everyone on the server. Now the lamps of a room fail together, only near players, and the rest just stay on.
+- With Sodium installed, drawing our mobs, vehicles and outfits takes a third less time, which you notice in a horde. They look exactly the same.
+
+**Armor without the busywork**
+- Two materials are left: kevlar fabric and ballistic plates. Sulfuric acid, aramid polymer and kevlar fiber are gone. A set of military armor took 81 crafts, now it takes 12.
+- Two kevlar fabrics: 8 string, 4 coal and 2 redstone. Two ballistic plates: 8 iron ingots and 6 bricks.
+- The three military outfits, the hazmat suit and the armor upgrades are made of these two plus leather, dye or glass. The Juggernaut wants more of both than before.
+- The Military Workbench takes orders. Set x1, x5, x10 or All next to the craft button, and it carries on until it is done or the materials on it run out.
+- Leftovers aren't lost: aramid polymer turns into kevlar fabric, kevlar fiber into string and sulfuric acid into gunpowder. Chests hold fabric, plates and gunpowder where those used to be.
+
+**Good to know**
+- Worlds and settings from 1.1.0 are kept. The server and everyone on it need the same version.
+
 ## 1.1.0
 
 **The special zombies, from scratch**
