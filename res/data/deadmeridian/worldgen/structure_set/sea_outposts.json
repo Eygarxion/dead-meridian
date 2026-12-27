@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:lighthouse",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:patrol_boat",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:survivor_raft",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:car_ferry",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:distributed",
+    "spacing": 30,
+    "separation": 12,
+    "salt": 73190761
+  }
+}

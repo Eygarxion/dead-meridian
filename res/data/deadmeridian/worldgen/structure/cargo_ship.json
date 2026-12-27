@@ -5,7 +5,7 @@
   "spawn_overrides": {},
   "terrain_adaptation": "none",
   "start_pool": "deadmeridian:sea/cargo_ship",
-  "draft": 6,
+  "draft": 5,
   "clearance": 112,
   "min_depth": 14,
   "distribution": {

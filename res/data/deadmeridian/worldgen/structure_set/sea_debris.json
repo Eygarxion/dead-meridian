@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "deadmeridian:drifting_containers",
+      "weight": 3
+    },
+    {
+      "structure": "deadmeridian:channel_buoy",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "deadmeridian:distributed",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 73190903
+  }
+}

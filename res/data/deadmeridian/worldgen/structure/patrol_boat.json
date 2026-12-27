@@ -1,0 +1,23 @@
+{
+  "type": "deadmeridian:afloat",
+  "biomes": "#deadmeridian:has_structure/sea",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:sea/patrol_boat",
+  "draft": 2,
+  "clearance": 32,
+  "min_depth": 5,
+  "distribution": {
+    "family": "patrol_boat",
+    "category": "micro",
+    "rarity": "common",
+    "extent": 22,
+    "family_spacing": 700,
+    "terrain": "any",
+    "exempt": [
+      "budget",
+      "guarantee"
+    ]
+  }
+}

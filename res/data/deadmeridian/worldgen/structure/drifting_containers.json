@@ -1,0 +1,23 @@
+{
+  "type": "deadmeridian:afloat",
+  "biomes": "#deadmeridian:has_structure/sea",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "deadmeridian:sea/drifting_containers",
+  "draft": 2,
+  "clearance": 24,
+  "min_depth": 4,
+  "distribution": {
+    "family": "drifting_containers",
+    "category": "micro",
+    "rarity": "common",
+    "extent": 15,
+    "family_spacing": 260,
+    "terrain": "any",
+    "exempt": [
+      "budget",
+      "guarantee"
+    ]
+  }
+}

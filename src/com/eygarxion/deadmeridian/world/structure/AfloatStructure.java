@@ -19,6 +19,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -143,6 +144,9 @@ public class AfloatStructure extends Structure implements Distributed {
         }
         BoundingBox whole = pieces.calculateBoundingBox();
         BlockState state = pillar.get().defaultBlockState();
+        if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            state = state.setValue(BlockStateProperties.WATERLOGGED, true);
+        }
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int floor = Math.max(level.getMinBuildHeight(), whole.minY() - MAX_PILLAR);
         for (int x = Math.max(box.minX(), whole.minX()); x <= Math.min(box.maxX(), whole.maxX()); x++) {
