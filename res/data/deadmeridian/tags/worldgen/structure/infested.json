@@ -25,6 +25,7 @@
     "deadmeridian:evac_point",
     "deadmeridian:road_works",
     "deadmeridian:cargo_spot",
-    "deadmeridian:small_shelter"
+    "deadmeridian:small_shelter",
+    "deadmeridian:town"
   ]
 }

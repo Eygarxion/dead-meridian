@@ -1,0 +1,101 @@
+{
+  "type": "deadmeridian:town",
+  "biomes": "#deadmeridian:has_structure/town",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "deviation": 9,
+  "relief": 11,
+  "min_lots": 5,
+  "max_lots": 11,
+  "themes": [
+    {
+      "name": "brick",
+      "weight": 3,
+      "biomes": "#deadmeridian:town/temperate",
+      "hearts": [
+        {
+          "id": "town/brick/clock_square",
+          "weight": 3
+        },
+        {
+          "id": "town/brick/market_hall",
+          "weight": 2
+        }
+      ],
+      "blocks": [
+        {
+          "id": "town/brick/tenement",
+          "weight": 5,
+          "max": 2
+        },
+        {
+          "id": "town/brick/corner_house",
+          "weight": 5,
+          "max": 2
+        },
+        {
+          "id": "town/brick/lofts",
+          "weight": 4
+        },
+        {
+          "id": "town/brick/rowhouses",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/brick/cinema",
+          "weight": 3
+        }
+      ],
+      "halves": [
+        {
+          "id": "town/brick/walkup",
+          "weight": 4,
+          "max": 3
+        },
+        {
+          "id": "town/brick/pub",
+          "weight": 3
+        },
+        {
+          "id": "town/brick/fire_station",
+          "weight": 3
+        }
+      ],
+      "quarters": [
+        {
+          "id": "town/brick/pharmacy",
+          "weight": 3,
+          "max": 2
+        },
+        {
+          "id": "town/brick/garages",
+          "weight": 3,
+          "max": 2
+        },
+        {
+          "id": "town/brick/garden",
+          "weight": 3,
+          "max": 2
+        }
+      ]
+    }
+  ],
+  "distribution": {
+    "family": "town",
+    "category": "town",
+    "rarity": "uncommon",
+    "extent": 70,
+    "family_spacing": 800,
+    "terrain": "any",
+    "loot": "city",
+    "variants": 13,
+    "exempt": [
+      "budget",
+      "region",
+      "density",
+      "guarantee"
+    ]
+  }
+}

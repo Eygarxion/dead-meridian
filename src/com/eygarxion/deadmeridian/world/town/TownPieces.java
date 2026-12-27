@@ -55,9 +55,6 @@ public final class TownPieces {
         for (TownPlan.Street street : plan.streets()) {
             (street.kind() == TownPlan.Kind.EXIT ? exits : solid).add(street.area());
         }
-        for (TownPlan.Street street : plan.streets()) {
-            out.add(new Street(plan.context(), street, theme.name(), street.kind() == TownPlan.Kind.EXIT ? solid : List.of()));
-        }
         Map<String, Integer> used = new HashMap<>();
         Map<Long, Set<String>> placed = new HashMap<>();
         SplittableRandom rng = new SplittableRandom(CityPlan.mix(plan.seed(), plan.context().centerX(), 41, plan.context().centerZ()));
@@ -76,6 +73,9 @@ public final class TownPieces {
             }
             Set<String> own = placed.computeIfAbsent(ChunkPos.asLong(lot.i(), lot.j()), key -> new HashSet<>());
             fill(out, plan, theme, templates, lot, rng, used, near, own, fronts);
+        }
+        for (TownPlan.Street street : plan.streets()) {
+            out.add(new Street(plan.context(), street, theme.name(), street.kind() == TownPlan.Kind.EXIT ? solid : List.of()));
         }
         CityPlan.Rect reach = new CityPlan.Rect(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
         for (CityPlan.Rect rect : solid) {
