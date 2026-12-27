@@ -9,6 +9,8 @@ import com.eygarxion.deadmeridian.world.structure.AfloatStructure;
 import com.eygarxion.deadmeridian.world.structure.DistributedPlacement;
 import com.eygarxion.deadmeridian.world.structure.FlatJigsawStructure;
 import com.eygarxion.deadmeridian.world.structure.UniquePlacement;
+import com.eygarxion.deadmeridian.world.town.TownPieces;
+import com.eygarxion.deadmeridian.world.town.TownStructure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -31,6 +33,7 @@ public final class ModStructures {
     public static final DeferredHolder<StructureType<?>, StructureType<AfloatStructure>> AFLOAT = TYPES.register("afloat",
             () -> () -> AfloatStructure.CODEC);
     public static final DeferredHolder<StructureType<?>, StructureType<CityStructure>> CITY = TYPES.register("city", () -> () -> CityStructure.CODEC);
+    public static final DeferredHolder<StructureType<?>, StructureType<TownStructure>> TOWN = TYPES.register("town", () -> () -> TownStructure.CODEC);
     public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<CityPlacement>> CITY_PLACEMENT = PLACEMENTS.register("city_grid",
             () -> () -> CityPlacement.CODEC);
     public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<UniquePlacement>> UNIQUE_PLACEMENT = PLACEMENTS.register("unique",
@@ -45,6 +48,12 @@ public final class ModStructures {
             () -> (StructurePieceType.ContextlessType) CityPieces.Edge::new);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CITY_LOT = PIECES.register("city_lot",
             () -> (StructurePieceType.StructureTemplateType) CityPieces.Lot::new);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> TOWN_STREET = PIECES.register("town_street",
+            () -> (StructurePieceType.ContextlessType) TownPieces.Street::new);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> TOWN_EDGE = PIECES.register("town_edge",
+            () -> (StructurePieceType.ContextlessType) TownPieces.Edge::new);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> TOWN_LOT = PIECES.register("town_lot",
+            () -> (StructurePieceType.StructureTemplateType) TownPieces.Lot::new);
 
     public static final DeferredHolder<Feature<?>, StrayPlantCleanup> STRAY_PLANT_CLEANUP = FEATURES.register("stray_plant_cleanup",
             () -> new StrayPlantCleanup(NoneFeatureConfiguration.CODEC));

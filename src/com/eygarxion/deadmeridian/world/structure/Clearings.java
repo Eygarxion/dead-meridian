@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.world.structure;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
+import com.eygarxion.deadmeridian.world.town.TownPieces;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -23,7 +24,7 @@ public final class Clearings {
 
     private static final Set<String> SITES = Set.of("aid_point", "car_crash", "cargo_spot", "evac_point", "gas_station", "heli_crash", "hospital",
             "house", "military_base", "plane_crash", "prison", "radio_tower", "research_facility", "road_works", "safe_zone_desert",
-            "safe_zone_plains", "school", "scrapyard", "small_camp", "small_shelter", "truck_crash", "waste_depot");
+            "safe_zone_plains", "school", "scrapyard", "small_camp", "small_shelter", "town", "truck_crash", "waste_depot");
     private static final int EDGE = 2;
     private static final int BURIED_EDGE = 6;
 
@@ -59,6 +60,9 @@ public final class Clearings {
         StructureManager structures = level.getLevel().structureManager().forWorldGenRegion(region);
         for (StructureStart start : structures.startsForStructure(chunk, structure -> ours(registry, structure))) {
             for (StructurePiece piece : start.getPieces()) {
+                if (piece instanceof TownPieces.Edge) {
+                    continue;
+                }
                 BoundingBox box = piece.getBoundingBox();
                 int edge = deep ? BURIED_EDGE : EDGE;
                 if (pos.getX() >= box.minX() - edge && pos.getX() <= box.maxX() + edge && pos.getZ() >= box.minZ() - edge

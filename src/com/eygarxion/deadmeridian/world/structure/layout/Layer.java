@@ -28,4 +28,12 @@ public record Layer(String id, int spacing, int separation, int salt, List<Entry
         }
         return max;
     }
+
+    public int priority() {
+        int max = 0;
+        for (Entry entry : entries) {
+            max = Math.max(max, entry.profile().category().priority);
+        }
+        return max;
+    }
 }

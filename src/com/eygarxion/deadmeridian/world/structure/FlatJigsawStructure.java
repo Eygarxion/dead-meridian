@@ -204,7 +204,7 @@ public class FlatJigsawStructure extends Structure implements Distributed {
             return TerrainCache.top(generator, x, z, heights, random);
         }
 
-        boolean city(BoundingBox box) {
+        public boolean city(BoundingBox box) {
             return cityTest.test(box);
         }
 
@@ -656,7 +656,7 @@ public class FlatJigsawStructure extends Structure implements Distributed {
         return false;
     }
 
-    private static void dress(WorldGenLevel level, BoundingBox chunkBox, List<StructurePiece> pieces) {
+    public static void dress(WorldGenLevel level, BoundingBox chunkBox, List<StructurePiece> pieces) {
         int minY = Integer.MAX_VALUE;
         int maxY = Integer.MIN_VALUE;
         for (StructurePiece piece : pieces) {

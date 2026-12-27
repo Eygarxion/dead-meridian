@@ -84,7 +84,7 @@ public final class StructureConfig {
         b.pop();
         b.push("proximity");
         PROXIMITY = b.comment("Minimum free gap in blocks between the edges of two categories, \"categoryA:categoryB=blocks\".",
-                        "Categories: micro, small, medium, large, safe_zone, boss, story.")
+                        "Categories: micro, town, small, medium, large, safe_zone, boss, story.")
                 .defineListAllowEmpty("rules", LayoutSettings.DEFAULT_PROXIMITY, () -> "", o -> o instanceof String);
         b.pop();
         b.push("cities");

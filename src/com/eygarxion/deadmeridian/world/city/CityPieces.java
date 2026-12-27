@@ -70,7 +70,7 @@ public final class CityPieces {
         return out;
     }
 
-    private static int[] pack(List<CityPlan.Rect> rects) {
+    public static int[] pack(List<CityPlan.Rect> rects) {
         int[] out = new int[rects.size() * 4];
         for (int i = 0; i < rects.size(); i++) {
             CityPlan.Rect r = rects.get(i);
@@ -82,7 +82,7 @@ public final class CityPieces {
         return out;
     }
 
-    private static List<CityPlan.Rect> unpack(int[] data) {
+    public static List<CityPlan.Rect> unpack(int[] data) {
         List<CityPlan.Rect> out = new ArrayList<>();
         for (int i = 0; i + 3 < data.length; i += 4) {
             out.add(new CityPlan.Rect(data[i], data[i + 1], data[i + 2], data[i + 3]));
@@ -90,14 +90,14 @@ public final class CityPieces {
         return out;
     }
 
-    private static void saveContext(CompoundTag tag, CityPlan.Context context) {
+    public static void saveContext(CompoundTag tag, CityPlan.Context context) {
         tag.putLong("Seed", context.seed());
         tag.putInt("Ground", context.ground());
         tag.putInt("CenterX", context.centerX());
         tag.putInt("CenterZ", context.centerZ());
     }
 
-    private static CityPlan.Context loadContext(CompoundTag tag) {
+    public static CityPlan.Context loadContext(CompoundTag tag) {
         return new CityPlan.Context(tag.getLong("Seed"), tag.getInt("Ground"), tag.getInt("CenterX"), tag.getInt("CenterZ"));
     }
 
@@ -224,7 +224,7 @@ public final class CityPieces {
         }
     }
 
-    private static final RuleProcessor BARRELS = new RuleProcessor(Arrays.stream(Direction.values()).map(facing -> {
+    public static final RuleProcessor BARRELS = new RuleProcessor(Arrays.stream(Direction.values()).map(facing -> {
         BlockState barrel = Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, facing);
         return new ProcessorRule(new BlockStateMatchTest(barrel), AlwaysTrueTest.INSTANCE, PosAlwaysTrueTest.INSTANCE, barrel,
                 new AppendLoot(ResourceKey.create(Registries.LOOT_TABLE,

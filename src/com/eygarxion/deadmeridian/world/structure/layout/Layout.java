@@ -245,6 +245,9 @@ public final class Layout {
         int gapReach = profile.exempt("proximity") ? 0 : settings.maxGap(profile.category()) + profile.extent();
         for (int i = 0; i < layers.size(); i++) {
             Layer other = layers.get(i);
+            if (other.priority() < profile.category().priority) {
+                continue;
+            }
             int otherHalf = other.reach() + settings.slack() + settings.padding();
             int radius = Math.max(ownHalf + otherHalf, gapReach + other.reach());
             if (budgeted) {

@@ -18,12 +18,12 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
-final class LevelCanvas implements CityCanvas {
+public final class LevelCanvas implements CityCanvas {
     private final WorldGenLevel level;
     private final BoundingBox box;
     private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
-    LevelCanvas(WorldGenLevel level, BoundingBox box) {
+    public LevelCanvas(WorldGenLevel level, BoundingBox box) {
         this.level = level;
         this.box = box;
     }

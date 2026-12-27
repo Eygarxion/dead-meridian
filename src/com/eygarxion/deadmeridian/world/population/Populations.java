@@ -8,6 +8,8 @@ import com.eygarxion.deadmeridian.registry.ModEntities;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.world.city.CityCells;
 import com.eygarxion.deadmeridian.world.structure.FlatJigsawStructure;
+import com.eygarxion.deadmeridian.world.town.TownCells;
+import com.eygarxion.deadmeridian.world.town.TownStructure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -482,6 +484,14 @@ public final class Populations {
                     continue;
                 }
                 for (StructureStart start : level.structureManager().startsForStructure(chunk, infested::contains)) {
+                    if (start.getStructure() instanceof TownStructure) {
+                        for (Cell cell : TownCells.of(start)) {
+                            if (near(cell.box(), pos, radius)) {
+                                out.putIfAbsent(cell.key(), cell);
+                            }
+                        }
+                        continue;
+                    }
                     long key = start.getChunkPos().toLong() * 31 + registry.getKey(start.getStructure()).hashCode();
                     if (!out.containsKey(key) && near(start.getBoundingBox(), pos, radius)) {
                         out.put(key, cell(start, key));
