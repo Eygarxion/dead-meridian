@@ -185,7 +185,7 @@ public final class CityPainter {
                 }
             }
         }
-        if (style != CityPlan.Style.RAMP) {
+        if (style != CityPlan.Style.RAMP && !s.bare()) {
             furnish(c, plan, s, f);
             reclaim(c, plan, s, f, length);
         }

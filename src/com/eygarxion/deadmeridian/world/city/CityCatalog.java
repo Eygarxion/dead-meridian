@@ -9,9 +9,16 @@ public final class CityCatalog {
     public record Entry(String id, int weight, int max) {
     }
 
+    public record Feature(String id, int depth, int count) {
+    }
+
     public static final String LEANING_REST = "city/core/leaning_rest";
     public static final String LEANING_SPAN = "city/core/leaning_span";
     public static final String LEANING_ROOT = "city/core/leaning_root";
+    public static final List<String> SKYLINE = List.of("city/core/art_deco_tower", "city/core/glass_spire");
+    public static final List<String> CIVIC = List.of("city/core/grand_mall", "city/core/city_library");
+    public static final List<Feature> STREETS = List.of(new Feature("city/street/metro", 12, 1), new Feature("city/street/flooded_crater", 6, 2),
+            new Feature("city/street/checkpoint", 0, 2));
     public static final List<Entry> PLAZA = List.of(entry("plaza/statue_square", 1, 0));
     public static final List<Entry> CORE = List.of(
             entry("core/finance_tower", 4, 0), entry("core/media_tower", 4, 0), entry("core/insurance_tower", 3, 0), entry("core/civic_tower", 3, 0),

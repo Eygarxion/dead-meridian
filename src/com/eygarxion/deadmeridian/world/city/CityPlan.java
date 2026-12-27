@@ -73,13 +73,17 @@ public final class CityPlan {
         }
     }
 
-    public record Lot(Rect area, String template, int rotation, Zone zone, boolean over) {
+    public record Lot(Rect area, String template, int rotation, Zone zone, boolean over, int depth) {
         public Lot(Rect area, String template, int rotation, Zone zone) {
-            this(area, template, rotation, zone, false);
+            this(area, template, rotation, zone, false, 0);
         }
     }
 
-    public record Street(Rect area, boolean alongX, boolean node, Style style, int sides, int outward, long key) {
+    public record Street(Rect area, boolean alongX, boolean node, Style style, int sides, int outward, long key, boolean bare) {
+        public Street(Rect area, boolean alongX, boolean node, Style style, int sides, int outward, long key) {
+            this(area, alongX, node, style, sides, outward, key, false);
+        }
+
         public int length() {
             return alongX ? area.x1 - area.x0 + 1 : area.z1 - area.z0 + 1;
         }
@@ -137,9 +141,13 @@ public final class CityPlan {
         this.trails = new ArrayList<>();
         layLots(rng);
         lean();
+        crown();
         layStreets(rng, terrain);
+        dig();
         for (Lot lot : lots) {
-            occupied.add(lot.area());
+            if (!lot.over() || lot.template().equals(CityCatalog.LEANING_SPAN)) {
+                occupied.add(lot.area());
+            }
         }
         for (Street street : streets) {
             if (street.style() == Style.TRAIL || street.style() == Style.TRACK) {
@@ -391,7 +399,77 @@ public final class CityPlan {
         lots.removeIf(lot -> lot.area().intersects(whole));
         full(west, z, turned ? CityCatalog.LEANING_ROOT : CityCatalog.LEANING_REST, rotation, Zone.CORE);
         full(east, z, turned ? CityCatalog.LEANING_REST : CityCatalog.LEANING_ROOT, rotation, Zone.CORE);
-        lots.add(new Lot(new Rect(west + LOT, z, east - 1, z + LOT - 1), CityCatalog.LEANING_SPAN, rotation, Zone.CORE, true));
+        lots.add(new Lot(new Rect(west + LOT, z, east - 1, z + LOT - 1), CityCatalog.LEANING_SPAN, rotation, Zone.CORE, true, 0));
+    }
+
+    private void crown() {
+        List<Integer> whole = new ArrayList<>();
+        for (int n = 0; n < lots.size(); n++) {
+            Lot lot = lots.get(n);
+            boolean full = lot.area().x1() - lot.area().x0() == LOT - 1 && lot.area().z1() - lot.area().z0() == LOT - 1;
+            boolean fixed = lot.template().startsWith("city/plaza/") || lot.template().startsWith("city/core/leaning");
+            if (full && !fixed && lot.zone() != Zone.OUTER) {
+                whole.add(n);
+            }
+        }
+        whole.sort((a, b) -> Double.compare(remote(lots.get(a)), remote(lots.get(b))));
+        SplittableRandom rng = new SplittableRandom(mix(seed, centerX, 67, centerZ));
+        place(whole, CityCatalog.SKYLINE, Zone.CORE, rng);
+        place(whole, CityCatalog.CIVIC, Zone.MID, rng);
+    }
+
+    private double remote(Lot lot) {
+        double dx = (lot.area().x0() + lot.area().x1()) / 2.0 - centerX;
+        double dz = (lot.area().z0() + lot.area().z1()) / 2.0 - centerZ;
+        return Math.sqrt(dx * dx + dz * dz) + random(seed, lot.area().x0(), 68, lot.area().z0()) * 12.0;
+    }
+
+    private void place(List<Integer> open, List<String> templates, Zone zone, SplittableRandom rng) {
+        List<String> order = new ArrayList<>(templates);
+        if (rng.nextBoolean()) {
+            Collections.reverse(order);
+        }
+        for (String template : order) {
+            Integer spot = open.stream().filter(n -> lots.get(n).zone() == zone).findFirst().orElse(open.isEmpty() ? null : open.get(0));
+            if (spot == null) {
+                return;
+            }
+            Lot lot = lots.get(spot);
+            lots.set(spot, new Lot(lot.area(), template, rng.nextInt(4), lot.zone()));
+            open.remove(spot);
+        }
+    }
+
+    private void dig() {
+        List<Street> open = new ArrayList<>();
+        for (Street street : streets) {
+            if (street.node() || street.style() != Style.AVENUE || street.length() != LOT) {
+                continue;
+            }
+            Rect near = street.area().grow(1);
+            int sides = 0;
+            boolean taken = false;
+            for (Lot lot : lots) {
+                if (lot.over() && lot.area().intersects(street.area())) {
+                    taken = true;
+                } else if (!lot.over() && lot.zone() != Zone.OUTER && lot.area().intersects(near)) {
+                    sides |= street.alongX() ? lot.area().z1() < street.area().z0() ? 1 : 2 : lot.area().x1() < street.area().x0() ? 1 : 2;
+                }
+            }
+            if (!taken && sides == 3) {
+                open.add(street);
+            }
+        }
+        SplittableRandom rng = new SplittableRandom(mix(seed, centerX, 69, centerZ));
+        for (CityCatalog.Feature feature : CityCatalog.STREETS) {
+            for (int n = 0; n < feature.count() && !open.isEmpty(); n++) {
+                Street street = open.remove(rng.nextInt(open.size()));
+                open.removeIf(other -> other.area().grow(BAND + 1).intersects(street.area()));
+                streets.set(streets.indexOf(street), new Street(street.area(), street.alongX(), false, street.style(), street.sides(), street.outward(),
+                        street.key(), true));
+                lots.add(new Lot(street.area(), feature.id(), (street.alongX() ? 0 : 1) + (rng.nextBoolean() ? 2 : 0), Zone.MID, true, feature.depth()));
+            }
+        }
     }
 
     private void full(int x, int z, String template, int rotation, Zone zone) {

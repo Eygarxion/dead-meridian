@@ -58,7 +58,7 @@ public final class CityCells {
         long seed = level.getSeed();
         List<int[]> camps = new ArrayList<>();
         for (CityPlan.Lot lot : plan.lots) {
-            if (CityPopulation.camp(seed, lot.area(), lot.zone())) {
+            if (!lot.over() && CityPopulation.camp(seed, lot.area(), lot.zone())) {
                 CityPlan.Rect a = lot.area();
                 camps.add(new int[]{(a.x0() + a.x1()) >> 1, (a.z0() + a.z1()) >> 1});
             }
@@ -71,7 +71,7 @@ public final class CityCells {
         for (CityPlan.Lot lot : plan.lots) {
             CityPlan.Rect a = lot.area();
             long hash = CityPopulation.hash(seed, a);
-            boolean camp = CityPopulation.camp(seed, a, lot.zone());
+            boolean camp = !lot.over() && CityPopulation.camp(seed, a, lot.zone());
             int cx = (a.x0() + a.x1()) >> 1;
             int cz = (a.z0() + a.z1()) >> 1;
             double factor = tier(hash) * (camp ? CAMP_CLEARED : 1.0);
@@ -89,7 +89,7 @@ public final class CityCells {
             if (zombies + bandits == 0) {
                 continue;
             }
-            BoundingBox box = new BoundingBox(a.x0(), plan.ground - 4, a.z0(), a.x1(), plan.ground + HEIGHT, a.z1());
+            BoundingBox box = new BoundingBox(a.x0(), plan.ground - Math.max(4, lot.depth()), a.z0(), a.x1(), plan.ground + HEIGHT, a.z1());
             BlockPos campfire = camp ? new BlockPos(cx, plan.ground + 1, cz) : null;
             cells.add(new Cell(hash ^ 0x4C4F54L, box, List.of(box), zombies, bandits, 1.0F, zombies + bandits, respawn, share, bias, campfire,
                     false));

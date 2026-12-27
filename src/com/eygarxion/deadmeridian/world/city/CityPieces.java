@@ -118,7 +118,8 @@ public final class CityPieces {
             context = loadContext(tag);
             int[] a = tag.getIntArray("Area");
             street = new CityPlan.Street(new CityPlan.Rect(a[0], a[1], a[2], a[3]), tag.getBoolean("AlongX"), tag.getBoolean("Node"),
-                    CityPlan.Style.values()[tag.getInt("Style")], tag.getInt("Sides"), tag.getInt("Outward"), tag.getLong("Key"));
+                    CityPlan.Style.values()[tag.getInt("Style")], tag.getInt("Sides"), tag.getInt("Outward"), tag.getLong("Key"),
+                    tag.getBoolean("Bare"));
             near = unpack(tag.getIntArray("Near"));
         }
 
@@ -133,6 +134,7 @@ public final class CityPieces {
             tag.putInt("Sides", street.sides());
             tag.putInt("Outward", street.outward());
             tag.putLong("Key", street.key());
+            tag.putBoolean("Bare", street.bare());
             tag.putIntArray("Near", pack(near));
         }
 
@@ -240,7 +242,7 @@ public final class CityPieces {
 
         Lot(StructureTemplateManager templates, CityPlan.Lot lot, int ground, boolean overpass) {
             super(ModStructures.CITY_LOT.get(), 0, templates, ResourceLocation.fromNamespaceAndPath("deadmeridian", lot.template()),
-                    "deadmeridian:" + lot.template(), settings(Rotation.values()[lot.rotation()]), position(templates, lot, ground));
+                    "deadmeridian:" + lot.template(), settings(Rotation.values()[lot.rotation()]), position(templates, lot, ground - lot.depth()));
             this.ground = ground;
             this.area = lot.area();
             this.zone = lot.zone();
