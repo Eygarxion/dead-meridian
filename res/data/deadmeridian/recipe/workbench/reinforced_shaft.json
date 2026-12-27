@@ -3,16 +3,12 @@
   "group": "u_weapon_upgrade",
   "ingredients": [
     {
-      "item": "deadmeridian:aramid_polymer",
+      "item": "deadmeridian:kevlar_fabric",
       "count": 1
     },
     {
-      "item": "deadmeridian:kevlar_fiber",
-      "count": 2
-    },
-    {
       "item": "minecraft:iron_ingot",
-      "count": 3
+      "count": 4
     }
   ],
   "result": {

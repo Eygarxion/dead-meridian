@@ -4,11 +4,7 @@
   "ingredients": [
     {
       "item": "deadmeridian:kevlar_fabric",
-      "count": 2
-    },
-    {
-      "item": "deadmeridian:aramid_polymer",
-      "count": 1
+      "count": 3
     },
     {
       "item": "minecraft:leather",

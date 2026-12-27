@@ -3,16 +3,20 @@
   "group": "u_armor_effect",
   "ingredients": [
     {
-      "item": "deadmeridian:sulfuric_acid",
-      "count": 1
-    },
-    {
       "item": "minecraft:leather",
       "count": 2
     },
     {
       "item": "minecraft:rotten_flesh",
       "count": 4
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
     }
   ],
   "result": {

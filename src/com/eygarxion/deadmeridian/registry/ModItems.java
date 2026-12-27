@@ -70,10 +70,6 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> BANDIT_EGG = egg("bandit", ModEntities.BANDIT, 0x2E2B28, 0xA8322C);
     public static final DeferredHolder<Item, Item> SURVIVOR_EGG = egg("survivor", ModEntities.SURVIVOR, 0x7A2A2C, 0xE0B48C);
     public static final DeferredHolder<Item, Item> SOLDIER_EGG = egg("soldier", ModEntities.SOLDIER, 0x4B5233, 0x1E2116);
-    public static final DeferredHolder<Item, Item> SULFURIC_ACID = ITEMS.register("sulfuric_acid",
-            () -> new Item(new Item.Properties().stacksTo(16)));
-    public static final DeferredHolder<Item, Item> ARAMID_POLYMER = ITEMS.register("aramid_polymer", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> KEVLAR_FIBER = ITEMS.register("kevlar_fiber", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> KEVLAR_FABRIC = ITEMS.register("kevlar_fabric", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> BALLISTIC_PLATE = ITEMS.register("ballistic_plate",
             () -> new Item(new Item.Properties().stacksTo(16)));
@@ -169,6 +165,9 @@ public final class ModItems {
 
     static {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("deadmeridian_modpack", "torn_cloth"), TORN_CLOTH.getId());
+        ITEMS.addAlias(DeadMeridian.id("kevlar_fiber"), ResourceLocation.withDefaultNamespace("string"));
+        ITEMS.addAlias(DeadMeridian.id("aramid_polymer"), KEVLAR_FABRIC.getId());
+        ITEMS.addAlias(DeadMeridian.id("sulfuric_acid"), ResourceLocation.withDefaultNamespace("gunpowder"));
     }
 
     public static final DeferredHolder<Item, Item> CLASSIFIED_FILE = ITEMS.register("classified_file",

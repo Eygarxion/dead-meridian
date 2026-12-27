@@ -4,10 +4,6 @@
   "ingredients": [
     {
       "item": "deadmeridian:kevlar_fabric",
-      "count": 1
-    },
-    {
-      "item": "deadmeridian:aramid_polymer",
       "count": 3
     },
     {

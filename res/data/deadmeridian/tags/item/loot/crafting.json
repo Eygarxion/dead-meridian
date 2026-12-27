@@ -1,10 +1,7 @@
 {
   "values": [
-    "deadmeridian:aramid_polymer",
     "deadmeridian:ballistic_plate",
     "deadmeridian:kevlar_fabric",
-    "deadmeridian:kevlar_fiber",
-    "deadmeridian:sulfuric_acid",
     "minecraft:bone",
     "minecraft:chain",
     "minecraft:charcoal",

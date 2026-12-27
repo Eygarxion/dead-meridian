@@ -304,22 +304,8 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "deadmeridian:kevlar_fiber",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "deadmeridian:kevlar_fabric",
-          "weight": 2,
+          "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -332,17 +318,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "deadmeridian:sulfuric_acid",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "name": "deadmeridian:ballistic_plate",
+          "weight": 1
         },
         {
           "type": "minecraft:empty",

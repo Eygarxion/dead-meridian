@@ -3,12 +3,20 @@
   "group": "a_materials",
   "ingredients": [
     {
-      "item": "deadmeridian:kevlar_fiber",
-      "count": 6
+      "item": "minecraft:string",
+      "count": 8
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 4
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 2
     }
   ],
   "result": {
     "id": "deadmeridian:kevlar_fabric",
-    "count": 1
+    "count": 2
   }
 }

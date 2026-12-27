@@ -50,7 +50,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "deadmeridian:sulfuric_acid",
+          "name": "deadmeridian:kevlar_fabric",
           "weight": 3,
           "functions": [
             {
@@ -64,7 +64,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "deadmeridian:aramid_polymer",
+          "name": "deadmeridian:ballistic_plate",
           "weight": 2,
           "functions": [
             {
