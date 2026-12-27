@@ -95,6 +95,19 @@ final class TownPainter {
         return top * (1 - fz) + low * fz;
     }
 
+    private double wear(int x, int z, int salt) {
+        double mixed = patch(x, z, 5, salt) * 0.72 + roll(x, salt + 40, z) * 0.28;
+        return 0.5 + (mixed - 0.5) * 1.4;
+    }
+
+    private BlockState road(int x, int z) {
+        return style.road().worn(wear(x, z, 71), roll(x, 3, z));
+    }
+
+    private BlockState walk(int x, int z) {
+        return style.walk().worn(wear(x, z, 72), roll(x, 4, z));
+    }
+
     private void lay(int x, int z, BlockState top, boolean road) {
         double depth = patch(x, z, 7, 61) * 0.7 + patch(x, z, 3, 62) * 0.3;
         boolean covered = depth < style.coverShare();
@@ -136,9 +149,9 @@ final class TownPainter {
                     top = style.verge().at(roll(x, 1, z));
                 } else if (road) {
                     boolean line = u == MIDDLE && v % 6 < 3 && roll(x, 2, z) > 0.25;
-                    top = line ? style.paint() : style.road().at(roll(x, 3, z));
+                    top = line ? style.paint() : road(x, z);
                 } else {
-                    top = (u == CURB || u == LAST - CURB ? style.curb() : style.walk()).at(roll(x, 4, z));
+                    top = u == CURB || u == LAST - CURB ? style.curb().at(roll(x, 4, z)) : walk(x, z);
                 }
                 lay(x, z, top, road);
             }
@@ -165,11 +178,11 @@ final class TownPainter {
                 BlockState top;
                 if (road) {
                     boolean zebra = (north || south) && i % 2 == 0 && j % LAST != 0 || (east || west) && j % 2 == 0 && i % LAST != 0;
-                    top = zebra && roll(x, 2, z) > 0.22 ? Blocks.WHITE_CONCRETE.defaultBlockState() : style.road().at(roll(x, 3, z));
+                    top = zebra && roll(x, 2, z) > 0.22 ? Blocks.WHITE_CONCRETE.defaultBlockState() : road(x, z);
                 } else {
                     int edge = Math.min(Math.min(i, LAST - i), Math.min(j, LAST - j));
                     boolean rim = inI || inJ ? edge == CURB : Math.max(edgeOf(i), edgeOf(j)) == CURB;
-                    top = (rim ? style.curb() : style.walk()).at(roll(x, 4, z));
+                    top = rim ? style.curb().at(roll(x, 4, z)) : walk(x, z);
                 }
                 lay(x, z, top, road);
             }
@@ -211,7 +224,7 @@ final class TownPainter {
                 double roll = roll(x, 7, z);
                 double worn = patch(x, z, 4, 8) * 0.6 + roll * 0.4;
                 if (worn < keep * 0.95) {
-                    canvas.set(x, target, z, roll < keep ? u == MIDDLE && v % 6 < 3 ? style.paint() : style.road().at(roll(x, 3, z))
+                    canvas.set(x, target, z, roll < keep ? u == MIDDLE && v % 6 < 3 ? style.paint() : road(x, z)
                             : style.cover() == TownStyle.Cover.SAND ? Blocks.SANDSTONE.defaultBlockState() : Blocks.GRAVEL.defaultBlockState());
                 } else if (worn < keep * 0.95 + 0.12) {
                     canvas.set(x, target, z, Blocks.COARSE_DIRT.defaultBlockState());
@@ -413,14 +426,15 @@ final class TownPainter {
             case SPRUCE -> {
                 put(u, height + 1, v, leaves);
                 for (int y = 2; y <= height; y++) {
-                    int reach = (height - y) % 2 == 0 ? 1 : Math.min(2, 1 + (height - y) / 3);
-                    crown(u, y, v, reach, leaves, 0.95);
+                    crown(u, y, v, (height - y) % 2 == 0 ? 1.2 : Math.min(2.6, 1.6 + (height - y) / 4.0), leaves);
                 }
             }
             default -> {
-                int reach = style.tree() == TownStyle.Tree.WILD ? 3 : 2;
-                for (int dy = -1; dy <= 2; dy++) {
-                    crown(u + lean * (reach - 1), height + dy, v, dy == 2 ? reach - 1 : reach, leaves, 0.88);
+                double reach = style.tree() == TownStyle.Tree.WILD ? 3.1 : 2.4;
+                int middle = u + lean * (int) (reach - 1);
+                for (int dy = -1; dy <= reach + 0.5; dy++) {
+                    double lift = dy < 0 ? 1.1 : dy * dy * 0.36;
+                    crown(middle, height + dy, v, Math.max(0.8, reach + 0.4 - lift), leaves);
                 }
             }
         }
@@ -438,10 +452,12 @@ final class TownPainter {
         }
     }
 
-    private void crown(int u, int y, int v, int reach, BlockState leaves, double share) {
+    private void crown(int u, int y, int v, double radius, BlockState leaves) {
+        int reach = (int) Math.ceil(radius);
         for (int du = -reach; du <= reach; du++) {
             for (int dv = -reach; dv <= reach; dv++) {
-                if (Math.abs(du) + Math.abs(dv) <= reach + reach / 2 && roll(x(u + du, v + dv), 12 + y, z(u + du, v + dv)) < share) {
+                double edge = radius - roll(x(u + du, v + dv), 12 + y, z(u + du, v + dv)) * 0.6;
+                if (du * du + dv * dv <= edge * edge) {
                     put(u + du, y, v + dv, leaves);
                 }
             }

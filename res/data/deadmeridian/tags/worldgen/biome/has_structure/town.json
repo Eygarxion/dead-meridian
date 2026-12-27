@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "#deadmeridian:town/arid",
+    "#deadmeridian:town/cold",
     "#deadmeridian:town/temperate"
   ]
 }

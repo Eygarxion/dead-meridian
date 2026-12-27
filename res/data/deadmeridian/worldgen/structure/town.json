@@ -11,7 +11,7 @@
   "themes": [
     {
       "name": "brick",
-      "weight": 3,
+      "weight": 4,
       "biomes": "#deadmeridian:town/temperate",
       "hearts": [
         {
@@ -80,6 +80,283 @@
           "max": 2
         }
       ]
+    },
+    {
+      "name": "estate",
+      "weight": 4,
+      "biomes": "#deadmeridian:town/temperate",
+      "hearts": [
+        {
+          "id": "town/estate/plaza",
+          "weight": 1
+        },
+        {
+          "id": "town/estate/terminal",
+          "weight": 1
+        }
+      ],
+      "blocks": [
+        {
+          "id": "town/estate/slab",
+          "weight": 5,
+          "max": 2
+        },
+        {
+          "id": "town/estate/tower",
+          "weight": 5,
+          "max": 2
+        },
+        {
+          "id": "town/estate/gallery",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/estate/kindergarten",
+          "weight": 3
+        },
+        {
+          "id": "town/estate/parking_deck",
+          "weight": 3
+        }
+      ],
+      "halves": [
+        {
+          "id": "town/estate/panel_half",
+          "weight": 5,
+          "max": 3
+        },
+        {
+          "id": "town/estate/boiler_house",
+          "weight": 2
+        }
+      ],
+      "quarters": [
+        {
+          "id": "town/estate/playground",
+          "weight": 3,
+          "max": 2
+        },
+        {
+          "id": "town/estate/ball_court",
+          "weight": 3
+        },
+        {
+          "id": "town/estate/kiosks",
+          "weight": 3,
+          "max": 2
+        },
+        {
+          "id": "town/brick/garages",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "ruins",
+      "weight": 3,
+      "biomes": "#deadmeridian:town/temperate",
+      "hearts": [
+        {
+          "id": "town/ruins/crater",
+          "weight": 1,
+          "depth": 5
+        },
+        {
+          "id": "town/ruins/broken_clock",
+          "weight": 1
+        }
+      ],
+      "blocks": [
+        {
+          "id": "town/ruins/fallen_tenement",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/ruins/broken_slab",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/ruins/open_corner",
+          "weight": 4
+        },
+        {
+          "id": "town/ruins/lost_lofts",
+          "weight": 3
+        },
+        {
+          "id": "town/ruins/hollow_gallery",
+          "weight": 3
+        },
+        {
+          "id": "town/ruins/skeleton",
+          "weight": 3
+        }
+      ],
+      "halves": [
+        {
+          "id": "town/ruins/thin_walkup",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/ruins/half_fallen",
+          "weight": 4,
+          "max": 2
+        }
+      ],
+      "quarters": [
+        {
+          "id": "town/ruins/wild_garages",
+          "weight": 3,
+          "max": 2
+        },
+        {
+          "id": "town/ruins/wild_pharmacy",
+          "weight": 3
+        },
+        {
+          "id": "town/ruins/wild_court",
+          "weight": 3
+        },
+        {
+          "id": "town/ruins/rubble_lot",
+          "weight": 3,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "name": "desert",
+      "weight": 1,
+      "biomes": "#deadmeridian:town/arid",
+      "hearts": [
+        {
+          "id": "town/desert/caravanserai",
+          "weight": 1
+        },
+        {
+          "id": "town/desert/bazaar",
+          "weight": 1
+        }
+      ],
+      "blocks": [
+        {
+          "id": "town/desert/medina",
+          "weight": 5,
+          "max": 3
+        },
+        {
+          "id": "town/desert/souk_flats",
+          "weight": 5,
+          "max": 2
+        },
+        {
+          "id": "town/desert/motel",
+          "weight": 3
+        },
+        {
+          "id": "town/desert/workshop_yard",
+          "weight": 3
+        }
+      ],
+      "halves": [
+        {
+          "id": "town/desert/adobe_row",
+          "weight": 5,
+          "max": 4
+        },
+        {
+          "id": "town/desert/tea_house",
+          "weight": 3
+        }
+      ],
+      "quarters": [
+        {
+          "id": "town/desert/clay_home",
+          "weight": 5,
+          "max": 4
+        },
+        {
+          "id": "town/desert/well_court",
+          "weight": 3
+        },
+        {
+          "id": "town/desert/fuel_stop",
+          "weight": 2
+        }
+      ],
+      "block_share": 62,
+      "half_share": 24
+    },
+    {
+      "name": "winter",
+      "weight": 1,
+      "biomes": "#deadmeridian:town/cold",
+      "hearts": [
+        {
+          "id": "town/winter/town_hall",
+          "weight": 3
+        },
+        {
+          "id": "town/winter/rink",
+          "weight": 2
+        }
+      ],
+      "blocks": [
+        {
+          "id": "town/winter/chalets",
+          "weight": 5,
+          "max": 3
+        },
+        {
+          "id": "town/winter/alpine_flats",
+          "weight": 5,
+          "max": 2
+        },
+        {
+          "id": "town/winter/hanse",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/winter/lodge",
+          "weight": 4
+        },
+        {
+          "id": "town/winter/sawmill",
+          "weight": 3
+        }
+      ],
+      "halves": [
+        {
+          "id": "town/winter/bakery",
+          "weight": 4,
+          "max": 2
+        },
+        {
+          "id": "town/winter/chapel",
+          "weight": 2
+        }
+      ],
+      "quarters": [
+        {
+          "id": "town/winter/cabin",
+          "weight": 5,
+          "max": 4
+        },
+        {
+          "id": "town/winter/woodshed",
+          "weight": 3,
+          "max": 2
+        },
+        {
+          "id": "town/winter/bonfire",
+          "weight": 3
+        }
+      ]
     }
   ],
   "distribution": {
@@ -90,7 +367,7 @@
     "family_spacing": 800,
     "terrain": "any",
     "loot": "city",
-    "variants": 13,
+    "variants": 63,
     "exempt": [
       "budget",
       "region",
