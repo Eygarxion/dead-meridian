@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.2.0
+
+**Small cities**
+- The gaps between the big places fill up: small cities with streets, shops, apartment blocks and offices. There is no boss in them, but there are zombies, and the buildings are furnished and worth searching from the ground floor to the roof.
+- Five kinds, put together from 62 different lots. Brick towns with fire escapes, estates of tall apartment blocks, desert towns, snowed-in mountain towns and one that was bombed flat. Each only grows where it belongs, so you won't find palms in the snow.
+- Moss, vines and a few trees have started on them, depending on the climate.
+
+**The Bulwark's city**
+- It is the oldest city on the map now, and nature has it. Trees push through the streets and roofs, vines hang from the overpass, and there are ponds where the road gave way.
+- One skyscraper has fallen against its neighbor and stays there. Go in at the bottom and climb out at the top: the floors lean, and now and then the whole building groans and sways.
+- Four new landmarks: a shopping mall, an Art Deco tower you can climb up to its copper crown, a glass tower with gardens and a waterfall, and a library with a tree through its dome.
+- A metro station, flooded craters and army checkpoints in the streets, and new fronts for all the older towers.
+
+**At sea**
+- The cargo ship, the oil platform, the fishing boat, the speedboat, the sailboat and the life raft have been rebuilt.
+- Boats float at their waterline. Some used to sit far too deep.
+- New: a lighthouse, a car ferry, a patrol boat, a camp on rafts, drifting containers and buoys.
+
+**Everywhere else**
+- The upper cars in the scrapyard hung in the air. They stand on steel racks now.
+- The other places keep their layout and theme and got better roofs, windows, facades and yards. The boss halls, the reactor, the black site, the shelters and the A-frame houses got the most.
+
+**Hiding from the dead**
+- Camouflage set, from leaves, leather and torn cloth: zombies see you from a little over half as far. They hear you just as well as before.
+- Zombie camouflage set, from rotten flesh, bones and torn cloth: they take you for one of their own and walk right past you. Attack one of them or make too much noise and they see through it for 30 seconds. Bosses and raids aren't fooled.
+- Every noise has a level from 1 to 5 now, and level 3 or more gives the zombie camouflage away. Walking, whispering and placing blocks are 1. Sprinting, breaking blocks, melee and suppressed shots are 2. Talking in voice chat, generators and a beeping pipe bomb are 3, motorcycles 4, gunshots, turrets and explosions 5. All of it can be changed in `deadmeridian-noise.toml`.
+- Police and firefighter gear can be made at a crafting table. Until now you could only find it.
+- Corpses drop bones too.
+
+**Skill tree**
+- Every skill has a new icon that shows what it does, drawn in the style of the game.
+
+**Good to know**
+- Worlds and settings from 1.1 are kept. New and rebuilt places only appear in chunks nobody has been to yet.
+- The server and everyone on it need the same version.
+
 ## 1.1.1
 
 **Performance**

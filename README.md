@@ -13,11 +13,12 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md)
 ## Features
 - 15 special zombies, each with its own model, sounds and behavior. They react to noise, light and blood, break doors and climb on each other
 - 7 bosses, each in its own location
-- Ruined cities, hospitals, prisons, military bases, research facilities, ships and oil rigs
+- A huge city that nature has taken back, small cities for every climate, hospitals, prisons, military bases, research facilities, lighthouses, ships and oil rigs
 - Zombie raids that can hit at any hour, infection, bleeding and radiation
 - Survivors, bandits and soldiers with full English and Turkish voice acting
 - A story built around the 7 bosses and the Professor
 - Melee weapons, grenades, armor sets and a military workbench
+- Camouflage that nearly halves how far zombies see you, and a suit made of their own dead that lets you walk among them as long as you stay quiet
 - 20 finishers for zombies that are one hit away from death (G by default)
 - Drivable vehicles that run on fuel: a motorcycle, a gyrocopter and a scrap Huey helicopter
 - Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests, PlayerRevive, Sophisticated Backpacks and JEI
