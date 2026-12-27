@@ -32608,5 +32608,30 @@
     "sounds": [
       "deadmeridian:radio_call"
     ]
+  },
+  "tower.groan": {
+    "sounds": [
+      {
+        "name": "deadmeridian:misc/tower_groan1"
+      },
+      {
+        "name": "deadmeridian:misc/tower_groan2"
+      },
+      {
+        "name": "deadmeridian:misc/tower_groan3"
+      }
+    ],
+    "subtitle": "subtitles.deadmeridian.tower.groan"
+  },
+  "tower.rumble": {
+    "sounds": [
+      {
+        "name": "deadmeridian:misc/tower_rumble1"
+      },
+      {
+        "name": "deadmeridian:misc/tower_rumble2"
+      }
+    ],
+    "subtitle": "subtitles.deadmeridian.tower.rumble"
   }
 }

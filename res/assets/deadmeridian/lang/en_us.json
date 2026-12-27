@@ -486,6 +486,8 @@
   "block.deadmeridian.debris": "Debris",
   "block.deadmeridian.dead_leaves": "Dead Leaves",
   "subtitles.deadmeridian.raid.horde": "The horde roars in the distance",
+  "subtitles.deadmeridian.tower.groan": "A tower groans",
+  "subtitles.deadmeridian.tower.rumble": "Rubble falls",
   "message.deadmeridian.goggles.down": "Night vision on",
   "message.deadmeridian.goggles.up": "Night vision off",
   "message.deadmeridian.goggles.missing": "No night vision goggles worn (put them on with right-click or the K menu)",

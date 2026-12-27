@@ -30,6 +30,7 @@ public final class CityPlan {
     private static final int SPREAD = REACH * PITCH + HALF + BAND;
     private static final int CLAIM_SPAN = 26;
     private static final CityPlan INVALID = new CityPlan();
+    private static final int[][] LEANING = {{0, -1}, {-1, -1}, {0, 1}, {-1, 1}, {1, 0}, {-2, 0}};
 
     public enum Zone { CORE, MID, OUTER }
 
@@ -72,7 +73,10 @@ public final class CityPlan {
         }
     }
 
-    public record Lot(Rect area, String template, int rotation, Zone zone) {
+    public record Lot(Rect area, String template, int rotation, Zone zone, boolean over) {
+        public Lot(Rect area, String template, int rotation, Zone zone) {
+            this(area, template, rotation, zone, false);
+        }
     }
 
     public record Street(Rect area, boolean alongX, boolean node, Style style, int sides, int outward, long key) {
@@ -132,6 +136,7 @@ public final class CityPlan {
         this.occupied = new ArrayList<>();
         this.trails = new ArrayList<>();
         layLots(rng);
+        lean();
         layStreets(rng, terrain);
         for (Lot lot : lots) {
             occupied.add(lot.area());
@@ -363,6 +368,30 @@ public final class CityPlan {
                 }
             }
         }
+    }
+
+    private void lean() {
+        List<int[]> open = new ArrayList<>();
+        for (int[] at : LEANING) {
+            if (zone(at[0], at[1]) != null && zone(at[0] + 1, at[1]) != null) {
+                open.add(at);
+            }
+        }
+        if (open.isEmpty()) {
+            return;
+        }
+        SplittableRandom rng = new SplittableRandom(mix(seed, centerX, 61, centerZ));
+        int[] at = open.get(rng.nextInt(open.size()));
+        boolean turned = rng.nextBoolean();
+        int rotation = turned ? 2 : 0;
+        int west = blockX(at[0]);
+        int east = blockX(at[0] + 1);
+        int z = blockZ(at[1]);
+        Rect whole = new Rect(west, z, east + LOT - 1, z + LOT - 1);
+        lots.removeIf(lot -> lot.area().intersects(whole));
+        full(west, z, turned ? CityCatalog.LEANING_ROOT : CityCatalog.LEANING_REST, rotation, Zone.CORE);
+        full(east, z, turned ? CityCatalog.LEANING_REST : CityCatalog.LEANING_ROOT, rotation, Zone.CORE);
+        lots.add(new Lot(new Rect(west + LOT, z, east - 1, z + LOT - 1), CityCatalog.LEANING_SPAN, rotation, Zone.CORE, true));
     }
 
     private void full(int x, int z, String template, int rotation, Zone zone) {

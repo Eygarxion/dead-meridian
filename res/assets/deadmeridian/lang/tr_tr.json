@@ -486,6 +486,8 @@
   "block.deadmeridian.debris": "Moloz Döküntüsü",
   "block.deadmeridian.dead_leaves": "Kuru Yapraklar",
   "subtitles.deadmeridian.raid.horde": "Uzaklarda sürü kükrer",
+  "subtitles.deadmeridian.tower.groan": "Gökdelen gıcırdıyor",
+  "subtitles.deadmeridian.tower.rumble": "Moloz dökülüyor",
   "message.deadmeridian.goggles.down": "Gece görüşü açık",
   "message.deadmeridian.goggles.up": "Gece görüşü kapalı",
   "message.deadmeridian.goggles.missing": "Gece görüş gözlüğü takılı değil (sağ tıkla ya da K menüsünden tak)",

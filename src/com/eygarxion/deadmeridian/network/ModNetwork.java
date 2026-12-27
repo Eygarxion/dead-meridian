@@ -10,6 +10,7 @@ import com.eygarxion.deadmeridian.client.RadiationMeter;
 import com.eygarxion.deadmeridian.client.RaidClient;
 import com.eygarxion.deadmeridian.client.RescueHud;
 import com.eygarxion.deadmeridian.client.SurvivorScreen;
+import com.eygarxion.deadmeridian.client.TowerClient;
 import com.eygarxion.deadmeridian.client.Voices;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -41,6 +42,7 @@ public final class ModNetwork {
         registrar.playToServer(ProfessorCommand.TYPE, ProfessorCommand.STREAM_CODEC, ProfessorCommand::handle);
         registrar.playToClient(ProfessorView.TYPE, ProfessorView.STREAM_CODEC, (payload, context) -> ProfessorScreen.show(payload));
         registrar.playToClient(ProfessorSpeech.TYPE, ProfessorSpeech.STREAM_CODEC, (payload, context) -> ProfessorScreen.speak(payload));
+        registrar.playToClient(TowerTremor.TYPE, TowerTremor.STREAM_CODEC, (payload, context) -> TowerClient.accept(payload));
         registrar.playToClient(RadiationReading.TYPE, RadiationReading.STREAM_CODEC, (payload, context) -> RadiationMeter.accept(payload));
     }
 }

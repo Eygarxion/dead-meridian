@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class CityPainter {
+    private static final int DEPTH = 48;
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
     private static final BlockState DIRT = Blocks.DIRT.defaultBlockState();
@@ -38,7 +39,8 @@ public final class CityPainter {
     private static final BlockState[] SIDEWALK_WEAR = {Blocks.STONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(),
             Blocks.STONE_BRICKS.defaultBlockState(), Blocks.CRACKED_STONE_BRICKS.defaultBlockState()};
     private static final BlockState[] RUBBLE = {Blocks.COBBLESTONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(), CONCRETE,
-            Blocks.GRAVEL.defaultBlockState(), DECK, Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState()};
+            Blocks.GRAVEL.defaultBlockState(), DECK, Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), MOSS,
+            Blocks.MOSSY_STONE_BRICKS.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState()};
     private static final String[] CORPSES = {"corpse_bitten", "corpse_legless", "corpse_torso", "corpse_skeleton", "body_bag", "corpse_rubble"};
     private static final Map<String, int[]> VEHICLES = Map.ofEntries(Map.entry("sedan_crashed", new int[]{2, 3}),
             Map.entry("sedan_burnt", new int[]{2, 3}), Map.entry("sedan_blue", new int[]{2, 3}), Map.entry("taxi", new int[]{2, 3}),
@@ -174,11 +176,43 @@ public final class CityPainter {
                             : u == 6 && v % 6 < 3 ? marking(plan, x, z, YELLOW, false)
                             : asphalt(plan, x, z, false);
                 };
-                cover(c, plan, x, g, z, top);
+                if (style == CityPlan.Style.RAMP) {
+                    cover(c, plan, x, g, z, top);
+                } else {
+                    top = CityGrowth.soil(plan, x, z, top);
+                    c.set(x, g, z, top);
+                    CityGrowth.sprout(c, plan, x, g + 1, z, top, u != 6);
+                }
             }
         }
         if (style != CityPlan.Style.RAMP) {
             furnish(c, plan, s, f);
+            reclaim(c, plan, s, f, length);
+        }
+    }
+
+    private static void reclaim(CityCanvas c, CityPlan.Context plan, CityPlan.Street s, Frame f, int length) {
+        if (s.style() == CityPlan.Style.HIGHWAY) {
+            return;
+        }
+        long k = s.key();
+        int count = CityPlan.random(k, 80, 0, 0) < 0.3 ? 1 : 2;
+        for (int n = 0; n < count; n++) {
+            int slot = length / count;
+            int best = -1;
+            double most = 0.0;
+            for (int attempt = 0; attempt < 5; attempt++) {
+                int v = n * slot + 3 + (int) (CityPlan.random(k, 81, n, attempt) * (slot - 6));
+                double wild = CityGrowth.wild(plan, f.x(6, v), f.z(6, v));
+                if (wild > most) {
+                    most = wild;
+                    best = v;
+                }
+            }
+            if (best >= 0 && most > 0.4) {
+                int height = 6 + (int) (CityPlan.random(k, 82, n, 0) * 3);
+                CityGrowth.tree(c, plan, f.x(6, best), f.z(6, best), plan.ground(), height, CityPlan.random(k, 83, n, 0) < 0.4 ? 4 : 3);
+            }
         }
     }
 
@@ -223,8 +257,14 @@ public final class CityPainter {
                 if (town && road && zebra) {
                     top = marking(plan, x, z, WHITE, false);
                 }
-                cover(c, plan, x, g, z, top);
+                top = CityGrowth.soil(plan, x, z, top);
+                c.set(x, g, z, top);
+                CityGrowth.sprout(c, plan, x, g + 1, z, top, true);
             }
+        }
+        boolean covered = a.z0() + CityPlan.BAND == plan.centerZ() - CityPlan.HALF;
+        if (!covered && !lane && CityPlan.random(s.key(), 84, 0, 0) < 0.4) {
+            CityGrowth.tree(c, plan, a.x0() + 6, a.z0() + 6, g, 8 + (int) (CityPlan.random(s.key(), 85, 0, 0) * 3), 5);
         }
         if (town && Integer.bitCount(sides) >= 3) {
             c.decor(a.x0() + 1, g + 1, a.z0() + 1, "traffic_light", Direction.EAST);
@@ -457,13 +497,25 @@ public final class CityPainter {
                     c.set(x, deck, z, CONCRETE);
                     c.decor(x, deck + 1, z, "concrete_barrier", span.alongX() ? Direction.NORTH : Direction.EAST);
                 } else {
-                    BlockState top = (u == 4 || u == 8) && v % 6 < 3 ? WHITE : deckSurface(plan, x, z);
+                    BlockState paved = (u == 4 || u == 8) && v % 6 < 3 ? WHITE : deckSurface(plan, x, z);
+                    BlockState top = span.boss() ? CityGrowth.crust(plan, x, z, paved) : CityGrowth.soil(plan, x, z, paved);
                     c.set(x, deck, z, top);
+                    if (span.boss()) {
+                        CityGrowth.film(c, plan, x, deck + 1, z);
+                    } else {
+                        CityGrowth.sprout(c, plan, x, deck + 1, z, top, u == 1 || u == 11);
+                    }
                 }
                 boolean pillar = span.kind() == CityPlan.SpanKind.DECK && (v == 6 || v == 7 || v == 28 || v == 29);
+                if (!pillar && !brink) {
+                    CityGrowth.hang(c, k, x, deck - 2, z, edge || u == 1 || u == 11 ? 7 : 3, g + 5);
+                }
                 if (pillar) {
                     if (u >= 1 && u <= 11) {
                         c.set(x, deck - 2, z, CONCRETE);
+                    }
+                    if (u == 4 || u == 8) {
+                        CityGrowth.cling(c, k, x, z, g + 1, deck - 3, u == 4 ? f.across() : f.across().getOpposite());
                     }
                     if (u >= 5 && u <= 7) {
                         for (int y = g + 1; y < deck - 2; y++) {
@@ -620,12 +672,32 @@ public final class CityPainter {
 
     public static int ground(CityCanvas c, int x, int z) {
         int top = c.surface(x, z);
-        for (int y = top; y > top - 12; y--) {
+        for (int y = top; y > top - DEPTH; y--) {
             if (!loose(c.get(x, y, z))) {
                 return y;
             }
         }
         return top;
+    }
+
+    private static int settle(CityCanvas c, int x, int z, int target, BlockState under) {
+        int floor = target - 1;
+        while (floor > target - DEPTH && loose(c.get(x, floor, z))) {
+            floor--;
+        }
+        if (floor == target - 1) {
+            return target;
+        }
+        if (floor <= target - DEPTH || !c.get(x, floor, z).getFluidState().isEmpty()) {
+            for (int y = target - 1; y > Math.max(floor, target - 5); y--) {
+                c.set(x, y, z, under);
+            }
+            return target;
+        }
+        for (int y = target; y > floor; y--) {
+            c.set(x, y, z, AIR);
+        }
+        return floor;
     }
 
     private static boolean loose(BlockState state) {
@@ -654,7 +726,7 @@ public final class CityPainter {
             for (int y = target + 1; y <= natural; y++) {
                 c.set(x, y, z, AIR);
             }
-            c.set(x, target, z, top);
+            c.set(x, settle(c, x, z, target, under), z, top);
         } else {
             for (int y = natural; y < target; y++) {
                 c.set(x, y, z, under);

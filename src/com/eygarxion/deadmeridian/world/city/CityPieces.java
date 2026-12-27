@@ -236,6 +236,7 @@ public final class CityPieces {
         private final CityPlan.Rect area;
         private final CityPlan.Zone zone;
         private final boolean overpass;
+        private final boolean over;
 
         Lot(StructureTemplateManager templates, CityPlan.Lot lot, int ground, boolean overpass) {
             super(ModStructures.CITY_LOT.get(), 0, templates, ResourceLocation.fromNamespaceAndPath("deadmeridian", lot.template()),
@@ -244,6 +245,7 @@ public final class CityPieces {
             this.area = lot.area();
             this.zone = lot.zone();
             this.overpass = overpass;
+            this.over = lot.over();
         }
 
         public Lot(StructureTemplateManager templates, CompoundTag tag) {
@@ -253,6 +255,19 @@ public final class CityPieces {
             area = new CityPlan.Rect(a[0], a[1], a[2], a[3]);
             zone = tag.contains("Zone") ? CityPlan.Zone.values()[tag.getInt("Zone")] : CityPlan.Zone.MID;
             overpass = tag.getBoolean("Overpass");
+            over = tag.getBoolean("Over");
+        }
+
+        public String plot() {
+            return templateName.substring(templateName.indexOf(':') + 1);
+        }
+
+        public Rotation turn() {
+            return placeSettings.getRotation();
+        }
+
+        public int ground() {
+            return ground;
         }
 
         private static StructurePlaceSettings settings(Rotation rotation) {
@@ -275,6 +290,7 @@ public final class CityPieces {
             tag.putIntArray("Area", new int[]{area.x0(), area.z0(), area.x1(), area.z1()});
             tag.putInt("Zone", zone.ordinal());
             tag.putBoolean("Overpass", overpass);
+            tag.putBoolean("Over", over);
         }
 
         @Override
@@ -290,6 +306,10 @@ public final class CityPieces {
         @Override
         public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box,
                 ChunkPos chunk, BlockPos pivot) {
+            if (over) {
+                super.postProcess(level, structures, generator, random, box, chunk, pivot);
+                return;
+            }
             LevelCanvas canvas = new LevelCanvas(level, box);
             for (int x = Math.max(area.x0(), box.minX()); x <= Math.min(area.x1(), box.maxX()); x++) {
                 for (int z = Math.max(area.z0(), box.minZ()); z <= Math.min(area.z1(), box.maxZ()); z++) {

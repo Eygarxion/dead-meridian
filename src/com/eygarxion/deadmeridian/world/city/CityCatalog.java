@@ -9,6 +9,9 @@ public final class CityCatalog {
     public record Entry(String id, int weight, int max) {
     }
 
+    public static final String LEANING_REST = "city/core/leaning_rest";
+    public static final String LEANING_SPAN = "city/core/leaning_span";
+    public static final String LEANING_ROOT = "city/core/leaning_root";
     public static final List<Entry> PLAZA = List.of(entry("plaza/statue_square", 1, 0));
     public static final List<Entry> CORE = List.of(
             entry("core/finance_tower", 4, 0), entry("core/media_tower", 4, 0), entry("core/insurance_tower", 3, 0), entry("core/civic_tower", 3, 0),

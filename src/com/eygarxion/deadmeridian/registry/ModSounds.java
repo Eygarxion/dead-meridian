@@ -106,6 +106,8 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_RAID = sound("music.raid");
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_HORDE = sound("music.horde");
     public static final DeferredHolder<SoundEvent, SoundEvent> RAID_HORDE = sound("raid.horde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TOWER_GROAN = sound("tower.groan");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TOWER_RUMBLE = sound("tower.rumble");
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_MENU = sound("music.menu");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALARM_KLAXON = sound("alarm.klaxon");
 
