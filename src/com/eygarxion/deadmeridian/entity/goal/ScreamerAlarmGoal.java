@@ -3,9 +3,11 @@ package com.eygarxion.deadmeridian.entity.goal;
 import com.eygarxion.deadmeridian.entity.Bandit;
 import com.eygarxion.deadmeridian.entity.Screamer;
 import com.eygarxion.deadmeridian.registry.ModSounds;
+import com.eygarxion.deadmeridian.world.Disguise;
 import com.eygarxion.deadmeridian.world.Hordes;
 import com.eygarxion.deadmeridian.world.Noise;
 import com.eygarxion.deadmeridian.world.NoiseConfig;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import com.eygarxion.deadmeridian.world.Stealth;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,10 +63,10 @@ public class ScreamerAlarmGoal extends Goal {
         LivingEntity nearest = null;
         double best = Double.MAX_VALUE;
         for (Player player : screamer.level().players()) {
-            if (player.isCreative() || player.isSpectator() || !player.isAlive()) {
+            if (player.isCreative() || player.isSpectator() || !player.isAlive() || Disguise.fools(screamer, player)) {
                 continue;
             }
-            double range = Stealth.low(player) ? SIGHT_SNEAKING : SIGHT;
+            double range = (Stealth.low(player) ? SIGHT_SNEAKING : SIGHT) * Disguise.sight(player);
             double distSq = screamer.distanceToSqr(player);
             if (distSq < range * range && distSq < best && screamer.getSensing().hasLineOfSight(player)) {
                 best = distSq;
@@ -130,7 +132,7 @@ public class ScreamerAlarmGoal extends Goal {
         screamer.cry();
         screamer.playSound(ModSounds.SCREAMER_SCREAM.get(), 4.0F, 0.95F + screamer.getRandom().nextFloat() * 0.1F);
         if (screamer.level() instanceof ServerLevel level) {
-            Noise.emit(level, screamer.position(), NoiseConfig.SCREAMER.get(), null);
+            Noise.emit(level, screamer.position(), NoiseConfig.SCREAMER.get(), null, NoiseKind.SCREAM);
         }
     }
 

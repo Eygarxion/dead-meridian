@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "R R",
+    "OTO",
+    "ROR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "O": {
+      "item": "minecraft:bone"
+    },
+    "T": {
+      "item": "deadmeridian:torn_cloth"
+    }
+  },
+  "result": {
+    "id": "deadmeridian:gore_chestplate",
+    "count": 1
+  }
+}

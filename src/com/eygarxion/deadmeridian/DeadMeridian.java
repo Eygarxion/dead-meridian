@@ -38,6 +38,7 @@ import com.eygarxion.deadmeridian.world.BloodTrail;
 import com.eygarxion.deadmeridian.world.BroodEggs;
 import com.eygarxion.deadmeridian.world.ConfigCheck;
 import com.eygarxion.deadmeridian.world.DayEscalation;
+import com.eygarxion.deadmeridian.world.Disguise;
 import com.eygarxion.deadmeridian.world.Fixtures;
 import com.eygarxion.deadmeridian.world.GameProfile;
 import com.eygarxion.deadmeridian.world.Genders;
@@ -144,6 +145,7 @@ public final class DeadMeridian {
         NeoForge.EVENT_BUS.register(Fixtures.class);
         NeoForge.EVENT_BUS.register(ZombieDrops.class);
         NeoForge.EVENT_BUS.register(NoiseEvents.class);
+        NeoForge.EVENT_BUS.register(Disguise.class);
         NeoForge.EVENT_BUS.register(StenchEvents.class);
         NeoForge.EVENT_BUS.register(RaidManager.class);
         NeoForge.EVENT_BUS.register(InfectionEvents.class);

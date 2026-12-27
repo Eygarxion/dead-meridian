@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class OutfitModels {
-    private static final String[] SETS = {"hazmat", "police", "firefighter", "desert", "forest", "night", "juggernaut"};
+    private static final String[] SETS = {"hazmat", "police", "firefighter", "camouflage", "gore", "desert", "forest", "night", "juggernaut"};
     private static final Map<String, OutfitModel> MODELS = new HashMap<>();
 
     private OutfitModels() {

@@ -2,6 +2,9 @@ package com.eygarxion.deadmeridian.world;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public final class NoiseConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue GUNSHOT;
@@ -15,6 +18,10 @@ public final class NoiseConfig {
     public static final ModConfigSpec.DoubleValue BLOCK_PLACE;
     public static final ModConfigSpec.DoubleValue MELEE;
     public static final ModConfigSpec.IntValue PLAYER_COOLDOWN;
+    public static final Map<NoiseKind, ModConfigSpec.IntValue> LEVELS = new EnumMap<>(NoiseKind.class);
+    public static final ModConfigSpec.IntValue GIVES_AWAY;
+    public static final ModConfigSpec.IntValue EXPOSED_SECONDS;
+    public static final ModConfigSpec.DoubleValue CAMOUFLAGE_SIGHT;
     public static final ModConfigSpec.IntValue BLOOD_LIFETIME;
     public static final ModConfigSpec.IntValue BLOOD_DROPS;
 
@@ -36,6 +43,17 @@ public final class NoiseConfig {
         MELEE = b.comment("Player melee hit (medium).").defineInRange("melee", 8.0, 0.0, 256.0);
         PLAYER_COOLDOWN = b.comment("Ticks between two noises of the same kind from one player (stops one action counting twice).")
                 .defineInRange("player_cooldown_ticks", 10, 1, 200);
+        b.pop();
+        b.comment("How loud every noise is, from 1 (quiet) to 5 (deafening). Only the zombie camouflage reads these numbers.").push("levels");
+        for (NoiseKind kind : NoiseKind.values()) {
+            LEVELS.put(kind, b.comment(kind.about()).defineInRange(kind.key(), kind.base(), 1, 5));
+        }
+        b.pop().push("hiding");
+        GIVES_AWAY = b.comment("Noises of this level and above break the zombie camouflage.").defineInRange("gives_away_level", 3, 1, 6);
+        EXPOSED_SECONDS = b.comment("Seconds the zombie camouflage stays broken after a loud noise or an attack on a zombie.")
+                .defineInRange("exposed_seconds", 30, 1, 600);
+        CAMOUFLAGE_SIGHT = b.comment("Share of their normal range from which zombies see somebody in the full camouflage set. Hearing is not touched.")
+                .defineInRange("camouflage_sight", 0.55, 0.05, 1.0);
         b.pop().push("blood");
         BLOOD_LIFETIME = b.comment("Ticks a blood drop stays followable.").defineInRange("lifetime_ticks", 2400, 20, 72000);
         BLOOD_DROPS = b.comment("Most blood drops kept per player.").defineInRange("max_drops", 48, 1, 1000);

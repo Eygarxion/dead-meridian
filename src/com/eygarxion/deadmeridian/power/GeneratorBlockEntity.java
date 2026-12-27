@@ -4,6 +4,7 @@ import com.eygarxion.deadmeridian.fuel.Fuel;
 import com.eygarxion.deadmeridian.registry.ModBlockEntities;
 import com.eygarxion.deadmeridian.registry.ModItems;
 import com.eygarxion.deadmeridian.world.Noise;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -145,7 +146,7 @@ public class GeneratorBlockEntity extends BlockEntity implements MenuProvider {
                 }
                 if (level.getGameTime() % 40 == 0) {
                     level.playSound(null, pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.7F, 0.55F);
-                    Noise.emit((ServerLevel) level, Vec3.atCenterOf(pos), NOISE_RADIUS, null);
+                    Noise.emit((ServerLevel) level, Vec3.atCenterOf(pos), NOISE_RADIUS, null, NoiseKind.GENERATOR);
                 }
             }
         }

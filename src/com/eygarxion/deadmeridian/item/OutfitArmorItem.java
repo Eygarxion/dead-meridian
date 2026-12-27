@@ -1,6 +1,8 @@
 package com.eygarxion.deadmeridian.item;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
+import com.eygarxion.deadmeridian.world.Disguise;
+import com.eygarxion.deadmeridian.world.NoiseConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -34,7 +36,11 @@ public class OutfitArmorItem extends ArmorItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        if (outfit.equals("hazmat") || outfit.equals("firefighter")) {
+        if (outfit.equals(Disguise.GORE)) {
+            tooltip.add(Component.translatable("tooltip.deadmeridian.gore").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.deadmeridian.gore_noise", NoiseConfig.GIVES_AWAY.get()).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.deadmeridian.gore_time", NoiseConfig.EXPOSED_SECONDS.get()).withStyle(ChatFormatting.GRAY));
+        } else if (outfit.equals("hazmat") || outfit.equals("firefighter") || outfit.equals(Disguise.CAMOUFLAGE)) {
             tooltip.add(Component.translatable("tooltip.deadmeridian." + outfit).withStyle(ChatFormatting.GRAY));
         }
     }

@@ -5,6 +5,7 @@ import com.eygarxion.deadmeridian.registry.ModBlockEntities;
 import com.eygarxion.deadmeridian.registry.ModItems;
 import com.eygarxion.deadmeridian.registry.ModSounds;
 import com.eygarxion.deadmeridian.world.Noise;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import com.tacz.guns.api.item.IAmmo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -194,7 +195,7 @@ public class TurretBlockEntity extends BlockEntity {
                 new TurretTracer(muzzle, impact, kind == Kind.AA));
         server.playSound(null, muzzle.x, muzzle.y, muzzle.z, kind == Kind.AA ? ModSounds.AA_FIRE.get() : ModSounds.HMG_FIRE.get(),
                 SoundSource.PLAYERS, kind == Kind.AA ? 4.0F : 3.0F, 0.95F + server.getRandom().nextFloat() * 0.1F);
-        Noise.emit(server, gunner.position(), kind == Kind.AA ? 96.0 : 72.0, gunner);
+        Noise.emit(server, gunner.position(), kind == Kind.AA ? 96.0 : 72.0, gunner, NoiseKind.TURRET);
     }
 
     @Override

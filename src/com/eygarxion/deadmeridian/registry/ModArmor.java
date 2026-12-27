@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
@@ -28,6 +29,8 @@ public final class ModArmor {
 
     private static final Supplier<Ingredient> LEATHER = () -> Ingredient.of(Items.LEATHER);
     private static final Supplier<Ingredient> IRON = () -> Ingredient.of(Items.IRON_INGOT);
+    private static final Supplier<Ingredient> LEAVES = () -> Ingredient.of(ItemTags.LEAVES);
+    private static final Supplier<Ingredient> FLESH = () -> Ingredient.of(Items.ROTTEN_FLESH);
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> POLICE = material("police", 2, 5, 4, 1, 0.0F, 0.0F, 12,
             SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
@@ -35,6 +38,10 @@ public final class ModArmor {
             SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> HAZMAT = material("hazmat", 2, 6, 5, 2, 0.5F, 0.0F, 12,
             SoundEvents.ARMOR_EQUIP_LEATHER, LEATHER);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CAMOUFLAGE = material("camouflage", 1, 3, 2, 1, 0.0F, 0.0F, 15,
+            SoundEvents.ARMOR_EQUIP_LEATHER, LEAVES);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> GORE = material("gore", 1, 3, 2, 1, 0.0F, 0.0F, 15,
+            SoundEvents.ARMOR_EQUIP_LEATHER, FLESH);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MILITARY = material("military", 3, 8, 6, 3, 3.5F, 0.1F, 15,
             SoundEvents.ARMOR_EQUIP_IRON, IRON);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> JUGGERNAUT = material("juggernaut", 4, 9, 7, 4, 5.0F, 0.175F, 8,
@@ -44,6 +51,8 @@ public final class ModArmor {
         outfit("police", POLICE, 15);
         outfit("firefighter", FIREFIGHTER, 18);
         outfit("hazmat", HAZMAT, 20);
+        outfit("camouflage", CAMOUFLAGE, 10);
+        outfit("gore", GORE, 10);
         outfit("desert", MILITARY, 40);
         outfit("forest", MILITARY, 40);
         outfit("night", MILITARY, 40);

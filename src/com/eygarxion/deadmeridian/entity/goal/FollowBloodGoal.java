@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.entity.goal;
 
 import com.eygarxion.deadmeridian.world.BloodTrail;
+import com.eygarxion.deadmeridian.world.Disguise;
 import com.eygarxion.deadmeridian.world.Threat;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.PathfinderMob;
@@ -33,7 +34,7 @@ public class FollowBloodGoal extends Goal {
         }
         cooldown = 10 + mob.getRandom().nextInt(10);
         BloodTrail.Lead lead = BloodTrail.sniff(mob, SCENT_RANGE * Threat.blood(mob));
-        if (lead == null) {
+        if (lead == null || Disguise.fools(mob, lead.player())) {
             return false;
         }
         prey = lead.player();
@@ -49,7 +50,7 @@ public class FollowBloodGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return mob.getTarget() == null && timeout > 0 && drop != null && prey != null && prey.isAlive();
+        return mob.getTarget() == null && timeout > 0 && drop != null && prey != null && prey.isAlive() && !Disguise.fools(mob, prey);
     }
 
     @Override
@@ -58,7 +59,8 @@ public class FollowBloodGoal extends Goal {
         if (mob.tickCount % 10 != 0) {
             return;
         }
-        if (mob.distanceToSqr(prey) < CATCH_RANGE * CATCH_RANGE && !prey.isCreative() && !prey.isSpectator()) {
+        double reach = CATCH_RANGE * Disguise.sight(prey);
+        if (mob.distanceToSqr(prey) < reach * reach && !prey.isCreative() && !prey.isSpectator()) {
             mob.setTarget(prey);
             return;
         }

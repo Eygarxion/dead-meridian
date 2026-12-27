@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "LTL",
+    "FLF"
+  ],
+  "key": {
+    "F": {
+      "tag": "minecraft:leaves"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "deadmeridian:torn_cloth"
+    }
+  },
+  "result": {
+    "id": "deadmeridian:camouflage_chestplate",
+    "count": 1
+  }
+}

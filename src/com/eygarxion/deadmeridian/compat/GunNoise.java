@@ -3,6 +3,7 @@ package com.eygarxion.deadmeridian.compat;
 import com.eygarxion.deadmeridian.world.GameProfile;
 import com.eygarxion.deadmeridian.world.Noise;
 import com.eygarxion.deadmeridian.world.NoiseConfig;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.event.common.GunShootEvent;
 import com.tacz.guns.api.item.IGun;
@@ -26,8 +27,9 @@ public final class GunNoise {
     private static void onShoot(GunShootEvent event) {
         if (GameProfile.on(GameProfile.TACZ_NOISE) && event.getLogicalSide() == LogicalSide.SERVER
                 && event.getShooter().level() instanceof ServerLevel level) {
-            double radius = isSuppressed(event.getGunItemStack()) ? NoiseConfig.SUPPRESSED.get() : NoiseConfig.GUNSHOT.get();
-            Noise.emit(level, event.getShooter().position(), radius, event.getShooter());
+            boolean quiet = isSuppressed(event.getGunItemStack());
+            Noise.emit(level, event.getShooter().position(), quiet ? NoiseConfig.SUPPRESSED.get() : NoiseConfig.GUNSHOT.get(), event.getShooter(),
+                    quiet ? NoiseKind.SUPPRESSED : NoiseKind.GUNSHOT);
         }
     }
 

@@ -3,7 +3,9 @@ package com.eygarxion.deadmeridian.entity;
 import com.eygarxion.deadmeridian.registry.ModAttributes;
 import com.eygarxion.deadmeridian.registry.ModSounds;
 import com.eygarxion.deadmeridian.skill.SkillEffects;
+import com.eygarxion.deadmeridian.world.Disguise;
 import com.eygarxion.deadmeridian.world.Noise;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import com.eygarxion.deadmeridian.world.Stealth;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -129,10 +131,14 @@ public class BlindZombie extends DeadMeridianZombie implements Noise.Listener {
                 continue;
             }
             double range = loudness(player) * SkillEffects.value(player, ModAttributes.STEP_NOISE);
-            if (range > 0.0 && distanceToSqr(player) < range * range) {
+            if (range > 0.0 && distanceToSqr(player) < range * range && !Disguise.covers(player, stride(player))) {
                 acquire(player);
             }
         }
+    }
+
+    private static NoiseKind stride(Player player) {
+        return player.isSprinting() ? NoiseKind.SPRINT : player.onGround() ? NoiseKind.STEP : NoiseKind.JUMP;
     }
 
     private double loudness(Player player) {

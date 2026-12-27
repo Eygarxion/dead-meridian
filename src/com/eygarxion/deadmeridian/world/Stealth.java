@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.world;
 
 import com.eygarxion.deadmeridian.parkour.Lean;
+import com.eygarxion.deadmeridian.registry.ModTags;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,6 +26,9 @@ public final class Stealth {
     public static void onVisibility(LivingEvent.LivingVisibilityEvent event) {
         if (event.getEntity() instanceof Player player && prone(player) && !player.isShiftKeyDown()) {
             event.modifyVisibility(PRONE_VISIBILITY);
+        }
+        if (event.getEntity() instanceof Player player && event.getLookingEntity() != null && event.getLookingEntity().getType().is(ModTags.ZOMBIES)) {
+            event.modifyVisibility(Disguise.sight(player));
         }
         if (event.getEntity() instanceof Player player && Lean.side(player) != 0) {
             event.modifyVisibility(LEAN_VISIBILITY);

@@ -3,8 +3,11 @@ package com.eygarxion.deadmeridian.entity.projectile;
 import com.eygarxion.deadmeridian.registry.ModEntities;
 import com.eygarxion.deadmeridian.registry.ModTags;
 import com.eygarxion.deadmeridian.registry.ModWeapons;
+import com.eygarxion.deadmeridian.world.Disguise;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
@@ -52,6 +55,9 @@ public class PipeBomb extends BouncingThrowable {
     }
 
     private void lure() {
+        if (getOwner() instanceof ServerPlayer thrower) {
+            Disguise.heard(thrower, position(), NoiseKind.PIPE_BOMB);
+        }
         for (Mob mob : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(LURE_RADIUS),
                 mob -> mob.isAlive() && mob.getType().is(ModTags.ZOMBIES))) {
             if (mob.distanceToSqr(this) > LURE_RADIUS * LURE_RADIUS) {

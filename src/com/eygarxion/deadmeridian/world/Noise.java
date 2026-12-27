@@ -26,8 +26,15 @@ public final class Noise {
         void hear(Vec3 pos, LivingEntity source, double loudness);
     }
 
-    public static void emit(ServerLevel level, Vec3 pos, double radius, LivingEntity source) {
+    public static void emit(ServerLevel level, Vec3 pos, double radius, LivingEntity source, NoiseKind kind) {
+        if (radius <= 0.0) {
+            return;
+        }
         if (source instanceof ServerPlayer player) {
+            if (Disguise.covers(player, kind)) {
+                return;
+            }
+            Disguise.heard(player, pos, kind);
             radius *= Threat.noise(player);
         }
         radius *= weather(level, pos);
@@ -45,7 +52,8 @@ public final class Noise {
             if (mob.getTarget() != null) {
                 continue;
             }
-            if (source instanceof Player player && distSq < reach * reach * 0.16 && !player.isCreative() && !player.isSpectator()) {
+            if (source instanceof Player player && distSq < reach * reach * 0.16 && !player.isCreative() && !player.isSpectator()
+                    && !Disguise.fools(mob, player)) {
                 mob.setTarget(player);
             } else {
                 HEARD.put(mob, pos);

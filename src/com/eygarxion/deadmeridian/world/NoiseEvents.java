@@ -12,16 +12,13 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 public final class NoiseEvents {
-    private static final Map<UUID, long[]> LAST = new HashMap<>();
-    private static final int SPRINT = 0;
-    private static final int BREAK = 1;
-    private static final int PLACE = 2;
-    private static final int MELEE = 3;
+    private static final Map<UUID, Map<NoiseKind, Long>> LAST = new HashMap<>();
 
     private NoiseEvents() {
     }
@@ -30,35 +27,35 @@ public final class NoiseEvents {
     public static void onExplosion(ExplosionEvent.Detonate event) {
         if (event.getLevel() instanceof ServerLevel level) {
             LivingEntity source = event.getExplosion().getIndirectSourceEntity();
-            Noise.emit(level, event.getExplosion().center(), NoiseConfig.EXPLOSION.get(), source);
+            Noise.emit(level, event.getExplosion().center(), NoiseConfig.EXPLOSION.get(), source, NoiseKind.EXPLOSION);
         }
     }
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer player) {
-            make(player, BREAK, NoiseConfig.BLOCK_BREAK, Vec3.atCenterOf(event.getPos()));
+            make(player, NoiseKind.BLOCK_BREAK, NoiseConfig.BLOCK_BREAK, Vec3.atCenterOf(event.getPos()));
         }
     }
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            make(player, PLACE, NoiseConfig.BLOCK_PLACE, Vec3.atCenterOf(event.getPos()));
+            make(player, NoiseKind.BLOCK_PLACE, NoiseConfig.BLOCK_PLACE, Vec3.atCenterOf(event.getPos()));
         }
     }
 
     @SubscribeEvent
     public static void onAttack(AttackEntityEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            make(player, MELEE, NoiseConfig.MELEE, player.position());
+            make(player, NoiseKind.MELEE, NoiseConfig.MELEE, player.position());
         }
     }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0 && player.isSprinting() && player.onGround()) {
-            make(player, SPRINT, NoiseConfig.SPRINT, player.position());
+            make(player, NoiseKind.SPRINT, NoiseConfig.SPRINT, player.position());
         }
     }
 
@@ -67,17 +64,17 @@ public final class NoiseEvents {
         LAST.remove(event.getEntity().getUUID());
     }
 
-    private static void make(ServerPlayer player, int kind, ModConfigSpec.DoubleValue radius, Vec3 pos) {
+    private static void make(ServerPlayer player, NoiseKind kind, ModConfigSpec.DoubleValue radius, Vec3 pos) {
         double value = radius.get();
         if (value <= 0.0 || player.isCreative() || player.isSpectator()) {
             return;
         }
         long now = player.serverLevel().getGameTime();
-        long[] last = LAST.computeIfAbsent(player.getUUID(), id -> new long[]{-1000L, -1000L, -1000L, -1000L});
-        if (now - last[kind] < NoiseConfig.PLAYER_COOLDOWN.get()) {
+        Map<NoiseKind, Long> last = LAST.computeIfAbsent(player.getUUID(), id -> new EnumMap<>(NoiseKind.class));
+        if (now - last.getOrDefault(kind, -1000L) < NoiseConfig.PLAYER_COOLDOWN.get()) {
             return;
         }
-        last[kind] = now;
-        Noise.emit(player.serverLevel(), pos, value, player);
+        last.put(kind, now);
+        Noise.emit(player.serverLevel(), pos, value, player, kind);
     }
 }

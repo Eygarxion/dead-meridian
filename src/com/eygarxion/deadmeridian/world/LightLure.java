@@ -35,7 +35,7 @@ public final class LightLure {
         if (!(event.getEntity() instanceof ServerPlayer player) || (player.tickCount + player.getId()) % INTERVAL != 0) {
             return;
         }
-        if (player.isCreative() || player.isSpectator() || !player.isAlive()) {
+        if (player.isCreative() || player.isSpectator() || !player.isAlive() || Disguise.hidden(player)) {
             return;
         }
         ServerLevel level = player.serverLevel();

@@ -5,6 +5,7 @@ import com.eygarxion.deadmeridian.network.MotorcycleWheelie;
 import com.eygarxion.deadmeridian.registry.ModItems;
 import com.eygarxion.deadmeridian.skill.Capstones;
 import com.eygarxion.deadmeridian.world.Noise;
+import com.eygarxion.deadmeridian.world.NoiseKind;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -325,7 +326,7 @@ public class Motorcycle extends Ride implements HasCustomInventoryScreen {
                 entityData.set(FUEL, fuel() - 1);
             }
             if (tickCount % 20 == 0) {
-                Noise.emit((ServerLevel) level(), now, 14.0 + 14.0 * Math.min(1.0, moved / TOP_SPEED), driver);
+                Noise.emit((ServerLevel) level(), now, 14.0 + 14.0 * Math.min(1.0, moved / TOP_SPEED), driver, NoiseKind.MOTORCYCLE);
             }
             if (moved > 0.3 && driver instanceof Player rider) {
                 ram(rider, moved);

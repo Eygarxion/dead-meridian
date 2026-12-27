@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LTL",
+    "F F",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "deadmeridian:torn_cloth"
+    },
+    "F": {
+      "tag": "minecraft:leaves"
+    }
+  },
+  "result": {
+    "id": "deadmeridian:camouflage_leggings",
+    "count": 1
+  }
+}

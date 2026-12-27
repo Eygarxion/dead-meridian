@@ -1,5 +1,6 @@
 package com.eygarxion.deadmeridian.entity.goal;
 
+import com.eygarxion.deadmeridian.world.Disguise;
 import com.eygarxion.deadmeridian.world.Stealth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -29,10 +30,10 @@ public class SenseHiddenPlayerGoal extends Goal {
         found = null;
         double best = Double.MAX_VALUE;
         for (Player player : mob.level().getEntitiesOfClass(Player.class, mob.getBoundingBox().inflate(RANGE))) {
-            if (!player.isAlive() || player.isCreative() || player.isSpectator()) {
+            if (!player.isAlive() || player.isCreative() || player.isSpectator() || Disguise.fools(mob, player)) {
                 continue;
             }
-            double reach = Stealth.low(player) ? SNEAK_RANGE : RANGE;
+            double reach = (Stealth.low(player) ? SNEAK_RANGE : RANGE) * Disguise.sight(player);
             double distance = mob.distanceToSqr(player);
             if (distance < reach * reach && distance < best) {
                 best = distance;
