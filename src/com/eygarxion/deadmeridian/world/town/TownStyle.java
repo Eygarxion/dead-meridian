@@ -58,9 +58,9 @@ public record TownStyle(Mix road, Mix walk, Mix curb, Mix verge, BlockState pain
 
     private static final Map<String, TownStyle> STYLES = Map.of(
             "brick", new TownStyle(ASPHALT, PAVEMENT, Mix.of(Blocks.POLISHED_ANDESITE, 8, Blocks.STONE_BRICKS, 2), GREEN, YELLOW, Tree.BROADLEAF,
-                    Cover.NONE, 0.0, CARS, PROPS),
+                    Cover.MOSS, 0.27, CARS, PROPS),
             "estate", new TownStyle(ASPHALT, Mix.of(Blocks.LIGHT_GRAY_CONCRETE, 70, Blocks.SMOOTH_STONE, 14, Blocks.ANDESITE, 8, Blocks.GRAVEL, 4,
-                    Blocks.MOSS_BLOCK, 4), Mix.of(Blocks.STONE, 7, Blocks.ANDESITE, 3), GREEN, WHITE, Tree.BIRCH, Cover.NONE, 0.0,
+                    Blocks.MOSS_BLOCK, 4), Mix.of(Blocks.STONE, 7, Blocks.ANDESITE, 3), GREEN, WHITE, Tree.BIRCH, Cover.MOSS, 0.3,
                     List.of("sedan_burnt", "hatchback_stripped", "sedan_blue", "hatchback_stripped", "sedan_crashed", "hatchback_overgrown",
                             "garbage_truck", "suv_black_burnt", "sedan_blue", "ambulance"), PROPS),
             "desert", new TownStyle(Mix.of(Blocks.GRAY_CONCRETE, 72, Blocks.LIGHT_GRAY_CONCRETE, 6, Blocks.SMOOTH_SANDSTONE, 6, Blocks.GRAVEL, 6,

@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 @EventBusSubscriber(modid = DeadMeridian.MOD_ID, value = Dist.CLIENT)
 public final class TowerClient {
     private static final float SWAY = 0.14F;
-    private static final float LEAN = 3.4F;
+    private static final float LEAN = 5.0F;
 
     private static float strength;
     private static int length;

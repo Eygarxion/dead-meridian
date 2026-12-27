@@ -21,6 +21,8 @@ final class TownPainter {
     private static final BlockState GRASS = Blocks.GRASS_BLOCK.defaultBlockState();
     private static final BlockState TUFT = Blocks.SHORT_GRASS.defaultBlockState();
     private static final BlockState FERN = Blocks.FERN.defaultBlockState();
+    private static final BlockState CARPET = Blocks.MOSS_CARPET.defaultBlockState();
+    private static final BlockState BUSH = Blocks.AZALEA.defaultBlockState();
     private static final BlockState SCRUB = Blocks.DEAD_BUSH.defaultBlockState();
     private static final BlockState[] RUBBLE = {Blocks.COBBLESTONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(),
             Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState()};
@@ -125,7 +127,8 @@ final class TownPainter {
             int layers = 1 + (int) Math.min(3, (style.coverShare() - depth) * (road ? 9 : 14));
             canvas.set(x, ground + 1, z, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, layers));
         } else if (soft && roll(x, 64, z) < (style.cover() == TownStyle.Cover.MOSS ? 0.5 : 0.3)) {
-            canvas.set(x, ground + 1, z, roll(x, 65, z) < 0.8 ? TUFT : FERN);
+            double plant = roll(x, 65, z);
+            canvas.set(x, ground + 1, z, plant < 0.68 ? TUFT : plant < 0.84 ? FERN : plant < 0.97 || road ? CARPET : BUSH);
         } else if (cover.is(Blocks.SAND) && roll(x, 64, z) < 0.03) {
             canvas.set(x, ground + 1, z, SCRUB);
         }
