@@ -7,6 +7,7 @@
     "ZombieMixin",
     "ChunkGeneratorMixin",
     "ConfiguredFeatureMixin",
+    "WorldgenRandomMixin",
     "StructureStateAccessor",
     "PlayerModelPartMixin",
     "ItemStackWearMixin",

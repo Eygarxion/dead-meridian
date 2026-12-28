@@ -1,6 +1,8 @@
 package com.eygarxion.deadmeridian.world.city;
 
+import com.eygarxion.deadmeridian.world.structure.Clearings;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -728,7 +730,25 @@ public final class CityPainter {
     }
 
     private static boolean loose(BlockState state) {
-        return state.isAir() || state.getFluidState().isEmpty() && (!state.blocksMotion() || state.getBlock() instanceof LeavesBlock);
+        return state.isAir() || state.getFluidState().isEmpty() && (!state.blocksMotion() || tree(state));
+    }
+
+    private static boolean tree(BlockState state) {
+        return state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS);
+    }
+
+    public static boolean levels(CityPlan.Context plan, List<CityPlan.Rect> near, List<CityPlan.Rect> trails, int x, int z, int natural) {
+        for (CityPlan.Rect rect : near) {
+            if (rect.distance(x, z) <= Clearings.CROWN) {
+                return true;
+            }
+        }
+        for (CityPlan.Rect rect : trails) {
+            if (rect.distance(x, z) <= 2) {
+                return true;
+            }
+        }
+        return blend(plan, near, x, z, natural) != natural;
     }
 
     public static void shape(CityCanvas c, int x, int z, int natural, int target) {
@@ -737,7 +757,7 @@ public final class CityPainter {
         }
         for (int y = natural + 1, end = c.surface(x, z); y <= end; y++) {
             BlockState above = c.get(x, y, z);
-            if (!above.isAir() && !(above.getBlock() instanceof LeavesBlock)) {
+            if (!above.isAir() && !tree(above)) {
                 c.set(x, y, z, AIR);
             }
         }

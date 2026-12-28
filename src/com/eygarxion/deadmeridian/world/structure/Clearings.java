@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 
 public final class Clearings {
     private static final List<BoundingBox> BOXES = new CopyOnWriteArrayList<>();
@@ -28,6 +29,7 @@ public final class Clearings {
             "house", "military_base", "plane_crash", "prison", "radio_tower", "research_facility", "road_works", "safe_zone_desert",
             "safe_zone_plains", "school", "scrapyard", "small_camp", "small_shelter", "town", "truck_crash", "waste_depot");
     private static final int EDGE = 2;
+    public static final int CROWN = 8;
     private static final int BURIED_EDGE = 6;
 
     private Clearings() {
@@ -51,26 +53,79 @@ public final class Clearings {
     }
 
     public static boolean built(WorldGenLevel level, BlockPos pos, boolean deep) {
+        return any(level, pos, deep ? BURIED_EDGE : EDGE, SITES::contains, start -> touches(start, pos, deep));
+    }
+
+    public static boolean doomed(WorldGenLevel level, BlockPos pos) {
+        return any(level, pos, CROWN, path -> true, start -> levels(start, pos));
+    }
+
+    public static boolean cut(WorldGenLevel level, BlockPos pos) {
+        return any(level, pos, CROWN, path -> true, start -> cuts((WorldGenRegion) level, start, pos));
+    }
+
+    private static boolean any(WorldGenLevel level, BlockPos pos, int reach, Predicate<String> names, Predicate<StructureStart> test) {
         if (!(level instanceof WorldGenRegion region)) {
             return false;
         }
-        ChunkPos chunk = new ChunkPos(pos);
-        if (!region.hasChunk(chunk.x, chunk.z)) {
-            return false;
-        }
-        Map<Structure, LongSet> references = region.getChunk(chunk.x, chunk.z).getAllReferences();
-        if (references.isEmpty()) {
-            return false;
-        }
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        for (Map.Entry<Structure, LongSet> entry : references.entrySet()) {
-            if (!ours(registry, entry.getKey())) {
+        for (int x = pos.getX() - reach >> 4; x <= pos.getX() + reach >> 4; x++) {
+            for (int z = pos.getZ() - reach >> 4; z <= pos.getZ() + reach >> 4; z++) {
+                if (region.getCenter().getChessboardDistance(x, z) > 1) {
+                    continue;
+                }
+                for (Map.Entry<Structure, LongSet> entry : region.getChunk(x, z).getAllReferences().entrySet()) {
+                    if (!ours(registry, entry.getKey(), names)) {
+                        continue;
+                    }
+                    for (long key : entry.getValue()) {
+                        StructureStart start = start(region, entry.getKey(), ChunkPos.getX(key), ChunkPos.getZ(key));
+                        if (start != null && start.isValid() && test.test(start)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean levels(StructureStart start, BlockPos pos) {
+        if (start.getStructure() instanceof FlatJigsawStructure flat) {
+            return flat.levels(start.getPieces(), pos);
+        }
+        for (StructurePiece piece : start.getPieces()) {
+            if (piece instanceof Slope slope) {
+                if (slope.levels(pos)) {
+                    return true;
+                }
                 continue;
             }
-            for (long key : entry.getValue()) {
-                StructureStart start = start(region, entry.getKey(), ChunkPos.getX(key), ChunkPos.getZ(key));
-                if (start != null && start.isValid() && touches(start, pos, deep)) {
-                    return true;
+            BoundingBox box = piece.getBoundingBox();
+            if (pos.getX() >= box.minX() - CROWN && pos.getX() <= box.maxX() + CROWN && pos.getZ() >= box.minZ() - CROWN
+                    && pos.getZ() <= box.maxZ() + CROWN && pos.getY() >= box.minY() - CROWN) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean cuts(WorldGenRegion region, StructureStart start, BlockPos pos) {
+        for (StructurePiece piece : start.getPieces()) {
+            BoundingBox box = piece.getBoundingBox();
+            int minX = Math.max(box.minX(), pos.getX() - CROWN);
+            int maxX = Math.min(box.maxX(), pos.getX() + CROWN);
+            int minZ = Math.max(box.minZ(), pos.getZ() - CROWN);
+            int maxZ = Math.min(box.maxZ(), pos.getZ() + CROWN);
+            if (piece instanceof Slope || minX > maxX || minZ > maxZ || pos.getY() < box.minY() - CROWN) {
+                continue;
+            }
+            for (int x = minX >> 4; x <= maxX >> 4; x++) {
+                for (int z = minZ >> 4; z <= maxZ >> 4; z++) {
+                    if (region.getCenter().getChessboardDistance(x, z) == 1
+                            && !region.getChunk(x, z).getPersistedStatus().isOrAfter(ChunkStatus.FEATURES)) {
+                        return true;
+                    }
                 }
             }
         }
@@ -97,8 +152,8 @@ public final class Clearings {
         return false;
     }
 
-    private static boolean ours(Registry<Structure> registry, Structure structure) {
+    private static boolean ours(Registry<Structure> registry, Structure structure, Predicate<String> names) {
         ResourceLocation key = registry.getKey(structure);
-        return key != null && key.getNamespace().equals(DeadMeridian.MOD_ID) && SITES.contains(key.getPath());
+        return key != null && key.getNamespace().equals(DeadMeridian.MOD_ID) && names.test(key.getPath());
     }
 }

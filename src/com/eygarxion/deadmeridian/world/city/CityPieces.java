@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.world.city;
 
 import com.eygarxion.deadmeridian.registry.ModStructures;
+import com.eygarxion.deadmeridian.world.structure.Slope;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -188,7 +189,7 @@ public final class CityPieces {
         }
     }
 
-    public static final class Edge extends StructurePiece {
+    public static final class Edge extends StructurePiece implements Slope {
         private final CityPlan.Context context;
         private final CityPlan.Rect tile;
         private final List<CityPlan.Rect> near;
@@ -217,6 +218,11 @@ public final class CityPieces {
             tag.putIntArray("Tile", new int[]{tile.x0(), tile.z0(), tile.x1(), tile.z1()});
             tag.putIntArray("Near", pack(near));
             tag.putIntArray("Trails", pack(trails));
+        }
+
+        @Override
+        public boolean levels(BlockPos pos) {
+            return tile.contains(pos.getX(), pos.getZ()) && CityPainter.levels(context, near, trails, pos.getX(), pos.getZ(), pos.getY() - 1);
         }
 
         @Override

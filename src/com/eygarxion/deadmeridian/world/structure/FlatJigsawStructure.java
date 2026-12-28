@@ -508,68 +508,21 @@ public class FlatJigsawStructure extends Structure implements Distributed {
         }
         Seams.mend(level, chunkBox, pieces.pieces());
         Openings.seal(level, chunkBox, pieces);
-        int ground = pieces.pieces().get(0).getBoundingBox().minY() + 1 - floorOffset;
-        List<BoundingBox> foot = new ArrayList<>();
-        for (StructurePiece piece : pieces.pieces()) {
-            BoundingBox b = piece.getBoundingBox();
-            if (b.minY() <= ground && b.maxY() >= ground) {
-                foot.add(b);
-            }
-        }
+        int ground = ground(pieces.pieces());
+        List<BoundingBox> foot = foot(pieces.pieces(), ground);
         StructurePiece first = pieces.pieces().get(0);
-        boolean blob = profile.map(p -> p.family().equals("hatchery")).orElse(false);
-        Rotation turn = first.getRotation();
-        int centerX = (first.getBoundingBox().minX() + first.getBoundingBox().maxX()) / 2;
-        int centerZ = (first.getBoundingBox().minZ() + first.getBoundingBox().maxZ()) / 2;
+        boolean blob = blob();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = chunkBox.minX(); x <= chunkBox.maxX(); x++) {
             for (int z = chunkBox.minZ(); z <= chunkBox.maxZ(); z++) {
-                int d = Integer.MAX_VALUE;
-                if (blob) {
-                    int a = x - centerX;
-                    int b = z - centerZ;
-                    int tx = switch (turn) {
-                        case CLOCKWISE_90 -> b;
-                        case COUNTERCLOCKWISE_90 -> -b;
-                        case CLOCKWISE_180 -> -a;
-                        default -> a;
-                    };
-                    int tz = switch (turn) {
-                        case CLOCKWISE_90 -> -a;
-                        case COUNTERCLOCKWISE_90 -> a;
-                        case CLOCKWISE_180 -> -b;
-                        default -> b;
-                    };
-                    d = HatcheryMask.distance(HatcheryMask.CENTER + tx, HatcheryMask.CENTER + tz);
-                    if (d == 0) {
-                        int roof = first.getBoundingBox().maxY();
+                int d = distance(first, foot, blob, x, z);
+                if (d == 0) {
+                    int roof = blob ? first.getBoundingBox().maxY() : roof(pieces.pieces(), x, z);
+                    if (blob || roof - ground >= OVERHANG_MIN) {
                         for (int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z); y > roof; y--) {
-                            if (!level.getBlockState(pos.set(x, y, z)).isAir()) {
+                            BlockState above = level.getBlockState(pos.set(x, y, z));
+                            if (!above.isAir() && !tree(above)) {
                                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-                            }
-                        }
-                    } else if (d != Integer.MAX_VALUE) {
-                        d = Math.max(1, (d + wobble(x, z) + 1) / 2);
-                    }
-                } else {
-                    for (BoundingBox b : foot) {
-                        int dx = Math.max(0, Math.max(b.minX() - x, x - b.maxX()));
-                        int dz = Math.max(0, Math.max(b.minZ() - z, z - b.maxZ()));
-                        d = Math.min(d, Math.max(dx, dz));
-                    }
-                    if (d == 0) {
-                        int roof = Integer.MIN_VALUE;
-                        for (StructurePiece piece : pieces.pieces()) {
-                            BoundingBox b = piece.getBoundingBox();
-                            if (x >= b.minX() && x <= b.maxX() && z >= b.minZ() && z <= b.maxZ()) {
-                                roof = Math.max(roof, b.maxY());
-                            }
-                        }
-                        if (roof - ground >= OVERHANG_MIN) {
-                            for (int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z); y > roof; y--) {
-                                if (!level.getBlockState(pos.set(x, y, z)).isAir()) {
-                                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-                                }
                             }
                         }
                     }
@@ -577,7 +530,7 @@ public class FlatJigsawStructure extends Structure implements Distributed {
                 if (d == 0 || d > (blob ? HatcheryMask.REACH : FEATHER)) {
                     continue;
                 }
-                int top = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+                int top = soil(level, pos, x, z);
                 int low = ground - d;
                 int high = ground + d;
                 if (top < low) {
@@ -603,7 +556,8 @@ public class FlatJigsawStructure extends Structure implements Distributed {
                     BlockState cap = cap(surface);
                     boolean snowy = level.getBlockState(pos.set(x, top + 1, z)).is(Blocks.SNOW);
                     for (int y = blob ? Math.max(top + 8, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z)) : top + 8; y > high; y--) {
-                        if (!level.getBlockState(pos.set(x, y, z)).isAir() || y <= top) {
+                        BlockState above = level.getBlockState(pos.set(x, y, z));
+                        if (y <= top || !above.isAir() && !tree(above)) {
                             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
                         }
                     }
@@ -619,6 +573,97 @@ public class FlatJigsawStructure extends Structure implements Distributed {
         }
         shore(level, chunkBox, pieces.pieces(), ground);
         dress(level, chunkBox, pieces.pieces());
+    }
+
+    public boolean levels(List<StructurePiece> pieces, BlockPos pos) {
+        int ground = ground(pieces);
+        int x = pos.getX();
+        int z = pos.getZ();
+        for (StructurePiece piece : pieces) {
+            if (piece.getBoundingBox().maxY() >= ground && away(piece.getBoundingBox(), x, z) <= Clearings.CROWN) {
+                return true;
+            }
+        }
+        boolean blob = blob();
+        int d = distance(pieces.get(0), foot(pieces, ground), blob, x, z);
+        return d <= (blob ? HatcheryMask.REACH : FEATHER) && Math.abs(pos.getY() - 1 - ground) > d;
+    }
+
+    private int ground(List<StructurePiece> pieces) {
+        return pieces.get(0).getBoundingBox().minY() + 1 - floorOffset;
+    }
+
+    private boolean blob() {
+        return profile.map(p -> p.family().equals("hatchery")).orElse(false);
+    }
+
+    private static List<BoundingBox> foot(List<StructurePiece> pieces, int ground) {
+        List<BoundingBox> foot = new ArrayList<>();
+        for (StructurePiece piece : pieces) {
+            BoundingBox box = piece.getBoundingBox();
+            if (box.minY() <= ground && box.maxY() >= ground) {
+                foot.add(box);
+            }
+        }
+        return foot;
+    }
+
+    private static int roof(List<StructurePiece> pieces, int x, int z) {
+        int roof = Integer.MIN_VALUE;
+        for (StructurePiece piece : pieces) {
+            if (away(piece.getBoundingBox(), x, z) == 0) {
+                roof = Math.max(roof, piece.getBoundingBox().maxY());
+            }
+        }
+        return roof;
+    }
+
+    private static int away(BoundingBox box, int x, int z) {
+        int dx = Math.max(0, Math.max(box.minX() - x, x - box.maxX()));
+        int dz = Math.max(0, Math.max(box.minZ() - z, z - box.maxZ()));
+        return Math.max(dx, dz);
+    }
+
+    private static int distance(StructurePiece first, List<BoundingBox> foot, boolean blob, int x, int z) {
+        int d = Integer.MAX_VALUE;
+        if (!blob) {
+            for (BoundingBox box : foot) {
+                d = Math.min(d, away(box, x, z));
+            }
+            return d;
+        }
+        int a = x - (first.getBoundingBox().minX() + first.getBoundingBox().maxX()) / 2;
+        int b = z - (first.getBoundingBox().minZ() + first.getBoundingBox().maxZ()) / 2;
+        int tx = switch (first.getRotation()) {
+            case CLOCKWISE_90 -> b;
+            case COUNTERCLOCKWISE_90 -> -b;
+            case CLOCKWISE_180 -> -a;
+            default -> a;
+        };
+        int tz = switch (first.getRotation()) {
+            case CLOCKWISE_90 -> -a;
+            case COUNTERCLOCKWISE_90 -> a;
+            case CLOCKWISE_180 -> -b;
+            default -> b;
+        };
+        d = HatcheryMask.distance(HatcheryMask.CENTER + tx, HatcheryMask.CENTER + tz);
+        return d == 0 || d == Integer.MAX_VALUE ? d : Math.max(1, (d + wobble(x, z) + 1) / 2);
+    }
+
+    private static int soil(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+        int top = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+        while (top > level.getMinBuildHeight()) {
+            BlockState state = level.getBlockState(pos.set(x, top, z));
+            if (state.blocksMotion() && !tree(state)) {
+                break;
+            }
+            top--;
+        }
+        return top;
+    }
+
+    private static boolean tree(BlockState state) {
+        return state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS);
     }
 
     private static void shore(WorldGenLevel level, BoundingBox chunkBox, List<StructurePiece> pieces, int ground) {

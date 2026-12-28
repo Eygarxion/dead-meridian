@@ -6,6 +6,7 @@ import com.eygarxion.deadmeridian.world.city.CityPainter;
 import com.eygarxion.deadmeridian.world.city.CityPieces;
 import com.eygarxion.deadmeridian.world.city.CityPlan;
 import com.eygarxion.deadmeridian.world.city.LevelCanvas;
+import com.eygarxion.deadmeridian.world.structure.Slope;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -248,7 +249,7 @@ public final class TownPieces {
         }
     }
 
-    public static final class Edge extends StructurePiece {
+    public static final class Edge extends StructurePiece implements Slope {
         private final CityPlan.Context context;
         private final CityPlan.Rect area;
         private final List<CityPlan.Rect> near;
@@ -276,6 +277,11 @@ public final class TownPieces {
             tag.putIntArray("Area", CityPieces.pack(List.of(area)));
             tag.putIntArray("Near", CityPieces.pack(near));
             tag.putIntArray("Exits", CityPieces.pack(exits));
+        }
+
+        @Override
+        public boolean levels(BlockPos pos) {
+            return area.contains(pos.getX(), pos.getZ()) && CityPainter.levels(context, near, exits, pos.getX(), pos.getZ(), pos.getY() - 1);
         }
 
         @Override
