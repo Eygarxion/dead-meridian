@@ -519,7 +519,7 @@ public class FlatJigsawStructure extends Structure implements Distributed {
                 if (d == 0) {
                     int roof = blob ? first.getBoundingBox().maxY() : roof(pieces.pieces(), x, z);
                     if (blob || roof - ground >= OVERHANG_MIN) {
-                        for (int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z); y > roof; y--) {
+                        for (int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) + 1; y > roof; y--) {
                             BlockState above = level.getBlockState(pos.set(x, y, z));
                             if (!above.isAir() && !tree(above)) {
                                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);

@@ -1,7 +1,6 @@
 package com.eygarxion.deadmeridian.world.structure;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
-import com.eygarxion.deadmeridian.world.town.TownPieces;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -11,6 +10,7 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -31,6 +31,7 @@ public final class Clearings {
     private static final int EDGE = 2;
     public static final int CROWN = 8;
     private static final int BURIED_EDGE = 6;
+    private static final int CRUST = 4;
 
     private Clearings() {
     }
@@ -54,6 +55,15 @@ public final class Clearings {
 
     public static boolean built(WorldGenLevel level, BlockPos pos, boolean deep) {
         return any(level, pos, deep ? BURIED_EDGE : EDGE, SITES::contains, start -> touches(start, pos, deep));
+    }
+
+    public static boolean occupied(WorldGenLevel level, BlockPos pos) {
+        return any(level, pos, EDGE, path -> true, start -> touches(start, pos, false));
+    }
+
+    public static boolean surface(WorldGenLevel level, BlockPos pos) {
+        return level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)
+                && pos.getY() >= level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, pos.getX(), pos.getZ()) - CRUST;
     }
 
     public static boolean doomed(WorldGenLevel level, BlockPos pos) {
@@ -139,7 +149,7 @@ public final class Clearings {
     private static boolean touches(StructureStart start, BlockPos pos, boolean deep) {
         int edge = deep ? BURIED_EDGE : EDGE;
         for (StructurePiece piece : start.getPieces()) {
-            if (piece instanceof TownPieces.Edge) {
+            if (piece instanceof Slope) {
                 continue;
             }
             BoundingBox box = piece.getBoundingBox();

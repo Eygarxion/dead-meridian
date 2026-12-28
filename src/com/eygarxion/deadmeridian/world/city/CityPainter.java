@@ -17,6 +17,7 @@ import java.util.Map;
 
 public final class CityPainter {
     private static final int DEPTH = 48;
+    private static final int COVER = 2;
     private static final int SWELL = 9;
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
@@ -86,7 +87,7 @@ public final class CityPainter {
 
     public static void prepare(CityCanvas c, int x, int z, int ground, BlockState fill) {
         int top = ground(c, x, z);
-        for (int y = ground + 1, end = c.surface(x, z); y <= end; y++) {
+        for (int y = ground + 1, end = c.surface(x, z) + COVER; y <= end; y++) {
             c.set(x, y, z, AIR);
         }
         for (int y = top + 1; y < ground; y++) {
@@ -755,7 +756,7 @@ public final class CityPainter {
         if (natural == target) {
             return;
         }
-        for (int y = natural + 1, end = c.surface(x, z); y <= end; y++) {
+        for (int y = natural + 1, end = c.surface(x, z) + COVER; y <= end; y++) {
             BlockState above = c.get(x, y, z);
             if (!above.isAir() && !tree(above)) {
                 c.set(x, y, z, AIR);

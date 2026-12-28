@@ -32,18 +32,22 @@ public abstract class ConfiguredFeatureMixin {
     @Inject(method = "place", at = @At("HEAD"), cancellable = true)
     private void deadmeridian$keepClear(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin,
             CallbackInfoReturnable<Boolean> callback) {
+        if (level.getLevel().dimension() != Level.OVERWORLD) {
+            return;
+        }
         Feature<?> feature = ((ConfiguredFeature<?, ?>) (Object) this).feature();
+        int step = DecorationStep.of(random);
+        boolean early = step < DecorationStep.STRUCTURES;
+        boolean geode = feature instanceof GeodeFeature;
         boolean bulky = feature instanceof TreeFeature || feature instanceof AbstractHugeMushroomFeature || feature instanceof BambooFeature
                 || feature instanceof BlockBlobFeature || feature instanceof LakeFeature || feature instanceof RootSystemFeature
                 || feature instanceof IcebergFeature || feature instanceof IceSpikeFeature;
-        boolean buried = feature instanceof OreFeature || feature instanceof VegetationPatchFeature || feature instanceof GeodeFeature
+        boolean buried = geode || feature instanceof OreFeature || feature instanceof VegetationPatchFeature
                 || feature instanceof MonsterRoomFeature || feature instanceof SpringFeature;
-        if (!bulky && !buried || level.getLevel().dimension() != Level.OVERWORLD) {
-            return;
-        }
-        if (bulky && Clearings.covers(origin) || Clearings.built(level, origin, buried)
-                || (bulky || feature instanceof GeodeFeature)
-                        && (DecorationStep.beforeStructures(random) ? Clearings.doomed(level, origin) : Clearings.cut(level, origin))) {
+        if (bulky && Clearings.covers(origin) || (bulky || buried) && Clearings.built(level, origin, buried)
+                || early && (bulky || geode || Clearings.surface(level, origin)) && Clearings.doomed(level, origin)
+                || !early && bulky && Clearings.cut(level, origin)
+                || (step == DecorationStep.STRUCTURES || geode && !early) && Clearings.occupied(level, origin)) {
             callback.setReturnValue(false);
         }
     }
