@@ -2,6 +2,7 @@ package com.eygarxion.deadmeridian.entity.goal;
 
 import com.eygarxion.deadmeridian.entity.Prowler;
 import com.eygarxion.deadmeridian.registry.ModSounds;
+import com.eygarxion.deadmeridian.world.Chunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -505,7 +506,7 @@ public class ProwlerHuntGoal extends Goal {
 
     private static boolean isStandable(Level level, BlockPos feet) {
         BlockPos below = feet.below();
-        return level.isLoaded(feet)
+        return Chunks.ready(level, feet)
                 && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)
                 && isOpen(level, feet)
                 && isOpen(level, feet.above());

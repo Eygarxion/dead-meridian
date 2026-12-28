@@ -105,7 +105,7 @@ public final class MilitaryEvents {
             BlockPos origin = player.blockPosition();
             for (int[] probe : PROBES) {
                 BlockPos pos = origin.offset(probe[0], 0, probe[1]);
-                if (!level.isLoaded(pos)) {
+                if (!Chunks.ready(level, pos)) {
                     continue;
                 }
                 for (StructureStart start : level.structureManager().startsForStructure(new ChunkPos(pos),
@@ -138,7 +138,7 @@ public final class MilitaryEvents {
     private static boolean loaded(ServerLevel level, BoundingBox box) {
         for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
             for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) {
-                if (!level.hasChunk(x, z) || !level.areEntitiesLoaded(ChunkPos.asLong(x, z))) {
+                if (!Chunks.ready(level, x, z) || !level.areEntitiesLoaded(ChunkPos.asLong(x, z))) {
                     return false;
                 }
             }
@@ -262,7 +262,7 @@ public final class MilitaryEvents {
         for (int attempt = 0; attempt < 32; attempt++) {
             int x = center.getX() + random.nextInt(spread * 2 + 1) - spread;
             int z = center.getZ() + random.nextInt(spread * 2 + 1) - spread;
-            if (!level.isLoaded(new BlockPos(x, 0, z))) {
+            if (!Chunks.ready(level, new BlockPos(x, 0, z))) {
                 continue;
             }
             int y = maxY == Integer.MAX_VALUE ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : ground(level, x, z, maxY);
@@ -304,7 +304,7 @@ public final class MilitaryEvents {
         double angle = random.nextDouble() * Math.PI * 2.0;
         int distance = 60 + random.nextInt(30);
         BlockPos center = BlockPos.containing(player.getX() + Math.cos(angle) * distance, 0, player.getZ() + Math.sin(angle) * distance);
-        if (!level.isLoaded(center)) {
+        if (!Chunks.ready(level, center)) {
             return;
         }
         Holder<Biome> biome = level.getBiome(center.atY(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, center.getX(), center.getZ())));

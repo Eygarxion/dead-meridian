@@ -6,6 +6,7 @@ import com.eygarxion.deadmeridian.entity.Boss;
 import com.eygarxion.deadmeridian.entity.Soldier;
 import com.eygarxion.deadmeridian.registry.ModEntities;
 import com.eygarxion.deadmeridian.registry.ModTags;
+import com.eygarxion.deadmeridian.world.Chunks;
 import com.eygarxion.deadmeridian.world.city.CityCells;
 import com.eygarxion.deadmeridian.world.structure.FlatJigsawStructure;
 import com.eygarxion.deadmeridian.world.town.TownCells;
@@ -58,6 +59,7 @@ public final class Populations {
     private static final String FRESH = "deadmeridian_fresh";
     private static final TagKey<Structure> INFESTED = TagKey.create(Registries.STRUCTURE, DeadMeridian.id("infested"));
     private static final int INTERVAL = 20;
+    private static final int BODY = 2;
     private static final int PLACE_PER_CELL = 6;
     private static final int REGION = 96;
     private static final int STRAY = 24;
@@ -249,7 +251,7 @@ public final class Populations {
 
     private static Mob restore(ServerLevel level, CompoundTag tag, List<ServerPlayer> players) {
         Entity entity = EntityType.loadEntityRecursive(tag, level, e -> e);
-        if (!(entity instanceof Mob mob) || !level.isLoaded(mob.blockPosition()) || !hidden(level, mob.blockPosition(), players)) {
+        if (!(entity instanceof Mob mob) || !Chunks.ready(level, mob.blockPosition(), BODY) || !hidden(level, mob.blockPosition(), players)) {
             return null;
         }
         restoring = true;
@@ -264,7 +266,7 @@ public final class Populations {
     private static Mob spawnFresh(ServerLevel level, Cell cell, CompoundTag tag, List<ServerPlayer> players) {
         EntityType<?> type = EntityType.byString(tag.getString("id")).orElse(EntityType.ZOMBIE);
         boolean bandit = type == ModEntities.BANDIT.get();
-        BlockPos fire = bandit && cell.camp() != null && level.isLoaded(cell.camp()) && level.getBlockState(cell.camp()).is(Blocks.CAMPFIRE)
+        BlockPos fire = bandit && cell.camp() != null && Chunks.ready(level, cell.camp(), 4 + BODY) && level.getBlockState(cell.camp()).is(Blocks.CAMPFIRE)
                 ? cell.camp() : null;
         RandomSource random = level.getRandom();
         BlockPos spot = fire != null ? around(level, fire, players, random) : spot(level, cell, players, random);
@@ -398,7 +400,7 @@ public final class Populations {
             int z = part.minZ() + random.nextInt(part.getZSpan());
             int span = Math.max(1, part.maxY() - part.minY() - 1);
             int y = part.minY() + 1 + (int) (span * Math.pow(random.nextDouble(), cell.bias()));
-            if (!level.isLoaded(new BlockPos(x, y, z))) {
+            if (!Chunks.ready(level, new BlockPos(x, y, z), BODY)) {
                 continue;
             }
             for (int at = y; at > part.minY(); at--) {
@@ -442,8 +444,8 @@ public final class Populations {
             if (d < min * min) {
                 return false;
             }
-            if (d < sight * sight && level.clip(new ClipContext(player.getEyePosition(), head, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE,
-                    player)).getType() == HitResult.Type.MISS) {
+            if (d < sight * sight && Chunks.ready(level, player.getEyePosition(), head) && level.clip(new ClipContext(player.getEyePosition(), head,
+                    ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) {
                 return false;
             }
         }
@@ -480,7 +482,7 @@ public final class Populations {
         for (int dx = -radius; dx <= radius; dx += STEP) {
             for (int dz = -radius; dz <= radius; dz += STEP) {
                 ChunkPos chunk = new ChunkPos(pos.offset(dx, 0, dz));
-                if (!level.hasChunk(chunk.x, chunk.z)) {
+                if (!Chunks.ready(level, chunk.x, chunk.z)) {
                     continue;
                 }
                 for (StructureStart start : level.structureManager().startsForStructure(chunk, infested::contains)) {

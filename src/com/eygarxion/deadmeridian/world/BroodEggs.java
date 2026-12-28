@@ -39,6 +39,9 @@ public final class BroodEggs {
             return;
         }
         BlockPos origin = player.blockPosition();
+        if (!Chunks.ready(level, origin, REACH)) {
+            return;
+        }
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int dy = -HEIGHT; dy <= HEIGHT; dy++) {
             for (int dx = -REACH; dx <= REACH; dx++) {

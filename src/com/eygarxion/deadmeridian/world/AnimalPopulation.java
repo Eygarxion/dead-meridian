@@ -25,6 +25,8 @@ public final class AnimalPopulation {
     private static final int INTERVAL = 400;
     private static final int TARGET = 18;
     private static final double COUNT_RANGE = 72.0;
+    private static final int SPREAD = 3;
+    private static final int BODY = 2;
 
     private AnimalPopulation() {
     }
@@ -53,7 +55,7 @@ public final class AnimalPopulation {
         double distance = 40.0 + random.nextDouble() * 24.0;
         int x = (int) (player.getX() + Math.cos(angle) * distance);
         int z = (int) (player.getZ() + Math.sin(angle) * distance);
-        if (!level.hasChunkAt(new BlockPos(x, 0, z))) {
+        if (!Chunks.ready(level, new BlockPos(x, 0, z), SPREAD + BODY)) {
             return;
         }
         BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
@@ -68,7 +70,7 @@ public final class AnimalPopulation {
         int size = data.minCount + random.nextInt(Math.max(1, data.maxCount - data.minCount + 1));
         for (int i = 0; i < Math.max(1, size); i++) {
             BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    ground.offset(random.nextInt(7) - 3, 0, random.nextInt(7) - 3));
+                    ground.offset(random.nextInt(2 * SPREAD + 1) - SPREAD, 0, random.nextInt(2 * SPREAD + 1) - SPREAD));
             EntityType<?> type = data.type;
             if (!SpawnPlacements.isSpawnPositionOk(type, level, at)
                     || !SpawnPlacements.checkSpawnRules(type, level, MobSpawnType.NATURAL, at, random)) {

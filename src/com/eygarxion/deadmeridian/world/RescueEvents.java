@@ -229,7 +229,7 @@ public final class RescueEvents {
     private static boolean tick(ServerLevel level, Event e, long now) {
         Entity found = level.getEntity(e.victim);
         ServerPlayer player = e.player == null ? null : level.getServer().getPlayerList().getPlayer(e.player);
-        boolean loaded = level.isLoaded(e.pos);
+        boolean loaded = Chunks.ready(level, e.pos);
         if (player != null && e.hearAt > 0 && now >= e.hearAt) {
             e.hearAt = -1L;
             PlayerVoices.say(player, "hear_help");
@@ -374,7 +374,7 @@ public final class RescueEvents {
                 captors.add(bandit);
                 return false;
             }
-            return level.isLoaded(e.pos);
+            return Chunks.ready(level, e.pos);
         });
         return captors;
     }
@@ -450,7 +450,7 @@ public final class RescueEvents {
             double distance = min + random.nextDouble() * (max - min);
             int x = Mth.floor(player.getX() + Math.cos(angle) * distance);
             int z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
-            if (!level.hasChunkAt(new BlockPos(x, 0, z))) {
+            if (!Chunks.ready(level, new BlockPos(x, 0, z))) {
                 continue;
             }
             BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));

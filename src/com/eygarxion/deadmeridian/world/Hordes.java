@@ -28,6 +28,7 @@ public final class Hordes {
             new Entry(7, ModEntities.SWOLLEN),
             new Entry(6, ModEntities.BLIND));
 
+    private static final int BODY = 2;
     private static final int TOTAL = POOL.stream().mapToInt(Entry::weight).sum();
 
     private Hordes() {
@@ -86,7 +87,7 @@ public final class Hordes {
         for (int dy = 0; dy <= 10; dy++) {
             for (int sign : new int[]{1, -1}) {
                 BlockPos pos = new BlockPos(x, baseY + dy * sign, z);
-                if (level.isLoaded(pos) && SpawnPlacements.isSpawnPositionOk(type, level, pos)
+                if (Chunks.ready(level, pos, BODY) && SpawnPlacements.isSpawnPositionOk(type, level, pos)
                         && level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) {
                     return pos;
                 }

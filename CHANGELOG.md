@@ -29,6 +29,10 @@
 - Police and firefighter gear can be made at a crafting table. Until now you could only find it.
 - Corpses drop bones too.
 
+**Getting there**
+- Trees don't hang in the air above a place anymore. Some biome mods plant their trees before the buildings go up, and the buildings took the trunks and left the tops. Now nothing grows where a building is going to stand, or so close to it that half the tree would be cut off.
+- The game no longer freezes for seconds when you arrive at a big place. Zombies, bosses and animals wait for the land they are going to stand on. They used to make everything else wait for it.
+
 **Skill tree**
 - Every skill has a new icon that shows what it does, drawn in the style of the game.
 

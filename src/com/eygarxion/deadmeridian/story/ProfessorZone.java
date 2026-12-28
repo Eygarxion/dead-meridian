@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.story;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
+import com.eygarxion.deadmeridian.world.Chunks;
 import com.eygarxion.deadmeridian.world.structure.Clearings;
 import com.eygarxion.deadmeridian.world.structure.FlatJigsawStructure;
 import com.eygarxion.deadmeridian.world.structure.UniquePlacement;
@@ -117,7 +118,7 @@ public final class ProfessorZone {
         ChunkPos chunk = placement.target(overworld.getChunkSource().getGeneratorState());
         int x = saved.site != null ? saved.site.getX() : chunk.getMiddleBlockX();
         int z = saved.site != null ? saved.site.getZ() : chunk.getMiddleBlockZ();
-        int y = overworld.isLoaded(new BlockPos(x, 0, z)) ? overworld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : 80;
+        int y = Chunks.ready(overworld, new BlockPos(x, 0, z)) ? overworld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : 80;
         return new BlockPos(x, y, z);
     }
 }

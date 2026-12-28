@@ -1,5 +1,6 @@
 package com.eygarxion.deadmeridian.power;
 
+import com.eygarxion.deadmeridian.world.Chunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -42,7 +43,7 @@ public final class Power {
         double bestDist = Double.MAX_VALUE;
         for (BlockPos g : new ArrayList<>(set)) {
             double d = g.distSqr(pos);
-            if (d > RANGE * RANGE || !level.isLoaded(g)) {
+            if (d > RANGE * RANGE || !Chunks.ready(level, g)) {
                 continue;
             }
             if (level.getBlockEntity(g) instanceof GeneratorBlockEntity gen && gen.running()) {
@@ -75,7 +76,7 @@ public final class Power {
 
     static void cut(Level level, Set<BlockPos> linked) {
         for (BlockPos p : linked) {
-            if (!level.isLoaded(p)) {
+            if (!Chunks.ready(level, p)) {
                 continue;
             }
             BlockState s = level.getBlockState(p);

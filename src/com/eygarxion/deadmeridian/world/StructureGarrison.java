@@ -40,6 +40,8 @@ public final class StructureGarrison {
             "deadmeridian:quarantine/arena", ModEntities.RUNAWAY, "deadmeridian:hatchery/arena", ModEntities.BROOD_MOTHER,
             "deadmeridian:blacksite/arena", ModEntities.SUBJECT_ZERO);
 
+    private static final int ARENA_REACH = 12;
+
     private StructureGarrison() {
     }
 
@@ -84,7 +86,7 @@ public final class StructureGarrison {
             }
             BoundingBox box = piece.getBoundingBox();
             BlockPos center = new BlockPos(box.getCenter().getX(), box.minY() + 1, box.getCenter().getZ());
-            if (!level.isLoaded(center)) {
+            if (!Chunks.ready(level, center, ARENA_REACH)) {
                 return false;
             }
             BlockPos spot = null;
@@ -114,7 +116,7 @@ public final class StructureGarrison {
     private static StructureStart nearbyStart(ServerLevel level, BlockPos origin) {
         for (BlockPos pos : List.of(origin, origin.east(TRIGGER_REACH), origin.west(TRIGGER_REACH), origin.north(TRIGGER_REACH),
                 origin.south(TRIGGER_REACH))) {
-            if (!level.isLoaded(pos)) {
+            if (!Chunks.ready(level, pos)) {
                 continue;
             }
             StructureStart start = level.structureManager().getStructureWithPieceAt(pos, INFESTED);

@@ -103,7 +103,7 @@ public final class Airdrops {
             if (now % 20 != 0) {
                 continue;
             }
-            if (level.isLoaded(drop.target) && !level.getBlockState(drop.target).is(SiteBlocks.SUPPLY_DROP.get())) {
+            if (Chunks.ready(level, drop.target) && !level.getBlockState(drop.target).is(SiteBlocks.SUPPLY_DROP.get())) {
                 unmark(level, drop);
                 iterator.remove();
                 schedule.setDirty();
@@ -150,7 +150,7 @@ public final class Airdrops {
             tell(level, drop.target, Component.translatable("message.deadmeridian.drop_falling"));
             level.playSound(null, drop.target.above(60), SoundEvents.ELYTRA_FLYING, SoundSource.AMBIENT, 8.0F, 0.6F);
         }
-        if (!level.isLoaded(drop.target)) {
+        if (!Chunks.ready(level, drop.target)) {
             return;
         }
         if (display == null || display.isRemoved()) {

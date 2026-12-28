@@ -3,6 +3,7 @@ package com.eygarxion.deadmeridian.world;
 import com.eygarxion.deadmeridian.DeadMeridian;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -14,6 +15,8 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -56,19 +59,27 @@ public final class NoSpawners {
         if (queue == null) {
             return;
         }
+        List<BlockPos> waiting = new ArrayList<>();
         for (int i = 0; i < PER_TICK; i++) {
             BlockPos pos;
             synchronized (PENDING) {
                 pos = queue.poll();
             }
             if (pos == null) {
-                return;
+                break;
             }
-            if (level.isLoaded(pos) && spawner(level.getBlockState(pos))) {
+            if (!Chunks.ready(level, pos, 1)) {
+                if (level.isLoaded(pos)) {
+                    waiting.add(pos);
+                }
+            } else if (spawner(level.getBlockState(pos))) {
                 level.getBlockEntity(pos);
                 level.removeBlockEntity(pos);
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
+        }
+        synchronized (PENDING) {
+            queue.addAll(waiting);
         }
     }
 
