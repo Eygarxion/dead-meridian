@@ -1,6 +1,7 @@
 package com.eygarxion.deadmeridian.world.city;
 
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -14,6 +15,7 @@ import java.util.Map;
 
 public final class CityPainter {
     private static final int DEPTH = 48;
+    private static final int SWELL = 9;
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
     private static final BlockState DIRT = Blocks.DIRT.defaultBlockState();
@@ -645,13 +647,38 @@ public final class CityPainter {
         for (CityPlan.Rect rect : near) {
             best = Math.min(best, rect.distance(x, z));
         }
-        double reach = Math.max(CityPlan.BLEND, Math.min(CityPlan.BLEND_MAX, Math.abs(natural - plan.ground()) * 1.5));
+        double reach = Math.max(CityPlan.BLEND, Math.min(CityPlan.BLEND_MAX, Math.abs(natural - plan.ground()) * 1.8));
         if (best > reach) {
             return natural;
         }
-        double t = best / reach;
-        t = t * t * (3 - 2 * t);
-        return (int) Math.round(plan.ground() + (natural - plan.ground()) * t);
+        best *= 1.0 + 0.7 * swell(plan, x, z);
+        if (best > reach) {
+            return natural;
+        }
+        return (int) Math.round(plan.ground() + (natural - plan.ground()) * smooth(best / reach));
+    }
+
+    private static double swell(CityPlan.Context plan, int x, int z) {
+        int cx = Math.floorDiv(x, SWELL);
+        int cz = Math.floorDiv(z, SWELL);
+        double fx = smooth((x - cx * SWELL) / (double) SWELL);
+        double fz = smooth((z - cz * SWELL) / (double) SWELL);
+        double north = chance(plan, cx, 3, cz, 61) * (1 - fx) + chance(plan, cx + 1, 3, cz, 61) * fx;
+        double south = chance(plan, cx, 3, cz + 1, 61) * (1 - fx) + chance(plan, cx + 1, 3, cz + 1, 61) * fx;
+        return north * (1 - fz) + south * fz;
+    }
+
+    private static double smooth(double t) {
+        return t * t * (3 - 2 * t);
+    }
+
+    private static BlockState scree(BlockState top, int x, int y, int z) {
+        if (!top.is(Blocks.STONE)) {
+            return top;
+        }
+        int roll = Math.floorMod(Mth.getSeed(x, y, z) >> 5, 20);
+        return roll < 11 ? top : roll < 14 ? Blocks.ANDESITE.defaultBlockState() : roll < 17 ? GRAVEL : roll < 19 ? Blocks.COARSE_DIRT.defaultBlockState()
+                : Blocks.COBBLESTONE.defaultBlockState();
     }
 
     private static void bank(CityCanvas c, CityPlan.Context plan, List<CityPlan.Rect> near, int x, int z) {
@@ -722,6 +749,7 @@ public final class CityPainter {
         if (under.isAir() || !under.getFluidState().isEmpty() || under.is(Blocks.GRASS_BLOCK)) {
             under = DIRT;
         }
+        top = scree(top, x, target, z);
         if (target < natural) {
             for (int y = target + 1; y <= natural; y++) {
                 c.set(x, y, z, AIR);
