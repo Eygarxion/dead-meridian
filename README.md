@@ -24,11 +24,19 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md)
 - Optional support for TaCZ, Better Combat, Simple Voice Chat, Pufferfish's Skills, FTB Quests, PlayerRevive, Sophisticated Backpacks and JEI
 
 ## Pictures
+![The Bulwark's city, taken back by nature](docs/city.webp)
+
 | | |
 |---|---|
+| ![Small city: brick town](docs/brick-town.webp) | ![Small city: apartment estate](docs/apartment-estate.webp) |
+| ![Small city: desert town](docs/desert-town.webp) | ![Small city: mountain town](docs/mountain-town.webp) |
+| ![Small city: bombed flat](docs/ruined-town.webp) | ![Zombie camouflage in use](docs/zombie-camouflage.webp) |
+| ![Car ferry](docs/car-ferry.webp) | ![Cargo ship](docs/cargo-ship.webp) |
+| ![Oil platform](docs/oil-platform.webp) | ![Lighthouse](docs/lighthouse.webp) |
+| ![A camp on rafts](docs/raft-camp.webp) | ![A finisher on a Spitter](docs/finisher.webp) |
 | ![Bulwark](docs/bulwark.webp) | ![Prowler](docs/prowler.webp) |
 | ![Drifter](docs/drifter.webp) | ![Brood Mother](docs/brood-mother.webp) |
-| ![Meltdown](docs/meltdown.webp) | ![A finisher on a Spitter](docs/finisher.webp) |
+| ![Meltdown](docs/meltdown.webp) | |
 
 ## Requirements
 - Minecraft 1.21.1
