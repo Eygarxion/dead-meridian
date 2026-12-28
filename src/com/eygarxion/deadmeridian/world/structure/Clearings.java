@@ -2,20 +2,22 @@ package com.eygarxion.deadmeridian.world.structure;
 
 import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.world.town.TownPieces;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -53,23 +55,43 @@ public final class Clearings {
             return false;
         }
         ChunkPos chunk = new ChunkPos(pos);
-        if (!region.hasChunk(chunk.x, chunk.z) || region.getChunk(chunk.x, chunk.z).getAllReferences().isEmpty()) {
+        if (!region.hasChunk(chunk.x, chunk.z)) {
+            return false;
+        }
+        Map<Structure, LongSet> references = region.getChunk(chunk.x, chunk.z).getAllReferences();
+        if (references.isEmpty()) {
             return false;
         }
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        StructureManager structures = level.getLevel().structureManager().forWorldGenRegion(region);
-        for (StructureStart start : structures.startsForStructure(chunk, structure -> ours(registry, structure))) {
-            for (StructurePiece piece : start.getPieces()) {
-                if (piece instanceof TownPieces.Edge) {
-                    continue;
-                }
-                BoundingBox box = piece.getBoundingBox();
-                int edge = deep ? BURIED_EDGE : EDGE;
-                if (pos.getX() >= box.minX() - edge && pos.getX() <= box.maxX() + edge && pos.getZ() >= box.minZ() - edge
-                        && pos.getZ() <= box.maxZ() + edge && (deep
-                                ? pos.getY() >= box.minY() - BURIED_EDGE && pos.getY() <= box.maxY() + BURIED_EDGE : pos.getY() >= box.minY() - 8)) {
+        for (Map.Entry<Structure, LongSet> entry : references.entrySet()) {
+            if (!ours(registry, entry.getKey())) {
+                continue;
+            }
+            for (long key : entry.getValue()) {
+                StructureStart start = start(region, entry.getKey(), ChunkPos.getX(key), ChunkPos.getZ(key));
+                if (start != null && start.isValid() && touches(start, pos, deep)) {
                     return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    private static StructureStart start(WorldGenRegion region, Structure structure, int x, int z) {
+        return region.hasChunk(x, z) ? region.getChunk(x, z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(structure) : null;
+    }
+
+    private static boolean touches(StructureStart start, BlockPos pos, boolean deep) {
+        int edge = deep ? BURIED_EDGE : EDGE;
+        for (StructurePiece piece : start.getPieces()) {
+            if (piece instanceof TownPieces.Edge) {
+                continue;
+            }
+            BoundingBox box = piece.getBoundingBox();
+            if (pos.getX() >= box.minX() - edge && pos.getX() <= box.maxX() + edge && pos.getZ() >= box.minZ() - edge
+                    && pos.getZ() <= box.maxZ() + edge && (deep
+                            ? pos.getY() >= box.minY() - BURIED_EDGE && pos.getY() <= box.maxY() + BURIED_EDGE : pos.getY() >= box.minY() - 8)) {
+                return true;
             }
         }
         return false;
