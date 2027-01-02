@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1
+
+- Works with Blood and Gore (B.A.G). Zombies and husks killed with both mods installed stayed standing; now they fall. Wounded zombies keep this mod's way of moving and show their wounds, only their knees and elbows stay straight. With a random zombie texture pack (ETF) a zombie keeps the same face from the moment it spawns until its corpse is gone. Finishers play the way they do without B.A.G, also on wounded zombies, and the body is left to B.A.G as soon as the finisher is over. The B.A.G kill cam no longer starts during a finisher, and pressing a key in its first second no longer makes the screen jump there and back. Blood on a zombie sits on its body instead of floating around it. Turned, Runners, Crawlers, Prowlers, Swollen and Spitters smell blood and eat bodies like normal zombies do. Without B.A.G nothing changes. Thanks to greg_727 for the report.
+- Zombies and husks that die falling backwards go down properly. Their legs folded under the body and spun around on the way.
+- With TaCZ and Better Combat, a gun hanging on your back no longer shows up crooked in front of you when you swing a melee weapon in first person.
+- The feet of a zombie knocked off the ground no longer jump to another spot.
+- More zombies by day: about 2 around you on the first day instead of 1, and up to 9 from day 40 on instead of 3. Nights stay as they were and are still worse. If you have played before, your `deadmeridian-population.toml` keeps the old numbers. Set `day_per_player` to 6 and `day_chance` to 0.3, or delete the file to get a new one.
+
 ## 1.2.0
 
 **Small cities**

@@ -7,6 +7,9 @@
     "TaczBulletLeanMixin",
     "TaczInteractMixin"
   ],
+  "client": [
+    "TaczBackGunMixin"
+  ],
   "injectors": {
     "defaultRequire": 0
   }

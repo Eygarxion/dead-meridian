@@ -2,6 +2,7 @@ package com.eygarxion.deadmeridian.client.rig;
 
 import com.eygarxion.deadmeridian.client.model.armor.OutfitModel;
 import com.eygarxion.deadmeridian.client.render.ClipConsumer;
+import com.eygarxion.deadmeridian.compat.Gore;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -42,7 +43,7 @@ final class WalkerRenderer extends MobRenderer<Zombie, WalkerModel> {
 
     @Override
     public ResourceLocation getTextureLocation(Zombie mob) {
-        return mob.getType() == EntityType.HUSK ? HUSK : ZOMBIE;
+        return Gore.skin(mob, mob.getType() == EntityType.HUSK ? HUSK : ZOMBIE);
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.eygarxion.deadmeridian.DeadMeridian;
 import com.eygarxion.deadmeridian.client.rig.Casting;
 import com.eygarxion.deadmeridian.client.rig.Performance;
 import com.eygarxion.deadmeridian.client.rig.Puppet;
+import com.eygarxion.deadmeridian.compat.Gore;
 import com.eygarxion.deadmeridian.entity.Snare;
 import com.eygarxion.deadmeridian.finisher.FinisherClips;
 import com.eygarxion.deadmeridian.network.FinisherStart;
@@ -149,7 +150,7 @@ public final class FinisherStage {
             if (ticks > clip.length && player != null) {
                 player.noCulling = seenPerformer;
             }
-            return ticks > clip.length + LINGER && finish(player, target);
+            return ticks > clip.length + (target != null && Gore.hasBody(target) ? 0 : LINGER) && finish(player, target);
         }
 
         private void follow(LivingEntity target) {
@@ -223,12 +224,20 @@ public final class FinisherStage {
     }
 
     public static Show ofVictim(Entity entity) {
+        return ofVictim(entity.getId());
+    }
+
+    private static Show ofVictim(int id) {
         for (int i = SHOWS.size() - 1; i >= 0; i--) {
-            if (SHOWS.get(i).victim == entity.getId()) {
+            if (SHOWS.get(i).victim == id) {
                 return SHOWS.get(i);
             }
         }
         return null;
+    }
+
+    public static boolean stages(int victim) {
+        return ofVictim(victim) != null;
     }
 
     public static Show ofPerformer(Entity entity) {

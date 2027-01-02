@@ -63,6 +63,10 @@ public class RigModel<T extends Zombie> extends EntityModel<T> {
         return ((DeadMeridianZombie) mob).corpseTicks();
     }
 
+    protected boolean falling(T mob) {
+        return mob.deathTime > 0;
+    }
+
     @Override
     public void setupAnim(T mob, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         partial = ageInTicks - mob.tickCount;
@@ -107,7 +111,7 @@ public class RigModel<T extends Zombie> extends EntityModel<T> {
     private void read(T mob, Memory memory) {
         cue.ground = mob.onGround() || mob.isNoAi();
         cue.angry = mob.isAggressive();
-        cue.dead = mob.deathTime > 0;
+        cue.dead = falling(mob);
         cue.strikes = strikes(mob);
         cue.hurts = motion.hurts + (mob.hurtTime > memory.ticks[1] ? 1 : 0);
         memory.ticks[1] = mob.hurtTime;

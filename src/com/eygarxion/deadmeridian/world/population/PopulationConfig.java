@@ -45,10 +45,10 @@ public final class PopulationConfig {
         MAX_SPECIALS = b.comment("Chance that a natural spawn is a special zombie from full_day on.").defineInRange("max_specials", 0.14, 0.0, 1.0);
         FULL_DAY = b.comment("In-game day on which density and special chance reach their maximum.").defineInRange("full_day", 40, 1, 1000);
         DAY_PER_PLAYER = b.comment("Zombies kept around each player by day (before the density multiplier).")
-                .defineInRange("day_per_player", 2, 0, 100);
+                .defineInRange("day_per_player", 6, 0, 100);
         NIGHT_PER_PLAYER = b.comment("Zombies kept around each player at night (before the density multiplier).")
                 .defineInRange("night_per_player", 10, 0, 200);
-        DAY_CHANCE = b.comment("Chance per spawn cycle that a missing day zombie is spawned.").defineInRange("day_chance", 0.15, 0.0, 1.0);
+        DAY_CHANCE = b.comment("Chance per spawn cycle that a missing day zombie is spawned.").defineInRange("day_chance", 0.3, 0.0, 1.0);
         b.pop();
         b.comment("Structure and city populations are stored while no player is near and placed out of sight when a player approaches.")
                 .push("activation");

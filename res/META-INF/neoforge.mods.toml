@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/Eygarxion/dead-meridian/issues"
 
 [[mods]]
 modId = "deadmeridian"
-version = "1.2.0"
+version = "1.2.1"
 displayName = "Dead Meridian"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/dead-meridian"
 logoFile = "logo.png"
@@ -19,6 +19,9 @@ config = "deadmeridian.mixins.json"
 
 [[mixins]]
 config = "deadmeridian.tacz.mixins.json"
+
+[[mixins]]
+config = "deadmeridian.bag.mixins.json"
 
 [[dependencies.deadmeridian]]
 modId = "neoforge"

@@ -52,6 +52,11 @@ final class WalkerModel extends RigModel<Zombie> {
     }
 
     @Override
+    protected boolean falling(Zombie mob) {
+        return super.falling(mob) && !Walkers.torn(mob);
+    }
+
+    @Override
     protected int corpseTicks(Zombie mob) {
         return VANILLA_DEATH;
     }

@@ -297,6 +297,15 @@ public final class Motion {
         }
     }
 
+    private void freeze() {
+        for (Foot foot : feet) {
+            foot.txO = foot.tx;
+            foot.tyO = foot.ty;
+            foot.tzO = foot.tz;
+            foot.swingO = foot.swing;
+        }
+    }
+
     private double homeX(Foot foot, float unit) {
         double sin = Math.sin(Math.toRadians(yaw));
         double cos = Math.cos(Math.toRadians(yaw));
@@ -325,7 +334,11 @@ public final class Motion {
         advance = moving ? Math.min(moved / (cycle * unit), 0.3F) : 0.0F;
         phase = fract(phase + advance);
         if (airTicks > 2 || carried) {
-            home(unit, probe);
+            if (carried || airO >= 1.0F) {
+                home(unit, probe);
+            } else {
+                freeze();
+            }
             return;
         }
         double length = Math.max(1.0E-4, Math.sqrt(vx * vx + vz * vz));

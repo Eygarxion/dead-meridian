@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "deadmeridian:turned",
+    "deadmeridian:runner",
+    "deadmeridian:crawler",
+    "deadmeridian:prowler",
+    "deadmeridian:swollen",
+    "deadmeridian:spitter"
+  ]
+}

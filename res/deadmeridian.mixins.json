@@ -39,6 +39,8 @@
     "ShoulderSurfingMixin",
     "ModelPartBendMixin",
     "HumanoidModelHandMixin",
-    "ExplosionFeelMixin"
+    "ExplosionFeelMixin",
+    "ZombieModelMixin",
+    "ZombieSkinMixin"
   ]
 }

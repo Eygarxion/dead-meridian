@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.eygarxion.deadmeridian.mixin.bag",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BagHitFeelMixin",
+    "BagKillCamMixin",
+    "BagLivingMixin",
+    "BagSwingMixin",
+    "BagViewAccessor",
+    "BagViewsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
